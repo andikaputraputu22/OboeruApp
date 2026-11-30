@@ -5,13 +5,16 @@ import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItem
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
 
 class KanaFlashcardSessionBuilderTest {
 
     @Test
-    fun smartMixPrioritizesLearningThenNewThenMastered() {
+    fun smartMixSelectsLearningThenNewThenMasteredAndShufflesPresentation() {
         val items = listOf(
             sample("m1", KanaCategory.BASIC, sortOrder = 0, status = ProgressStatus.MASTERED, lastReviewedAt = 200L),
             sample("n2", KanaCategory.BASIC, sortOrder = 2, status = ProgressStatus.NEW),
@@ -21,16 +24,48 @@ class KanaFlashcardSessionBuilderTest {
             sample("m0", KanaCategory.BASIC, sortOrder = 5, status = ProgressStatus.MASTERED, lastReviewedAt = 50L),
         )
 
-        val queue = KanaFlashcardSessionBuilder.buildSessionQueue(
+        // When capped at 4, only LEARNING (l1, l2) and NEW (n1, n2) are selected before MASTERED.
+        val limitedQueue = KanaFlashcardSessionBuilder.buildSessionQueue(
             allItems = items,
             filter = FlashcardFilter.SMART,
-            sessionSize = 6,
+            sessionSize = 4,
+            random = Random(42),
+        )
+        assertEquals(setOf("l1", "l2", "n1", "n2"), limitedQueue.map { it.item.id }.toSet())
+
+        // When capped at 5, the oldest-reviewed MASTERED item (m0) is picked over m1.
+        val withOldestMastered = KanaFlashcardSessionBuilder.buildSessionQueue(
+            allItems = items,
+            filter = FlashcardFilter.SMART,
+            sessionSize = 5,
+            random = Random(42),
+        )
+        assertEquals(setOf("l1", "l2", "n1", "n2", "m0"), withOldestMastered.map { it.item.id }.toSet())
+    }
+
+    @Test
+    fun buildSessionQueueShufflesOrderAcrossFilters() {
+        val sequentialItems = (0 until 15).map { index ->
+            sample("b$index", KanaCategory.BASIC, sortOrder = index)
+        }
+
+        val queueA = KanaFlashcardSessionBuilder.buildSessionQueue(
+            allItems = sequentialItems,
+            filter = FlashcardFilter.BASIC,
+            sessionSize = 15,
+            random = Random(1),
+        )
+        val queueB = KanaFlashcardSessionBuilder.buildSessionQueue(
+            allItems = sequentialItems,
+            filter = FlashcardFilter.BASIC,
+            sessionSize = 15,
+            random = Random(99),
         )
 
-        assertEquals(
-            listOf("l1", "l2", "n1", "n2", "m0", "m1"),
-            queue.map { it.item.id },
-        )
+        val sequentialIds = sequentialItems.map { it.item.id }
+        assertEquals(sequentialIds.toSet(), queueA.map { it.item.id }.toSet())
+        assertNotEquals(sequentialIds, queueA.map { it.item.id })
+        assertNotEquals(queueA.map { it.item.id }, queueB.map { it.item.id })
     }
 
     @Test
@@ -47,9 +82,11 @@ class KanaFlashcardSessionBuilderTest {
             allItems = items,
             filter = FlashcardFilter.DAKUTEN,
             sessionSize = 2,
+            random = Random(7),
         )
 
-        assertEquals(listOf("d1", "d2"), dakuten.map { it.item.id })
+        assertEquals(2, dakuten.size)
+        assertTrue(dakuten.all { it.item.category == KanaCategory.DAKUTEN })
     }
 
     @Test
@@ -169,9 +206,10 @@ class KanaFlashcardSessionBuilderTest {
             allItems = items,
             filter = FlashcardFilter.BASIC,
             sessionSize = null,
+            random = Random(42),
         )
 
-        assertEquals(listOf("b1", "b2"), allBasic.map { it.item.id })
+        assertEquals(setOf("b1", "b2"), allBasic.map { it.item.id }.toSet())
     }
 
     private fun sample(
