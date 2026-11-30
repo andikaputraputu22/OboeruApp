@@ -1,0 +1,650 @@
+package com.acs.oboeruapp.features.kana.quiz.ui
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
+import com.acs.oboeruapp.features.kana.domain.model.KanaItem
+import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
+import com.acs.oboeruapp.features.kana.domain.model.KanaScript
+import com.acs.oboeruapp.features.kana.quiz.KanaQuizGenerator
+import com.acs.oboeruapp.features.kana.quiz.KanaQuizViewModel
+import com.acs.oboeruapp.features.kana.quiz.QuizDirection
+import com.acs.oboeruapp.features.kana.quiz.QuizFilter
+import com.acs.oboeruapp.features.kana.quiz.QuizOption
+import com.acs.oboeruapp.features.kana.quiz.QuizQuestion
+import com.acs.oboeruapp.features.kana.quiz.QuizSessionMode
+import com.acs.oboeruapp.features.kana.quiz.ui.components.QuizOptionGrid
+import com.acs.oboeruapp.features.kana.quiz.ui.components.QuizSummaryView
+import com.acs.oboeruapp.features.profile.ui.components.ProfileTopBar
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
+
+@Composable
+fun KanaQuizScreen(
+    script: KanaScript = KanaScript.HIRAGANA,
+    blockId: String? = null,
+    topBarPadding: Dp = 0.dp,
+    bottomBarPadding: Dp = 0.dp,
+    onBackClick: () -> Unit = {},
+    viewModel: KanaQuizViewModel = koinViewModel(
+        key = "kana_quiz_${script.name}_${blockId ?: "standalone"}",
+        parameters = { parametersOf(script, blockId) },
+    ),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    KanaQuizScreenContent(
+        uiState = uiState,
+        topBarPadding = topBarPadding,
+        bottomBarPadding = bottomBarPadding,
+        onBackClick = onBackClick,
+        onDirectionSelected = viewModel::onDirectionSelected,
+        onFilterSelected = viewModel::onFilterSelected,
+        onOptionSelected = viewModel::onOptionSelected,
+        onNextQuestion = viewModel::onNextQuestion,
+        onPracticeMissed = viewModel::onPracticeMissed,
+        onRestartSession = viewModel::onRestartSession,
+    )
+}
+
+@Composable
+private fun KanaQuizScreenContent(
+    uiState: KanaQuizUiState,
+    topBarPadding: Dp = 0.dp,
+    bottomBarPadding: Dp = 0.dp,
+    onBackClick: () -> Unit = {},
+    onDirectionSelected: (QuizDirection) -> Unit = {},
+    onFilterSelected: (QuizFilter) -> Unit = {},
+    onOptionSelected: (QuizOption) -> Unit = {},
+    onNextQuestion: () -> Unit = {},
+    onPracticeMissed: () -> Unit = {},
+    onRestartSession: () -> Unit = {},
+) {
+    val effectiveTopPadding = if (topBarPadding > 0.dp) {
+        topBarPadding
+    } else {
+        WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    }
+
+    val effectiveBottomPadding = if (bottomBarPadding > 0.dp) {
+        bottomBarPadding
+    } else {
+        WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    }
+
+    val scriptName = if (uiState.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
+    val scriptAccent = if (uiState.script == KanaScript.HIRAGANA) {
+        Color(0xFF38BDF8)
+    } else {
+        Color(0xFFA78BFA)
+    }
+
+    val isFreePractice = uiState.sessionMode == QuizSessionMode.FREE_PRACTICE
+    val badgeAccent = if (isFreePractice || uiState.isSessionComplete) {
+        Color(0xFF4ADE80)
+    } else {
+        scriptAccent
+    }
+    val modeLabel = when (uiState.sessionMode) {
+        QuizSessionMode.DAILY_GOAL -> "DAILY GOAL"
+        QuizSessionMode.FREE_PRACTICE -> "FREE PRACTICE"
+        QuizSessionMode.MISSED_REVIEW -> "MISSED REVIEW"
+        QuizSessionMode.STANDALONE -> "QUIZ SESSION"
+    }
+    val counterText = when {
+        uiState.isLoading -> null
+        isFreePractice -> "✓ ${uiState.completedCount} today"
+        uiState.totalCount > 0 -> "${uiState.completedCount} / ${uiState.totalCount}"
+        else -> null
+    }
+
+    val animatedProgress by animateFloatAsState(
+        targetValue = uiState.progressFraction,
+        label = "quiz_session_progress",
+    )
+
+    if (uiState.isSessionComplete) {
+        val answered = uiState.sessionAnsweredCount
+        val completionTitle = when {
+            uiState.tracksFullDailyGoal -> "Daily Goal Complete!"
+            uiState.sessionMode == QuizSessionMode.MISSED_REVIEW -> "Review Complete!"
+            else -> "Quiz Complete!"
+        }
+        val completionSubtitle = if (uiState.tracksFullDailyGoal) {
+            "You reached your daily goal with ${uiState.correctCount} / $answered correct"
+        } else {
+            "You answered ${uiState.correctCount} of $answered $scriptName questions correctly"
+        }
+        val restartButtonText = if (uiState.tracksFullDailyGoal || isFreePractice) {
+            "Free Practice"
+        } else {
+            "Play Again"
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    start = 16.dp,
+                    top = effectiveTopPadding + 8.dp,
+                    end = 16.dp,
+                    bottom = effectiveBottomPadding + 20.dp,
+                ),
+        ) {
+            ProfileTopBar(
+                title = "$scriptName Quiz",
+                onBackClick = onBackClick,
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            QuizProgressHeader(
+                modeLabel = modeLabel,
+                counterText = counterText,
+                badgeAccent = badgeAccent,
+                animatedProgress = animatedProgress,
+            )
+
+            Spacer(Modifier.height(14.dp))
+
+            QuizSummaryView(
+                title = completionTitle,
+                subtitle = completionSubtitle,
+                correctCount = uiState.correctCount,
+                wrongCount = uiState.wrongCount,
+                accuracyPercent = uiState.accuracyPercent,
+                accentColor = scriptAccent,
+                missedItems = uiState.missedItems,
+                restartButtonText = restartButtonText,
+                onPracticeMissedClick = onPracticeMissed,
+                onRestartClick = onRestartSession,
+                onDoneClick = onBackClick,
+            )
+        }
+        return
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(
+                top = effectiveTopPadding + 8.dp,
+                bottom = effectiveBottomPadding + 16.dp,
+            ),
+    ) {
+        ProfileTopBar(
+            title = "$scriptName Quiz",
+            onBackClick = onBackClick,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        QuizProgressHeader(
+            modeLabel = modeLabel,
+            counterText = counterText,
+            badgeAccent = badgeAccent,
+            animatedProgress = animatedProgress,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
+
+        Spacer(Modifier.height(14.dp))
+
+        val directionOptions = remember {
+            listOf(
+                QuizDirection.KANA_TO_ROMAJI to QuizDirection.KANA_TO_ROMAJI.label,
+                QuizDirection.ROMAJI_TO_KANA to QuizDirection.ROMAJI_TO_KANA.label,
+            )
+        }
+        OboeruSegmentedSwitcher(
+            options = directionOptions,
+            selectedOption = uiState.direction,
+            onOptionSelected = onDirectionSelected,
+            containerColor = MaterialTheme.colorScheme.surface,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
+
+        Spacer(Modifier.height(10.dp))
+
+        QuizFilterRow(
+            selectedFilter = uiState.selectedFilter,
+            accentColor = scriptAccent,
+            onSelectFilter = onFilterSelected,
+        )
+
+        Spacer(Modifier.height(14.dp))
+
+        when {
+            uiState.isLoading -> {
+                Spacer(Modifier.weight(1f))
+            }
+
+            uiState.currentQuestion != null -> {
+                val activeQuestion = uiState.currentQuestion
+                AnimatedContent(
+                    targetState = uiState.questionTransitionKey,
+                    transitionSpec = {
+                        (slideInHorizontally(animationSpec = tween(240)) { it / 4 } + fadeIn(tween(200))) togetherWith
+                            (slideOutHorizontally(animationSpec = tween(200)) { -it / 4 } + fadeOut(tween(160)))
+                    },
+                    label = "quiz_question_transition",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                ) { transitionKey ->
+                    val displayedQuestion = remember(transitionKey) { activeQuestion }
+                    var displayedSelectedId by remember(transitionKey) { mutableStateOf<String?>(null) }
+                    if (transitionKey == uiState.questionTransitionKey) {
+                        displayedSelectedId = uiState.selectedOptionId
+                    }
+
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        QuizPromptCard(
+                            question = displayedQuestion,
+                            selectedOptionId = displayedSelectedId,
+                            accentColor = scriptAccent,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth(),
+                        )
+
+                        Spacer(Modifier.height(14.dp))
+
+                        QuizOptionGrid(
+                            options = displayedQuestion.options,
+                            direction = displayedQuestion.direction,
+                            selectedOptionId = displayedSelectedId,
+                            onOptionClick = { option ->
+                                if (transitionKey == uiState.questionTransitionKey) {
+                                    onOptionSelected(option)
+                                }
+                            },
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(14.dp))
+
+                // Fixed-height bottom action slot (zero vertical layout jump)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .height(54.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (uiState.hasAnsweredCurrent) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(54.dp)
+                                .clip(CircleShape)
+                                .background(Color.White)
+                                .clickable(onClick = onNextQuestion),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = if (uiState.isLastQuestion) "View Summary" else "Continue",
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = Color.Black,
+                            )
+                        }
+                    } else {
+                        Text(
+                            text = "Select the matching answer above",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuizProgressHeader(
+    modeLabel: String,
+    counterText: String?,
+    badgeAccent: Color,
+    animatedProgress: Float,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        if (counterText != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = modeLabel,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 1.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = counterText,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = badgeAccent,
+                )
+            }
+
+            Spacer(Modifier.height(7.dp))
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(5.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.08f)),
+        ) {
+            if (animatedProgress > 0f) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(animatedProgress)
+                        .fillMaxHeight()
+                        .clip(CircleShape)
+                        .background(badgeAccent),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuizPromptCard(
+    question: QuizQuestion,
+    selectedOptionId: String?,
+    accentColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    val item = question.target.item
+    val scriptLabel = if (item.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
+    val categoryLabel = when (item.category) {
+        KanaCategory.BASIC -> "Basic"
+        KanaCategory.DAKUTEN -> "Dakuten"
+        KanaCategory.YOON -> "Yoon"
+    }
+    val hasAnswered = selectedOptionId != null
+    val isCorrect = selectedOptionId?.let { id ->
+        question.options.firstOrNull { it.itemId == id }?.isCorrect
+    }
+    val emerald = Color(0xFF4ADE80)
+    val softRed = Color(0xFFF87171)
+    val cardShape = RoundedCornerShape(26.dp)
+
+    val borderColor = when {
+        !hasAnswered -> Color.White.copy(alpha = 0.08f)
+        isCorrect == true -> emerald.copy(alpha = 0.45f)
+        else -> softRed.copy(alpha = 0.45f)
+    }
+
+    val promptInstruction = when (question.direction) {
+        QuizDirection.KANA_TO_ROMAJI -> "Pick the romaji"
+        QuizDirection.ROMAJI_TO_KANA -> "Pick the kana"
+    }
+
+    val promptFontSize = when {
+        question.direction == QuizDirection.ROMAJI_TO_KANA -> 42.sp
+        question.prompt.length > 1 -> 56.sp
+        else -> 70.sp
+    }
+
+    Column(
+        modifier = modifier
+            .clip(cardShape)
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(Color(0xFF22242B), Color(0xFF1A1B21))
+                )
+            )
+            .border(1.dp, borderColor, cardShape)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "$scriptLabel · $categoryLabel",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = promptInstruction,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                color = accentColor.copy(alpha = 0.9f),
+            )
+        }
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text(
+                text = question.prompt,
+                fontSize = promptFontSize,
+                fontWeight = FontWeight.Bold,
+                color = if (question.direction == QuizDirection.ROMAJI_TO_KANA) accentColor else Color.White,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+            )
+        }
+
+        // Fixed-space feedback area so prompt never jumps when answered
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(38.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (hasAnswered) {
+                val feedbackColor = if (isCorrect == true) emerald else softRed
+                val correctAnswer = KanaQuizGenerator.optionLabelFor(question.target, question.direction)
+                val primaryFeedback = if (isCorrect == true) {
+                    "✓ Correct!"
+                } else {
+                    "Correct answer: $correctAnswer"
+                }
+                val exampleSnippet = if (!item.exampleWord.isNullOrBlank()) {
+                    if (!item.exampleMeaning.isNullOrBlank()) {
+                        "${item.exampleWord} · ${item.exampleMeaning}"
+                    } else {
+                        item.exampleWord
+                    }
+                } else {
+                    null
+                }
+
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = primaryFeedback,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = feedbackColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (exampleSnippet != null) {
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = exampleSnippet,
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuizFilterRow(
+    selectedFilter: QuizFilter,
+    accentColor: Color,
+    onSelectFilter: (QuizFilter) -> Unit,
+) {
+    val filters = remember { QuizFilter.entries }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        filters.forEach { filter ->
+            val isSelected = filter == selectedFilter
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(36.dp)
+                    .clip(CircleShape)
+                    .background(
+                        if (isSelected) {
+                            accentColor.copy(alpha = 0.16f)
+                        } else {
+                            Color.White.copy(alpha = 0.05f)
+                        }
+                    )
+                    .border(
+                        width = 1.dp,
+                        color = if (isSelected) accentColor.copy(alpha = 0.45f) else Color.Transparent,
+                        shape = CircleShape,
+                    )
+                    .clickable { onSelectFilter(filter) }
+                    .padding(horizontal = 6.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = filter.label,
+                    fontSize = 12.sp,
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                    color = if (isSelected) accentColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun KanaQuizScreenPreview() {
+    val sampleTarget = KanaItemWithProgress(
+        item = KanaItem(
+            id = "hiragana_nu",
+            script = KanaScript.HIRAGANA,
+            category = KanaCategory.BASIC,
+            groupKey = "na",
+            character = "ぬ",
+            romaji = "nu",
+            exampleWord = "いぬ (inu)",
+            exampleMeaning = "Dog",
+            rowIndex = 4,
+            colIndex = 2,
+            sortOrder = 22,
+        ),
+        status = ProgressStatus.LEARNING,
+    )
+    val sampleQuestion = QuizQuestion(
+        target = sampleTarget,
+        prompt = "ぬ",
+        direction = QuizDirection.KANA_TO_ROMAJI,
+        options = listOf(
+            QuizOption("hiragana_me", "me", isCorrect = false),
+            QuizOption("hiragana_nu", "nu", isCorrect = true),
+            QuizOption("hiragana_ne", "ne", isCorrect = false),
+            QuizOption("hiragana_re", "re", isCorrect = false),
+        ),
+    )
+
+    OboeruTheme {
+        KanaQuizScreenContent(
+            uiState = KanaQuizUiState(
+                isLoading = false,
+                script = KanaScript.HIRAGANA,
+                sessionMode = QuizSessionMode.DAILY_GOAL,
+                currentQuestion = sampleQuestion,
+                selectedOptionId = "hiragana_me",
+                completedCount = 4,
+                totalCount = 10,
+            ),
+        )
+    }
+}

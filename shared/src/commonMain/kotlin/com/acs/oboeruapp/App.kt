@@ -43,6 +43,7 @@ import com.acs.oboeruapp.features.home.ui.HomeScreen
 import com.acs.oboeruapp.features.kana.chart.ui.KanaChartScreen
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.kana.flashcard.ui.KanaFlashcardScreen
+import com.acs.oboeruapp.features.kana.quiz.ui.KanaQuizScreen
 import com.acs.oboeruapp.features.onboarding.ui.LandingScreen
 import com.acs.oboeruapp.features.onboarding.ui.OnboardingScreen
 import com.acs.oboeruapp.features.profile.ui.ProfileScreen
@@ -193,7 +194,8 @@ private fun OboeruNavContent(
                 exitTransition = {
                     val isPushingDetail = targetState.destination.hasRoute(Screen.Profile::class) ||
                         targetState.destination.hasRoute(Screen.KanaChart::class) ||
-                        targetState.destination.hasRoute(Screen.KanaFlashcard::class)
+                        targetState.destination.hasRoute(Screen.KanaFlashcard::class) ||
+                        targetState.destination.hasRoute(Screen.KanaQuiz::class)
                     if (isPushingDetail) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
@@ -205,7 +207,8 @@ private fun OboeruNavContent(
                 popEnterTransition = {
                     val isPoppingDetail = initialState.destination.hasRoute(Screen.Profile::class) ||
                         initialState.destination.hasRoute(Screen.KanaChart::class) ||
-                        initialState.destination.hasRoute(Screen.KanaFlashcard::class)
+                        initialState.destination.hasRoute(Screen.KanaFlashcard::class) ||
+                        initialState.destination.hasRoute(Screen.KanaQuiz::class)
                     if (isPoppingDetail) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -244,9 +247,19 @@ private fun OboeruNavContent(
                                 }
                             }
 
-                            DeckActivityType.QUIZ,
+                            DeckActivityType.QUIZ -> {
+                                navController.navigate(
+                                    Screen.KanaQuiz(
+                                        script = script.name,
+                                        blockId = block.id,
+                                    )
+                                ) {
+                                    launchSingleTop = true
+                                }
+                            }
+
                             DeckActivityType.REVIEW -> {
-                                // Wired in PR 7–8
+                                // Wired in PR 8
                             }
                         }
                     },
@@ -337,6 +350,34 @@ private fun OboeruNavContent(
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.KanaFlashcard>()
                 KanaFlashcardScreen(
+                    script = KanaScript.fromString(route.script),
+                    blockId = route.blockId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.KanaQuiz>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.KanaQuiz>()
+                KanaQuizScreen(
                     script = KanaScript.fromString(route.script),
                     blockId = route.blockId,
                     topBarPadding = innerPadding.calculateTopPadding(),
