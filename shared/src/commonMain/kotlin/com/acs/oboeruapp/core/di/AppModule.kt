@@ -24,6 +24,7 @@ import com.acs.oboeruapp.features.kana.quiz.KanaQuizViewModel
 import com.acs.oboeruapp.features.onboarding.data.repository.OnboardingRepositoryImpl
 import com.acs.oboeruapp.features.onboarding.domain.repository.OnboardingRepository
 import com.acs.oboeruapp.features.profile.ProfileViewModel
+import com.acs.oboeruapp.features.review.ReviewViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
@@ -94,6 +95,14 @@ val viewModelModule = module {
             kanaRepository = get(),
             progressRepository = get(),
             deckRepository = get(),
+        )
+    }
+    viewModel { params ->
+        ReviewViewModel(
+            blockId = params.getOrNull(),
+            progressRepository = get(),
+            deckRepository = get(),
+            timeProvider = get(),
         )
     }
     viewModel {

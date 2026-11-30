@@ -33,4 +33,9 @@ sealed class Screen {
         val script: String,
         val blockId: String? = null,
     ) : Screen()
+
+    @Serializable
+    data class ReviewSession(
+        val blockId: String? = null,
+    ) : Screen()
 }

@@ -47,6 +47,7 @@ import com.acs.oboeruapp.features.kana.quiz.ui.KanaQuizScreen
 import com.acs.oboeruapp.features.onboarding.ui.LandingScreen
 import com.acs.oboeruapp.features.onboarding.ui.OnboardingScreen
 import com.acs.oboeruapp.features.profile.ui.ProfileScreen
+import com.acs.oboeruapp.features.review.ui.ReviewSessionScreen
 import com.acs.oboeruapp.navigation.Screen
 import com.acs.oboeruapp.navigation.components.AppBottomNavigationBar
 import org.koin.compose.viewmodel.koinViewModel
@@ -195,7 +196,8 @@ private fun OboeruNavContent(
                     val isPushingDetail = targetState.destination.hasRoute(Screen.Profile::class) ||
                         targetState.destination.hasRoute(Screen.KanaChart::class) ||
                         targetState.destination.hasRoute(Screen.KanaFlashcard::class) ||
-                        targetState.destination.hasRoute(Screen.KanaQuiz::class)
+                        targetState.destination.hasRoute(Screen.KanaQuiz::class) ||
+                        targetState.destination.hasRoute(Screen.ReviewSession::class)
                     if (isPushingDetail) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
@@ -208,7 +210,8 @@ private fun OboeruNavContent(
                     val isPoppingDetail = initialState.destination.hasRoute(Screen.Profile::class) ||
                         initialState.destination.hasRoute(Screen.KanaChart::class) ||
                         initialState.destination.hasRoute(Screen.KanaFlashcard::class) ||
-                        initialState.destination.hasRoute(Screen.KanaQuiz::class)
+                        initialState.destination.hasRoute(Screen.KanaQuiz::class) ||
+                        initialState.destination.hasRoute(Screen.ReviewSession::class)
                     if (isPoppingDetail) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -259,7 +262,11 @@ private fun OboeruNavContent(
                             }
 
                             DeckActivityType.REVIEW -> {
-                                // Wired in PR 8
+                                navController.navigate(
+                                    Screen.ReviewSession(blockId = block.id)
+                                ) {
+                                    launchSingleTop = true
+                                }
                             }
                         }
                     },
@@ -379,6 +386,33 @@ private fun OboeruNavContent(
                 val route = backStackEntry.toRoute<Screen.KanaQuiz>()
                 KanaQuizScreen(
                     script = KanaScript.fromString(route.script),
+                    blockId = route.blockId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.ReviewSession>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.ReviewSession>()
+                ReviewSessionScreen(
                     blockId = route.blockId,
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),

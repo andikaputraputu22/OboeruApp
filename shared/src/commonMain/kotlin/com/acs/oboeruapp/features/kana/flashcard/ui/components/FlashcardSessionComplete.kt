@@ -43,7 +43,7 @@ fun FlashcardSessionComplete(
     againCount: Int,
     accuracyPercent: Int,
     primaryButtonText: String = "Practice Again",
-    onPrimaryClick: () -> Unit,
+    onPrimaryClick: (() -> Unit)? = null,
     onDoneClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -151,41 +151,60 @@ fun FlashcardSessionComplete(
 
         Spacer(Modifier.height(20.dp))
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-                .clip(CircleShape)
-                .background(Color.White)
-                .clickable(onClick = onPrimaryClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = primaryButtonText,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = Color.Black,
-            )
-        }
+        if (onPrimaryClick != null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+                    .clip(CircleShape)
+                    .background(Color.White)
+                    .clickable(onClick = onPrimaryClick),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = primaryButtonText,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.Black,
+                )
+            }
 
-        Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(10.dp))
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
-                .clickable(onClick = onDoneClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = "Back to Home",
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = Color.White,
-            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surface)
+                    .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
+                    .clickable(onClick = onDoneClick),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "Back to Home",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White,
+                )
+            }
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+                    .clip(CircleShape)
+                    .background(Color.White)
+                    .clickable(onClick = onDoneClick),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "Back to Home",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.Black,
+                )
+            }
         }
     }
 }
