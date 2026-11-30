@@ -6,6 +6,7 @@ import com.acs.oboeruapp.core.domain.srs.SrsRating
 import com.acs.oboeruapp.core.domain.srs.SrsState
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
+import kotlin.random.Random
 
 enum class FlashcardFilter(val label: String) {
     SMART("All Mix"),
@@ -78,6 +79,7 @@ object KanaFlashcardSessionBuilder {
         allItems: List<KanaItemWithProgress>,
         filter: FlashcardFilter,
         sessionSize: Int? = DEFAULT_SESSION_SIZE,
+        random: Random = Random.Default,
     ): List<KanaItemWithProgress> {
         if (allItems.isEmpty()) return emptyList()
 
@@ -92,20 +94,25 @@ object KanaFlashcardSessionBuilder {
 
         val learning = scoped
             .filter { it.status == ProgressStatus.LEARNING }
-            .sortedWith(compareBy<KanaItemWithProgress>({ it.nextReviewAt ?: Long.MIN_VALUE }, { it.item.sortOrder }))
+            .shuffled(random)
 
         val fresh = scoped
             .filter { it.status == ProgressStatus.NEW }
-            .sortedBy { it.item.sortOrder }
+            .shuffled(random)
 
         val mastered = scoped
             .filter { it.status == ProgressStatus.MASTERED }
-            .sortedWith(compareBy<KanaItemWithProgress>({ it.lastReviewedAt ?: Long.MIN_VALUE }, { it.item.sortOrder }))
+            .shuffled(random)
 
-        val prioritized = learning + fresh + mastered
-        if (sessionSize == null) return prioritized
+        if (sessionSize == null) {
+            return learning + fresh + mastered
+        }
+
+        val prioritized = learning.sortedBy { it.nextReviewAt ?: Long.MIN_VALUE } +
+            fresh +
+            mastered.sortedBy { it.lastReviewedAt ?: Long.MIN_VALUE }
         val limit = sessionSize.coerceIn(1, prioritized.size)
-        return prioritized.take(limit)
+        return prioritized.take(limit).shuffled(random)
     }
 
     /**
