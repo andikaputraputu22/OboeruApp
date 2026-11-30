@@ -1,0 +1,522 @@
+package com.acs.oboeruapp.features.review.ui
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.domain.srs.SrsRating
+import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
+import com.acs.oboeruapp.features.kana.domain.model.KanaItem
+import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
+import com.acs.oboeruapp.features.kana.domain.model.KanaScript
+import com.acs.oboeruapp.features.kana.flashcard.SrsIntervalHints
+import com.acs.oboeruapp.features.kana.flashcard.ui.components.FlashcardSessionComplete
+import com.acs.oboeruapp.features.kana.flashcard.ui.components.KanaFlipCard
+import com.acs.oboeruapp.features.kana.flashcard.ui.components.SrsRatingBar
+import com.acs.oboeruapp.features.review.ReviewViewModel
+import com.acs.oboeruapp.features.review.ui.components.SrsInfoBottomSheet
+import oboeruapp.shared.generated.resources.Res
+import oboeruapp.shared.generated.resources.ic_back
+import oboeruapp.shared.generated.resources.ic_check
+import oboeruapp.shared.generated.resources.ic_question
+import org.jetbrains.compose.resources.vectorResource
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
+
+@Composable
+fun ReviewSessionScreen(
+    blockId: String? = null,
+    topBarPadding: Dp = 0.dp,
+    bottomBarPadding: Dp = 0.dp,
+    onBackClick: () -> Unit = {},
+    viewModel: ReviewViewModel = koinViewModel(
+        key = "review_session_${blockId ?: "standalone"}",
+        parameters = { parametersOf(blockId) },
+    ),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var showSrsInfoSheet by remember { mutableStateOf(false) }
+
+    ReviewSessionScreenContent(
+        uiState = uiState,
+        topBarPadding = topBarPadding,
+        bottomBarPadding = bottomBarPadding,
+        onBackClick = onBackClick,
+        onInfoClick = { showSrsInfoSheet = true },
+        onFlipCard = viewModel::onFlipCard,
+        onRateCard = viewModel::onRateCard,
+        onRefreshDueItems = viewModel::onRefreshDueItems,
+    )
+
+    if (showSrsInfoSheet) {
+        SrsInfoBottomSheet(
+            onDismiss = { showSrsInfoSheet = false },
+        )
+    }
+}
+
+@Composable
+private fun ReviewSessionScreenContent(
+    uiState: ReviewUiState,
+    topBarPadding: Dp = 0.dp,
+    bottomBarPadding: Dp = 0.dp,
+    onBackClick: () -> Unit = {},
+    onInfoClick: () -> Unit = {},
+    onFlipCard: () -> Unit = {},
+    onRateCard: (SrsRating) -> Unit = {},
+    onRefreshDueItems: () -> Unit = {},
+) {
+    val effectiveTopPadding = if (topBarPadding > 0.dp) {
+        topBarPadding
+    } else {
+        WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    }
+
+    val effectiveBottomPadding = if (bottomBarPadding > 0.dp) {
+        bottomBarPadding
+    } else {
+        WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    }
+
+    val reviewAccent = Color(0xFFFB923C)
+    val emerald = Color(0xFF4ADE80)
+    val barAccent = if (uiState.isAllCaughtUp || uiState.isSessionComplete) emerald else reviewAccent
+
+    val animatedProgress by animateFloatAsState(
+        targetValue = uiState.progressFraction,
+        label = "review_session_progress",
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(
+                top = effectiveTopPadding + 8.dp,
+                bottom = effectiveBottomPadding + 16.dp,
+            ),
+    ) {
+        ReviewTopBar(
+            title = "Today's Review",
+            onBackClick = onBackClick,
+            onInfoClick = onInfoClick,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
+
+        if (!uiState.isLoading && !uiState.isAllCaughtUp) {
+            Spacer(Modifier.height(12.dp))
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "SRS QUEUE",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 1.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = "${uiState.completedCards} / ${uiState.totalDueCards}",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = barAccent,
+                    )
+                }
+
+                Spacer(Modifier.height(7.dp))
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(5.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.08f)),
+                ) {
+                    if (animatedProgress > 0f) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth(animatedProgress)
+                                .fillMaxHeight()
+                                .clip(CircleShape)
+                                .background(barAccent),
+                        )
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+        when {
+            uiState.isLoading -> {
+                Spacer(Modifier.weight(1f))
+            }
+
+            uiState.isAllCaughtUp -> {
+                ReviewAllCaughtUpView(
+                    onBackClick = onBackClick,
+                    onCheckAgainClick = onRefreshDueItems,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 16.dp),
+                )
+            }
+
+            uiState.isSessionComplete -> {
+                val unit = if (uiState.completedCards == 1) "item" else "items"
+                FlashcardSessionComplete(
+                    title = "Review Complete!",
+                    subtitle = "You cleared ${uiState.completedCards} due SRS $unit",
+                    goodCount = uiState.goodCount,
+                    easyCount = uiState.easyCount,
+                    againCount = uiState.againCount,
+                    accuracyPercent = uiState.accuracyPercent,
+                    onPrimaryClick = null,
+                    onDoneClick = onBackClick,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 16.dp),
+                )
+            }
+
+            uiState.currentCard != null -> {
+                val activeCard = uiState.currentCard
+                val activeScriptAccent = if (activeCard.item.script == KanaScript.HIRAGANA) {
+                    Color(0xFF38BDF8)
+                } else {
+                    Color(0xFFA78BFA)
+                }
+
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    AnimatedContent(
+                        targetState = uiState.cardTransitionKey,
+                        transitionSpec = {
+                            (slideInHorizontally(animationSpec = tween(260)) { it / 4 } + fadeIn(tween(220))) togetherWith
+                                (slideOutHorizontally(animationSpec = tween(220)) { -it / 4 } + fadeOut(tween(180)))
+                        },
+                        label = "review_card_transition",
+                    ) { transitionKey ->
+                        val displayedCard = remember(transitionKey) { activeCard }
+                        val displayedAccent = remember(transitionKey) { activeScriptAccent }
+                        var displayedFlipped by remember(transitionKey) { mutableStateOf(false) }
+                        if (transitionKey == uiState.cardTransitionKey) {
+                            displayedFlipped = uiState.isFlipped
+                        }
+
+                        KanaFlipCard(
+                            itemWithProgress = displayedCard,
+                            isFlipped = displayedFlipped,
+                            accentColor = displayedAccent,
+                            onFlip = {
+                                if (transitionKey == uiState.cardTransitionKey) {
+                                    onFlipCard()
+                                }
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 400.dp)
+                                .fillMaxHeight(),
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(20.dp))
+
+                SrsRatingBar(
+                    isFlipped = uiState.isFlipped,
+                    isSubmitting = uiState.isSubmittingRating,
+                    intervalHints = uiState.intervalHints,
+                    goodAccentColor = activeScriptAccent,
+                    onRevealClick = onFlipCard,
+                    onRateClick = onRateCard,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReviewTopBar(
+    title: String,
+    onBackClick: () -> Unit,
+    onInfoClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
+                .clickable(onClick = onBackClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = vectorResource(Res.drawable.ic_back),
+                contentDescription = "Back",
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontSize = 18.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onBackground,
+            ),
+        )
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
+                .clickable(onClick = onInfoClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = vectorResource(Res.drawable.ic_question),
+                contentDescription = "How SRS works",
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ReviewAllCaughtUpView(
+    onBackClick: () -> Unit,
+    onCheckAgainClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val emerald = Color(0xFF4ADE80)
+
+    Column(
+        modifier = modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(92.dp)
+                    .clip(CircleShape)
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(
+                                emerald.copy(alpha = 0.22f),
+                                emerald.copy(alpha = 0.04f),
+                            )
+                        )
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(64.dp)
+                        .clip(CircleShape)
+                        .background(emerald.copy(alpha = 0.16f))
+                        .border(1.dp, emerald.copy(alpha = 0.40f), CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = vectorResource(Res.drawable.ic_check),
+                        contentDescription = null,
+                        tint = emerald,
+                        modifier = Modifier.size(28.dp),
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(24.dp))
+
+            Text(
+                text = "All Caught Up!",
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.3).sp,
+                lineHeight = 32.sp,
+                color = Color.White,
+                textAlign = TextAlign.Center,
+            )
+
+            Spacer(Modifier.height(10.dp))
+
+            Text(
+                text = "No reviews are due right now.\nPractice Flashcards or Quiz to build your queue.",
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(54.dp)
+                .clip(CircleShape)
+                .background(Color.White)
+                .clickable(onClick = onBackClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = "Back to Home",
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.Black,
+            )
+        }
+
+        Spacer(Modifier.height(10.dp))
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
+                .clickable(onClick = onCheckAgainClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = "Check Again",
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White,
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun ReviewSessionActivePreview() {
+    val sampleCard = KanaItemWithProgress(
+        item = KanaItem(
+            id = "katakana_shi",
+            script = KanaScript.KATAKANA,
+            category = KanaCategory.BASIC,
+            groupKey = "sa",
+            character = "シ",
+            romaji = "shi",
+            exampleWord = "シャツ (shatsu)",
+            exampleMeaning = "Shirt",
+            rowIndex = 2,
+            colIndex = 1,
+            sortOrder = 11,
+        ),
+        status = ProgressStatus.LEARNING,
+        correctCount = 1,
+        wrongCount = 2,
+    )
+
+    OboeruTheme {
+        ReviewSessionScreenContent(
+            uiState = ReviewUiState(
+                isLoading = false,
+                currentCard = sampleCard,
+                isFlipped = false,
+                intervalHints = SrsIntervalHints("10m", "1d", "7d"),
+                completedCards = 2,
+                totalDueCards = 6,
+            ),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun ReviewSessionAllCaughtUpPreview() {
+    OboeruTheme {
+        ReviewSessionScreenContent(
+            uiState = ReviewUiState(
+                isLoading = false,
+                isAllCaughtUp = true,
+            ),
+        )
+    }
+}

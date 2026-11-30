@@ -13,11 +13,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -216,144 +218,176 @@ private fun KanaQuizScreenContent(
         return
     }
 
-    Column(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(
-                top = effectiveTopPadding + 8.dp,
-                bottom = effectiveBottomPadding + 16.dp,
-            ),
+            .background(MaterialTheme.colorScheme.background),
     ) {
-        ProfileTopBar(
-            title = "$scriptName Quiz",
-            onBackClick = onBackClick,
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
-
-        Spacer(Modifier.height(12.dp))
-
-        QuizProgressHeader(
-            modeLabel = modeLabel,
-            counterText = counterText,
-            badgeAccent = badgeAccent,
-            animatedProgress = animatedProgress,
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
-
-        Spacer(Modifier.height(14.dp))
-
-        val directionOptions = remember {
-            listOf(
-                QuizDirection.KANA_TO_ROMAJI to QuizDirection.KANA_TO_ROMAJI.label,
-                QuizDirection.ROMAJI_TO_KANA to QuizDirection.ROMAJI_TO_KANA.label,
-            )
+        val isCompactHeight = maxHeight < 680.dp
+        val containerModifier = if (isCompactHeight) {
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    top = effectiveTopPadding + 8.dp,
+                    bottom = effectiveBottomPadding + 16.dp,
+                )
+        } else {
+            Modifier
+                .fillMaxSize()
+                .padding(
+                    top = effectiveTopPadding + 8.dp,
+                    bottom = effectiveBottomPadding + 16.dp,
+                )
         }
-        OboeruSegmentedSwitcher(
-            options = directionOptions,
-            selectedOption = uiState.direction,
-            onOptionSelected = onDirectionSelected,
-            containerColor = MaterialTheme.colorScheme.surface,
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
 
-        Spacer(Modifier.height(10.dp))
+        Column(modifier = containerModifier) {
+            ProfileTopBar(
+                title = "$scriptName Quiz",
+                onBackClick = onBackClick,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
 
-        QuizFilterRow(
-            selectedFilter = uiState.selectedFilter,
-            accentColor = scriptAccent,
-            onSelectFilter = onFilterSelected,
-        )
+            Spacer(Modifier.height(12.dp))
 
-        Spacer(Modifier.height(14.dp))
+            QuizProgressHeader(
+                modeLabel = modeLabel,
+                counterText = counterText,
+                badgeAccent = badgeAccent,
+                animatedProgress = animatedProgress,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
 
-        when {
-            uiState.isLoading -> {
-                Spacer(Modifier.weight(1f))
+            Spacer(Modifier.height(14.dp))
+
+            val directionOptions = remember {
+                listOf(
+                    QuizDirection.KANA_TO_ROMAJI to QuizDirection.KANA_TO_ROMAJI.label,
+                    QuizDirection.ROMAJI_TO_KANA to QuizDirection.ROMAJI_TO_KANA.label,
+                )
             }
+            OboeruSegmentedSwitcher(
+                options = directionOptions,
+                selectedOption = uiState.direction,
+                onOptionSelected = onDirectionSelected,
+                containerColor = MaterialTheme.colorScheme.surface,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
 
-            uiState.currentQuestion != null -> {
-                val activeQuestion = uiState.currentQuestion
-                AnimatedContent(
-                    targetState = uiState.questionTransitionKey,
-                    transitionSpec = {
-                        (slideInHorizontally(animationSpec = tween(240)) { it / 4 } + fadeIn(tween(200))) togetherWith
-                            (slideOutHorizontally(animationSpec = tween(200)) { -it / 4 } + fadeOut(tween(160)))
-                    },
-                    label = "quiz_question_transition",
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                ) { transitionKey ->
-                    val displayedQuestion = remember(transitionKey) { activeQuestion }
-                    var displayedSelectedId by remember(transitionKey) { mutableStateOf<String?>(null) }
-                    if (transitionKey == uiState.questionTransitionKey) {
-                        displayedSelectedId = uiState.selectedOptionId
-                    }
+            Spacer(Modifier.height(10.dp))
 
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        QuizPromptCard(
-                            question = displayedQuestion,
-                            selectedOptionId = displayedSelectedId,
-                            accentColor = scriptAccent,
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth(),
-                        )
+            QuizFilterRow(
+                selectedFilter = uiState.selectedFilter,
+                accentColor = scriptAccent,
+                onSelectFilter = onFilterSelected,
+            )
 
-                        Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(14.dp))
 
-                        QuizOptionGrid(
-                            options = displayedQuestion.options,
-                            direction = displayedQuestion.direction,
-                            selectedOptionId = displayedSelectedId,
-                            onOptionClick = { option ->
-                                if (transitionKey == uiState.questionTransitionKey) {
-                                    onOptionSelected(option)
-                                }
-                            },
-                        )
+            when {
+                uiState.isLoading -> {
+                    if (!isCompactHeight) {
+                        Spacer(Modifier.weight(1f))
                     }
                 }
 
-                Spacer(Modifier.height(14.dp))
+                uiState.currentQuestion != null -> {
+                    val activeQuestion = uiState.currentQuestion
+                    val questionHostModifier = if (isCompactHeight) {
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                    } else {
+                        Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                    }
 
-                // Fixed-height bottom action slot (zero vertical layout jump)
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .height(54.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (uiState.hasAnsweredCurrent) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(54.dp)
-                                .clip(CircleShape)
-                                .background(Color.White)
-                                .clickable(onClick = onNextQuestion),
-                            contentAlignment = Alignment.Center,
+                    AnimatedContent(
+                        targetState = uiState.questionTransitionKey,
+                        transitionSpec = {
+                            (slideInHorizontally(animationSpec = tween(240)) { it / 4 } + fadeIn(tween(200))) togetherWith
+                                (slideOutHorizontally(animationSpec = tween(200)) { -it / 4 } + fadeOut(tween(160)))
+                        },
+                        label = "quiz_question_transition",
+                        modifier = questionHostModifier,
+                    ) { transitionKey ->
+                        val displayedQuestion = remember(transitionKey) { activeQuestion }
+                        var displayedSelectedId by remember(transitionKey) { mutableStateOf<String?>(null) }
+                        if (transitionKey == uiState.questionTransitionKey) {
+                            displayedSelectedId = uiState.selectedOptionId
+                        }
+
+                        Column(
+                            modifier = if (isCompactHeight) Modifier.fillMaxWidth() else Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Text(
-                                text = if (uiState.isLastQuestion) "View Summary" else "Continue",
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = Color.Black,
+                            QuizPromptCard(
+                                question = displayedQuestion,
+                                selectedOptionId = displayedSelectedId,
+                                accentColor = scriptAccent,
+                                modifier = if (isCompactHeight) {
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .height(210.dp)
+                                } else {
+                                    Modifier
+                                        .weight(1f)
+                                        .fillMaxWidth()
+                                },
+                            )
+
+                            Spacer(Modifier.height(14.dp))
+
+                            QuizOptionGrid(
+                                options = displayedQuestion.options,
+                                direction = displayedQuestion.direction,
+                                selectedOptionId = displayedSelectedId,
+                                onOptionClick = { option ->
+                                    if (transitionKey == uiState.questionTransitionKey) {
+                                        onOptionSelected(option)
+                                    }
+                                },
                             )
                         }
-                    } else {
-                        Text(
-                            text = "Select the matching answer above",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                        )
+                    }
+
+                    Spacer(Modifier.height(14.dp))
+
+                    // Fixed-height bottom action slot (zero vertical layout jump)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                            .height(54.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (uiState.hasAnsweredCurrent) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(54.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.White)
+                                    .clickable(onClick = onNextQuestion),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = if (uiState.isLastQuestion) "View Summary" else "Continue",
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color.Black,
+                                )
+                            }
+                        } else {
+                            Text(
+                                text = "Select the matching answer above",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            )
+                        }
                     }
                 }
             }
@@ -485,13 +519,11 @@ private fun QuizPromptCard(
             )
         }
 
-        Column(
+        Box(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+                .fillMaxWidth(),
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = question.prompt,
@@ -503,11 +535,11 @@ private fun QuizPromptCard(
             )
         }
 
-        // Fixed-space feedback area so prompt never jumps when answered
+        // Min-height feedback area prevents layout jump while expanding safely for CJK glyphs / large fonts
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(38.dp),
+                .defaultMinSize(minHeight = 48.dp),
             contentAlignment = Alignment.Center,
         ) {
             if (hasAnswered) {
@@ -532,16 +564,18 @@ private fun QuizPromptCard(
                     Text(
                         text = primaryFeedback,
                         fontSize = 13.sp,
+                        lineHeight = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = feedbackColor,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (exampleSnippet != null) {
-                        Spacer(Modifier.height(2.dp))
+                        Spacer(Modifier.height(3.dp))
                         Text(
                             text = exampleSnippet,
                             fontSize = 12.sp,
+                            lineHeight = 18.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
