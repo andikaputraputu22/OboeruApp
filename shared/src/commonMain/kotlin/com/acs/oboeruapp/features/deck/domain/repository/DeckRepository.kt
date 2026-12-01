@@ -1,6 +1,7 @@
 package com.acs.oboeruapp.features.deck.domain.repository
 
 import com.acs.oboeruapp.features.deck.domain.model.BlockOptionSpec
+import com.acs.oboeruapp.features.deck.domain.model.DailyActivityRecord
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
@@ -10,6 +11,7 @@ interface DeckRepository {
     suspend fun ensureStarterBlocks()
     fun observeActiveBlocks(): Flow<List<UserDeckBlock>>
     fun observeDailyStreak(): Flow<Int>
+    fun observeDailyActivity(): Flow<List<DailyActivityRecord>>
     suspend fun addBlock(
         topic: DeckTopic,
         activityType: DeckActivityType,

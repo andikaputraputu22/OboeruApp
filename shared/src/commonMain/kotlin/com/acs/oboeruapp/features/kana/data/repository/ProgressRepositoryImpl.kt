@@ -2,6 +2,7 @@ package com.acs.oboeruapp.features.kana.data.repository
 
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
+import app.cash.sqldelight.coroutines.mapToOne
 import com.acs.oboeruapp.core.data.local.KanaDatabaseSeeder
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsCalculator
@@ -15,6 +16,7 @@ import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItem
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
+import com.acs.oboeruapp.features.kana.domain.model.PracticeAccuracyTotals
 import com.acs.oboeruapp.features.kana.domain.model.StudyItemType
 import com.acs.oboeruapp.features.kana.domain.repository.ProgressRepository
 import kotlinx.coroutines.Dispatchers
@@ -31,13 +33,31 @@ class ProgressRepositoryImpl(
 ) : ProgressRepository {
 
     override fun observeDueReviewCount(): Flow<Int> =
+        observeScheduledReviewTimestamps()
+            .map { timestamps ->
+                val now = timeProvider.nowEpochMillis()
+                timestamps.count { it <= now }
+            }
+            .distinctUntilChanged()
+
+    override fun observeScheduledReviewTimestamps(): Flow<List<Long>> =
         database.userItemProgressQueries
             .selectScheduledReviewTimestamps()
             .asFlow()
             .mapToList(Dispatchers.IO)
-            .map { timestamps ->
-                val now = timeProvider.nowEpochMillis()
-                timestamps.count { it <= now }
+            .distinctUntilChanged()
+
+    override fun observePracticeTotals(): Flow<PracticeAccuracyTotals> =
+        database.userItemProgressQueries
+            .selectPracticeTotals()
+            .asFlow()
+            .mapToOne(Dispatchers.IO)
+            .map { row ->
+                PracticeAccuracyTotals(
+                    totalCorrect = row.total_correct.toInt(),
+                    totalWrong = row.total_wrong.toInt(),
+                    totalMastered = row.total_mastered.toInt(),
+                )
             }
             .distinctUntilChanged()
 

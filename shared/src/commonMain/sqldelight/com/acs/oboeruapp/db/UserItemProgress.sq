@@ -34,6 +34,13 @@ selectScheduledReviewTimestamps:
 SELECT COALESCE(next_review_at, 0) AS review_at FROM user_item_progress
 WHERE next_review_at IS NOT NULL;
 
+selectPracticeTotals:
+SELECT
+    COALESCE(SUM(correct_count), 0) AS total_correct,
+    COALESCE(SUM(wrong_count), 0) AS total_wrong,
+    COALESCE(SUM(CASE WHEN status = 'MASTERED' THEN 1 ELSE 0 END), 0) AS total_mastered
+FROM user_item_progress;
+
 upsert:
 INSERT OR REPLACE INTO user_item_progress(
     item_type,

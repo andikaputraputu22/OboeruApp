@@ -6,6 +6,7 @@ import com.acs.oboeruapp.core.domain.streak.StreakCalculator
 import com.acs.oboeruapp.core.domain.time.TimeProvider
 import com.acs.oboeruapp.db.OboeruDatabase
 import com.acs.oboeruapp.features.deck.domain.model.BlockOptionSpec
+import com.acs.oboeruapp.features.deck.domain.model.DailyActivityRecord
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
@@ -151,6 +152,21 @@ class DeckRepositoryImpl(
                     activeIsoDates = dates,
                     todayIsoDate = timeProvider.todayIsoDate(),
                 )
+            }
+            .distinctUntilChanged()
+
+    override fun observeDailyActivity(): Flow<List<DailyActivityRecord>> =
+        database.userDailyLogQueries
+            .selectDailyActivityTotals()
+            .asFlow()
+            .mapToList(Dispatchers.IO)
+            .map { rows ->
+                rows.map { row ->
+                    DailyActivityRecord(
+                        isoDate = row.log_date,
+                        completedCount = row.total_completed.toInt(),
+                    )
+                }
             }
             .distinctUntilChanged()
 
