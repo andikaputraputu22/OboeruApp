@@ -21,6 +21,15 @@ SELECT DISTINCT log_date FROM user_daily_log
 WHERE completed_count > 0
 ORDER BY log_date DESC;
 
+selectDailyActivityTotals:
+SELECT
+    log_date,
+    COALESCE(SUM(completed_count), 0) AS total_completed
+FROM user_daily_log
+WHERE completed_count > 0
+GROUP BY log_date
+ORDER BY log_date ASC;
+
 upsert:
 INSERT OR REPLACE INTO user_daily_log(
     block_id,

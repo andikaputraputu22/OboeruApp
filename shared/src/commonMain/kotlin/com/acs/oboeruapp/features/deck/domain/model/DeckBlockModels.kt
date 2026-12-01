@@ -65,6 +65,11 @@ data class DailySummary(
     val streakDays: Int = 0,
 )
 
+data class DailyActivityRecord(
+    val isoDate: String,
+    val completedCount: Int,
+)
+
 data class BlockOptionSpec(
     val topic: DeckTopic,
     val activityType: DeckActivityType,

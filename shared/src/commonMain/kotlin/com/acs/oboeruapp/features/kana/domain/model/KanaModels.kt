@@ -65,3 +65,12 @@ data class KanaMasterySummary(
     val progressFraction: Float
         get() = if (totalCount == 0) 0f else (masteredCount.toFloat() / totalCount.toFloat()).coerceIn(0f, 1f)
 }
+
+data class PracticeAccuracyTotals(
+    val totalCorrect: Int = 0,
+    val totalWrong: Int = 0,
+    val totalMastered: Int = 0,
+) {
+    val totalAttempts: Int
+        get() = totalCorrect + totalWrong
+}

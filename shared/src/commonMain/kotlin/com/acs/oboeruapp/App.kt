@@ -5,7 +5,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,14 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.tooling.preview.Preview
@@ -44,6 +41,7 @@ import com.acs.oboeruapp.features.kana.chart.ui.KanaChartScreen
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.kana.flashcard.ui.KanaFlashcardScreen
 import com.acs.oboeruapp.features.kana.quiz.ui.KanaQuizScreen
+import com.acs.oboeruapp.features.myjapanese.ui.MyJapaneseScreen
 import com.acs.oboeruapp.features.onboarding.ui.LandingScreen
 import com.acs.oboeruapp.features.onboarding.ui.OnboardingScreen
 import com.acs.oboeruapp.features.profile.ui.ProfileScreen
@@ -273,22 +271,67 @@ private fun OboeruNavContent(
                 )
             }
 
-            composable<Screen.MyJapanese> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(
-                            top = innerPadding.calculateTopPadding(),
-                            bottom = innerPadding.calculateBottomPadding(),
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "My Japanese",
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
+            composable<Screen.MyJapanese>(
+                exitTransition = {
+                    val isPushingDetail = targetState.destination.hasRoute(Screen.KanaChart::class) ||
+                        targetState.destination.hasRoute(Screen.KanaFlashcard::class) ||
+                        targetState.destination.hasRoute(Screen.KanaQuiz::class) ||
+                        targetState.destination.hasRoute(Screen.ReviewSession::class)
+                    if (isPushingDetail) {
+                        slideOutOfContainer(
+                            towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            targetOffset = { it / 3 }
+                        ) + fadeOut(animationSpec = tween(300))
+                    } else null
+                },
+                popEnterTransition = {
+                    val isPoppingDetail = initialState.destination.hasRoute(Screen.KanaChart::class) ||
+                        initialState.destination.hasRoute(Screen.KanaFlashcard::class) ||
+                        initialState.destination.hasRoute(Screen.KanaQuiz::class) ||
+                        initialState.destination.hasRoute(Screen.ReviewSession::class)
+                    if (isPoppingDetail) {
+                        slideIntoContainer(
+                            towards = AnimatedContentTransitionScope.SlideDirection.End,
+                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            initialOffset = { it / 3 }
+                        ) + fadeIn(animationSpec = tween(300))
+                    } else null
                 }
+            ) {
+                MyJapaneseScreen(
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onOpenChart = { script ->
+                        navController.navigate(Screen.KanaChart(script = script.name)) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenFlashcard = { script, blockId ->
+                        navController.navigate(
+                            Screen.KanaFlashcard(script = script.name, blockId = blockId)
+                        ) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenQuiz = { script, blockId ->
+                        navController.navigate(
+                            Screen.KanaQuiz(script = script.name, blockId = blockId)
+                        ) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenReview = { blockId ->
+                        navController.navigate(
+                            Screen.ReviewSession(blockId = blockId)
+                        ) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenPinBlocks = {
+                        showAddBlockSheet = true
+                    },
+                )
             }
 
             composable<Screen.Profile>(
