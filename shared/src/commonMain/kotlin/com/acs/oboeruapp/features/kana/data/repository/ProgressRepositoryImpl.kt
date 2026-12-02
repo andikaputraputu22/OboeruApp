@@ -4,6 +4,7 @@ import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import app.cash.sqldelight.coroutines.mapToOne
 import com.acs.oboeruapp.core.data.local.KanaDatabaseSeeder
+import com.acs.oboeruapp.core.data.sync.SyncScheduler
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsCalculator
 import com.acs.oboeruapp.core.domain.srs.SrsRating
@@ -30,6 +31,7 @@ class ProgressRepositoryImpl(
     private val database: OboeruDatabase,
     private val seeder: KanaDatabaseSeeder,
     private val timeProvider: TimeProvider,
+    private val syncScheduler: SyncScheduler,
 ) : ProgressRepository {
 
     override fun observeDueReviewCount(): Flow<Int> =
@@ -101,6 +103,7 @@ class ProgressRepositoryImpl(
                 isSynced = 0L,
             )
         }
+        syncScheduler.scheduleSync()
     }
 
     override suspend fun setManualMastery(
@@ -133,6 +136,7 @@ class ProgressRepositoryImpl(
                 isSynced = 0L,
             )
         }
+        syncScheduler.scheduleSync()
     }
 }
 

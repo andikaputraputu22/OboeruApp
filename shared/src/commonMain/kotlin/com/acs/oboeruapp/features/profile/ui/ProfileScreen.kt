@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.profile.ProfileViewModel
+import com.acs.oboeruapp.features.profile.ui.components.DataSyncBottomSheet
 import com.acs.oboeruapp.features.profile.ui.components.ProfileItemDivider
 import com.acs.oboeruapp.features.profile.ui.components.ProfileItemRow
 import com.acs.oboeruapp.features.profile.ui.components.ProfileSection
@@ -71,6 +72,7 @@ fun ProfileScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showLogoutDialog by remember { mutableStateOf(false) }
+    var showDataSyncSheet by remember { mutableStateOf(false) }
 
     ProfileScreenContent(
         modifier = modifier,
@@ -79,6 +81,7 @@ fun ProfileScreen(
         photoUrl = uiState.photoUrl,
         isSigningOut = uiState.isSigningOut,
         errorMessage = uiState.errorMessage,
+        syncRowTrailingText = uiState.syncRowTrailingText,
         title = title,
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
@@ -87,12 +90,29 @@ fun ProfileScreen(
         onLanguageClick = onLanguageClick,
         onNotificationsClick = onNotificationsClick,
         onAccountInfoClick = onAccountInfoClick,
-        onDataSyncClick = onDataSyncClick,
+        onDataSyncClick = {
+            viewModel.refreshSyncDisplay()
+            showDataSyncSheet = true
+            onDataSyncClick()
+        },
         onRateClick = onRateClick,
         onSendFeedbackClick = onSendFeedbackClick,
         onAboutClick = onAboutClick,
         onLogoutClick = { showLogoutDialog = true },
     )
+
+    if (showDataSyncSheet) {
+        DataSyncBottomSheet(
+            userEmail = uiState.userEmail,
+            isAuthenticated = uiState.isAuthenticated,
+            syncStatus = uiState.syncStatus,
+            lastSyncedLabel = uiState.lastSyncedLabel,
+            pendingSyncCount = uiState.pendingSyncCount,
+            syncErrorMessage = uiState.syncErrorMessage,
+            onSyncNow = viewModel::syncNow,
+            onDismiss = { showDataSyncSheet = false },
+        )
+    }
 
     if (showLogoutDialog) {
         AlertDialog(
@@ -143,6 +163,7 @@ private fun ProfileScreenContent(
     photoUrl: String? = null,
     isSigningOut: Boolean = false,
     errorMessage: String? = null,
+    syncRowTrailingText: String = "Sync",
     title: String = "Profile",
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
@@ -242,6 +263,7 @@ private fun ProfileScreenContent(
                     title = "Data & sync",
                     icon = Res.drawable.ic_database,
                     onClick = onDataSyncClick,
+                    trailingText = syncRowTrailingText,
                     trailingIcon = Res.drawable.ic_arrow_right,
                 )
             }

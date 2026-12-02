@@ -2,6 +2,7 @@ package com.acs.oboeruapp
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.acs.oboeruapp.core.data.sync.SyncManager
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
 import com.acs.oboeruapp.features.onboarding.domain.repository.OnboardingRepository
@@ -10,8 +11,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.launch
@@ -24,6 +28,7 @@ data class AppUiState(
 class AppViewModel(
     authRepository: AuthRepository,
     private val onboardingRepository: OnboardingRepository,
+    private val syncManager: SyncManager,
 ) : ViewModel() {
 
     private val initialDestination = MutableStateFlow<Screen?>(null)
@@ -71,6 +76,16 @@ class AppViewModel(
                 .take(1)
                 .collect {
                     onboardingRepository.setOnboardingCompleted()
+                }
+        }
+
+        viewModelScope.launch {
+            authRepository.authState
+                .map { (it as? AuthState.Authenticated)?.user?.id }
+                .distinctUntilChanged()
+                .filterNotNull()
+                .collect {
+                    syncManager.syncInBackground()
                 }
         }
     }

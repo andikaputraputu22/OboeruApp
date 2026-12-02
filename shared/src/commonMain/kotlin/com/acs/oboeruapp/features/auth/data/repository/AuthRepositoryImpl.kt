@@ -1,5 +1,6 @@
 package com.acs.oboeruapp.features.auth.data.repository
 
+import com.acs.oboeruapp.core.data.sync.SyncManager
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.model.AuthUser
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
@@ -17,7 +18,8 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 
 class AuthRepositoryImpl(
-    private val supabase: SupabaseClient
+    private val supabase: SupabaseClient,
+    private val syncManager: SyncManager,
 ) : AuthRepository {
 
     override val authState: Flow<AuthState> = supabase.auth.sessionStatus
@@ -50,7 +52,9 @@ class AuthRepositoryImpl(
     }
 
     override suspend fun signOut(): Result<Unit> = runAuthAction {
+        syncManager.syncBestEffortBeforeSignOut()
         supabase.auth.signOut()
+        syncManager.clearLocalUserData()
     }
 
     private suspend fun runAuthAction(block: suspend () -> Unit): Result<Unit> {

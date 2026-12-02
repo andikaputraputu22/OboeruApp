@@ -2,6 +2,9 @@ package com.acs.oboeruapp.features.deck.data.repository
 
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
+import com.acs.oboeruapp.core.data.local.StarterBlockSeedState
+import com.acs.oboeruapp.core.data.sync.SyncMergeEngine
+import com.acs.oboeruapp.core.data.sync.SyncScheduler
 import com.acs.oboeruapp.core.domain.streak.StreakCalculator
 import com.acs.oboeruapp.core.domain.time.TimeProvider
 import com.acs.oboeruapp.db.OboeruDatabase
@@ -12,7 +15,6 @@ import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
 import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
 import com.acs.oboeruapp.features.kana.domain.repository.ProgressRepository
-import kotlin.concurrent.Volatile
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -32,20 +34,21 @@ class DeckRepositoryImpl(
     private val database: OboeruDatabase,
     private val progressRepository: ProgressRepository,
     private val timeProvider: TimeProvider,
+    private val starterBlockSeedState: StarterBlockSeedState,
+    private val syncScheduler: SyncScheduler,
 ) : DeckRepository {
 
     private val seedMutex = Mutex()
-    @Volatile
-    private var starterChecked = false
 
     override suspend fun ensureStarterBlocks() {
-        if (starterChecked) return
+        if (starterBlockSeedState.isChecked) return
+        var seeded = false
         seedMutex.withLock {
-            if (starterChecked) return
+            if (starterBlockSeedState.isChecked) return
             withContext(Dispatchers.IO) {
                 val existingCount = database.userDeckBlockQueries.countAllBlocks().executeAsOne()
                 if (existingCount > 0L) {
-                    starterChecked = true
+                    starterBlockSeedState.markChecked()
                     return@withContext
                 }
 
@@ -90,14 +93,18 @@ class DeckRepositoryImpl(
                             dailyTarget = spec.dailyTarget.toLong(),
                             sortOrder = spec.sortOrder.toLong(),
                             createdAt = now,
-                            updatedAt = now,
+                            updatedAt = SyncMergeEngine.STARTER_DEFAULT_UPDATED_AT,
                             deletedAt = null,
                             isSynced = 0L,
                         )
                     }
                 }
-                starterChecked = true
+                starterBlockSeedState.markChecked()
+                seeded = true
             }
+        }
+        if (seeded) {
+            syncScheduler.scheduleSync()
         }
     }
 
@@ -229,6 +236,10 @@ class DeckRepositoryImpl(
             }
 
             addedCount
+        }.also { added ->
+            if (added > 0) {
+                syncScheduler.scheduleSync()
+            }
         }
     }
 
@@ -241,6 +252,7 @@ class DeckRepositoryImpl(
                 id = blockId,
             )
         }
+        syncScheduler.scheduleSync()
     }
 
     override suspend fun removeBlock(blockId: String) {
@@ -252,6 +264,7 @@ class DeckRepositoryImpl(
                 id = blockId,
             )
         }
+        syncScheduler.scheduleSync()
     }
 
     override suspend fun incrementDailyLog(blockId: String, delta: Int) {
@@ -275,6 +288,7 @@ class DeckRepositoryImpl(
                 )
             }
         }
+        syncScheduler.scheduleSync()
     }
 
     private data class StarterBlockSpec(
