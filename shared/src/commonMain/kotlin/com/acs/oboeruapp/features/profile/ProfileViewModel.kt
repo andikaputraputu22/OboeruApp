@@ -2,6 +2,10 @@ package com.acs.oboeruapp.features.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.acs.oboeruapp.core.data.sync.SyncManager
+import com.acs.oboeruapp.core.data.sync.SyncStatus
+import com.acs.oboeruapp.core.data.sync.SyncTimestampFormatter
+import com.acs.oboeruapp.core.domain.time.TimeProvider
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
 import com.acs.oboeruapp.features.profile.ui.ProfileUiState
@@ -14,33 +18,72 @@ import kotlinx.coroutines.launch
 
 class ProfileViewModel(
     private val authRepository: AuthRepository,
+    private val syncManager: SyncManager,
+    private val timeProvider: TimeProvider,
 ) : ViewModel() {
 
     private val isSigningOut = MutableStateFlow(false)
     private val errorMessage = MutableStateFlow<String?>(null)
+    private val clockRefreshTick = MutableStateFlow(0L)
 
     val uiState: StateFlow<ProfileUiState> = combine(
         authRepository.authState,
+        syncManager.syncState,
         isSigningOut,
         errorMessage,
-    ) { authState, signingOut, error ->
+        clockRefreshTick,
+    ) { authState, syncState, signingOut, error, _ ->
         val user = (authState as? AuthState.Authenticated)?.user
         val resolvedName = user?.displayName
             ?: user?.email?.substringBefore("@")
             ?: "Oboeru"
 
+        val now = timeProvider.nowEpochMillis()
+        val lastSyncedIso = syncState.lastSyncedAtMillis?.let(timeProvider::epochMillisToIsoDate)
+        val lastSyncedLabel = SyncTimestampFormatter.formatRelative(
+            lastSyncedAtMillis = syncState.lastSyncedAtMillis,
+            nowEpochMillis = now,
+            lastSyncedIsoDate = lastSyncedIso,
+        )
+
+        val rowTrailing = when {
+            syncState.status == SyncStatus.SYNCING -> "Syncing..."
+            syncState.status == SyncStatus.ERROR -> "Retry"
+            syncState.pendingCount > 0 -> "${syncState.pendingCount} pending"
+            syncState.lastSyncedAtMillis != null -> lastSyncedLabel
+            else -> "Sync"
+        }
+
         ProfileUiState(
             userName = resolvedName,
             userEmail = user?.email.orEmpty(),
             photoUrl = user?.photoUrl,
+            isAuthenticated = user != null,
             isSigningOut = signingOut,
             errorMessage = error,
+            syncStatus = syncState.status,
+            lastSyncedLabel = lastSyncedLabel,
+            syncRowTrailingText = rowTrailing,
+            pendingSyncCount = syncState.pendingCount,
+            syncErrorMessage = syncState.lastErrorMessage,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = ProfileUiState(),
     )
+
+    fun refreshSyncDisplay() {
+        clockRefreshTick.value = timeProvider.nowEpochMillis()
+    }
+
+    fun syncNow() {
+        if (syncManager.syncState.value.status == SyncStatus.SYNCING) return
+        viewModelScope.launch {
+            syncManager.syncNow()
+            clockRefreshTick.value = timeProvider.nowEpochMillis()
+        }
+    }
 
     fun signOut() {
         if (isSigningOut.value) return

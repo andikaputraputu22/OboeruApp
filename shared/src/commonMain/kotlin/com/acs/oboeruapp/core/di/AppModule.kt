@@ -2,8 +2,13 @@ package com.acs.oboeruapp.core.di
 
 import com.acs.oboeruapp.AppViewModel
 import com.acs.oboeruapp.core.data.local.KanaDatabaseSeeder
+import com.acs.oboeruapp.core.data.local.StarterBlockSeedState
 import com.acs.oboeruapp.core.data.local.provideOboeruDatabase
 import com.acs.oboeruapp.core.data.remote.provideSupabaseClient
+import com.acs.oboeruapp.core.data.sync.SupabaseSyncManager
+import com.acs.oboeruapp.core.data.sync.SyncManager
+import com.acs.oboeruapp.core.data.sync.SyncPreferencesStore
+import com.acs.oboeruapp.core.data.sync.SyncScheduler
 import com.acs.oboeruapp.core.domain.time.SystemTimeProvider
 import com.acs.oboeruapp.core.domain.time.TimeProvider
 import com.acs.oboeruapp.features.auth.AuthViewModel
@@ -30,7 +35,12 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val repositoryModule = module {
-    single<AuthRepository> { AuthRepositoryImpl(supabase = get()) }
+    single<AuthRepository> {
+        AuthRepositoryImpl(
+            supabase = get(),
+            syncManager = get(),
+        )
+    }
     single<OnboardingRepository> { OnboardingRepositoryImpl(dataStore = get()) }
     single<KanaRepository> { KanaRepositoryImpl(database = get(), seeder = get()) }
     single<ProgressRepository> {
@@ -38,6 +48,7 @@ val repositoryModule = module {
             database = get(),
             seeder = get(),
             timeProvider = get(),
+            syncScheduler = get(),
         )
     }
     single<DeckRepository> {
@@ -45,6 +56,8 @@ val repositoryModule = module {
             database = get(),
             progressRepository = get(),
             timeProvider = get(),
+            starterBlockSeedState = get(),
+            syncScheduler = get(),
         )
     }
 }
@@ -53,7 +66,8 @@ val viewModelModule = module {
     viewModel {
         AppViewModel(
             authRepository = get(),
-            onboardingRepository = get()
+            onboardingRepository = get(),
+            syncManager = get(),
         )
     }
     viewModel {
@@ -116,7 +130,9 @@ val viewModelModule = module {
     }
     viewModel {
         ProfileViewModel(
-            authRepository = get()
+            authRepository = get(),
+            syncManager = get(),
+            timeProvider = get(),
         )
     }
 }
@@ -125,6 +141,18 @@ val databaseModule = module {
     single<TimeProvider> { SystemTimeProvider() }
     single { provideOboeruDatabase(driverFactory = get()) }
     single { KanaDatabaseSeeder(database = get()) }
+    single { StarterBlockSeedState() }
+    single { SyncPreferencesStore(dataStore = get()) }
+    single<SyncManager> {
+        SupabaseSyncManager(
+            database = get(),
+            supabase = get(),
+            preferencesStore = get(),
+            starterBlockSeedState = get(),
+            timeProvider = get(),
+        )
+    }
+    single<SyncScheduler> { get<SyncManager>() }
 }
 
 val networkModule = module {
