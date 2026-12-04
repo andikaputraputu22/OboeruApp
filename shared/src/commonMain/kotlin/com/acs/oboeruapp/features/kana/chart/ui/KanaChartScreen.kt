@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -43,6 +44,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
@@ -54,6 +56,7 @@ import com.acs.oboeruapp.features.kana.domain.model.KanaItem
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.profile.ui.components.ProfileTopBar
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -67,8 +70,13 @@ fun KanaChartScreen(
         key = "kana_chart_${initialScript.name}",
         parameters = { parametersOf(initialScript) },
     ),
+    speechPlayer: JapaneseSpeechPlayer = koinInject(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    DisposableEffect(speechPlayer) {
+        onDispose { speechPlayer.stop() }
+    }
 
     KanaChartScreenContent(
         uiState = uiState,
@@ -83,8 +91,13 @@ fun KanaChartScreen(
     uiState.selectedItem?.let { selected ->
         KanaDetailBottomSheet(
             itemWithProgress = selected,
-            onDismiss = viewModel::onDismissDetail,
+            onDismiss = {
+                speechPlayer.stop()
+                viewModel.onDismissDetail()
+            },
             onToggleMastery = { viewModel.onToggleMastery(selected) },
+            onPlayCharacter = { speechPlayer.speak(selected.item.character) },
+            onPlayExample = { word -> speechPlayer.speak(word) },
         )
     }
 }

@@ -114,9 +114,11 @@ private fun QuizOptionTile(
         )
     }
 
+    val isKanaOptions = direction == QuizDirection.ROMAJI_TO_KANA ||
+        direction == QuizDirection.AUDIO_TO_KANA
     val fontSize = when {
-        direction == QuizDirection.ROMAJI_TO_KANA && option.label.length > 1 -> 24.sp
-        direction == QuizDirection.ROMAJI_TO_KANA -> 28.sp
+        isKanaOptions && option.label.length > 1 -> 24.sp
+        isKanaOptions -> 28.sp
         else -> 20.sp
     }
 

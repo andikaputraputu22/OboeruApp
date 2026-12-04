@@ -31,6 +31,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
+import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
@@ -45,6 +47,8 @@ fun KanaDetailBottomSheet(
     itemWithProgress: KanaItemWithProgress,
     onDismiss: () -> Unit,
     onToggleMastery: () -> Unit,
+    onPlayCharacter: () -> Unit = {},
+    onPlayExample: (String) -> Unit = {},
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val item = itemWithProgress.item
@@ -169,42 +173,63 @@ fun KanaDetailBottomSheet(
                             }
                         }
                     }
+
+                    Spacer(Modifier.height(14.dp))
+
+                    AudioPillButton(
+                        label = "Listen",
+                        onClick = onPlayCharacter,
+                        accentColor = scriptAccent,
+                    )
                 }
             }
 
             if (!item.exampleWord.isNullOrBlank()) {
                 Spacer(Modifier.height(14.dp))
 
-                Column(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.40f))
                         .border(1.dp, Color.White.copy(alpha = 0.06f), RoundedCornerShape(18.dp))
                         .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        text = "EXAMPLE WORD",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 1.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = item.exampleWord,
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
-                    )
-                    if (!item.exampleMeaning.isNullOrBlank()) {
-                        Spacer(Modifier.height(2.dp))
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = item.exampleMeaning,
-                            fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            text = "EXAMPLE WORD",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            letterSpacing = 1.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                         )
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = item.exampleWord,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color.White,
+                        )
+                        if (!item.exampleMeaning.isNullOrBlank()) {
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                text = item.exampleMeaning,
+                                fontSize = 13.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
+
+                    Spacer(Modifier.width(12.dp))
+
+                    AudioIconButton(
+                        onClick = { onPlayExample(item.exampleWord) },
+                        accentColor = scriptAccent,
+                        size = 40.dp,
+                        iconSize = 19.dp,
+                        contentDescription = "Play example word",
+                    )
                 }
             }
 

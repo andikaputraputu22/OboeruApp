@@ -34,6 +34,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,6 +52,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsRating
@@ -68,6 +71,7 @@ import oboeruapp.shared.generated.resources.ic_back
 import oboeruapp.shared.generated.resources.ic_check
 import oboeruapp.shared.generated.resources.ic_question
 import org.jetbrains.compose.resources.vectorResource
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -81,9 +85,18 @@ fun ReviewSessionScreen(
         key = "review_session_${blockId ?: "standalone"}",
         parameters = { parametersOf(blockId) },
     ),
+    speechPlayer: JapaneseSpeechPlayer = koinInject(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showSrsInfoSheet by remember { mutableStateOf(false) }
+
+    LaunchedEffect(uiState.cardTransitionKey) {
+        speechPlayer.stop()
+    }
+
+    DisposableEffect(speechPlayer) {
+        onDispose { speechPlayer.stop() }
+    }
 
     ReviewSessionScreenContent(
         uiState = uiState,
@@ -94,6 +107,7 @@ fun ReviewSessionScreen(
         onFlipCard = viewModel::onFlipCard,
         onRateCard = viewModel::onRateCard,
         onRefreshDueItems = viewModel::onRefreshDueItems,
+        onPlayAudio = { text -> speechPlayer.speak(text) },
     )
 
     if (showSrsInfoSheet) {
@@ -113,6 +127,7 @@ private fun ReviewSessionScreenContent(
     onFlipCard: () -> Unit = {},
     onRateCard: (SrsRating) -> Unit = {},
     onRefreshDueItems: () -> Unit = {},
+    onPlayAudio: (String) -> Unit = {},
 ) {
     val effectiveTopPadding = if (topBarPadding > 0.dp) {
         topBarPadding
@@ -274,6 +289,8 @@ private fun ReviewSessionScreenContent(
                                     onFlipCard()
                                 }
                             },
+                            onPlayCharacter = { onPlayAudio(displayedCard.item.character) },
+                            onPlayExample = { word -> onPlayAudio(word) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(max = 400.dp)
