@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
@@ -51,6 +52,8 @@ fun KanaFlipCard(
     accentColor: Color,
     onFlip: () -> Unit,
     modifier: Modifier = Modifier,
+    onPlayCharacter: (() -> Unit)? = null,
+    onPlayExample: ((String) -> Unit)? = null,
 ) {
     val rotation by animateFloatAsState(
         targetValue = if (isFlipped) 180f else 0f,
@@ -103,6 +106,8 @@ fun KanaFlipCard(
             CardBackFace(
                 itemWithProgress = itemWithProgress,
                 accentColor = accentColor,
+                onPlayCharacter = onPlayCharacter,
+                onPlayExample = onPlayExample,
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer { rotationY = 180f },
@@ -171,6 +176,8 @@ private fun CardFrontFace(
 private fun CardBackFace(
     itemWithProgress: KanaItemWithProgress,
     accentColor: Color,
+    onPlayCharacter: (() -> Unit)?,
+    onPlayExample: ((String) -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val item = itemWithProgress.item
@@ -198,19 +205,34 @@ private fun CardBackFace(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(accentColor.copy(alpha = 0.16f))
-                    .border(1.dp, accentColor.copy(alpha = 0.30f), CircleShape)
-                    .padding(horizontal = 12.dp, vertical = 4.dp),
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = item.character,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = accentColor,
-                )
+                Box(
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(accentColor.copy(alpha = 0.16f))
+                        .border(1.dp, accentColor.copy(alpha = 0.30f), CircleShape)
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
+                ) {
+                    Text(
+                        text = item.character,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = accentColor,
+                    )
+                }
+
+                if (onPlayCharacter != null) {
+                    AudioIconButton(
+                        onClick = onPlayCharacter,
+                        accentColor = accentColor,
+                        size = 32.dp,
+                        iconSize = 16.dp,
+                        contentDescription = "Play character pronunciation",
+                    )
+                }
             }
         }
 
@@ -235,38 +257,52 @@ private fun CardBackFace(
             if (!item.exampleWord.isNullOrBlank()) {
                 Spacer(Modifier.height(16.dp))
 
-                Column(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
                         .background(MaterialTheme.colorScheme.background.copy(alpha = 0.50f))
                         .border(1.dp, Color.White.copy(alpha = 0.06f), RoundedCornerShape(18.dp))
                         .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        text = "EXAMPLE WORD",
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 1.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
-                    )
-                    Spacer(Modifier.height(5.dp))
-                    Text(
-                        text = item.exampleWord,
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (!item.exampleMeaning.isNullOrBlank()) {
-                        Spacer(Modifier.height(2.dp))
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = item.exampleMeaning,
-                            fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
+                            text = "EXAMPLE WORD",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            letterSpacing = 1.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
+                        )
+                        Spacer(Modifier.height(5.dp))
+                        Text(
+                            text = item.exampleWord,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color.White,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                        )
+                        if (!item.exampleMeaning.isNullOrBlank()) {
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                text = item.exampleMeaning,
+                                fontSize = 13.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+
+                    if (onPlayExample != null) {
+                        Spacer(Modifier.width(12.dp))
+                        AudioIconButton(
+                            onClick = { onPlayExample(item.exampleWord) },
+                            accentColor = accentColor,
+                            size = 36.dp,
+                            iconSize = 17.dp,
+                            contentDescription = "Play example word",
                         )
                     }
                 }

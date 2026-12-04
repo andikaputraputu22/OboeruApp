@@ -46,6 +46,20 @@ class KanaQuizGeneratorTest {
         assertEquals(4, romajiToKana.options.size)
         assertEquals(1, romajiToKana.options.count { it.isCorrect })
         assertTrue(romajiToKana.options.none { it.itemId == "h_ji_2" })
+
+        val audioToKana = KanaQuizGenerator.buildQuestionsForTargets(
+            targets = listOf(pool[0]),
+            distractorPool = pool,
+            direction = QuizDirection.AUDIO_TO_KANA,
+            random = Random(42),
+        ).single()
+
+        assertEquals("じ", audioToKana.prompt)
+        assertEquals(QuizDirection.AUDIO_TO_KANA, audioToKana.direction)
+        assertEquals(4, audioToKana.options.size)
+        assertEquals(1, audioToKana.options.count { it.isCorrect })
+        assertEquals("じ", audioToKana.options.first { it.isCorrect }.label)
+        assertTrue(audioToKana.options.none { it.itemId == "h_ji_2" })
     }
 
     @Test

@@ -51,14 +51,14 @@ class KanaFlashcardViewModel(
 
     fun onFlipCard() {
         val current = _uiState.value
-        if (current.isLoading || current.isSessionComplete || current.currentCard == null) return
+        if (loadJob?.isActive == true || current.isLoading || current.isSessionComplete || current.currentCard == null) return
         _uiState.update { it.copy(isFlipped = !it.isFlipped) }
     }
 
     fun onRateCard(rating: SrsRating) {
         val state = _uiState.value
         val activeCard = state.currentCard ?: return
-        if (state.isLoading || state.isSessionComplete || !state.isFlipped) return
+        if (loadJob?.isActive == true || state.isLoading || state.isSessionComplete || !state.isFlipped) return
         if (!isProcessingRating.compareAndSet(expect = false, update = true)) return
 
         val capturedGeneration = sessionLoadGeneration
@@ -150,9 +150,10 @@ class KanaFlashcardViewModel(
     ) {
         val generation = ++sessionLoadGeneration
         loadJob?.cancel()
+        val isInitialColdLoad = _uiState.value.currentCard == null
         _uiState.update {
             it.copy(
-                isLoading = true,
+                isLoading = isInitialColdLoad,
                 selectedFilter = filter,
                 isFlipped = false,
                 isSubmittingRating = false,

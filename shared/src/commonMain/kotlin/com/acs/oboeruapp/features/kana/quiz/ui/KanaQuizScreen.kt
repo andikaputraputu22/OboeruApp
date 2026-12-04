@@ -34,6 +34,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,6 +53,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
+import com.acs.oboeruapp.core.designsystem.components.AudioHeroButton
+import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
@@ -68,6 +73,8 @@ import com.acs.oboeruapp.features.kana.quiz.QuizSessionMode
 import com.acs.oboeruapp.features.kana.quiz.ui.components.QuizOptionGrid
 import com.acs.oboeruapp.features.kana.quiz.ui.components.QuizSummaryView
 import com.acs.oboeruapp.features.profile.ui.components.ProfileTopBar
+import kotlinx.coroutines.delay
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -82,11 +89,32 @@ fun KanaQuizScreen(
         key = "kana_quiz_${script.name}_${blockId ?: "standalone"}",
         parameters = { parametersOf(script, blockId) },
     ),
+    speechPlayer: JapaneseSpeechPlayer = koinInject(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val isSpeaking by speechPlayer.isSpeaking.collectAsStateWithLifecycle()
+
+    LaunchedEffect(uiState.questionTransitionKey, uiState.direction, uiState.isSessionComplete) {
+        speechPlayer.stop()
+        val question = uiState.currentQuestion
+        if (
+            !uiState.isSessionComplete &&
+            question != null &&
+            question.direction == QuizDirection.AUDIO_TO_KANA
+        ) {
+            // Let the 240ms card slide transition settle before auto-playing the prompt
+            delay(350L)
+            speechPlayer.speak(question.target.item.character, slow = false)
+        }
+    }
+
+    DisposableEffect(speechPlayer) {
+        onDispose { speechPlayer.stop() }
+    }
 
     KanaQuizScreenContent(
         uiState = uiState,
+        isSpeaking = isSpeaking,
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
         onBackClick = onBackClick,
@@ -96,12 +124,14 @@ fun KanaQuizScreen(
         onNextQuestion = viewModel::onNextQuestion,
         onPracticeMissed = viewModel::onPracticeMissed,
         onRestartSession = viewModel::onRestartSession,
+        onPlayAudio = { text -> speechPlayer.speak(text) },
     )
 }
 
 @Composable
 private fun KanaQuizScreenContent(
     uiState: KanaQuizUiState,
+    isSpeaking: Boolean = false,
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
@@ -111,6 +141,7 @@ private fun KanaQuizScreenContent(
     onNextQuestion: () -> Unit = {},
     onPracticeMissed: () -> Unit = {},
     onRestartSession: () -> Unit = {},
+    onPlayAudio: (String) -> Unit = {},
 ) {
     val effectiveTopPadding = if (topBarPadding > 0.dp) {
         topBarPadding
@@ -261,10 +292,7 @@ private fun KanaQuizScreenContent(
             Spacer(Modifier.height(14.dp))
 
             val directionOptions = remember {
-                listOf(
-                    QuizDirection.KANA_TO_ROMAJI to QuizDirection.KANA_TO_ROMAJI.label,
-                    QuizDirection.ROMAJI_TO_KANA to QuizDirection.ROMAJI_TO_KANA.label,
-                )
+                QuizDirection.entries.map { it to it.label }
             }
             OboeruSegmentedSwitcher(
                 options = directionOptions,
@@ -327,10 +355,12 @@ private fun KanaQuizScreenContent(
                                 question = displayedQuestion,
                                 selectedOptionId = displayedSelectedId,
                                 accentColor = scriptAccent,
+                                isSpeaking = isSpeaking && transitionKey == uiState.questionTransitionKey,
+                                onPlayAudio = onPlayAudio,
                                 modifier = if (isCompactHeight) {
                                     Modifier
                                         .fillMaxWidth()
-                                        .height(210.dp)
+                                        .defaultMinSize(minHeight = 228.dp)
                                 } else {
                                     Modifier
                                         .weight(1f)
@@ -404,12 +434,14 @@ private fun QuizProgressHeader(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        if (counterText != null) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (counterText != null) {
                 Text(
                     text = modeLabel,
                     fontSize = 11.sp,
@@ -424,9 +456,9 @@ private fun QuizProgressHeader(
                     color = badgeAccent,
                 )
             }
-
-            Spacer(Modifier.height(7.dp))
         }
+
+        Spacer(Modifier.height(7.dp))
 
         Box(
             modifier = Modifier
@@ -453,6 +485,8 @@ private fun QuizPromptCard(
     question: QuizQuestion,
     selectedOptionId: String?,
     accentColor: Color,
+    isSpeaking: Boolean,
+    onPlayAudio: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val item = question.target.item
@@ -463,6 +497,7 @@ private fun QuizPromptCard(
         KanaCategory.YOON -> "Yoon"
     }
     val hasAnswered = selectedOptionId != null
+    val isListeningMode = question.direction == QuizDirection.AUDIO_TO_KANA
     val isCorrect = selectedOptionId?.let { id ->
         question.options.firstOrNull { it.itemId == id }?.isCorrect
     }
@@ -479,6 +514,7 @@ private fun QuizPromptCard(
     val promptInstruction = when (question.direction) {
         QuizDirection.KANA_TO_ROMAJI -> "Pick the romaji"
         QuizDirection.ROMAJI_TO_KANA -> "Pick the kana"
+        QuizDirection.AUDIO_TO_KANA -> "Listen & pick kana"
     }
 
     val promptFontSize = when {
@@ -501,7 +537,9 @@ private fun QuizPromptCard(
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 32.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -511,12 +549,23 @@ private fun QuizPromptCard(
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Text(
-                text = promptInstruction,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                color = accentColor.copy(alpha = 0.9f),
-            )
+
+            if (!isListeningMode && hasAnswered) {
+                AudioIconButton(
+                    onClick = { onPlayAudio(item.character) },
+                    accentColor = accentColor,
+                    size = 32.dp,
+                    iconSize = 16.dp,
+                    contentDescription = "Play pronunciation",
+                )
+            } else {
+                Text(
+                    text = promptInstruction,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = accentColor.copy(alpha = 0.9f),
+                )
+            }
         }
 
         Box(
@@ -525,14 +574,22 @@ private fun QuizPromptCard(
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = question.prompt,
-                fontSize = promptFontSize,
-                fontWeight = FontWeight.Bold,
-                color = if (question.direction == QuizDirection.ROMAJI_TO_KANA) accentColor else Color.White,
-                textAlign = TextAlign.Center,
-                maxLines = 1,
-            )
+            if (isListeningMode) {
+                AudioHeroButton(
+                    isSpeaking = isSpeaking,
+                    accentColor = accentColor,
+                    onClick = { onPlayAudio(item.character) },
+                )
+            } else {
+                Text(
+                    text = question.prompt,
+                    fontSize = promptFontSize,
+                    fontWeight = FontWeight.Bold,
+                    color = if (question.direction == QuizDirection.ROMAJI_TO_KANA) accentColor else Color.White,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                )
+            }
         }
 
         // Min-height feedback area prevents layout jump while expanding safely for CJK glyphs / large fonts
@@ -545,10 +602,11 @@ private fun QuizPromptCard(
             if (hasAnswered) {
                 val feedbackColor = if (isCorrect == true) emerald else softRed
                 val correctAnswer = KanaQuizGenerator.optionLabelFor(question.target, question.direction)
-                val primaryFeedback = if (isCorrect == true) {
-                    "✓ Correct!"
-                } else {
-                    "Correct answer: $correctAnswer"
+                val primaryFeedback = when {
+                    isListeningMode && isCorrect == true -> "✓ Correct! · ${item.character} (${item.romaji})"
+                    isListeningMode -> "Correct answer: ${item.character} (${item.romaji})"
+                    isCorrect == true -> "✓ Correct!"
+                    else -> "Correct answer: $correctAnswer"
                 }
                 val exampleSnippet = if (!item.exampleWord.isNullOrBlank()) {
                     if (!item.exampleMeaning.isNullOrBlank()) {
@@ -582,6 +640,12 @@ private fun QuizPromptCard(
                         )
                     }
                 }
+            } else if (isListeningMode) {
+                Text(
+                    text = "Tap the speaker to replay",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                )
             }
         }
     }
@@ -679,6 +743,53 @@ private fun KanaQuizScreenPreview() {
                 completedCount = 4,
                 totalCount = 10,
             ),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun KanaQuizListeningPreview() {
+    val sampleTarget = KanaItemWithProgress(
+        item = KanaItem(
+            id = "katakana_shi",
+            script = KanaScript.KATAKANA,
+            category = KanaCategory.BASIC,
+            groupKey = "sa",
+            character = "シ",
+            romaji = "shi",
+            exampleWord = "シャツ (shatsu)",
+            exampleMeaning = "Shirt",
+            rowIndex = 2,
+            colIndex = 1,
+            sortOrder = 11,
+        ),
+        status = ProgressStatus.LEARNING,
+    )
+    val sampleQuestion = QuizQuestion(
+        target = sampleTarget,
+        prompt = "シ",
+        direction = QuizDirection.AUDIO_TO_KANA,
+        options = listOf(
+            QuizOption("katakana_shi", "シ", isCorrect = true),
+            QuizOption("katakana_tsu", "ツ", isCorrect = false),
+            QuizOption("katakana_so", "ソ", isCorrect = false),
+            QuizOption("katakana_n", "ン", isCorrect = false),
+        ),
+    )
+
+    OboeruTheme {
+        KanaQuizScreenContent(
+            uiState = KanaQuizUiState(
+                isLoading = false,
+                script = KanaScript.KATAKANA,
+                direction = QuizDirection.AUDIO_TO_KANA,
+                sessionMode = QuizSessionMode.DAILY_GOAL,
+                currentQuestion = sampleQuestion,
+                completedCount = 3,
+                totalCount = 10,
+            ),
+            isSpeaking = true,
         )
     }
 }

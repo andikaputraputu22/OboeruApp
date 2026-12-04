@@ -6,8 +6,9 @@ import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
 import kotlin.random.Random
 
 enum class QuizDirection(val label: String) {
-    KANA_TO_ROMAJI("Kana → Romaji"),
-    ROMAJI_TO_KANA("Romaji → Kana"),
+    KANA_TO_ROMAJI("To Romaji"),
+    ROMAJI_TO_KANA("To Kana"),
+    AUDIO_TO_KANA("Listen"),
 }
 
 enum class QuizFilter(val label: String) {
@@ -190,6 +191,7 @@ object KanaQuizGenerator {
         val prompt = when (direction) {
             QuizDirection.KANA_TO_ROMAJI -> target.item.character
             QuizDirection.ROMAJI_TO_KANA -> target.item.romaji
+            QuizDirection.AUDIO_TO_KANA -> target.item.character
         }
 
         val options = buildList(distractors.size + 1) {
@@ -222,6 +224,7 @@ object KanaQuizGenerator {
     fun optionLabelFor(item: KanaItemWithProgress, direction: QuizDirection): String =
         when (direction) {
             QuizDirection.KANA_TO_ROMAJI -> item.item.romaji
-            QuizDirection.ROMAJI_TO_KANA -> item.item.character
+            QuizDirection.ROMAJI_TO_KANA,
+            QuizDirection.AUDIO_TO_KANA -> item.item.character
         }
 }

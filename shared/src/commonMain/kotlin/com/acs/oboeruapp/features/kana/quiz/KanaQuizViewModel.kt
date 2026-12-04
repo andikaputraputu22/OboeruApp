@@ -68,7 +68,7 @@ class KanaQuizViewModel(
     fun onOptionSelected(option: QuizOption) {
         val state = _uiState.value
         val question = state.currentQuestion ?: return
-        if (state.isLoading || state.isSessionComplete || state.selectedOptionId != null) return
+        if (loadJob?.isActive == true || state.isLoading || state.isSessionComplete || state.selectedOptionId != null) return
 
         val isCorrect = option.isCorrect
         val correctLabel = KanaQuizGenerator.optionLabelFor(question.target, question.direction)
@@ -203,9 +203,10 @@ class KanaQuizViewModel(
     ) {
         val generation = ++sessionLoadGeneration
         loadJob?.cancel()
+        val isInitialColdLoad = _uiState.value.currentQuestion == null
         _uiState.update {
             it.copy(
-                isLoading = true,
+                isLoading = isInitialColdLoad,
                 selectedFilter = filter,
                 direction = direction,
                 selectedOptionId = null,

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +31,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,6 +48,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsRating
@@ -60,6 +64,7 @@ import com.acs.oboeruapp.features.kana.flashcard.ui.components.FlashcardSessionC
 import com.acs.oboeruapp.features.kana.flashcard.ui.components.KanaFlipCard
 import com.acs.oboeruapp.features.kana.flashcard.ui.components.SrsRatingBar
 import com.acs.oboeruapp.features.profile.ui.components.ProfileTopBar
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -74,8 +79,17 @@ fun KanaFlashcardScreen(
         key = "kana_flashcard_${script.name}_${blockId ?: "standalone"}",
         parameters = { parametersOf(script, blockId) },
     ),
+    speechPlayer: JapaneseSpeechPlayer = koinInject(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(uiState.cardTransitionKey) {
+        speechPlayer.stop()
+    }
+
+    DisposableEffect(speechPlayer) {
+        onDispose { speechPlayer.stop() }
+    }
 
     KanaFlashcardScreenContent(
         uiState = uiState,
@@ -86,6 +100,7 @@ fun KanaFlashcardScreen(
         onFlipCard = viewModel::onFlipCard,
         onRateCard = viewModel::onRateCard,
         onRestartSession = viewModel::onRestartSession,
+        onPlayAudio = { text -> speechPlayer.speak(text) },
     )
 }
 
@@ -99,6 +114,7 @@ private fun KanaFlashcardScreenContent(
     onFlipCard: () -> Unit = {},
     onRateCard: (SrsRating) -> Unit = {},
     onRestartSession: () -> Unit = {},
+    onPlayAudio: (String) -> Unit = {},
 ) {
     val effectiveTopPadding = if (topBarPadding > 0.dp) {
         topBarPadding
@@ -166,12 +182,14 @@ private fun KanaFlashcardScreenContent(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
         ) {
-            if (counterText != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (counterText != null) {
                     Text(
                         text = modeLabel,
                         fontSize = 11.sp,
@@ -186,9 +204,9 @@ private fun KanaFlashcardScreenContent(
                         color = badgeAccent,
                     )
                 }
-
-                Spacer(Modifier.height(7.dp))
             }
+
+            Spacer(Modifier.height(7.dp))
 
             Box(
                 modifier = Modifier
@@ -291,6 +309,8 @@ private fun KanaFlashcardScreenContent(
                                     onFlipCard()
                                 }
                             },
+                            onPlayCharacter = { onPlayAudio(displayedCard.item.character) },
+                            onPlayExample = { word -> onPlayAudio(word) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(max = 400.dp)

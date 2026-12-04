@@ -2,6 +2,8 @@ package com.acs.oboeruapp.core.di
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import com.acs.oboeruapp.core.audio.IosJapaneseSpeechPlayer
+import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.data.local.DATA_STORE_FILE_NAME
 import com.acs.oboeruapp.core.data.local.DatabaseDriverFactory
 import com.acs.oboeruapp.core.data.local.IosDatabaseDriverFactory
@@ -30,5 +32,9 @@ actual val platformModule: Module = module {
 
     single<DatabaseDriverFactory> {
         IosDatabaseDriverFactory()
+    }
+
+    single<JapaneseSpeechPlayer> {
+        IosJapaneseSpeechPlayer()
     }
 }
