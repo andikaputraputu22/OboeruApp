@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.ActiveBlockKey
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckCatalog
@@ -190,7 +191,7 @@ internal fun SheetIconCircleButton(
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .border(
                 width = 1.dp,
-                color = Color.White.copy(alpha = 0.08f),
+                color = OboeruTheme.colors.cardBorder,
                 shape = CircleShape,
             )
             .clickable(onClick = onClick),
@@ -230,11 +231,12 @@ private fun StepChooseTopicOrPack(
                 SectionLabel("KANA")
                 Spacer(Modifier.height(8.dp))
 
+                val colors = OboeruTheme.colors
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     TopicEntryRow(
                         glyph = "あ",
                         title = DeckTopic.HIRAGANA.title,
-                        accentColor = Color(0xFF38BDF8),
+                        accentColor = colors.sky,
                         addedCount = DeckCatalog.activitiesForTopic(DeckTopic.HIRAGANA).count {
                             ActiveBlockKey(DeckTopic.HIRAGANA, it) in activeBlockKeys
                         },
@@ -245,7 +247,7 @@ private fun StepChooseTopicOrPack(
                     TopicEntryRow(
                         glyph = "ア",
                         title = DeckTopic.KATAKANA.title,
-                        accentColor = Color(0xFFA78BFA),
+                        accentColor = colors.violet,
                         addedCount = DeckCatalog.activitiesForTopic(DeckTopic.KATAKANA).count {
                             ActiveBlockKey(DeckTopic.KATAKANA, it) in activeBlockKeys
                         },
@@ -274,7 +276,7 @@ private fun StepChooseTopicOrPack(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
-                        .border(1.dp, Color.White.copy(alpha = 0.05f), RoundedCornerShape(18.dp))
+                        .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
                         .padding(horizontal = 16.dp, vertical = 14.dp),
                 ) {
                     Row(
@@ -298,7 +300,7 @@ private fun StepChooseTopicOrPack(
                         Box(
                             modifier = Modifier
                                 .clip(CircleShape)
-                                .background(Color.White.copy(alpha = 0.06f))
+                                .background(colors.subtleFill)
                                 .padding(horizontal = 10.dp, vertical = 4.dp),
                         ) {
                             Text(
@@ -357,6 +359,7 @@ private fun StepChooseTopicOrPack(
 
                 Spacer(Modifier.height(24.dp))
 
+                val packCtaColors = OboeruTheme.colors
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -366,7 +369,7 @@ private fun StepChooseTopicOrPack(
                             if (isSelectedPackFullyAdded) {
                                 MaterialTheme.colorScheme.surfaceVariant
                             } else {
-                                Color.White
+                                packCtaColors.ctaBackground
                             }
                         )
                         .clickable(enabled = !isSelectedPackFullyAdded) {
@@ -381,7 +384,7 @@ private fun StepChooseTopicOrPack(
                         color = if (isSelectedPackFullyAdded) {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         } else {
-                            Color.Black
+                            packCtaColors.ctaContent
                         },
                     )
                 }
@@ -453,6 +456,7 @@ private fun StepConfigureBlock(
 
         Spacer(Modifier.height(24.dp))
 
+        val configColors = OboeruTheme.colors
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -462,7 +466,7 @@ private fun StepConfigureBlock(
                     if (isAlreadyAdded) {
                         MaterialTheme.colorScheme.surfaceVariant
                     } else {
-                        Color.White
+                        configColors.ctaBackground
                     }
                 )
                 .clickable(enabled = !isAlreadyAdded) {
@@ -478,7 +482,7 @@ private fun StepConfigureBlock(
                 color = if (isAlreadyAdded) {
                     MaterialTheme.colorScheme.onSurfaceVariant
                 } else {
-                    Color.Black
+                    configColors.ctaContent
                 },
             )
         }
@@ -512,7 +516,7 @@ private fun TopicEntryRow(
             .fillMaxWidth()
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
-            .border(1.dp, Color.White.copy(alpha = 0.06f), shape)
+            .border(1.dp, OboeruTheme.colors.cardBorderSubtle, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -562,14 +566,15 @@ private fun QuickReviewRow(
     isAdded: Boolean,
     onClick: () -> Unit,
 ) {
-    val accent = Color(0xFFFB923C)
+    val colors = OboeruTheme.colors
+    val accent = colors.orange
     val shape = RoundedCornerShape(18.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
-            .border(1.dp, Color.White.copy(alpha = 0.06f), shape)
+            .border(1.dp, colors.cardBorderSubtle, shape)
             .clickable(enabled = !isAdded, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -614,7 +619,7 @@ private fun QuickReviewRow(
                 .clip(CircleShape)
                 .background(
                     if (isAdded) {
-                        Color(0xFF4ADE80).copy(alpha = 0.15f)
+                        colors.emerald.copy(alpha = 0.15f)
                     } else {
                         accent.copy(alpha = 0.16f)
                     }
@@ -625,19 +630,22 @@ private fun QuickReviewRow(
                 text = if (isAdded) "✓ Added" else "+ Add",
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = if (isAdded) Color(0xFF4ADE80) else accent,
+                color = if (isAdded) colors.emerald else accent,
             )
         }
     }
 }
 
-private fun getPackAccentColor(packId: String): Color =
-    when (packId) {
-        "pack_hiragana" -> Color(0xFF38BDF8)
-        "pack_katakana" -> Color(0xFFA78BFA)
-        "pack_kana_review" -> Color(0xFFFB923C)
-        else -> Color(0xFF7AA2E3)
+@Composable
+private fun getPackAccentColor(packId: String): Color {
+    val colors = OboeruTheme.colors
+    return when (packId) {
+        "pack_hiragana" -> colors.sky
+        "pack_katakana" -> colors.violet
+        "pack_kana_review" -> colors.orange
+        else -> MaterialTheme.colorScheme.primary
     }
+}
 
 @Composable
 private fun StarterPackRow(
@@ -647,6 +655,7 @@ private fun StarterPackRow(
     isFullyAdded: Boolean,
     onClick: () -> Unit,
 ) {
+    val colors = OboeruTheme.colors
     val shape = RoundedCornerShape(18.dp)
     Row(
         modifier = Modifier
@@ -664,7 +673,7 @@ private fun StarterPackRow(
                 color = if (isSelected) {
                     accentColor.copy(alpha = 0.55f)
                 } else {
-                    Color.White.copy(alpha = 0.06f)
+                    colors.cardBorderSubtle
                 },
                 shape = shape,
             )
@@ -696,14 +705,14 @@ private fun StarterPackRow(
             Box(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(Color(0xFF4ADE80).copy(alpha = 0.14f))
+                    .background(colors.emerald.copy(alpha = 0.14f))
                     .padding(horizontal = 8.dp, vertical = 3.dp),
             ) {
                 Text(
                     text = "Added",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color(0xFF4ADE80),
+                    color = colors.emerald,
                 )
             }
         } else if (isSelected) {
@@ -726,6 +735,7 @@ private fun ActivityModeOptionRow(
     isAlreadyPinned: Boolean,
     onClick: () -> Unit,
 ) {
+    val colors = OboeruTheme.colors
     val shape = RoundedCornerShape(18.dp)
     val description = when (activity) {
         DeckActivityType.CHART -> "Interactive character reference table"
@@ -750,7 +760,7 @@ private fun ActivityModeOptionRow(
                 color = if (isSelected) {
                     accentColor.copy(alpha = 0.55f)
                 } else {
-                    Color.White.copy(alpha = 0.06f)
+                    colors.cardBorderSubtle
                 },
                 shape = shape,
             )
@@ -796,14 +806,14 @@ private fun ActivityModeOptionRow(
             Box(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(Color(0xFF4ADE80).copy(alpha = 0.14f))
+                    .background(colors.emerald.copy(alpha = 0.14f))
                     .padding(horizontal = 8.dp, vertical = 3.dp),
             ) {
                 Text(
                     text = "Added",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color(0xFF4ADE80),
+                    color = colors.emerald,
                 )
             }
         } else if (isSelected) {
@@ -825,6 +835,7 @@ internal fun DailyGoalPresetRow(
     onSelectTarget: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -847,7 +858,7 @@ internal fun DailyGoalPresetRow(
                         color = if (isSelected) {
                             accentColor.copy(alpha = 0.6f)
                         } else {
-                            Color.White.copy(alpha = 0.06f)
+                            colors.cardBorderSubtle
                         },
                         shape = RoundedCornerShape(14.dp),
                     )

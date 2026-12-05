@@ -11,10 +11,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 
 @Composable
 fun ProfileSection(
@@ -37,7 +37,7 @@ fun ProfileSection(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(22.dp),
             color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.07f)),
+            border = BorderStroke(1.dp, OboeruTheme.colors.cardBorder),
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 content()

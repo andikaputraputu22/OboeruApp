@@ -27,13 +27,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.data.sync.SyncStatus
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_close
@@ -51,15 +51,16 @@ fun DataSyncBottomSheet(
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val colors = OboeruTheme.colors
     val isSyncing = syncStatus == SyncStatus.SYNCING
 
     val (statusLabel, statusColor) = when {
         !isAuthenticated -> "Local only" to MaterialTheme.colorScheme.onSurfaceVariant
-        isSyncing -> "Syncing..." to Color(0xFF38BDF8)
+        isSyncing -> "Syncing..." to colors.sky
         syncStatus == SyncStatus.ERROR -> "Sync paused" to MaterialTheme.colorScheme.error
-        pendingSyncCount > 0 -> "Changes pending" to Color(0xFFFBBF24)
-        syncStatus == SyncStatus.SYNCED -> "Up to date" to Color(0xFF4ADE80)
-        else -> "Ready to sync" to Color(0xFF93C5FD)
+        pendingSyncCount > 0 -> "Changes pending" to colors.amber
+        syncStatus == SyncStatus.SYNCED -> "Up to date" to colors.emerald
+        else -> "Ready to sync" to MaterialTheme.colorScheme.primary
     }
 
     ModalBottomSheet(
@@ -85,7 +86,7 @@ fun DataSyncBottomSheet(
                     text = "Data & Sync",
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
 
                 SheetIconCircleButton(
@@ -114,7 +115,7 @@ fun DataSyncBottomSheet(
                     .fillMaxWidth()
                     .clip(cardShape)
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-                    .border(1.dp, Color.White.copy(alpha = 0.06f), cardShape)
+                    .border(1.dp, colors.cardBorder, cardShape)
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             ) {
                 SyncInfoRow(
@@ -147,7 +148,7 @@ fun DataSyncBottomSheet(
                             text = lastSyncedLabel,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
                     },
                 )
@@ -163,9 +164,9 @@ fun DataSyncBottomSheet(
                             else -> "$pendingSyncCount items"
                         }
                         val pendingColor = if (pendingSyncCount == 0) {
-                            Color(0xFF4ADE80)
+                            colors.emerald
                         } else {
-                            Color(0xFFFBBF24)
+                            colors.amber
                         }
                         Text(
                             text = pendingText,
@@ -255,7 +256,7 @@ fun DataSyncBottomSheet(
                         CircularProgressIndicator(
                             modifier = Modifier.size(16.dp),
                             strokeWidth = 2.dp,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onPrimary,
                         )
                         Spacer(Modifier.width(10.dp))
                     }
@@ -267,7 +268,7 @@ fun DataSyncBottomSheet(
                         },
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onPrimary,
                     )
                 }
             }
@@ -308,6 +309,6 @@ private fun SyncRowDivider() {
         modifier = Modifier
             .fillMaxWidth()
             .height(1.dp)
-            .background(Color.White.copy(alpha = 0.05f)),
+            .background(OboeruTheme.colors.divider),
     )
 }

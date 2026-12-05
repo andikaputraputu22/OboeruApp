@@ -4,9 +4,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 
 @Composable
 fun ProfileItemDivider(
@@ -16,6 +16,6 @@ fun ProfileItemDivider(
     HorizontalDivider(
         modifier = modifier.padding(start = startIndent),
         thickness = 0.6.dp,
-        color = Color.White.copy(alpha = 0.06f),
+        color = OboeruTheme.colors.divider,
     )
 }

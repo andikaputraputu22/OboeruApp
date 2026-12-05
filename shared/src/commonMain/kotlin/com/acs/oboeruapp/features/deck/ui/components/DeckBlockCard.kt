@@ -48,20 +48,20 @@ import oboeruapp.shared.generated.resources.ic_vocabulary
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.vectorResource
 
-private val CompletedGreen = Color(0xFF4ADE80)
-private val ReviewOrange = Color(0xFFFB923C)
-
-fun getBlockAccentColor(topic: DeckTopic, activityType: DeckActivityType): Color =
-    when {
-        activityType == DeckActivityType.REVIEW || topic == DeckTopic.ALL_REVIEW -> ReviewOrange
-        topic == DeckTopic.HIRAGANA && activityType == DeckActivityType.CHART -> Color(0xFF38BDF8)
-        topic == DeckTopic.HIRAGANA && activityType == DeckActivityType.FLASHCARD -> Color(0xFF818CF8)
-        topic == DeckTopic.HIRAGANA && activityType == DeckActivityType.QUIZ -> CompletedGreen
-        topic == DeckTopic.KATAKANA && activityType == DeckActivityType.CHART -> Color(0xFF22D3EE)
-        topic == DeckTopic.KATAKANA && activityType == DeckActivityType.FLASHCARD -> Color(0xFFA78BFA)
-        topic == DeckTopic.KATAKANA && activityType == DeckActivityType.QUIZ -> Color(0xFF2DD4BF)
-        else -> Color(0xFF38BDF8)
+@Composable
+fun getBlockAccentColor(topic: DeckTopic, activityType: DeckActivityType): Color {
+    val colors = OboeruTheme.colors
+    return when {
+        activityType == DeckActivityType.REVIEW || topic == DeckTopic.ALL_REVIEW -> colors.orange
+        topic == DeckTopic.HIRAGANA && activityType == DeckActivityType.CHART -> colors.sky
+        topic == DeckTopic.HIRAGANA && activityType == DeckActivityType.FLASHCARD -> colors.indigo
+        topic == DeckTopic.HIRAGANA && activityType == DeckActivityType.QUIZ -> colors.emerald
+        topic == DeckTopic.KATAKANA && activityType == DeckActivityType.CHART -> colors.cyan
+        topic == DeckTopic.KATAKANA && activityType == DeckActivityType.FLASHCARD -> colors.violet
+        topic == DeckTopic.KATAKANA && activityType == DeckActivityType.QUIZ -> colors.teal
+        else -> colors.sky
     }
+}
 
 fun getBlockIcon(activityType: DeckActivityType): DrawableResource =
     when (activityType) {
@@ -80,6 +80,7 @@ fun DeckBlockCard(
     onLongClick: (() -> Unit)? = null,
 ) {
     val haptic = LocalHapticFeedback.current
+    val colors = OboeruTheme.colors
     val accentColor = getBlockAccentColor(block.topic, block.activityType)
     val icon = getBlockIcon(block.activityType)
     val cardShape = RoundedCornerShape(22.dp)
@@ -87,9 +88,9 @@ fun DeckBlockCard(
 
     val hasDueReviews = block.activityType == DeckActivityType.REVIEW && block.dueCount > 0
     val borderColor = when {
-        block.isCompletedToday -> CompletedGreen.copy(alpha = 0.26f)
-        hasDueReviews -> ReviewOrange.copy(alpha = 0.28f)
-        else -> Color.White.copy(alpha = 0.07f)
+        block.isCompletedToday -> colors.emerald.copy(alpha = 0.28f)
+        hasDueReviews -> colors.orange.copy(alpha = 0.30f)
+        else -> colors.cardBorder
     }
 
     val subtitle = when (block.activityType) {
@@ -167,7 +168,7 @@ fun DeckBlockCard(
                     text = block.displayTitle,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -193,7 +194,7 @@ fun DeckBlockCard(
                         if (block.isCompletedToday) {
                             BlockStatusPill(
                                 text = "Done",
-                                tint = CompletedGreen,
+                                tint = colors.emerald,
                                 showCheckIcon = true,
                             )
                         } else {
@@ -216,12 +217,12 @@ fun DeckBlockCard(
                     if (block.dueCount > 0) {
                         BlockStatusPill(
                             text = "${block.dueCount} due",
-                            tint = ReviewOrange,
+                            tint = colors.orange,
                         )
                     } else {
                         BlockStatusPill(
                             text = "Clear",
-                            tint = CompletedGreen,
+                            tint = colors.emerald,
                         )
                     }
                     Spacer(Modifier.width(8.dp))
@@ -242,13 +243,13 @@ fun DeckBlockCard(
         if (progress != null) {
             Spacer(Modifier.height(12.dp))
 
-            val barColor = if (block.isCompletedToday) CompletedGreen else accentColor
+            val barColor = if (block.isCompletedToday) colors.emerald else accentColor
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(4.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(colors.progressTrack),
             ) {
                 if (animatedProgress > 0f) {
                     Box(
@@ -271,13 +272,14 @@ private fun BlockStatusPill(
     showCheckIcon: Boolean = false,
     useNeutralContainer: Boolean = false,
 ) {
+    val colors = OboeruTheme.colors
     val backgroundColor = if (useNeutralContainer) {
-        Color.White.copy(alpha = 0.06f)
+        colors.subtleFill
     } else {
         tint.copy(alpha = 0.14f)
     }
     val borderColor = if (useNeutralContainer) {
-        Color.White.copy(alpha = 0.10f)
+        colors.cardBorderStrong
     } else {
         tint.copy(alpha = 0.28f)
     }

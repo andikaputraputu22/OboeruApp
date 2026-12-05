@@ -15,10 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_back
 import org.jetbrains.compose.resources.vectorResource
@@ -44,7 +44,7 @@ fun ProfileTopBar(
                 .background(MaterialTheme.colorScheme.surface)
                 .border(
                     width = 1.dp,
-                    color = Color.White.copy(alpha = 0.08f),
+                    color = OboeruTheme.colors.cardBorder,
                     shape = CircleShape,
                 )
                 .clickable(onClick = onBackClick),

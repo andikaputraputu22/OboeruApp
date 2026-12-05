@@ -5,6 +5,7 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,6 +32,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.designsystem.theme.PlatformSystemBarEffect
+import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.deck.DeckManagerViewModel
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
@@ -55,13 +58,28 @@ import org.koin.compose.viewmodel.koinViewModel
 fun App(
     onAppReady: () -> Unit = {},
 ) {
-    OboeruTheme {
-        val appViewModel: AppViewModel = koinViewModel()
-        val appUiState by appViewModel.uiState.collectAsStateWithLifecycle()
-        val startDestination = appUiState.initialDestination
+    val appViewModel: AppViewModel = koinViewModel()
+    val appUiState by appViewModel.uiState.collectAsStateWithLifecycle()
+    val systemInDark = isSystemInDarkTheme()
+    val isDarkTheme = when (appUiState.themeMode) {
+        ThemeMode.SYSTEM -> systemInDark
+        ThemeMode.DARK -> true
+        ThemeMode.LIGHT -> false
+    }
 
-        LaunchedEffect(startDestination != null) {
-            if (startDestination != null) {
+    if (appUiState.isThemeLoaded) {
+        PlatformSystemBarEffect(
+            themeMode = appUiState.themeMode,
+            isDarkTheme = isDarkTheme,
+        )
+    }
+
+    OboeruTheme(darkTheme = isDarkTheme) {
+        val startDestination = appUiState.initialDestination
+        val isReady = startDestination != null && appUiState.isThemeLoaded
+
+        LaunchedEffect(isReady) {
+            if (isReady) {
                 onAppReady()
             }
         }
@@ -70,7 +88,7 @@ fun App(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
-            if (startDestination != null) {
+            if (startDestination != null && appUiState.isThemeLoaded) {
                 OboeruNavContent(
                     startDestination = startDestination,
                     authState = appUiState.authState,

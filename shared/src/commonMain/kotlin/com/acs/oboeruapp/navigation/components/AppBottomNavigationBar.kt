@@ -38,7 +38,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +48,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.navigation.BottomNavItem
 import com.acs.oboeruapp.navigation.Screen
 import com.acs.oboeruapp.navigation.bottomNavItems
@@ -71,17 +71,18 @@ fun AppBottomNavigationBar(
         } == true
     }.coerceAtLeast(0)
 
+    val colors = OboeruTheme.colors
     val glassSurfaceBrush = Brush.verticalGradient(
         colors = listOf(
-            MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.90f),
+            colors.navSurfaceTop,
+            colors.navSurfaceBottom,
         )
     )
     val glassBorderBrush = Brush.verticalGradient(
         colors = listOf(
-            Color.White.copy(alpha = 0.16f),
+            colors.navBorderTop,
             MaterialTheme.colorScheme.outline.copy(alpha = 0.35f),
-            Color.White.copy(alpha = 0.08f),
+            colors.navBorderBottom,
         )
     )
 
@@ -101,8 +102,8 @@ fun AppBottomNavigationBar(
                 .shadow(
                     elevation = 16.dp,
                     shape = CircleShape,
-                    ambientColor = Color.Black.copy(alpha = 0.40f),
-                    spotColor = Color.Black.copy(alpha = 0.50f),
+                    ambientColor = colors.navShadow,
+                    spotColor = colors.navShadow,
                 )
                 .clip(CircleShape)
                 .background(brush = glassSurfaceBrush)
@@ -123,14 +124,14 @@ fun AppBottomNavigationBar(
                 ),
             )
 
-            // Sliding active pill indicator (matching "Overview" in sample)
+            // Sliding active pill indicator
             Box(
                 modifier = Modifier
                     .offset(x = indicatorOffset)
                     .width(tabWidth)
                     .fillMaxHeight()
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.12f))
+                    .background(colors.navActivePill)
             )
 
             Row(
@@ -180,8 +181,8 @@ fun AppBottomNavigationBar(
                 .shadow(
                     elevation = 16.dp,
                     shape = CircleShape,
-                    ambientColor = Color.Black.copy(alpha = 0.40f),
-                    spotColor = Color.Black.copy(alpha = 0.50f),
+                    ambientColor = colors.navShadow,
+                    spotColor = colors.navShadow,
                 )
                 .clip(CircleShape)
                 .background(brush = glassSurfaceBrush)
@@ -201,7 +202,7 @@ fun AppBottomNavigationBar(
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_add),
                 contentDescription = "Add",
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(24.dp),
             )
         }
@@ -227,7 +228,7 @@ private fun BottomNavTabItem(
 
     val contentColor by animateColorAsState(
         targetValue = if (selected) {
-            Color.White
+            MaterialTheme.colorScheme.onSurface
         } else {
             MaterialTheme.colorScheme.onSurfaceVariant
         },

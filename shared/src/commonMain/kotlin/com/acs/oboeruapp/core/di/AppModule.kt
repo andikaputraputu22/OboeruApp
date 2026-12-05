@@ -3,6 +3,7 @@ package com.acs.oboeruapp.core.di
 import com.acs.oboeruapp.AppViewModel
 import com.acs.oboeruapp.core.data.local.KanaDatabaseSeeder
 import com.acs.oboeruapp.core.data.local.StarterBlockSeedState
+import com.acs.oboeruapp.core.data.local.ThemePreferencesStore
 import com.acs.oboeruapp.core.data.local.provideOboeruDatabase
 import com.acs.oboeruapp.core.data.remote.provideSupabaseClient
 import com.acs.oboeruapp.core.data.sync.SupabaseSyncManager
@@ -68,6 +69,7 @@ val viewModelModule = module {
             authRepository = get(),
             onboardingRepository = get(),
             syncManager = get(),
+            themePreferencesStore = get(),
         )
     }
     viewModel {
@@ -132,6 +134,7 @@ val viewModelModule = module {
         ProfileViewModel(
             authRepository = get(),
             syncManager = get(),
+            themePreferencesStore = get(),
             timeProvider = get(),
         )
     }
@@ -143,6 +146,7 @@ val databaseModule = module {
     single { KanaDatabaseSeeder(database = get()) }
     single { StarterBlockSeedState() }
     single { SyncPreferencesStore(dataStore = get()) }
+    single { ThemePreferencesStore(dataStore = get()) }
     single<SyncManager> {
         SupabaseSyncManager(
             database = get(),

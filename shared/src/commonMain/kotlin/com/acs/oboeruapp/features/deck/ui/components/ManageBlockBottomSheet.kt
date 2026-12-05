@@ -29,12 +29,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
 import oboeruapp.shared.generated.resources.Res
@@ -170,6 +170,7 @@ fun ManageBlockBottomSheet(
 
                 Spacer(Modifier.height(18.dp))
 
+                val colors = OboeruTheme.colors
                 val hasChanged = editedTarget != block.dailyTarget
                 Box(
                     modifier = Modifier
@@ -177,7 +178,7 @@ fun ManageBlockBottomSheet(
                         .height(52.dp)
                         .clip(CircleShape)
                         .background(
-                            if (hasChanged) Color.White else MaterialTheme.colorScheme.surfaceVariant
+                            if (hasChanged) colors.ctaBackground else MaterialTheme.colorScheme.surfaceVariant
                         )
                         .clickable(enabled = hasChanged) {
                             onSaveDailyTarget(block.id, editedTarget)
@@ -190,7 +191,7 @@ fun ManageBlockBottomSheet(
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (hasChanged) {
-                            Color.Black
+                            colors.ctaContent
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         },
@@ -199,7 +200,7 @@ fun ManageBlockBottomSheet(
 
                 Spacer(Modifier.height(18.dp))
                 HorizontalDivider(
-                    color = Color.White.copy(alpha = 0.08f),
+                    color = colors.divider,
                     thickness = 1.dp,
                 )
             }

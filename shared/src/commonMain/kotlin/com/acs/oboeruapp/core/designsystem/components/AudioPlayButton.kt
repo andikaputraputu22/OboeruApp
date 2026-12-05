@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_volume
 import org.jetbrains.compose.resources.vectorResource
@@ -73,9 +75,10 @@ fun AudioPillButton(
     modifier: Modifier = Modifier,
     neutralStyle: Boolean = false,
 ) {
-    val bgColor = if (neutralStyle) Color.White.copy(alpha = 0.06f) else accentColor.copy(alpha = 0.14f)
-    val borderColor = if (neutralStyle) Color.White.copy(alpha = 0.12f) else accentColor.copy(alpha = 0.32f)
-    val contentColor = if (neutralStyle) Color.White.copy(alpha = 0.85f) else accentColor
+    val colors = OboeruTheme.colors
+    val bgColor = if (neutralStyle) colors.subtleFill else accentColor.copy(alpha = 0.14f)
+    val borderColor = if (neutralStyle) colors.cardBorderStrong else accentColor.copy(alpha = 0.32f)
+    val contentColor = if (neutralStyle) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f) else accentColor
 
     Row(
         modifier = modifier
