@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
@@ -55,6 +56,7 @@ fun KanaFlipCard(
     onPlayCharacter: (() -> Unit)? = null,
     onPlayExample: ((String) -> Unit)? = null,
 ) {
+    val colors = OboeruTheme.colors
     val rotation by animateFloatAsState(
         targetValue = if (isFlipped) 180f else 0f,
         animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
@@ -77,17 +79,17 @@ fun KanaFlipCard(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        Color(0xFF22242B),
-                        Color(0xFF1A1B21),
+                        colors.elevatedCardTop,
+                        colors.elevatedCardBottom,
                     )
                 )
             )
             .border(
                 width = 1.dp,
                 color = if (showingBack) {
-                    accentColor.copy(alpha = 0.28f)
+                    accentColor.copy(alpha = 0.30f)
                 } else {
-                    Color.White.copy(alpha = 0.08f)
+                    colors.cardBorder
                 },
                 shape = cardShape,
             )
@@ -121,6 +123,7 @@ private fun CardFrontFace(
     itemWithProgress: KanaItemWithProgress,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val item = itemWithProgress.item
     val scriptLabel = if (item.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
     val categoryLabel = when (item.category) {
@@ -129,8 +132,8 @@ private fun CardFrontFace(
         KanaCategory.YOON -> "Yoon"
     }
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> "Mastered" to Color(0xFF4ADE80)
-        ProgressStatus.LEARNING -> "Learning" to Color(0xFFF5C842)
+        ProgressStatus.MASTERED -> "Mastered" to colors.emerald
+        ProgressStatus.LEARNING -> "Learning" to colors.amber
         ProgressStatus.NEW -> "New" to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
@@ -158,7 +161,7 @@ private fun CardFrontFace(
             text = item.character,
             fontSize = if (item.character.length > 1) 72.sp else 92.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
             maxLines = 1,
         )
@@ -180,6 +183,7 @@ private fun CardBackFace(
     onPlayExample: ((String) -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val item = itemWithProgress.item
     val scriptLabel = if (item.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
     val categoryLabel = when (item.category) {
@@ -261,8 +265,8 @@ private fun CardBackFace(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
-                        .background(MaterialTheme.colorScheme.background.copy(alpha = 0.50f))
-                        .border(1.dp, Color.White.copy(alpha = 0.06f), RoundedCornerShape(18.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (colors.isDark) 0.45f else 0.60f))
+                        .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
                         .padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -279,7 +283,7 @@ private fun CardBackFace(
                             text = item.exampleWord,
                             fontSize = 17.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )

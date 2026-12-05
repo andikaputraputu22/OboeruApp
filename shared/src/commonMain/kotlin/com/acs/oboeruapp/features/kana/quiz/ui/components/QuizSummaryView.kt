@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.kana.quiz.QuizMissedItem
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_check
@@ -49,12 +50,13 @@ fun QuizSummaryView(
     onDoneClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val emerald = Color(0xFF4ADE80)
-    val softRed = Color(0xFFF87171)
-    val amber = Color(0xFFF5C842)
+    val colors = OboeruTheme.colors
+    val emerald = colors.emerald
+    val softRed = colors.softRed
+    val amber = colors.amber
     val isStrongScore = accuracyPercent >= 70
     val heroAccent = if (isStrongScore) emerald else amber
-    val heroStart = if (isStrongScore) Color(0xFF162922) else Color(0xFF282317)
+    val heroStart = if (isStrongScore) colors.bannerSuccessStart else colors.bannerWarningStart
     val cardShape = RoundedCornerShape(24.dp)
 
     Column(
@@ -70,7 +72,7 @@ fun QuizSummaryView(
                 .clip(cardShape)
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(heroStart, Color(0xFF18191F))
+                        colors = listOf(heroStart, colors.bannerEnd)
                     )
                 )
                 .border(1.dp, heroAccent.copy(alpha = 0.28f), cardShape)
@@ -99,7 +101,7 @@ fun QuizSummaryView(
                 text = title,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
 
@@ -189,7 +191,7 @@ fun QuizSummaryView(
                     .fillMaxWidth()
                     .height(52.dp)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(colors.ctaBackground)
                     .clickable(onClick = onPracticeMissedClick),
                 contentAlignment = Alignment.Center,
             ) {
@@ -197,7 +199,7 @@ fun QuizSummaryView(
                     text = "Practice Missed (${missedItems.size})",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.Black,
+                    color = colors.ctaContent,
                 )
             }
 
@@ -209,7 +211,7 @@ fun QuizSummaryView(
                     .height(52.dp)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.surface)
-                    .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
+                    .border(1.dp, colors.cardBorder, CircleShape)
                     .clickable(onClick = onRestartClick),
                 contentAlignment = Alignment.Center,
             ) {
@@ -217,7 +219,7 @@ fun QuizSummaryView(
                     text = restartButtonText,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
 
@@ -244,7 +246,7 @@ fun QuizSummaryView(
                     .fillMaxWidth()
                     .height(52.dp)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(colors.ctaBackground)
                     .clickable(onClick = onRestartClick),
                 contentAlignment = Alignment.Center,
             ) {
@@ -252,7 +254,7 @@ fun QuizSummaryView(
                     text = restartButtonText,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.Black,
+                    color = colors.ctaContent,
                 )
             }
 
@@ -264,7 +266,7 @@ fun QuizSummaryView(
                     .height(52.dp)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.surface)
-                    .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
+                    .border(1.dp, colors.cardBorder, CircleShape)
                     .clickable(onClick = onDoneClick),
                 contentAlignment = Alignment.Center,
             ) {
@@ -272,7 +274,7 @@ fun QuizSummaryView(
                     text = "Back to Home",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
         }
@@ -288,12 +290,13 @@ private fun QuizStatTile(
     accentColor: Color,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = modifier
             .clip(shape)
-            .background(Color.White.copy(alpha = 0.04f))
-            .border(1.dp, Color.White.copy(alpha = 0.06f), shape)
+            .background(colors.subtleFill)
+            .border(1.dp, colors.cardBorderSubtle, shape)
             .padding(vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -318,16 +321,17 @@ private fun MissedCharacterRow(
     missed: QuizMissedItem,
     accentColor: Color,
 ) {
+    val colors = OboeruTheme.colors
     val item = missed.target.item
     val rowShape = RoundedCornerShape(18.dp)
-    val softRed = Color(0xFFF87171)
+    val softRed = colors.softRed
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(rowShape)
             .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, Color.White.copy(alpha = 0.07f), rowShape)
+            .border(1.dp, colors.cardBorder, rowShape)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -343,7 +347,7 @@ private fun MissedCharacterRow(
                 text = item.character,
                 fontSize = if (item.character.length > 1) 18.sp else 22.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
             )
         }

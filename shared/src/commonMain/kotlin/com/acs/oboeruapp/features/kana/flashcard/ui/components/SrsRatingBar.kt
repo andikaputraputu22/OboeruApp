@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.SrsRating
 import com.acs.oboeruapp.features.kana.flashcard.SrsIntervalHints
 
@@ -35,6 +36,8 @@ fun SrsRatingBar(
     onRateClick: (SrsRating) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
+
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -47,7 +50,7 @@ fun SrsRatingBar(
                     .fillMaxWidth()
                     .height(54.dp)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(colors.ctaBackground)
                     .clickable(enabled = !isSubmitting, onClick = onRevealClick),
                 contentAlignment = Alignment.Center,
             ) {
@@ -55,7 +58,7 @@ fun SrsRatingBar(
                     text = "Reveal Answer",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.Black,
+                    color = colors.ctaContent,
                 )
             }
         } else {
@@ -68,7 +71,7 @@ fun SrsRatingBar(
                 SrsRatingButton(
                     title = "Again",
                     intervalHint = intervalHints?.againLabel ?: "10m",
-                    accentColor = Color(0xFFF87171),
+                    accentColor = colors.softRed,
                     enabled = !isSubmitting,
                     onClick = { onRateClick(SrsRating.AGAIN) },
                     modifier = Modifier.weight(1f),
@@ -86,7 +89,7 @@ fun SrsRatingBar(
                 SrsRatingButton(
                     title = "Easy",
                     intervalHint = intervalHints?.easyLabel ?: "7d",
-                    accentColor = Color(0xFF4ADE80),
+                    accentColor = colors.emerald,
                     enabled = !isSubmitting,
                     onClick = { onRateClick(SrsRating.EASY) },
                     modifier = Modifier.weight(1f),

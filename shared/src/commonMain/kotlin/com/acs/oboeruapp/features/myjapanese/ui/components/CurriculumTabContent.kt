@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
@@ -58,6 +59,7 @@ fun CurriculumLevelSelector(
     onSelectLevel: (CurriculumLevel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val levels = remember { CurriculumLevel.entries }
     val activeAccent = MaterialTheme.colorScheme.primary
 
@@ -74,13 +76,13 @@ fun CurriculumLevelSelector(
                     .clip(CircleShape)
                     .background(
                         when {
-                            isSelected -> activeAccent.copy(alpha = 0.18f)
-                            else -> Color.White.copy(alpha = 0.05f)
+                            isSelected -> activeAccent.copy(alpha = 0.16f)
+                            else -> colors.subtleFill
                         }
                     )
                     .border(
                         width = 1.dp,
-                        color = if (isSelected) activeAccent.copy(alpha = 0.48f) else Color.Transparent,
+                        color = if (isSelected) activeAccent.copy(alpha = 0.48f) else colors.cardBorderSubtle,
                         shape = CircleShape,
                     )
                     .clickable { onSelectLevel(level) },
@@ -92,7 +94,7 @@ fun CurriculumLevelSelector(
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                     color = when {
                         isSelected -> activeAccent
-                        level.isAvailable -> Color.White.copy(alpha = 0.85f)
+                        level.isAvailable -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
                         else -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
                     },
                     maxLines = 1,
@@ -113,10 +115,11 @@ fun OverallKanaMasteryBanner(
     onReviewClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val allMastered = totalCount > 0 && masteredCount >= totalCount
-    val accentColor = if (allMastered) Color(0xFF4ADE80) else MaterialTheme.colorScheme.primary
-    val gradientStart = if (allMastered) Color(0xFF162922) else Color(0xFF192233)
-    val gradientEnd = Color(0xFF18191F)
+    val accentColor = if (allMastered) colors.emerald else MaterialTheme.colorScheme.primary
+    val gradientStart = if (allMastered) colors.bannerSuccessStart else colors.bannerPrimaryStart
+    val gradientEnd = colors.bannerEnd
     val shape = RoundedCornerShape(22.dp)
     val animatedProgress by animateFloatAsState(
         targetValue = progressFraction.coerceIn(0f, 1f),
@@ -152,7 +155,7 @@ fun OverallKanaMasteryBanner(
                         text = "$masteredCount",
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         lineHeight = 26.sp,
                     )
                     Text(
@@ -199,7 +202,7 @@ fun OverallKanaMasteryBanner(
                             modifier = Modifier
                                 .size(6.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFFF5C842)),
+                                .background(colors.amber),
                         )
                         Spacer(Modifier.width(5.dp))
                         Text(
@@ -219,7 +222,7 @@ fun OverallKanaMasteryBanner(
                 .fillMaxWidth()
                 .height(5.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.10f)),
+                .background(colors.progressTrack),
         ) {
             if (animatedProgress > 0f) {
                 Box(
@@ -234,7 +237,7 @@ fun OverallKanaMasteryBanner(
 
         if (dueReviewCount > 0) {
             Spacer(Modifier.height(12.dp))
-            val reviewOrange = Color(0xFFFB923C)
+            val reviewOrange = colors.orange
             val unit = if (dueReviewCount == 1) "item" else "items"
             Row(
                 modifier = Modifier
@@ -274,7 +277,8 @@ fun KanaTopicCatalogCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val accentColor = if (item.script == KanaScript.HIRAGANA) Color(0xFF38BDF8) else Color(0xFFA78BFA)
+    val colors = OboeruTheme.colors
+    val accentColor = if (item.script == KanaScript.HIRAGANA) colors.sky else colors.violet
     val cardShape = RoundedCornerShape(22.dp)
     val animatedProgress by animateFloatAsState(
         targetValue = item.progressFraction,
@@ -286,7 +290,7 @@ fun KanaTopicCatalogCard(
             .fillMaxWidth()
             .clip(cardShape)
             .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, Color.White.copy(alpha = 0.07f), cardShape)
+            .border(1.dp, colors.cardBorder, cardShape)
             .clickable(onClick = onClick)
             .padding(16.dp),
     ) {
@@ -317,7 +321,7 @@ fun KanaTopicCatalogCard(
                     text = item.title,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
@@ -335,7 +339,7 @@ fun KanaTopicCatalogCard(
                 text = "${item.masteryPercent}%",
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = if (item.masteryPercent == 100) Color(0xFF4ADE80) else accentColor,
+                color = if (item.masteryPercent == 100) colors.emerald else accentColor,
             )
 
             Spacer(Modifier.width(6.dp))
@@ -355,7 +359,7 @@ fun KanaTopicCatalogCard(
                 .fillMaxWidth()
                 .height(5.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.08f)),
+                .background(colors.progressTrack),
         ) {
             if (animatedProgress > 0f) {
                 Box(
@@ -363,7 +367,7 @@ fun KanaTopicCatalogCard(
                         .fillMaxWidth(animatedProgress)
                         .fillMaxHeight()
                         .clip(CircleShape)
-                        .background(if (item.masteryPercent == 100) Color(0xFF4ADE80) else accentColor),
+                        .background(if (item.masteryPercent == 100) colors.emerald else accentColor),
                 )
             }
         }
@@ -379,8 +383,9 @@ fun KanaTopicActivitiesBottomSheet(
     onOpenFlashcard: (blockId: String?) -> Unit,
     onOpenQuiz: (blockId: String?) -> Unit,
 ) {
+    val colors = OboeruTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val accentColor = if (item.script == KanaScript.HIRAGANA) Color(0xFF38BDF8) else Color(0xFFA78BFA)
+    val accentColor = if (item.script == KanaScript.HIRAGANA) colors.sky else colors.violet
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -405,7 +410,7 @@ fun KanaTopicActivitiesBottomSheet(
                     text = "${item.title}  ${item.emblem}",
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
 
                 SheetIconCircleButton(
@@ -480,13 +485,14 @@ private fun TopicActivityRow(
     isPinnedOnHome: Boolean,
     onClick: () -> Unit,
 ) {
+    val colors = OboeruTheme.colors
     val shape = RoundedCornerShape(18.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.50f))
-            .border(1.dp, Color.White.copy(alpha = 0.06f), shape)
+            .border(1.dp, colors.cardBorderSubtle, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -513,7 +519,7 @@ private fun TopicActivityRow(
                 text = title,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(Modifier.height(2.dp))
             Text(
@@ -530,14 +536,14 @@ private fun TopicActivityRow(
             Box(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(Color(0xFF4ADE80).copy(alpha = 0.14f))
+                    .background(colors.emerald.copy(alpha = 0.14f))
                     .padding(horizontal = 8.dp, vertical = 3.dp),
             ) {
                 Text(
                     text = "Home",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color(0xFF4ADE80),
+                    color = colors.emerald,
                 )
             }
         }
@@ -558,6 +564,7 @@ fun JlptLevelComingSoonContent(
     level: CurriculumLevel,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val cardShape = RoundedCornerShape(22.dp)
 
     Column(
@@ -565,14 +572,14 @@ fun JlptLevelComingSoonContent(
             .fillMaxWidth()
             .clip(cardShape)
             .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, Color.White.copy(alpha = 0.07f), cardShape)
+            .border(1.dp, colors.cardBorder, cardShape)
             .padding(horizontal = 24.dp, vertical = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             modifier = Modifier
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.08f))
+                .background(colors.subtleFill)
                 .padding(horizontal = 12.dp, vertical = 5.dp),
         ) {
             Text(
@@ -590,7 +597,7 @@ fun JlptLevelComingSoonContent(
             text = "Coming Soon",
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
         )
     }

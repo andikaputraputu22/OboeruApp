@@ -22,11 +22,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.kana.quiz.QuizDirection
 import com.acs.oboeruapp.features.kana.quiz.QuizOption
 import oboeruapp.shared.generated.resources.Res
@@ -78,17 +78,18 @@ private fun QuizOptionTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val hasAnswered = selectedOptionId != null
     val isSelected = selectedOptionId == option.itemId
-    val emerald = Color(0xFF4ADE80)
-    val softRed = Color(0xFFF87171)
+    val emerald = colors.emerald
+    val softRed = colors.softRed
     val shape = RoundedCornerShape(20.dp)
 
     val (bgColor, borderColor, textColor, contentAlpha) = when {
         !hasAnswered -> Quad(
             MaterialTheme.colorScheme.surface,
-            Color.White.copy(alpha = 0.08f),
-            Color.White,
+            colors.cardBorder,
+            MaterialTheme.colorScheme.onSurface,
             1f,
         )
 
@@ -108,7 +109,7 @@ private fun QuizOptionTile(
 
         else -> Quad(
             MaterialTheme.colorScheme.surface,
-            Color.White.copy(alpha = 0.05f),
+            colors.cardBorderSubtle,
             MaterialTheme.colorScheme.onSurfaceVariant,
             0.40f,
         )

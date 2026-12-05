@@ -14,9 +14,9 @@ class ThemeModeTest {
     }
 
     @Test
-    fun defaultsToDarkForNullOrUnknownValues() {
-        assertEquals(ThemeMode.DARK, ThemeMode.fromString(null))
-        assertEquals(ThemeMode.DARK, ThemeMode.fromString(""))
-        assertEquals(ThemeMode.DARK, ThemeMode.fromString("AMOLED"))
+    fun defaultsToSystemForNullOrUnknownValues() {
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromString(null))
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromString(""))
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromString("AMOLED"))
     }
 }

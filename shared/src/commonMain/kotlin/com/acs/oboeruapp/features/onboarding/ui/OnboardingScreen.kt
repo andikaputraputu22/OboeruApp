@@ -24,7 +24,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -94,6 +93,7 @@ fun OnboardingScreen(
         }
 
         // 3. Bottom Action Pill Button ("Continue →" / "Get Started")
+        val colors = OboeruTheme.colors
         val isLastPage = pagerState.currentPage == pageCount - 1
         val buttonText = if (isLastPage) "Get Started" else "Continue →"
 
@@ -107,7 +107,7 @@ fun OnboardingScreen(
                     .fillMaxWidth()
                     .height(56.dp)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(colors.ctaBackground)
                     .clickable {
                         if (isLastPage) {
                             onFinishOnboarding()
@@ -123,7 +123,7 @@ fun OnboardingScreen(
                     text = buttonText,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.Black,
+                    color = colors.ctaContent,
                 )
             }
         }
@@ -170,7 +170,7 @@ private fun OnboardingPageItem(
                 text = title,
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onBackground,
                 lineHeight = 38.sp,
                 textAlign = TextAlign.Center,
             )

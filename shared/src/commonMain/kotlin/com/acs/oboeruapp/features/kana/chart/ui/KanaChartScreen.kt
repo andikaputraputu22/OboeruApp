@@ -124,10 +124,11 @@ private fun KanaChartScreenContent(
         WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     }
 
+    val colors = OboeruTheme.colors
     val scriptAccent = if (uiState.selectedScript == KanaScript.HIRAGANA) {
-        Color(0xFF38BDF8)
+        colors.sky
     } else {
-        Color(0xFFA78BFA)
+        colors.violet
     }
 
     LazyColumn(
@@ -233,15 +234,16 @@ private fun KanaMasteryBanner(
     accentColor: Color,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val percent = (progressFraction * 100f).toInt()
     val allMastered = totalCount > 0 && masteredCount >= totalCount
-    val activeColor = if (allMastered) Color(0xFF4ADE80) else accentColor
+    val activeColor = if (allMastered) colors.emerald else accentColor
     val gradientStart = when {
-        allMastered -> Color(0xFF162922)
-        script == KanaScript.HIRAGANA -> Color(0xFF152432)
-        else -> Color(0xFF211A30)
+        allMastered -> colors.bannerSuccessStart
+        script == KanaScript.HIRAGANA -> colors.bannerHiraganaStart
+        else -> colors.bannerKatakanaStart
     }
-    val gradientEnd = Color(0xFF18191F)
+    val gradientEnd = colors.bannerEnd
     val shape = RoundedCornerShape(22.dp)
     val animatedProgress by animateFloatAsState(
         targetValue = progressFraction.coerceIn(0f, 1f),
@@ -285,7 +287,7 @@ private fun KanaMasteryBanner(
                         text = "$masteredCount",
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         lineHeight = 26.sp,
                     )
                     Text(
@@ -332,7 +334,7 @@ private fun KanaMasteryBanner(
 
                 if (learningCount > 0) {
                     Spacer(Modifier.height(6.dp))
-                    LegendDot(color = Color(0xFFF5C842), label = "$learningCount learning")
+                    LegendDot(color = colors.amber, label = "$learningCount learning")
                 }
             }
         }
@@ -344,7 +346,7 @@ private fun KanaMasteryBanner(
                 .fillMaxWidth()
                 .height(5.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.10f)),
+                .background(colors.progressTrack),
         ) {
             if (animatedProgress > 0f) {
                 Box(
@@ -384,6 +386,7 @@ private fun CategoryChipRow(
     onSelectCategory: (KanaCategory) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val categories = listOf(
         KanaCategory.BASIC to "Basic · 46",
         KanaCategory.DAKUTEN to "Dakuten · 25",
@@ -405,7 +408,7 @@ private fun CategoryChipRow(
                         if (isSelected) {
                             accentColor.copy(alpha = 0.16f)
                         } else {
-                            Color.White.copy(alpha = 0.05f)
+                            colors.subtleFill
                         }
                     )
                     .border(
@@ -413,7 +416,7 @@ private fun CategoryChipRow(
                         color = if (isSelected) {
                             accentColor.copy(alpha = 0.45f)
                         } else {
-                            Color.Transparent
+                            colors.cardBorderSubtle
                         },
                         shape = CircleShape,
                     )
@@ -462,25 +465,26 @@ private fun KanaGridCell(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val item = itemWithProgress.item
     val shape = RoundedCornerShape(16.dp)
 
     val (bgColor, borderColor, dotColor) = when (itemWithProgress.status) {
         ProgressStatus.MASTERED -> Triple(
-            Color(0xFF4ADE80).copy(alpha = 0.10f),
-            Color(0xFF4ADE80).copy(alpha = 0.42f),
-            Color(0xFF4ADE80),
+            colors.emerald.copy(alpha = if (colors.isDark) 0.10f else 0.12f),
+            colors.emerald.copy(alpha = 0.42f),
+            colors.emerald,
         )
 
         ProgressStatus.LEARNING -> Triple(
-            Color(0xFFF5C842).copy(alpha = 0.08f),
-            Color(0xFFF5C842).copy(alpha = 0.35f),
-            Color(0xFFF5C842),
+            colors.amber.copy(alpha = if (colors.isDark) 0.08f else 0.12f),
+            colors.amber.copy(alpha = 0.35f),
+            colors.amber,
         )
 
         ProgressStatus.NEW -> Triple(
             MaterialTheme.colorScheme.surface,
-            Color.White.copy(alpha = 0.07f),
+            colors.cardBorder,
             null,
         )
     }
@@ -513,7 +517,7 @@ private fun KanaGridCell(
                 text = item.character,
                 fontSize = if (item.character.length > 1) 20.sp else 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
             )
             Spacer(Modifier.height(2.dp))

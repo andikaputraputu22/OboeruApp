@@ -20,7 +20,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -116,7 +115,7 @@ private fun LandingScreenContent(
                     text = "覚",
                     fontSize = 72.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onBackground,
                     lineHeight = 76.sp,
                 )
 
@@ -126,7 +125,7 @@ private fun LandingScreenContent(
                     text = "Oboeru",
                     fontSize = 36.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onBackground,
                     letterSpacing = 0.5.sp,
                 )
 
@@ -180,11 +179,12 @@ private fun LandingScreenContent(
             Spacer(modifier = Modifier.height(20.dp))
 
             // Terms & Privacy Note
+            val linkColor = MaterialTheme.colorScheme.onBackground
             val termsText = buildAnnotatedString {
                 append("By continuing, you agree to the ")
                 withStyle(
                     SpanStyle(
-                        color = Color.White,
+                        color = linkColor,
                         fontWeight = FontWeight.Medium,
                         textDecoration = TextDecoration.Underline,
                     ),
@@ -194,7 +194,7 @@ private fun LandingScreenContent(
                 append(" and acknowledge the ")
                 withStyle(
                     SpanStyle(
-                        color = Color.White,
+                        color = linkColor,
                         fontWeight = FontWeight.Medium,
                         textDecoration = TextDecoration.Underline,
                     ),

@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_apple
 import oboeruapp.shared.generated.resources.ic_google
@@ -38,12 +39,13 @@ fun AppleSignInButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val colors = OboeruTheme.colors
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(54.dp)
             .clip(CircleShape)
-            .background(Color.White)
+            .background(colors.ctaBackground)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -54,7 +56,7 @@ fun AppleSignInButton(
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_apple),
                 contentDescription = null,
-                tint = Color.Black,
+                tint = colors.ctaContent,
                 modifier = Modifier.size(20.dp),
             )
             Spacer(modifier = Modifier.width(10.dp))
@@ -62,7 +64,7 @@ fun AppleSignInButton(
                 text = "Continue with Apple",
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black,
+                color = colors.ctaContent,
             )
         }
     }
@@ -75,20 +77,21 @@ fun GoogleSignInButton(
     enabled: Boolean = true,
     isLoading: Boolean = false,
 ) {
+    val colors = OboeruTheme.colors
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(54.dp)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, Color.White.copy(alpha = 0.10f), CircleShape)
+            .border(1.dp, colors.cardBorderStrong, CircleShape)
             .clickable(enabled = enabled && !isLoading, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         if (isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.size(22.dp),
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 strokeWidth = 2.dp,
             )
         } else {
@@ -107,7 +110,7 @@ fun GoogleSignInButton(
                     text = "Continue with Google",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
         }
@@ -119,13 +122,14 @@ fun EmailSignInButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(54.dp)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, Color.White.copy(alpha = 0.10f), CircleShape)
+            .border(1.dp, colors.cardBorderStrong, CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -136,7 +140,7 @@ fun EmailSignInButton(
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_mail),
                 contentDescription = null,
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(20.dp),
             )
             Spacer(modifier = Modifier.width(10.dp))
@@ -144,7 +148,7 @@ fun EmailSignInButton(
                 text = "Continue with Email",
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
     }
@@ -154,6 +158,7 @@ fun EmailSignInButton(
 fun OrDivider(
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -162,7 +167,7 @@ fun OrDivider(
     ) {
         HorizontalDivider(
             modifier = Modifier.weight(1f),
-            color = Color.White.copy(alpha = 0.10f),
+            color = colors.divider,
             thickness = 0.8.dp,
         )
         Text(
@@ -174,7 +179,7 @@ fun OrDivider(
         )
         HorizontalDivider(
             modifier = Modifier.weight(1f),
-            color = Color.White.copy(alpha = 0.10f),
+            color = colors.divider,
             thickness = 0.8.dp,
         )
     }

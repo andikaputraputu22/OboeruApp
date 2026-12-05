@@ -177,7 +177,7 @@ private fun ProfileScreenContent(
     photoUrl: String? = null,
     isSigningOut: Boolean = false,
     errorMessage: String? = null,
-    themeModeLabel: String = ThemeMode.DARK.label,
+    themeModeLabel: String = ThemeMode.SYSTEM.label,
     syncRowTrailingText: String = "Sync",
     title: String = "Profile",
     topBarPadding: Dp = 0.dp,

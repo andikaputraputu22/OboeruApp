@@ -128,11 +128,12 @@ private fun KanaFlashcardScreenContent(
         WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     }
 
+    val colors = OboeruTheme.colors
     val scriptName = if (uiState.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
     val scriptAccent = if (uiState.script == KanaScript.HIRAGANA) {
-        Color(0xFF38BDF8)
+        colors.sky
     } else {
-        Color(0xFFA78BFA)
+        colors.violet
     }
 
     val animatedProgress by animateFloatAsState(
@@ -151,7 +152,7 @@ private fun KanaFlashcardScreenContent(
     ) {
         val isFreePractice = uiState.sessionMode == FlashcardSessionMode.FREE_PRACTICE
         val badgeAccent = if (isFreePractice || uiState.isSessionComplete) {
-            Color(0xFF4ADE80)
+            colors.emerald
         } else {
             scriptAccent
         }
@@ -213,7 +214,7 @@ private fun KanaFlashcardScreenContent(
                     .fillMaxWidth()
                     .height(5.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(colors.progressTrack),
             ) {
                 if (animatedProgress > 0f) {
                     Box(
@@ -341,6 +342,7 @@ private fun FlashcardFilterRow(
     accentColor: Color,
     onSelectFilter: (FlashcardFilter) -> Unit,
 ) {
+    val colors = OboeruTheme.colors
     val filters = remember { FlashcardFilter.entries }
 
     Row(
@@ -360,12 +362,12 @@ private fun FlashcardFilterRow(
                         if (isSelected) {
                             accentColor.copy(alpha = 0.16f)
                         } else {
-                            Color.White.copy(alpha = 0.05f)
+                            colors.subtleFill
                         }
                     )
                     .border(
                         width = 1.dp,
-                        color = if (isSelected) accentColor.copy(alpha = 0.45f) else Color.Transparent,
+                        color = if (isSelected) accentColor.copy(alpha = 0.45f) else colors.cardBorderSubtle,
                         shape = CircleShape,
                     )
                     .clickable { onSelectFilter(filter) }

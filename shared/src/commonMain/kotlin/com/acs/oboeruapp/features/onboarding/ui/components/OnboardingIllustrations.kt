@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,8 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -37,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_book
 import oboeruapp.shared.generated.resources.ic_check
@@ -49,6 +47,9 @@ import org.jetbrains.compose.resources.vectorResource
  */
 @Composable
 fun JourneyIllustration(modifier: Modifier = Modifier) {
+    val colors = OboeruTheme.colors
+    val cardShadow = colors.navShadow
+
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -61,17 +62,17 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
                 .offset(x = (-95).dp, y = (-45).dp)
                 .rotate(-13f)
                 .size(width = 100.dp, height = 82.dp)
-                .shadow(16.dp, RoundedCornerShape(18.dp), spotColor = Color.Black.copy(alpha = 0.5f))
+                .shadow(16.dp, RoundedCornerShape(18.dp), spotColor = cardShadow)
                 .clip(RoundedCornerShape(18.dp))
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, Color(0xFF38BDF8).copy(alpha = 0.20f), RoundedCornerShape(18.dp)),
+                .border(1.dp, colors.sky.copy(alpha = 0.25f), RoundedCornerShape(18.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = "あ",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
             )
             // Cyan accent bar at the bottom
             Box(
@@ -81,7 +82,7 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
                     .width(44.dp)
                     .height(3.5.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFF38BDF8)),
+                    .background(colors.sky),
             )
         }
 
@@ -91,17 +92,17 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
                 .offset(x = 95.dp, y = (-55).dp)
                 .rotate(14f)
                 .size(width = 110.dp, height = 82.dp)
-                .shadow(16.dp, RoundedCornerShape(18.dp), spotColor = Color.Black.copy(alpha = 0.5f))
+                .shadow(16.dp, RoundedCornerShape(18.dp), spotColor = cardShadow)
                 .clip(RoundedCornerShape(18.dp))
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, Color(0xFFFB923C).copy(alpha = 0.20f), RoundedCornerShape(18.dp)),
+                .border(1.dp, colors.orange.copy(alpha = 0.25f), RoundedCornerShape(18.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = "言葉",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
             )
             // Orange accent bar at the bottom
             Box(
@@ -111,7 +112,7 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
                     .width(48.dp)
                     .height(3.5.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFFB923C)),
+                    .background(colors.orange),
             )
         }
 
@@ -121,17 +122,17 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
                 .offset(y = 25.dp)
                 .rotate(-4f)
                 .size(width = 180.dp, height = 125.dp)
-                .shadow(24.dp, RoundedCornerShape(22.dp), spotColor = Color.Black.copy(alpha = 0.65f))
+                .shadow(24.dp, RoundedCornerShape(22.dp), spotColor = cardShadow)
                 .clip(RoundedCornerShape(22.dp))
-                .background(MaterialTheme.colorScheme.surfaceVariant)
-                .border(1.dp, Color(0xFF4ADE80).copy(alpha = 0.22f), RoundedCornerShape(22.dp)),
+                .background(if (colors.isDark) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)
+                .border(1.dp, colors.emerald.copy(alpha = 0.28f), RoundedCornerShape(22.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = "日本",
                 fontSize = 42.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
             )
             // Green accent bar at the bottom
             Box(
@@ -141,7 +142,7 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
                     .width(80.dp)
                     .height(4.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFF4ADE80)),
+                    .background(colors.emerald),
             )
         }
     }
@@ -152,6 +153,8 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
  */
 @Composable
 fun LearningSpaceIllustration(modifier: Modifier = Modifier) {
+    val colors = OboeruTheme.colors
+
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -165,11 +168,11 @@ fun LearningSpaceIllustration(modifier: Modifier = Modifier) {
                 Icon(
                     imageVector = vectorResource(Res.drawable.ic_book),
                     contentDescription = null,
-                    tint = Color(0xFF38BDF8),
+                    tint = colors.sky,
                     modifier = Modifier.size(28.dp),
                 )
             },
-            accentColor = Color(0xFF38BDF8),
+            accentColor = colors.sky,
             modifier = Modifier
                 .offset(x = (-66).dp, y = (-54).dp)
                 .rotate(-8f)
@@ -184,10 +187,10 @@ fun LearningSpaceIllustration(modifier: Modifier = Modifier) {
                     text = "漢",
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFFC084FC),
+                    color = colors.violet,
                 )
             },
-            accentColor = Color(0xFFC084FC),
+            accentColor = colors.violet,
             modifier = Modifier
                 .offset(x = 62.dp, y = (-32).dp)
                 .rotate(9f)
@@ -201,11 +204,11 @@ fun LearningSpaceIllustration(modifier: Modifier = Modifier) {
                 Icon(
                     imageVector = vectorResource(Res.drawable.ic_grammar),
                     contentDescription = null,
-                    tint = Color(0xFF4ADE80),
+                    tint = colors.emerald,
                     modifier = Modifier.size(26.dp),
                 )
             },
-            accentColor = Color(0xFF4ADE80),
+            accentColor = colors.emerald,
             modifier = Modifier
                 .offset(x = (-52).dp, y = 54.dp)
                 .rotate(5f)
@@ -219,11 +222,11 @@ fun LearningSpaceIllustration(modifier: Modifier = Modifier) {
                 Icon(
                     imageVector = vectorResource(Res.drawable.ic_timer),
                     contentDescription = null,
-                    tint = Color(0xFFFB923C),
+                    tint = colors.orange,
                     modifier = Modifier.size(26.dp),
                 )
             },
-            accentColor = Color(0xFFFB923C),
+            accentColor = colors.orange,
             modifier = Modifier
                 .offset(x = 68.dp, y = 74.dp)
                 .rotate(-7f)
@@ -239,9 +242,10 @@ private fun CategoryFloatingCard(
     accentColor: Color,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     Box(
         modifier = modifier
-            .shadow(16.dp, RoundedCornerShape(22.dp), spotColor = Color.Black.copy(alpha = 0.55f))
+            .shadow(16.dp, RoundedCornerShape(22.dp), spotColor = colors.navShadow)
             .clip(RoundedCornerShape(22.dp))
             .background(MaterialTheme.colorScheme.surface)
             .background(
@@ -277,6 +281,9 @@ private fun CategoryFloatingCard(
  */
 @Composable
 fun ProgressIllustration(modifier: Modifier = Modifier) {
+    val colors = OboeruTheme.colors
+    val cardShadow = colors.navShadow
+
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -289,18 +296,18 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                 .offset(x = (-78).dp, y = (-46).dp)
                 .rotate(-8f)
                 .size(width = 112.dp, height = 108.dp)
-                .shadow(16.dp, RoundedCornerShape(22.dp), spotColor = Color.Black.copy(alpha = 0.55f))
+                .shadow(16.dp, RoundedCornerShape(22.dp), spotColor = cardShadow)
                 .clip(RoundedCornerShape(22.dp))
                 .background(MaterialTheme.colorScheme.surface)
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xFF38BDF8).copy(alpha = 0.08f),
+                            colors.sky.copy(alpha = 0.08f),
                             Color.Transparent,
                         ),
                     ),
                 )
-                .border(1.dp, Color(0xFF38BDF8).copy(alpha = 0.25f), RoundedCornerShape(22.dp))
+                .border(1.dp, colors.sky.copy(alpha = 0.25f), RoundedCornerShape(22.dp))
                 .padding(10.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -310,13 +317,13 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
             ) {
                 CircularGauge(
                     sweepAngle = 280f,
-                    accentColor = Color(0xFF38BDF8),
+                    accentColor = colors.sky,
                 ) {
                     Text(
                         text = "80%",
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))
@@ -324,7 +331,7 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                     text = "Daily Goal",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF38BDF8),
+                    color = colors.sky,
                 )
             }
         }
@@ -335,18 +342,18 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                 .offset(x = 78.dp, y = (-46).dp)
                 .rotate(8f)
                 .size(width = 112.dp, height = 108.dp)
-                .shadow(16.dp, RoundedCornerShape(22.dp), spotColor = Color.Black.copy(alpha = 0.55f))
+                .shadow(16.dp, RoundedCornerShape(22.dp), spotColor = cardShadow)
                 .clip(RoundedCornerShape(22.dp))
                 .background(MaterialTheme.colorScheme.surface)
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xFFFB923C).copy(alpha = 0.08f),
+                            colors.orange.copy(alpha = 0.08f),
                             Color.Transparent,
                         ),
                     ),
                 )
-                .border(1.dp, Color(0xFFFB923C).copy(alpha = 0.25f), RoundedCornerShape(22.dp))
+                .border(1.dp, colors.orange.copy(alpha = 0.25f), RoundedCornerShape(22.dp))
                 .padding(10.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -356,13 +363,13 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
             ) {
                 CircularGauge(
                     sweepAngle = 310f,
-                    accentColor = Color(0xFFFB923C),
+                    accentColor = colors.orange,
                 ) {
                     Text(
                         text = "7d",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))
@@ -370,7 +377,7 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                     text = "🔥 Streak",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFFFB923C),
+                    color = colors.orange,
                 )
             }
         }
@@ -381,18 +388,18 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                 .offset(y = 48.dp)
                 .rotate(-3f)
                 .size(width = 186.dp, height = 104.dp)
-                .shadow(20.dp, RoundedCornerShape(24.dp), spotColor = Color.Black.copy(alpha = 0.6f))
+                .shadow(20.dp, RoundedCornerShape(24.dp), spotColor = cardShadow)
                 .clip(RoundedCornerShape(24.dp))
                 .background(MaterialTheme.colorScheme.surface)
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xFF4ADE80).copy(alpha = 0.08f),
+                            colors.emerald.copy(alpha = 0.08f),
                             Color.Transparent,
                         ),
                     ),
                 )
-                .border(1.dp, Color(0xFF4ADE80).copy(alpha = 0.25f), RoundedCornerShape(24.dp))
+                .border(1.dp, colors.emerald.copy(alpha = 0.25f), RoundedCornerShape(24.dp))
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -402,14 +409,14 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
             ) {
                 CircularGauge(
                     sweepAngle = 360f,
-                    accentColor = Color(0xFF4ADE80),
+                    accentColor = colors.emerald,
                     size = 52.dp,
                     strokeWidth = 5.dp,
                 ) {
                     Icon(
                         imageVector = vectorResource(Res.drawable.ic_check),
                         contentDescription = null,
-                        tint = Color(0xFF4ADE80),
+                        tint = colors.emerald,
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -423,7 +430,7 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                         text = "10 / 10",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
@@ -436,7 +443,7 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                         text = "✓ Mastered",
                         fontSize = 10.5.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF4ADE80),
+                        color = colors.emerald,
                     )
                 }
             }
@@ -453,6 +460,7 @@ private fun CircularGauge(
     strokeWidth: Dp = 4.5.dp,
     centerContent: @Composable () -> Unit,
 ) {
+    val trackColor = OboeruTheme.colors.progressTrack
     Box(
         modifier = modifier.size(size),
         contentAlignment = Alignment.Center,
@@ -461,7 +469,7 @@ private fun CircularGauge(
             val stroke = strokeWidth.toPx()
             // Track background
             drawArc(
-                color = Color.White.copy(alpha = 0.08f),
+                color = trackColor,
                 startAngle = 0f,
                 sweepAngle = 360f,
                 useCenter = false,
