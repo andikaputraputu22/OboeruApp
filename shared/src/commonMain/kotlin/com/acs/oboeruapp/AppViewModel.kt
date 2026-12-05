@@ -2,7 +2,9 @@ package com.acs.oboeruapp
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.acs.oboeruapp.core.data.local.ThemePreferencesStore
 import com.acs.oboeruapp.core.data.sync.SyncManager
+import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
 import com.acs.oboeruapp.features.onboarding.domain.repository.OnboardingRepository
@@ -23,12 +25,15 @@ import kotlinx.coroutines.launch
 data class AppUiState(
     val authState: AuthState = AuthState.Loading,
     val initialDestination: Screen? = null,
+    val themeMode: ThemeMode = ThemeMode.DARK,
+    val isThemeLoaded: Boolean = false,
 )
 
 class AppViewModel(
     authRepository: AuthRepository,
     private val onboardingRepository: OnboardingRepository,
     private val syncManager: SyncManager,
+    themePreferencesStore: ThemePreferencesStore,
 ) : ViewModel() {
 
     private val initialDestination = MutableStateFlow<Screen?>(null)
@@ -36,10 +41,13 @@ class AppViewModel(
     val uiState: StateFlow<AppUiState> = combine(
         authRepository.authState,
         initialDestination,
-    ) { authState, startDestination ->
+        themePreferencesStore.themeMode,
+    ) { authState, startDestination, themeMode ->
         AppUiState(
             authState = authState,
             initialDestination = startDestination,
+            themeMode = themeMode,
+            isThemeLoaded = true,
         )
     }.stateIn(
         scope = viewModelScope,

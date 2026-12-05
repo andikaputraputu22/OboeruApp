@@ -24,7 +24,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -32,7 +31,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
 import com.acs.oboeruapp.features.profile.ProfileViewModel
+import com.acs.oboeruapp.features.profile.ui.components.AppearanceBottomSheet
 import com.acs.oboeruapp.features.profile.ui.components.DataSyncBottomSheet
 import com.acs.oboeruapp.features.profile.ui.components.ProfileItemDivider
 import com.acs.oboeruapp.features.profile.ui.components.ProfileItemRow
@@ -73,6 +74,7 @@ fun ProfileScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showLogoutDialog by remember { mutableStateOf(false) }
     var showDataSyncSheet by remember { mutableStateOf(false) }
+    var showAppearanceSheet by remember { mutableStateOf(false) }
 
     ProfileScreenContent(
         modifier = modifier,
@@ -81,12 +83,16 @@ fun ProfileScreen(
         photoUrl = uiState.photoUrl,
         isSigningOut = uiState.isSigningOut,
         errorMessage = uiState.errorMessage,
+        themeModeLabel = uiState.themeMode.label,
         syncRowTrailingText = uiState.syncRowTrailingText,
         title = title,
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
         onBackClick = onBackClick,
-        onAppearanceClick = onAppearanceClick,
+        onAppearanceClick = {
+            showAppearanceSheet = true
+            onAppearanceClick()
+        },
         onLanguageClick = onLanguageClick,
         onNotificationsClick = onNotificationsClick,
         onAccountInfoClick = onAccountInfoClick,
@@ -100,6 +106,14 @@ fun ProfileScreen(
         onAboutClick = onAboutClick,
         onLogoutClick = { showLogoutDialog = true },
     )
+
+    if (showAppearanceSheet) {
+        AppearanceBottomSheet(
+            selectedMode = uiState.themeMode,
+            onSelectMode = viewModel::onThemeModeSelected,
+            onDismiss = { showAppearanceSheet = false },
+        )
+    }
 
     if (showDataSyncSheet) {
         DataSyncBottomSheet(
@@ -163,6 +177,7 @@ private fun ProfileScreenContent(
     photoUrl: String? = null,
     isSigningOut: Boolean = false,
     errorMessage: String? = null,
+    themeModeLabel: String = ThemeMode.DARK.label,
     syncRowTrailingText: String = "Sync",
     title: String = "Profile",
     topBarPadding: Dp = 0.dp,
@@ -229,6 +244,7 @@ private fun ProfileScreenContent(
                     title = "Appearance",
                     icon = Res.drawable.ic_palette,
                     onClick = onAppearanceClick,
+                    trailingText = themeModeLabel,
                     trailingIcon = Res.drawable.ic_arrow_right,
                 )
                 ProfileItemDivider()
@@ -314,7 +330,7 @@ private fun ProfileScreenContent(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(22.dp),
                 color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.07f)),
+                border = BorderStroke(1.dp, OboeruTheme.colors.cardBorder),
             ) {
                 ProfileItemRow(
                     title = if (isSigningOut) "Logging out..." else "Log out",

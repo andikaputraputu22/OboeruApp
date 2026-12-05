@@ -2,9 +2,11 @@ package com.acs.oboeruapp.features.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.acs.oboeruapp.core.data.local.ThemePreferencesStore
 import com.acs.oboeruapp.core.data.sync.SyncManager
 import com.acs.oboeruapp.core.data.sync.SyncStatus
 import com.acs.oboeruapp.core.data.sync.SyncTimestampFormatter
+import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
 import com.acs.oboeruapp.core.domain.time.TimeProvider
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
@@ -19,6 +21,7 @@ import kotlinx.coroutines.launch
 class ProfileViewModel(
     private val authRepository: AuthRepository,
     private val syncManager: SyncManager,
+    private val themePreferencesStore: ThemePreferencesStore,
     private val timeProvider: TimeProvider,
 ) : ViewModel() {
 
@@ -26,13 +29,25 @@ class ProfileViewModel(
     private val errorMessage = MutableStateFlow<String?>(null)
     private val clockRefreshTick = MutableStateFlow(0L)
 
-    val uiState: StateFlow<ProfileUiState> = combine(
-        authRepository.authState,
-        syncManager.syncState,
+    private val localControlsFlow = combine(
+        themePreferencesStore.themeMode,
         isSigningOut,
         errorMessage,
         clockRefreshTick,
-    ) { authState, syncState, signingOut, error, _ ->
+    ) { themeMode, signingOut, error, tick ->
+        LocalControlsState(
+            themeMode = themeMode,
+            isSigningOut = signingOut,
+            errorMessage = error,
+            clockTick = tick,
+        )
+    }
+
+    val uiState: StateFlow<ProfileUiState> = combine(
+        authRepository.authState,
+        syncManager.syncState,
+        localControlsFlow,
+    ) { authState, syncState, controls ->
         val user = (authState as? AuthState.Authenticated)?.user
         val resolvedName = user?.displayName
             ?: user?.email?.substringBefore("@")
@@ -59,8 +74,9 @@ class ProfileViewModel(
             userEmail = user?.email.orEmpty(),
             photoUrl = user?.photoUrl,
             isAuthenticated = user != null,
-            isSigningOut = signingOut,
-            errorMessage = error,
+            isSigningOut = controls.isSigningOut,
+            errorMessage = controls.errorMessage,
+            themeMode = controls.themeMode,
             syncStatus = syncState.status,
             lastSyncedLabel = lastSyncedLabel,
             syncRowTrailingText = rowTrailing,
@@ -72,6 +88,12 @@ class ProfileViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = ProfileUiState(),
     )
+
+    fun onThemeModeSelected(mode: ThemeMode) {
+        viewModelScope.launch {
+            themePreferencesStore.setThemeMode(mode)
+        }
+    }
 
     fun refreshSyncDisplay() {
         clockRefreshTick.value = timeProvider.nowEpochMillis()
@@ -102,4 +124,11 @@ class ProfileViewModel(
             }
         }
     }
+
+    private data class LocalControlsState(
+        val themeMode: ThemeMode,
+        val isSigningOut: Boolean,
+        val errorMessage: String?,
+        val clockTick: Long,
+    )
 }

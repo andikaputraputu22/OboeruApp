@@ -20,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -33,10 +32,11 @@ fun DailySummaryBanner(
     summary: DailySummary,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val allDone = summary.totalGoals > 0 && summary.completedGoals >= summary.totalGoals
-    val accentColor = if (allDone) Color(0xFF4ADE80) else MaterialTheme.colorScheme.primary
-    val gradientStart = if (allDone) Color(0xFF162922) else Color(0xFF192233)
-    val gradientEnd = Color(0xFF18191F)
+    val accentColor = if (allDone) colors.emerald else MaterialTheme.colorScheme.primary
+    val gradientStart = if (allDone) colors.bannerSuccessStart else colors.bannerPrimaryStart
+    val gradientEnd = colors.bannerEnd
     val shape = RoundedCornerShape(22.dp)
 
     Column(
@@ -77,7 +77,7 @@ fun DailySummaryBanner(
                             text = "${summary.completedGoals}",
                             fontSize = 24.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 26.sp,
                         )
                         Text(
@@ -100,7 +100,7 @@ fun DailySummaryBanner(
                         text = "Keep your streak alive",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
             }
@@ -108,10 +108,10 @@ fun DailySummaryBanner(
             Box(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(Color(0xFFFB923C).copy(alpha = 0.14f))
+                    .background(colors.orange.copy(alpha = 0.14f))
                     .border(
                         width = 1.dp,
-                        color = Color(0xFFFB923C).copy(alpha = 0.28f),
+                        color = colors.orange.copy(alpha = 0.28f),
                         shape = CircleShape,
                     )
                     .padding(horizontal = 12.dp, vertical = 6.dp),
@@ -121,7 +121,7 @@ fun DailySummaryBanner(
                     text = "🔥 ${summary.streakDays}d",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFFFB923C),
+                    color = colors.orange,
                 )
             }
         }
@@ -147,7 +147,7 @@ fun DailySummaryBanner(
                             .height(5.dp)
                             .clip(CircleShape)
                             .background(
-                                if (isFilled) accentColor else Color.White.copy(alpha = 0.10f)
+                                if (isFilled) accentColor else colors.progressTrack
                             ),
                     )
                 }

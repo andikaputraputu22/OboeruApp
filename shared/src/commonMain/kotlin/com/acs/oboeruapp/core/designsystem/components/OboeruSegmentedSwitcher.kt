@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 
 @Composable
 fun <T> OboeruSegmentedSwitcher(
@@ -30,13 +31,20 @@ fun <T> OboeruSegmentedSwitcher(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
 ) {
+    val colors = OboeruTheme.colors
+    val resolvedContainer = if (!colors.isDark && containerColor == MaterialTheme.colorScheme.surface) {
+        MaterialTheme.colorScheme.surfaceVariant
+    } else {
+        containerColor
+    }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(44.dp)
             .clip(CircleShape)
-            .background(containerColor)
-            .border(1.dp, Color.White.copy(alpha = 0.07f), CircleShape)
+            .background(resolvedContainer)
+            .border(1.dp, colors.cardBorder, CircleShape)
             .padding(4.dp),
     ) {
         options.forEach { (option, label) ->
@@ -47,7 +55,7 @@ fun <T> OboeruSegmentedSwitcher(
                     .fillMaxHeight()
                     .clip(CircleShape)
                     .background(
-                        if (isSelected) Color.White.copy(alpha = 0.14f) else Color.Transparent
+                        if (isSelected) colors.switcherActivePill else Color.Transparent
                     )
                     .clickable { onOptionSelected(option) },
                 contentAlignment = Alignment.Center,
@@ -57,7 +65,7 @@ fun <T> OboeruSegmentedSwitcher(
                     fontSize = 13.sp,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                     color = if (isSelected) {
-                        Color.White
+                        MaterialTheme.colorScheme.onSurface
                     } else {
                         MaterialTheme.colorScheme.onSurfaceVariant
                     },
