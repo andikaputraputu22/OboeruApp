@@ -10,7 +10,7 @@ data class ProfileUiState(
     val isAuthenticated: Boolean = false,
     val isSigningOut: Boolean = false,
     val errorMessage: String? = null,
-    val themeMode: ThemeMode = ThemeMode.DARK,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val syncStatus: SyncStatus = SyncStatus.IDLE,
     val lastSyncedLabel: String = "Not synced yet",
     val syncRowTrailingText: String = "Sync",

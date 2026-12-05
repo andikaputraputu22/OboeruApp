@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 data class AppUiState(
     val authState: AuthState = AuthState.Loading,
     val initialDestination: Screen? = null,
-    val themeMode: ThemeMode = ThemeMode.DARK,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val isThemeLoaded: Boolean = false,
 )
 

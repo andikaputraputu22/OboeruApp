@@ -44,7 +44,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -141,8 +140,9 @@ private fun ReviewSessionScreenContent(
         WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     }
 
-    val reviewAccent = Color(0xFFFB923C)
-    val emerald = Color(0xFF4ADE80)
+    val colors = OboeruTheme.colors
+    val reviewAccent = colors.orange
+    val emerald = colors.emerald
     val barAccent = if (uiState.isAllCaughtUp || uiState.isSessionComplete) emerald else reviewAccent
 
     val animatedProgress by animateFloatAsState(
@@ -201,7 +201,7 @@ private fun ReviewSessionScreenContent(
                         .fillMaxWidth()
                         .height(5.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.08f)),
+                        .background(colors.progressTrack),
                 ) {
                     if (animatedProgress > 0f) {
                         Box(
@@ -253,9 +253,9 @@ private fun ReviewSessionScreenContent(
             uiState.currentCard != null -> {
                 val activeCard = uiState.currentCard
                 val activeScriptAccent = if (activeCard.item.script == KanaScript.HIRAGANA) {
-                    Color(0xFF38BDF8)
+                    colors.sky
                 } else {
-                    Color(0xFFA78BFA)
+                    colors.violet
                 }
 
                 Box(
@@ -274,7 +274,11 @@ private fun ReviewSessionScreenContent(
                         label = "review_card_transition",
                     ) { transitionKey ->
                         val displayedCard = remember(transitionKey) { activeCard }
-                        val displayedAccent = remember(transitionKey) { activeScriptAccent }
+                        val displayedAccent = if (displayedCard.item.script == KanaScript.HIRAGANA) {
+                            colors.sky
+                        } else {
+                            colors.violet
+                        }
                         var displayedFlipped by remember(transitionKey) { mutableStateOf(false) }
                         if (transitionKey == uiState.cardTransitionKey) {
                             displayedFlipped = uiState.isFlipped
@@ -322,6 +326,7 @@ private fun ReviewTopBar(
     onInfoClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -334,7 +339,7 @@ private fun ReviewTopBar(
                 .size(40.dp)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
+                .border(1.dp, colors.cardBorder, CircleShape)
                 .clickable(onClick = onBackClick),
             contentAlignment = Alignment.Center,
         ) {
@@ -361,7 +366,7 @@ private fun ReviewTopBar(
                 .size(40.dp)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
+                .border(1.dp, colors.cardBorder, CircleShape)
                 .clickable(onClick = onInfoClick),
             contentAlignment = Alignment.Center,
         ) {
@@ -381,7 +386,8 @@ private fun ReviewAllCaughtUpView(
     onCheckAgainClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val emerald = Color(0xFF4ADE80)
+    val colors = OboeruTheme.colors
+    val emerald = colors.emerald
 
     Column(
         modifier = modifier.fillMaxSize(),
@@ -435,7 +441,7 @@ private fun ReviewAllCaughtUpView(
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-0.3).sp,
                 lineHeight = 32.sp,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center,
             )
 
@@ -455,7 +461,7 @@ private fun ReviewAllCaughtUpView(
                 .fillMaxWidth()
                 .height(54.dp)
                 .clip(CircleShape)
-                .background(Color.White)
+                .background(colors.ctaBackground)
                 .clickable(onClick = onBackClick),
             contentAlignment = Alignment.Center,
         ) {
@@ -463,7 +469,7 @@ private fun ReviewAllCaughtUpView(
                 text = "Back to Home",
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.Black,
+                color = colors.ctaContent,
             )
         }
 
@@ -475,7 +481,7 @@ private fun ReviewAllCaughtUpView(
                 .height(52.dp)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
+                .border(1.dp, colors.cardBorder, CircleShape)
                 .clickable(onClick = onCheckAgainClick),
             contentAlignment = Alignment.Center,
         ) {
@@ -483,7 +489,7 @@ private fun ReviewAllCaughtUpView(
                 text = "Check Again",
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
     }

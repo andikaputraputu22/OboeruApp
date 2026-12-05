@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
@@ -50,14 +51,15 @@ fun KanaDetailBottomSheet(
     onPlayCharacter: () -> Unit = {},
     onPlayExample: (String) -> Unit = {},
 ) {
+    val colors = OboeruTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val item = itemWithProgress.item
     val isMastered = itemWithProgress.status == ProgressStatus.MASTERED
-    val scriptAccent = if (item.script == KanaScript.HIRAGANA) Color(0xFF38BDF8) else Color(0xFFA78BFA)
+    val scriptAccent = if (item.script == KanaScript.HIRAGANA) colors.sky else colors.violet
 
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> "Mastered" to Color(0xFF4ADE80)
-        ProgressStatus.LEARNING -> "Learning" to Color(0xFFF5C842)
+        ProgressStatus.MASTERED -> "Mastered" to colors.emerald
+        ProgressStatus.LEARNING -> "Learning" to colors.amber
         ProgressStatus.NEW -> "New" to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
@@ -125,7 +127,7 @@ fun KanaDetailBottomSheet(
                         text = item.character,
                         fontSize = if (item.character.length > 1) 56.sp else 68.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         lineHeight = 76.sp,
                     )
 
@@ -191,8 +193,8 @@ fun KanaDetailBottomSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.40f))
-                        .border(1.dp, Color.White.copy(alpha = 0.06f), RoundedCornerShape(18.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                        .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
                         .padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -209,7 +211,7 @@ fun KanaDetailBottomSheet(
                             text = item.exampleWord,
                             fontSize = 17.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         if (!item.exampleMeaning.isNullOrBlank()) {
                             Spacer(Modifier.height(2.dp))
@@ -256,12 +258,12 @@ fun KanaDetailBottomSheet(
                         if (isMastered) {
                             MaterialTheme.colorScheme.surfaceVariant
                         } else {
-                            Color.White
+                            colors.ctaBackground
                         }
                     )
                     .border(
                         width = 1.dp,
-                        color = if (isMastered) Color.White.copy(alpha = 0.10f) else Color.Transparent,
+                        color = if (isMastered) colors.cardBorderStrong else Color.Transparent,
                         shape = CircleShape,
                     )
                     .clickable(onClick = onToggleMastery),
@@ -271,7 +273,7 @@ fun KanaDetailBottomSheet(
                     text = if (isMastered) "Mark as Needs Practice" else "✓ Mark as Mastered",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (isMastered) Color.White else Color.Black,
+                    color = if (isMastered) MaterialTheme.colorScheme.onSurface else colors.ctaContent,
                 )
             }
         }

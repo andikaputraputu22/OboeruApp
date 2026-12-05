@@ -19,6 +19,6 @@ enum class ThemeMode(
 
     companion object {
         fun fromString(value: String?): ThemeMode =
-            entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: DARK
+            entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: SYSTEM
     }
 }

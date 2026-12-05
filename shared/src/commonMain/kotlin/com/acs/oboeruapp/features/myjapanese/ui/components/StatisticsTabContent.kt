@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.myjapanese.HeatmapCell
 import com.acs.oboeruapp.features.myjapanese.ReviewForecastStats
 import com.acs.oboeruapp.features.myjapanese.StudyMilestones
@@ -83,9 +84,12 @@ private fun ActivityHeatmapCard(
     weeks: List<List<HeatmapCell>>,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val cardShape = RoundedCornerShape(22.dp)
     val dayLabels = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-    val skyBlue = Color(0xFF38BDF8)
+    val skyBlue = colors.sky
+    val emptyCellColor = colors.subtleFill
+    val selectedBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
 
     var selectedIsoDate by remember { mutableStateOf<String?>(null) }
     val selectedCell = remember(weeks, selectedIsoDate) {
@@ -101,7 +105,7 @@ private fun ActivityHeatmapCard(
             .fillMaxWidth()
             .clip(cardShape)
             .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, Color.White.copy(alpha = 0.07f), cardShape)
+            .border(1.dp, colors.cardBorder, cardShape)
             .padding(horizontal = 14.dp, vertical = 16.dp),
     ) {
         if (weeks.isNotEmpty()) {
@@ -126,7 +130,7 @@ private fun ActivityHeatmapCard(
                             val isSelected = isInteractive && cell?.isoDate == selectedIsoDate
                             val cellColor = when {
                                 cell == null || cell.isFuture -> Color.Transparent
-                                cell.intensityLevel == 0 -> Color.White.copy(alpha = 0.06f)
+                                cell.intensityLevel == 0 -> emptyCellColor
                                 cell.intensityLevel == 1 -> skyBlue.copy(alpha = 0.35f)
                                 cell.intensityLevel == 2 -> skyBlue.copy(alpha = 0.65f)
                                 else -> skyBlue
@@ -141,7 +145,7 @@ private fun ActivityHeatmapCard(
                                 .background(cellColor)
                                 .then(
                                     if (isSelected) {
-                                        Modifier.border(1.5.dp, Color.White.copy(alpha = 0.92f), cellShape)
+                                        Modifier.border(1.5.dp, selectedBorderColor, cellShape)
                                     } else {
                                         Modifier
                                     }
@@ -184,7 +188,7 @@ private fun ActivityHeatmapCard(
                         text = "${selectedCell.formattedDate} · $activityText",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
@@ -210,7 +214,7 @@ private fun ActivityHeatmapCard(
                     )
                     Spacer(Modifier.width(6.dp))
                     listOf(
-                        Color.White.copy(alpha = 0.06f),
+                        emptyCellColor,
                         skyBlue.copy(alpha = 0.35f),
                         skyBlue.copy(alpha = 0.65f),
                         skyBlue,
@@ -240,10 +244,12 @@ private fun WeeklyRhythmSection(
     rhythm: WeeklyRhythmStats,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val cardShape = RoundedCornerShape(22.dp)
-    val workdayColor = Color(0xFF93C5FD)
-    val weekendColor = Color(0xFF4ADE80)
-    val peakBarColor = Color(0xFF38BDF8)
+    val workdayColor = MaterialTheme.colorScheme.primary
+    val weekendColor = colors.emerald
+    val peakBarColor = colors.sky
+    val barBase = MaterialTheme.colorScheme.onSurface
     val weekdayLetters = listOf("M", "T", "W", "T", "F", "S", "S")
     val weekdayShortNames = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
@@ -261,7 +267,7 @@ private fun WeeklyRhythmSection(
                 text = "Weekly Rhythm",
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onBackground,
             )
 
             selectedDayIndex?.let { idx ->
@@ -289,7 +295,7 @@ private fun WeeklyRhythmSection(
                 .fillMaxWidth()
                 .clip(cardShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, Color.White.copy(alpha = 0.07f), cardShape)
+                .border(1.dp, colors.cardBorder, cardShape)
                 .padding(horizontal = 16.dp, vertical = 18.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -306,6 +312,7 @@ private fun WeeklyRhythmSection(
                     hasActivity = rhythm.hasActivity,
                     workdayColor = workdayColor,
                     weekendColor = weekendColor,
+                    emptyTrackColor = colors.progressTrack,
                     modifier = Modifier.size(72.dp),
                 )
 
@@ -339,11 +346,11 @@ private fun WeeklyRhythmSection(
                     val barHeight = if (value == 0) 4.dp else (64.dp * fraction)
                     val barColor = when {
                         hasSelection && isSelected -> peakBarColor
-                        hasSelection && value == 0 -> Color.White.copy(alpha = 0.10f)
-                        hasSelection -> Color.White.copy(alpha = 0.22f)
-                        value == 0 -> Color.White.copy(alpha = 0.14f)
+                        hasSelection && value == 0 -> barBase.copy(alpha = 0.08f)
+                        hasSelection -> barBase.copy(alpha = 0.18f)
+                        value == 0 -> barBase.copy(alpha = 0.12f)
                         isPeak -> peakBarColor
-                        else -> Color.White.copy(alpha = 0.32f)
+                        else -> barBase.copy(alpha = 0.26f)
                     }
 
                     Column(
@@ -367,7 +374,7 @@ private fun WeeklyRhythmSection(
                                     modifier = Modifier
                                         .size(16.dp)
                                         .clip(CircleShape)
-                                        .background(Color.White.copy(alpha = 0.10f)),
+                                        .background(colors.subtleFill),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     DirectionArrowIcon(
@@ -403,7 +410,7 @@ private fun WeeklyRhythmSection(
                             text = weekdayLetters[idx],
                             fontSize = 11.sp,
                             fontWeight = if (highlightLabel) FontWeight.Bold else FontWeight.Medium,
-                            color = if (highlightLabel) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = if (highlightLabel) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
                         )
                     }
@@ -418,9 +425,11 @@ private fun ReviewForecastSection(
     forecast: ReviewForecastStats,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val cardShape = RoundedCornerShape(22.dp)
-    val skyBlue = Color(0xFF38BDF8)
-    val upcomingBarColor = Color(0xFF93C5FD).copy(alpha = 0.72f)
+    val skyBlue = colors.sky
+    val upcomingBarColor = MaterialTheme.colorScheme.primary.copy(alpha = if (colors.isDark) 0.72f else 0.55f)
+    val barBase = MaterialTheme.colorScheme.onSurface
 
     var selectedIsoDate by remember { mutableStateOf<String?>(null) }
     val selectedDay = remember(forecast.days, selectedIsoDate) {
@@ -445,7 +454,7 @@ private fun ReviewForecastSection(
                 text = "Review Forecast",
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onBackground,
             )
 
             selectedDay?.let { day ->
@@ -473,7 +482,7 @@ private fun ReviewForecastSection(
                 .fillMaxWidth()
                 .clip(cardShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, Color.White.copy(alpha = 0.07f), cardShape)
+                .border(1.dp, colors.cardBorder, cardShape)
                 .padding(horizontal = 14.dp, vertical = 18.dp),
         ) {
             val maxCount = (forecast.days.maxOfOrNull { it.count } ?: 0).coerceAtLeast(1)
@@ -490,9 +499,9 @@ private fun ReviewForecastSection(
                     val barHeight = if (day.count == 0) 4.dp else (68.dp * fraction)
                     val barColor = when {
                         hasSelection && isSelected -> skyBlue
-                        hasSelection && day.count == 0 -> Color.White.copy(alpha = 0.10f)
-                        hasSelection -> Color.White.copy(alpha = 0.22f)
-                        day.count == 0 -> Color.White.copy(alpha = 0.14f)
+                        hasSelection && day.count == 0 -> barBase.copy(alpha = 0.08f)
+                        hasSelection -> barBase.copy(alpha = 0.18f)
+                        day.count == 0 -> barBase.copy(alpha = 0.12f)
                         day.isToday -> skyBlue
                         else -> upcomingBarColor
                     }
@@ -519,7 +528,7 @@ private fun ReviewForecastSection(
                                 isSelected -> skyBlue
                                 day.count == 0 -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
                                 day.isToday && !hasSelection -> skyBlue
-                                else -> Color.White.copy(alpha = 0.85f)
+                                else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
                             },
                             textAlign = TextAlign.Center,
                         )
@@ -547,7 +556,7 @@ private fun ReviewForecastSection(
                             text = day.shortLabel,
                             fontSize = 11.sp,
                             fontWeight = if (highlightText) FontWeight.Bold else FontWeight.Medium,
-                            color = if (highlightText) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = if (highlightText) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             softWrap = false,
                             textAlign = TextAlign.Center,
@@ -656,6 +665,7 @@ private fun DonutSplitRing(
     hasActivity: Boolean,
     workdayColor: Color,
     weekendColor: Color,
+    emptyTrackColor: Color,
     modifier: Modifier = Modifier,
 ) {
     Canvas(modifier = modifier) {
@@ -664,7 +674,7 @@ private fun DonutSplitRing(
 
         if (!hasActivity) {
             drawArc(
-                color = Color.White.copy(alpha = 0.10f),
+                color = emptyTrackColor,
                 startAngle = 0f,
                 sweepAngle = 360f,
                 useCenter = false,
@@ -722,7 +732,7 @@ private fun RhythmLegendRow(
             text = value,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(start = 13.dp),
         )
     }
@@ -733,6 +743,7 @@ private fun MilestonesSection(
     milestones: StudyMilestones,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val cardShape = RoundedCornerShape(22.dp)
     val rows = listOf(
         "Current Streak" to formatDays(milestones.currentStreakDays),
@@ -749,7 +760,7 @@ private fun MilestonesSection(
             text = "Milestones",
             fontSize = 17.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onBackground,
         )
 
         Spacer(Modifier.height(12.dp))
@@ -759,7 +770,7 @@ private fun MilestonesSection(
                 .fillMaxWidth()
                 .clip(cardShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, Color.White.copy(alpha = 0.07f), cardShape)
+                .border(1.dp, colors.cardBorder, cardShape)
                 .padding(horizontal = 18.dp, vertical = 4.dp),
         ) {
             rows.forEachIndexed { index, (label, value) ->
@@ -779,7 +790,7 @@ private fun MilestonesSection(
                         text = value,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
 
@@ -788,7 +799,7 @@ private fun MilestonesSection(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(1.dp)
-                            .background(Color.White.copy(alpha = 0.05f)),
+                            .background(colors.divider),
                     )
                 }
             }

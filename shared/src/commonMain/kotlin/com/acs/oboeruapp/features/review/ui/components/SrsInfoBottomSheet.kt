@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_close
@@ -40,13 +41,14 @@ import oboeruapp.shared.generated.resources.ic_close
 fun SrsInfoBottomSheet(
     onDismiss: () -> Unit,
 ) {
+    val colors = OboeruTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val intervalSteps = remember {
+    val intervalSteps = remember(colors) {
         listOf(
-            "10m" to Color(0xFFFB923C),
-            "1d" to Color(0xFFF5C842),
-            "3d" to Color(0xFF38BDF8),
-            "7d+" to Color(0xFF4ADE80),
+            "10m" to colors.orange,
+            "1d" to colors.amber,
+            "3d" to colors.sky,
+            "7d+" to colors.emerald,
         )
     }
 
@@ -73,7 +75,7 @@ fun SrsInfoBottomSheet(
                     text = "How SRS Works",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
 
                 SheetIconCircleButton(
@@ -156,17 +158,17 @@ fun SrsInfoBottomSheet(
                 RatingGuideRow(
                     label = "Again",
                     description = "Resets interval to 10m and repeats in this session.",
-                    accentColor = Color(0xFFF87171),
+                    accentColor = colors.softRed,
                 )
                 RatingGuideRow(
                     label = "Good",
                     description = "Moves to the next review stage (1d → 3d → 7d → 60d).",
-                    accentColor = Color(0xFF38BDF8),
+                    accentColor = colors.sky,
                 )
                 RatingGuideRow(
                     label = "Easy",
                     description = "Marks as Mastered and jumps ahead to a longer interval.",
-                    accentColor = Color(0xFF4ADE80),
+                    accentColor = colors.emerald,
                 )
             }
 
@@ -177,7 +179,7 @@ fun SrsInfoBottomSheet(
                     .fillMaxWidth()
                     .height(52.dp)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(colors.ctaBackground)
                     .clickable(onClick = onDismiss),
                 contentAlignment = Alignment.Center,
             ) {
@@ -185,7 +187,7 @@ fun SrsInfoBottomSheet(
                     text = "Got it",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.Black,
+                    color = colors.ctaContent,
                 )
             }
         }
@@ -198,13 +200,14 @@ private fun RatingGuideRow(
     description: String,
     accentColor: Color,
 ) {
+    val colors = OboeruTheme.colors
     val shape = RoundedCornerShape(16.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-            .border(1.dp, Color.White.copy(alpha = 0.06f), shape)
+            .border(1.dp, colors.cardBorderSubtle, shape)
             .padding(horizontal = 14.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

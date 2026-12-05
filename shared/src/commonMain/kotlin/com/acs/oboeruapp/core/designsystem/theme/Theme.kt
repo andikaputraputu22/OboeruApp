@@ -35,6 +35,7 @@ data class OboeruExtendedColors(
     // Banner & elevated card gradients
     val bannerPrimaryStart: Color,
     val bannerSuccessStart: Color,
+    val bannerWarningStart: Color,
     val bannerHiraganaStart: Color,
     val bannerKatakanaStart: Color,
     val bannerEnd: Color,
@@ -71,6 +72,7 @@ val DarkOboeruExtendedColors = OboeruExtendedColors(
     softRed = Color(0xFFF87171),
     bannerPrimaryStart = Color(0xFF192233),
     bannerSuccessStart = Color(0xFF162922),
+    bannerWarningStart = Color(0xFF282317),
     bannerHiraganaStart = Color(0xFF152432),
     bannerKatakanaStart = Color(0xFF211A30),
     bannerEnd = Color(0xFF18191F),
@@ -106,6 +108,7 @@ val LightOboeruExtendedColors = OboeruExtendedColors(
     softRed = Color(0xFFDC2626),
     bannerPrimaryStart = Color(0xFFEFF4FF),
     bannerSuccessStart = Color(0xFFECFDF3),
+    bannerWarningStart = Color(0xFFFFFBEB),
     bannerHiraganaStart = Color(0xFFEBF7FE),
     bannerKatakanaStart = Color(0xFFF3EEFF),
     bannerEnd = Color(0xFFFFFFFF),

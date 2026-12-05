@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_check
 import org.jetbrains.compose.resources.vectorResource
@@ -47,7 +48,8 @@ fun FlashcardSessionComplete(
     onDoneClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val emerald = Color(0xFF4ADE80)
+    val colors = OboeruTheme.colors
+    val emerald = colors.emerald
     val cardShape = RoundedCornerShape(24.dp)
 
     Column(
@@ -63,7 +65,7 @@ fun FlashcardSessionComplete(
                 .clip(cardShape)
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(Color(0xFF162922), Color(0xFF18191F))
+                        colors = listOf(colors.bannerSuccessStart, colors.bannerEnd)
                     )
                 )
                 .border(1.dp, emerald.copy(alpha = 0.28f), cardShape)
@@ -92,7 +94,7 @@ fun FlashcardSessionComplete(
                 text = title,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
 
@@ -131,7 +133,7 @@ fun FlashcardSessionComplete(
                 SessionStatTile(
                     label = "Good",
                     value = goodCount.toString(),
-                    accentColor = Color(0xFF38BDF8),
+                    accentColor = colors.sky,
                     modifier = Modifier.weight(1f),
                 )
                 SessionStatTile(
@@ -143,7 +145,7 @@ fun FlashcardSessionComplete(
                 SessionStatTile(
                     label = "Again",
                     value = againCount.toString(),
-                    accentColor = Color(0xFFF87171),
+                    accentColor = colors.softRed,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -157,7 +159,7 @@ fun FlashcardSessionComplete(
                     .fillMaxWidth()
                     .height(52.dp)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(colors.ctaBackground)
                     .clickable(onClick = onPrimaryClick),
                 contentAlignment = Alignment.Center,
             ) {
@@ -165,7 +167,7 @@ fun FlashcardSessionComplete(
                     text = primaryButtonText,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.Black,
+                    color = colors.ctaContent,
                 )
             }
 
@@ -177,7 +179,7 @@ fun FlashcardSessionComplete(
                     .height(52.dp)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.surface)
-                    .border(1.dp, Color.White.copy(alpha = 0.08f), CircleShape)
+                    .border(1.dp, colors.cardBorder, CircleShape)
                     .clickable(onClick = onDoneClick),
                 contentAlignment = Alignment.Center,
             ) {
@@ -185,7 +187,7 @@ fun FlashcardSessionComplete(
                     text = "Back to Home",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
         } else {
@@ -194,7 +196,7 @@ fun FlashcardSessionComplete(
                     .fillMaxWidth()
                     .height(52.dp)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(colors.ctaBackground)
                     .clickable(onClick = onDoneClick),
                 contentAlignment = Alignment.Center,
             ) {
@@ -202,7 +204,7 @@ fun FlashcardSessionComplete(
                     text = "Back to Home",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.Black,
+                    color = colors.ctaContent,
                 )
             }
         }
@@ -216,12 +218,13 @@ private fun SessionStatTile(
     accentColor: Color,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = modifier
             .clip(shape)
-            .background(Color.White.copy(alpha = 0.04f))
-            .border(1.dp, Color.White.copy(alpha = 0.06f), shape)
+            .background(colors.subtleFill)
+            .border(1.dp, colors.cardBorderSubtle, shape)
             .padding(vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

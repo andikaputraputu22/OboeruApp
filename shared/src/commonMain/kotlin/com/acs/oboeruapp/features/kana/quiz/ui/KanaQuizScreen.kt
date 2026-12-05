@@ -155,16 +155,17 @@ private fun KanaQuizScreenContent(
         WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     }
 
+    val colors = OboeruTheme.colors
     val scriptName = if (uiState.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
     val scriptAccent = if (uiState.script == KanaScript.HIRAGANA) {
-        Color(0xFF38BDF8)
+        colors.sky
     } else {
-        Color(0xFFA78BFA)
+        colors.violet
     }
 
     val isFreePractice = uiState.sessionMode == QuizSessionMode.FREE_PRACTICE
     val badgeAccent = if (isFreePractice || uiState.isSessionComplete) {
-        Color(0xFF4ADE80)
+        colors.emerald
     } else {
         scriptAccent
     }
@@ -399,7 +400,7 @@ private fun KanaQuizScreenContent(
                                     .fillMaxWidth()
                                     .height(54.dp)
                                     .clip(CircleShape)
-                                    .background(Color.White)
+                                    .background(colors.ctaBackground)
                                     .clickable(onClick = onNextQuestion),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -407,7 +408,7 @@ private fun KanaQuizScreenContent(
                                     text = if (uiState.isLastQuestion) "View Summary" else "Continue",
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color.Black,
+                                    color = colors.ctaContent,
                                 )
                             }
                         } else {
@@ -465,7 +466,7 @@ private fun QuizProgressHeader(
                 .fillMaxWidth()
                 .height(5.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.08f)),
+                .background(OboeruTheme.colors.progressTrack),
         ) {
             if (animatedProgress > 0f) {
                 Box(
@@ -489,6 +490,7 @@ private fun QuizPromptCard(
     onPlayAudio: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = OboeruTheme.colors
     val item = question.target.item
     val scriptLabel = if (item.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
     val categoryLabel = when (item.category) {
@@ -501,12 +503,12 @@ private fun QuizPromptCard(
     val isCorrect = selectedOptionId?.let { id ->
         question.options.firstOrNull { it.itemId == id }?.isCorrect
     }
-    val emerald = Color(0xFF4ADE80)
-    val softRed = Color(0xFFF87171)
+    val emerald = colors.emerald
+    val softRed = colors.softRed
     val cardShape = RoundedCornerShape(26.dp)
 
     val borderColor = when {
-        !hasAnswered -> Color.White.copy(alpha = 0.08f)
+        !hasAnswered -> colors.cardBorder
         isCorrect == true -> emerald.copy(alpha = 0.45f)
         else -> softRed.copy(alpha = 0.45f)
     }
@@ -528,7 +530,7 @@ private fun QuizPromptCard(
             .clip(cardShape)
             .background(
                 Brush.verticalGradient(
-                    colors = listOf(Color(0xFF22242B), Color(0xFF1A1B21))
+                    colors = listOf(colors.elevatedCardTop, colors.elevatedCardBottom)
                 )
             )
             .border(1.dp, borderColor, cardShape)
@@ -585,7 +587,11 @@ private fun QuizPromptCard(
                     text = question.prompt,
                     fontSize = promptFontSize,
                     fontWeight = FontWeight.Bold,
-                    color = if (question.direction == QuizDirection.ROMAJI_TO_KANA) accentColor else Color.White,
+                    color = if (question.direction == QuizDirection.ROMAJI_TO_KANA) {
+                        accentColor
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                 )
@@ -657,6 +663,7 @@ private fun QuizFilterRow(
     accentColor: Color,
     onSelectFilter: (QuizFilter) -> Unit,
 ) {
+    val colors = OboeruTheme.colors
     val filters = remember { QuizFilter.entries }
 
     Row(
@@ -676,12 +683,12 @@ private fun QuizFilterRow(
                         if (isSelected) {
                             accentColor.copy(alpha = 0.16f)
                         } else {
-                            Color.White.copy(alpha = 0.05f)
+                            colors.subtleFill
                         }
                     )
                     .border(
                         width = 1.dp,
-                        color = if (isSelected) accentColor.copy(alpha = 0.45f) else Color.Transparent,
+                        color = if (isSelected) accentColor.copy(alpha = 0.45f) else colors.cardBorderSubtle,
                         shape = CircleShape,
                     )
                     .clickable { onSelectFilter(filter) }
