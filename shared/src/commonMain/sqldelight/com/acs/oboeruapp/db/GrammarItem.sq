@@ -1,0 +1,122 @@
+CREATE TABLE grammar_item (
+    id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    unit_id TEXT NOT NULL,
+    pattern TEXT NOT NULL,
+    title TEXT NOT NULL,
+    short_meaning TEXT NOT NULL,
+    formation TEXT NOT NULL,
+    explanation TEXT NOT NULL,
+    examples_json TEXT NOT NULL,
+    quiz_json TEXT NOT NULL,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE INDEX idx_grammar_unit ON grammar_item(unit_id, sort_order);
+CREATE INDEX idx_grammar_level ON grammar_item(jlpt_level, sort_order);
+
+countByLevel:
+SELECT COUNT(*) FROM grammar_item WHERE jlpt_level = :jlptLevel;
+
+insertOrReplace:
+INSERT OR REPLACE INTO grammar_item(
+    id,
+    jlpt_level,
+    unit_id,
+    pattern,
+    title,
+    short_meaning,
+    formation,
+    explanation,
+    examples_json,
+    quiz_json,
+    sort_order
+) VALUES (
+    :id,
+    :jlptLevel,
+    :unitId,
+    :pattern,
+    :title,
+    :shortMeaning,
+    :formation,
+    :explanation,
+    :examplesJson,
+    :quizJson,
+    :sortOrder
+);
+
+selectById:
+SELECT * FROM grammar_item WHERE id = :id;
+
+selectGrammarByUnitWithProgress:
+SELECT
+    g.id,
+    g.jlpt_level,
+    g.unit_id,
+    g.pattern,
+    g.title,
+    g.short_meaning,
+    g.formation,
+    g.explanation,
+    g.examples_json,
+    g.quiz_json,
+    g.sort_order,
+    COALESCE(p.status, 'NEW') AS progress_status,
+    COALESCE(p.srs_stage, 0) AS srs_stage,
+    p.next_review_at,
+    p.last_reviewed_at,
+    COALESCE(p.correct_count, 0) AS correct_count,
+    COALESCE(p.wrong_count, 0) AS wrong_count
+FROM grammar_item g
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'GRAMMAR' AND p.item_id = g.id
+WHERE g.unit_id = :unitId
+ORDER BY g.sort_order ASC;
+
+selectGrammarUnitMasteryByLevel:
+SELECT
+    g.unit_id,
+    COUNT(*) AS total_count,
+    COALESCE(SUM(CASE WHEN p.status = 'MASTERED' THEN 1 ELSE 0 END), 0) AS mastered_count,
+    COALESCE(SUM(CASE WHEN p.status = 'LEARNING' THEN 1 ELSE 0 END), 0) AS learning_count
+FROM grammar_item g
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'GRAMMAR' AND p.item_id = g.id
+WHERE g.jlpt_level = :jlptLevel
+GROUP BY g.unit_id;
+
+selectGrammarLevelMasterySummary:
+SELECT
+    COUNT(*) AS total_count,
+    COALESCE(SUM(CASE WHEN p.status = 'MASTERED' THEN 1 ELSE 0 END), 0) AS mastered_count,
+    COALESCE(SUM(CASE WHEN p.status = 'LEARNING' THEN 1 ELSE 0 END), 0) AS learning_count
+FROM grammar_item g
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'GRAMMAR' AND p.item_id = g.id
+WHERE g.jlpt_level = :jlptLevel;
+
+selectDueGrammarWithProgress:
+SELECT
+    g.id,
+    g.jlpt_level,
+    g.unit_id,
+    g.pattern,
+    g.title,
+    g.short_meaning,
+    g.formation,
+    g.explanation,
+    g.examples_json,
+    g.quiz_json,
+    g.sort_order,
+    p.status AS progress_status,
+    p.srs_stage,
+    p.next_review_at,
+    p.last_reviewed_at,
+    p.correct_count,
+    p.wrong_count
+FROM grammar_item g
+INNER JOIN user_item_progress p
+    ON p.item_type = 'GRAMMAR' AND p.item_id = g.id
+WHERE p.next_review_at IS NOT NULL
+  AND p.next_review_at <= :nowEpochMillis
+ORDER BY p.next_review_at ASC;

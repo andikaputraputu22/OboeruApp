@@ -1,0 +1,127 @@
+CREATE TABLE vocab_item (
+    id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    unit_id TEXT NOT NULL,
+    word TEXT NOT NULL,
+    reading TEXT NOT NULL,
+    romaji TEXT NOT NULL,
+    meaning TEXT NOT NULL,
+    part_of_speech TEXT NOT NULL,
+    example_jp TEXT,
+    example_reading TEXT,
+    example_en TEXT,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE INDEX idx_vocab_unit ON vocab_item(unit_id, sort_order);
+CREATE INDEX idx_vocab_level ON vocab_item(jlpt_level, sort_order);
+
+countByLevel:
+SELECT COUNT(*) FROM vocab_item WHERE jlpt_level = :jlptLevel;
+
+insertOrReplace:
+INSERT OR REPLACE INTO vocab_item(
+    id,
+    jlpt_level,
+    unit_id,
+    word,
+    reading,
+    romaji,
+    meaning,
+    part_of_speech,
+    example_jp,
+    example_reading,
+    example_en,
+    sort_order
+) VALUES (
+    :id,
+    :jlptLevel,
+    :unitId,
+    :word,
+    :reading,
+    :romaji,
+    :meaning,
+    :partOfSpeech,
+    :exampleJp,
+    :exampleReading,
+    :exampleEn,
+    :sortOrder
+);
+
+selectById:
+SELECT * FROM vocab_item WHERE id = :id;
+
+selectVocabByUnitWithProgress:
+SELECT
+    v.id,
+    v.jlpt_level,
+    v.unit_id,
+    v.word,
+    v.reading,
+    v.romaji,
+    v.meaning,
+    v.part_of_speech,
+    v.example_jp,
+    v.example_reading,
+    v.example_en,
+    v.sort_order,
+    COALESCE(p.status, 'NEW') AS progress_status,
+    COALESCE(p.srs_stage, 0) AS srs_stage,
+    p.next_review_at,
+    p.last_reviewed_at,
+    COALESCE(p.correct_count, 0) AS correct_count,
+    COALESCE(p.wrong_count, 0) AS wrong_count
+FROM vocab_item v
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'VOCAB' AND p.item_id = v.id
+WHERE v.unit_id = :unitId
+ORDER BY v.sort_order ASC;
+
+selectVocabUnitMasteryByLevel:
+SELECT
+    v.unit_id,
+    COUNT(*) AS total_count,
+    COALESCE(SUM(CASE WHEN p.status = 'MASTERED' THEN 1 ELSE 0 END), 0) AS mastered_count,
+    COALESCE(SUM(CASE WHEN p.status = 'LEARNING' THEN 1 ELSE 0 END), 0) AS learning_count
+FROM vocab_item v
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'VOCAB' AND p.item_id = v.id
+WHERE v.jlpt_level = :jlptLevel
+GROUP BY v.unit_id;
+
+selectVocabLevelMasterySummary:
+SELECT
+    COUNT(*) AS total_count,
+    COALESCE(SUM(CASE WHEN p.status = 'MASTERED' THEN 1 ELSE 0 END), 0) AS mastered_count,
+    COALESCE(SUM(CASE WHEN p.status = 'LEARNING' THEN 1 ELSE 0 END), 0) AS learning_count
+FROM vocab_item v
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'VOCAB' AND p.item_id = v.id
+WHERE v.jlpt_level = :jlptLevel;
+
+selectDueVocabWithProgress:
+SELECT
+    v.id,
+    v.jlpt_level,
+    v.unit_id,
+    v.word,
+    v.reading,
+    v.romaji,
+    v.meaning,
+    v.part_of_speech,
+    v.example_jp,
+    v.example_reading,
+    v.example_en,
+    v.sort_order,
+    p.status AS progress_status,
+    p.srs_stage,
+    p.next_review_at,
+    p.last_reviewed_at,
+    p.correct_count,
+    p.wrong_count
+FROM vocab_item v
+INNER JOIN user_item_progress p
+    ON p.item_type = 'VOCAB' AND p.item_id = v.id
+WHERE p.next_review_at IS NOT NULL
+  AND p.next_review_at <= :nowEpochMillis
+ORDER BY p.next_review_at ASC;

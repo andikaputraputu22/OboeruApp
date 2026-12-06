@@ -34,6 +34,11 @@ selectScheduledReviewTimestamps:
 SELECT COALESCE(next_review_at, 0) AS review_at FROM user_item_progress
 WHERE next_review_at IS NOT NULL;
 
+selectScheduledReviewTimestampsByType:
+SELECT COALESCE(next_review_at, 0) AS review_at FROM user_item_progress
+WHERE item_type = :itemType
+  AND next_review_at IS NOT NULL;
+
 selectPracticeTotals:
 SELECT
     COALESCE(SUM(correct_count), 0) AS total_correct,

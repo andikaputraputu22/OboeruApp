@@ -42,6 +42,17 @@ class ProgressRepositoryImpl(
             }
             .distinctUntilChanged()
 
+    override fun observeDueReviewCount(itemType: StudyItemType): Flow<Int> =
+        database.userItemProgressQueries
+            .selectScheduledReviewTimestampsByType(itemType = itemType.name)
+            .asFlow()
+            .mapToList(Dispatchers.IO)
+            .map { timestamps ->
+                val now = timeProvider.nowEpochMillis()
+                timestamps.count { it <= now }
+            }
+            .distinctUntilChanged()
+
     override fun observeScheduledReviewTimestamps(): Flow<List<Long>> =
         database.userItemProgressQueries
             .selectScheduledReviewTimestamps()

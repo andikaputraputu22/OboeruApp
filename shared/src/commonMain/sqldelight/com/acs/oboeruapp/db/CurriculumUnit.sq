@@ -1,0 +1,73 @@
+CREATE TABLE curriculum_unit (
+    id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    module_type TEXT NOT NULL,
+    unit_number INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    subtitle TEXT NOT NULL,
+    item_count INTEGER NOT NULL,
+    is_free INTEGER NOT NULL DEFAULT 1,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE INDEX idx_unit_level_module ON curriculum_unit(jlpt_level, module_type, sort_order);
+
+insertOrReplace:
+INSERT OR REPLACE INTO curriculum_unit(
+    id,
+    jlpt_level,
+    module_type,
+    unit_number,
+    title,
+    subtitle,
+    item_count,
+    is_free,
+    sort_order
+) VALUES (
+    :id,
+    :jlptLevel,
+    :moduleType,
+    :unitNumber,
+    :title,
+    :subtitle,
+    :itemCount,
+    :isFree,
+    :sortOrder
+);
+
+selectById:
+SELECT * FROM curriculum_unit WHERE id = :id;
+
+selectByLevel:
+SELECT * FROM curriculum_unit
+WHERE jlpt_level = :jlptLevel
+ORDER BY module_type ASC, sort_order ASC;
+
+selectByLevelAndModule:
+SELECT * FROM curriculum_unit
+WHERE jlpt_level = :jlptLevel AND module_type = :moduleType
+ORDER BY sort_order ASC;
+
+countByLevelAndModule:
+SELECT COUNT(*) FROM curriculum_unit
+WHERE jlpt_level = :jlptLevel AND module_type = :moduleType;
+
+deleteByLevelAndModule:
+DELETE FROM curriculum_unit
+WHERE jlpt_level = :jlptLevel AND module_type = :moduleType;
+
+selectScheduledJlptReviewTimestampsByLevel:
+SELECT COALESCE(p.next_review_at, 0) AS review_at
+FROM vocab_item v
+INNER JOIN user_item_progress p ON p.item_type = 'VOCAB' AND p.item_id = v.id
+WHERE v.jlpt_level = :jlptLevel AND p.next_review_at IS NOT NULL
+UNION ALL
+SELECT COALESCE(p.next_review_at, 0) AS review_at
+FROM kanji_item k
+INNER JOIN user_item_progress p ON p.item_type = 'KANJI' AND p.item_id = k.id
+WHERE k.jlpt_level = :jlptLevel AND p.next_review_at IS NOT NULL
+UNION ALL
+SELECT COALESCE(p.next_review_at, 0) AS review_at
+FROM grammar_item g
+INNER JOIN user_item_progress p ON p.item_type = 'GRAMMAR' AND p.item_id = g.id
+WHERE g.jlpt_level = :jlptLevel AND p.next_review_at IS NOT NULL;

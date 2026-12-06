@@ -3,6 +3,7 @@ package com.acs.oboeruapp.core.di
 import com.acs.oboeruapp.AppViewModel
 import com.acs.oboeruapp.core.data.local.KanaDatabaseSeeder
 import com.acs.oboeruapp.core.data.local.StarterBlockSeedState
+import com.acs.oboeruapp.core.data.local.StudyPreferencesStore
 import com.acs.oboeruapp.core.data.local.ThemePreferencesStore
 import com.acs.oboeruapp.core.data.local.provideOboeruDatabase
 import com.acs.oboeruapp.core.data.remote.provideSupabaseClient
@@ -10,6 +11,8 @@ import com.acs.oboeruapp.core.data.sync.SupabaseSyncManager
 import com.acs.oboeruapp.core.data.sync.SyncManager
 import com.acs.oboeruapp.core.data.sync.SyncPreferencesStore
 import com.acs.oboeruapp.core.data.sync.SyncScheduler
+import com.acs.oboeruapp.core.domain.entitlement.EntitlementProvider
+import com.acs.oboeruapp.core.domain.entitlement.OpenBetaEntitlementProvider
 import com.acs.oboeruapp.core.domain.time.SystemTimeProvider
 import com.acs.oboeruapp.core.domain.time.TimeProvider
 import com.acs.oboeruapp.features.auth.AuthViewModel
@@ -19,6 +22,9 @@ import com.acs.oboeruapp.features.deck.DeckManagerViewModel
 import com.acs.oboeruapp.features.deck.data.repository.DeckRepositoryImpl
 import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
 import com.acs.oboeruapp.features.home.HomeViewModel
+import com.acs.oboeruapp.features.jlpt.data.repository.JlptCurriculumRepositoryImpl
+import com.acs.oboeruapp.features.jlpt.domain.repository.JlptCurriculumRepository
+import com.acs.oboeruapp.features.jlpt.units.JlptModuleUnitsViewModel
 import com.acs.oboeruapp.features.kana.chart.KanaChartViewModel
 import com.acs.oboeruapp.features.kana.data.repository.KanaRepositoryImpl
 import com.acs.oboeruapp.features.kana.data.repository.ProgressRepositoryImpl
@@ -44,6 +50,13 @@ val repositoryModule = module {
     }
     single<OnboardingRepository> { OnboardingRepositoryImpl(dataStore = get()) }
     single<KanaRepository> { KanaRepositoryImpl(database = get(), seeder = get()) }
+    single<JlptCurriculumRepository> {
+        JlptCurriculumRepositoryImpl(
+            database = get(),
+            entitlementProvider = get(),
+            timeProvider = get(),
+        )
+    }
     single<ProgressRepository> {
         ProgressRepositoryImpl(
             database = get(),
@@ -125,9 +138,18 @@ val viewModelModule = module {
     viewModel {
         MyJapaneseViewModel(
             kanaRepository = get(),
+            jlptCurriculumRepository = get(),
             deckRepository = get(),
             progressRepository = get(),
             timeProvider = get(),
+        )
+    }
+    viewModel { params ->
+        JlptModuleUnitsViewModel(
+            level = params.get(),
+            initialModule = params.get(),
+            curriculumRepository = get(),
+            studyPreferencesStore = get(),
         )
     }
     viewModel {
@@ -147,6 +169,8 @@ val databaseModule = module {
     single { StarterBlockSeedState() }
     single { SyncPreferencesStore(dataStore = get()) }
     single { ThemePreferencesStore(dataStore = get()) }
+    single { StudyPreferencesStore(dataStore = get()) }
+    single<EntitlementProvider> { OpenBetaEntitlementProvider() }
     single<SyncManager> {
         SupabaseSyncManager(
             database = get(),

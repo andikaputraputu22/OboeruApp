@@ -1,0 +1,122 @@
+CREATE TABLE kanji_item (
+    id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    unit_id TEXT NOT NULL,
+    character TEXT NOT NULL,
+    meaning TEXT NOT NULL,
+    onyomi TEXT NOT NULL,
+    kunyomi TEXT NOT NULL,
+    stroke_count INTEGER NOT NULL,
+    radical_hint TEXT,
+    examples_json TEXT NOT NULL,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE INDEX idx_kanji_unit ON kanji_item(unit_id, sort_order);
+CREATE INDEX idx_kanji_level ON kanji_item(jlpt_level, sort_order);
+
+countByLevel:
+SELECT COUNT(*) FROM kanji_item WHERE jlpt_level = :jlptLevel;
+
+insertOrReplace:
+INSERT OR REPLACE INTO kanji_item(
+    id,
+    jlpt_level,
+    unit_id,
+    character,
+    meaning,
+    onyomi,
+    kunyomi,
+    stroke_count,
+    radical_hint,
+    examples_json,
+    sort_order
+) VALUES (
+    :id,
+    :jlptLevel,
+    :unitId,
+    :character,
+    :meaning,
+    :onyomi,
+    :kunyomi,
+    :strokeCount,
+    :radicalHint,
+    :examplesJson,
+    :sortOrder
+);
+
+selectById:
+SELECT * FROM kanji_item WHERE id = :id;
+
+selectKanjiByUnitWithProgress:
+SELECT
+    k.id,
+    k.jlpt_level,
+    k.unit_id,
+    k.character,
+    k.meaning,
+    k.onyomi,
+    k.kunyomi,
+    k.stroke_count,
+    k.radical_hint,
+    k.examples_json,
+    k.sort_order,
+    COALESCE(p.status, 'NEW') AS progress_status,
+    COALESCE(p.srs_stage, 0) AS srs_stage,
+    p.next_review_at,
+    p.last_reviewed_at,
+    COALESCE(p.correct_count, 0) AS correct_count,
+    COALESCE(p.wrong_count, 0) AS wrong_count
+FROM kanji_item k
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'KANJI' AND p.item_id = k.id
+WHERE k.unit_id = :unitId
+ORDER BY k.sort_order ASC;
+
+selectKanjiUnitMasteryByLevel:
+SELECT
+    k.unit_id,
+    COUNT(*) AS total_count,
+    COALESCE(SUM(CASE WHEN p.status = 'MASTERED' THEN 1 ELSE 0 END), 0) AS mastered_count,
+    COALESCE(SUM(CASE WHEN p.status = 'LEARNING' THEN 1 ELSE 0 END), 0) AS learning_count
+FROM kanji_item k
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'KANJI' AND p.item_id = k.id
+WHERE k.jlpt_level = :jlptLevel
+GROUP BY k.unit_id;
+
+selectKanjiLevelMasterySummary:
+SELECT
+    COUNT(*) AS total_count,
+    COALESCE(SUM(CASE WHEN p.status = 'MASTERED' THEN 1 ELSE 0 END), 0) AS mastered_count,
+    COALESCE(SUM(CASE WHEN p.status = 'LEARNING' THEN 1 ELSE 0 END), 0) AS learning_count
+FROM kanji_item k
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'KANJI' AND p.item_id = k.id
+WHERE k.jlpt_level = :jlptLevel;
+
+selectDueKanjiWithProgress:
+SELECT
+    k.id,
+    k.jlpt_level,
+    k.unit_id,
+    k.character,
+    k.meaning,
+    k.onyomi,
+    k.kunyomi,
+    k.stroke_count,
+    k.radical_hint,
+    k.examples_json,
+    k.sort_order,
+    p.status AS progress_status,
+    p.srs_stage,
+    p.next_review_at,
+    p.last_reviewed_at,
+    p.correct_count,
+    p.wrong_count
+FROM kanji_item k
+INNER JOIN user_item_progress p
+    ON p.item_type = 'KANJI' AND p.item_id = k.id
+WHERE p.next_review_at IS NOT NULL
+  AND p.next_review_at <= :nowEpochMillis
+ORDER BY p.next_review_at ASC;

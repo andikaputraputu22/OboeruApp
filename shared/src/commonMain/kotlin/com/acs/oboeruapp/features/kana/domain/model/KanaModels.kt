@@ -24,7 +24,10 @@ enum class KanaCategory {
 }
 
 enum class StudyItemType {
-    KANA;
+    KANA,
+    VOCAB,
+    KANJI,
+    GRAMMAR;
 
     companion object {
         fun fromString(value: String): StudyItemType =
