@@ -35,16 +35,22 @@ import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.domain.model.DailyActivityRecord
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleSummary
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.kana.domain.model.PracticeAccuracyTotals
 import com.acs.oboeruapp.features.myjapanese.MyJapaneseViewModel
 import com.acs.oboeruapp.features.myjapanese.StudyStatisticsCalculator
 import com.acs.oboeruapp.features.myjapanese.ui.components.CurriculumLevelSelector
 import com.acs.oboeruapp.features.myjapanese.ui.components.JlptLevelComingSoonContent
+import com.acs.oboeruapp.features.myjapanese.ui.components.JlptModuleCatalogCard
 import com.acs.oboeruapp.features.myjapanese.ui.components.KanaTopicActivitiesBottomSheet
 import com.acs.oboeruapp.features.myjapanese.ui.components.KanaTopicCatalogCard
+import com.acs.oboeruapp.features.myjapanese.ui.components.OverallJlptMasteryBanner
 import com.acs.oboeruapp.features.myjapanese.ui.components.OverallKanaMasteryBanner
 import com.acs.oboeruapp.features.myjapanese.ui.components.StatisticsTabContent
+import com.acs.oboeruapp.features.myjapanese.ui.components.UpcomingJlptModulesRow
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -56,6 +62,7 @@ fun MyJapaneseScreen(
     onOpenQuiz: (script: KanaScript, blockId: String?) -> Unit = { _, _ -> },
     onOpenReview: (blockId: String?) -> Unit = {},
     onOpenPinBlocks: () -> Unit = {},
+    onOpenJlptModule: (level: JlptLevel, moduleType: JlptModuleType) -> Unit = { _, _ -> },
     viewModel: MyJapaneseViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -70,6 +77,7 @@ fun MyJapaneseScreen(
         onTopicClick = { topic -> activeTopicScript = topic.script },
         onOpenReview = { onOpenReview(uiState.reviewBlockId) },
         onOpenPinBlocks = onOpenPinBlocks,
+        onOpenJlptModule = onOpenJlptModule,
     )
 
     val activeTopic = activeTopicScript?.let { script ->
@@ -96,6 +104,7 @@ private fun MyJapaneseScreenContent(
     onTopicClick: (KanaTopicCatalogItem) -> Unit = {},
     onOpenReview: () -> Unit = {},
     onOpenPinBlocks: () -> Unit = {},
+    onOpenJlptModule: (level: JlptLevel, moduleType: JlptModuleType) -> Unit = { _, _ -> },
 ) {
     val tabOptions = remember {
         MyJapaneseTab.entries.map { it to it.label }
@@ -170,7 +179,7 @@ private fun MyJapaneseScreenContent(
                                 totalCount = uiState.totalKanaCount,
                                 progressFraction = uiState.overallKanaFraction,
                                 percent = uiState.overallKanaPercent,
-                                dueReviewCount = uiState.dueReviewCount,
+                                dueReviewCount = uiState.kanaDueReviewCount,
                                 onReviewClick = onOpenReview,
                             )
                         }
@@ -211,6 +220,62 @@ private fun MyJapaneseScreenContent(
                             KanaTopicCatalogCard(
                                 item = topicItem,
                                 onClick = { onTopicClick(topicItem) },
+                            )
+                        }
+                    } else if (uiState.selectedLevel == CurriculumLevel.N5) {
+                        item(key = "n5_overall_mastery_banner") {
+                            OverallJlptMasteryBanner(
+                                level = JlptLevel.N5,
+                                masteredCount = uiState.totalN5Mastered,
+                                learningCount = uiState.totalN5Learning,
+                                totalCount = uiState.totalN5Count,
+                                progressFraction = uiState.overallN5Fraction,
+                                percent = uiState.overallN5Percent,
+                                dueReviewCount = uiState.n5DueReviewCount,
+                                onReviewClick = onOpenReview,
+                            )
+                        }
+
+                        item(key = "n5_section_core") {
+                            Text(
+                                text = "CORE MODULES",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                letterSpacing = 1.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 4.dp, start = 2.dp, end = 2.dp),
+                            )
+                        }
+
+                        val coreSummaries = uiState.n5ModuleSummaries.ifEmpty {
+                            JlptModuleType.coreModules.map { JlptModuleSummary(JlptLevel.N5, it) }
+                        }
+                        items(
+                            items = coreSummaries,
+                            key = { "n5_module_${it.moduleType.name}" },
+                        ) { moduleSummary ->
+                            JlptModuleCatalogCard(
+                                summary = moduleSummary,
+                                onClick = {
+                                    onOpenJlptModule(moduleSummary.level, moduleSummary.moduleType)
+                                },
+                            )
+                        }
+
+                        item(key = "n5_section_upcoming") {
+                            Text(
+                                text = "COMING NEXT",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                letterSpacing = 1.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp),
+                            )
+                        }
+
+                        item(key = "n5_upcoming_modules") {
+                            UpcomingJlptModulesRow(
+                                modules = JlptModuleType.upcomingModules,
                             )
                         }
                     } else {
@@ -271,7 +336,7 @@ private fun MyJapaneseCurriculumPreview() {
                 totalKanaMastered = 52,
                 totalKanaLearning = 18,
                 totalKanaCount = 208,
-                dueReviewCount = 5,
+                kanaDueReviewCount = 5,
                 statistics = StudyStatisticsCalculator.calculate(
                     dailyActivity = emptyList(),
                     practiceTotals = PracticeAccuracyTotals(),

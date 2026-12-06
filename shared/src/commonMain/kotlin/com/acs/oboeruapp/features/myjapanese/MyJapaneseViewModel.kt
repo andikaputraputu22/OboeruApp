@@ -8,9 +8,13 @@ import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
 import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleSummary
+import com.acs.oboeruapp.features.jlpt.domain.repository.JlptCurriculumRepository
 import com.acs.oboeruapp.features.kana.domain.model.KanaMasterySummary
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.kana.domain.model.PracticeAccuracyTotals
+import com.acs.oboeruapp.features.kana.domain.model.StudyItemType
 import com.acs.oboeruapp.features.kana.domain.repository.KanaRepository
 import com.acs.oboeruapp.features.kana.domain.repository.ProgressRepository
 import com.acs.oboeruapp.features.myjapanese.ui.CurriculumLevel
@@ -25,6 +29,7 @@ import kotlinx.coroutines.flow.stateIn
 
 class MyJapaneseViewModel(
     private val kanaRepository: KanaRepository,
+    private val jlptCurriculumRepository: JlptCurriculumRepository,
     private val deckRepository: DeckRepository,
     private val progressRepository: ProgressRepository,
     private val timeProvider: TimeProvider,
@@ -33,15 +38,28 @@ class MyJapaneseViewModel(
     private val selectedTab = MutableStateFlow(MyJapaneseTab.CURRICULUM)
     private val selectedLevel = MutableStateFlow(CurriculumLevel.KANA)
 
+    private val dueReviewFlow = combine(
+        progressRepository.observeDueReviewCount(StudyItemType.KANA),
+        jlptCurriculumRepository.observeDueReviewCount(JlptLevel.N5),
+    ) { kanaDue, n5Due ->
+        DueReviewSnapshot(
+            kanaDueCount = kanaDue,
+            n5DueCount = n5Due,
+        )
+    }
+
     private val curriculumDataFlow = combine(
         kanaRepository.observeMasterySummary(),
+        jlptCurriculumRepository.observeModuleSummaries(JlptLevel.N5),
         deckRepository.observeActiveBlocks(),
-        progressRepository.observeDueReviewCount(),
-    ) { summaries, activeBlocks, dueCount ->
+        dueReviewFlow,
+    ) { summaries, n5Summaries, activeBlocks, dueCounts ->
         CurriculumSnapshot(
             summaries = summaries,
+            n5Summaries = n5Summaries,
             activeBlocks = activeBlocks,
-            dueReviewCount = dueCount,
+            kanaDueReviewCount = dueCounts.kanaDueCount,
+            n5DueReviewCount = dueCounts.n5DueCount,
         )
     }
 
@@ -122,7 +140,9 @@ class MyJapaneseViewModel(
             totalKanaMastered = totalMastered,
             totalKanaLearning = totalLearning,
             totalKanaCount = totalCount,
-            dueReviewCount = curriculum.dueReviewCount,
+            kanaDueReviewCount = curriculum.kanaDueReviewCount,
+            n5ModuleSummaries = curriculum.n5Summaries,
+            n5DueReviewCount = curriculum.n5DueReviewCount,
             reviewBlockId = reviewBlockId,
             statistics = statistics,
         )
@@ -140,10 +160,17 @@ class MyJapaneseViewModel(
         selectedLevel.value = level
     }
 
+    private data class DueReviewSnapshot(
+        val kanaDueCount: Int,
+        val n5DueCount: Int,
+    )
+
     private data class CurriculumSnapshot(
         val summaries: List<KanaMasterySummary>,
+        val n5Summaries: List<JlptModuleSummary>,
         val activeBlocks: List<UserDeckBlock>,
-        val dueReviewCount: Int,
+        val kanaDueReviewCount: Int,
+        val n5DueReviewCount: Int,
     )
 
     private data class StatsSnapshot(

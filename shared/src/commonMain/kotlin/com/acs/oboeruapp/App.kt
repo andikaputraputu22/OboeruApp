@@ -40,6 +40,9 @@ import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.ui.components.AddBlockBottomSheet
 import com.acs.oboeruapp.features.home.ui.HomeScreen
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
+import com.acs.oboeruapp.features.jlpt.units.ui.JlptModuleUnitsScreen
 import com.acs.oboeruapp.features.kana.chart.ui.KanaChartScreen
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.kana.flashcard.ui.KanaFlashcardScreen
@@ -294,7 +297,8 @@ private fun OboeruNavContent(
                     val isPushingDetail = targetState.destination.hasRoute(Screen.KanaChart::class) ||
                         targetState.destination.hasRoute(Screen.KanaFlashcard::class) ||
                         targetState.destination.hasRoute(Screen.KanaQuiz::class) ||
-                        targetState.destination.hasRoute(Screen.ReviewSession::class)
+                        targetState.destination.hasRoute(Screen.ReviewSession::class) ||
+                        targetState.destination.hasRoute(Screen.JlptModuleUnits::class)
                     if (isPushingDetail) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
@@ -307,7 +311,8 @@ private fun OboeruNavContent(
                     val isPoppingDetail = initialState.destination.hasRoute(Screen.KanaChart::class) ||
                         initialState.destination.hasRoute(Screen.KanaFlashcard::class) ||
                         initialState.destination.hasRoute(Screen.KanaQuiz::class) ||
-                        initialState.destination.hasRoute(Screen.ReviewSession::class)
+                        initialState.destination.hasRoute(Screen.ReviewSession::class) ||
+                        initialState.destination.hasRoute(Screen.JlptModuleUnits::class)
                     if (isPoppingDetail) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -348,6 +353,16 @@ private fun OboeruNavContent(
                     },
                     onOpenPinBlocks = {
                         showAddBlockSheet = true
+                    },
+                    onOpenJlptModule = { level, moduleType ->
+                        navController.navigate(
+                            Screen.JlptModuleUnits(
+                                level = level.code,
+                                moduleType = moduleType.name,
+                            )
+                        ) {
+                            launchSingleTop = true
+                        }
                     },
                 )
             }
@@ -475,6 +490,34 @@ private fun OboeruNavContent(
                 val route = backStackEntry.toRoute<Screen.ReviewSession>()
                 ReviewSessionScreen(
                     blockId = route.blockId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.JlptModuleUnits>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.JlptModuleUnits>()
+                JlptModuleUnitsScreen(
+                    level = JlptLevel.fromString(route.level),
+                    initialModule = JlptModuleType.fromString(route.moduleType),
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
                     onBackClick = {

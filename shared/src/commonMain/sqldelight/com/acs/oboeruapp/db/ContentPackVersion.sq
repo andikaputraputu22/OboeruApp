@@ -1,0 +1,28 @@
+CREATE TABLE content_pack_version (
+    pack_id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    module_type TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+);
+
+selectByPackId:
+SELECT * FROM content_pack_version WHERE pack_id = :packId;
+
+selectByLevel:
+SELECT * FROM content_pack_version WHERE jlpt_level = :jlptLevel;
+
+upsert:
+INSERT OR REPLACE INTO content_pack_version(
+    pack_id,
+    jlpt_level,
+    module_type,
+    version,
+    updated_at
+) VALUES (
+    :packId,
+    :jlptLevel,
+    :moduleType,
+    :version,
+    :updatedAt
+);

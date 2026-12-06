@@ -1,0 +1,73 @@
+CREATE TABLE IF NOT EXISTS content_pack_version (
+    pack_id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    module_type TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS curriculum_unit (
+    id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    module_type TEXT NOT NULL,
+    unit_number INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    subtitle TEXT NOT NULL,
+    item_count INTEGER NOT NULL,
+    is_free INTEGER NOT NULL DEFAULT 1,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_unit_level_module ON curriculum_unit(jlpt_level, module_type, sort_order);
+
+CREATE TABLE IF NOT EXISTS vocab_item (
+    id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    unit_id TEXT NOT NULL,
+    word TEXT NOT NULL,
+    reading TEXT NOT NULL,
+    romaji TEXT NOT NULL,
+    meaning TEXT NOT NULL,
+    part_of_speech TEXT NOT NULL,
+    example_jp TEXT,
+    example_reading TEXT,
+    example_en TEXT,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_vocab_unit ON vocab_item(unit_id, sort_order);
+CREATE INDEX IF NOT EXISTS idx_vocab_level ON vocab_item(jlpt_level, sort_order);
+
+CREATE TABLE IF NOT EXISTS kanji_item (
+    id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    unit_id TEXT NOT NULL,
+    character TEXT NOT NULL,
+    meaning TEXT NOT NULL,
+    onyomi TEXT NOT NULL,
+    kunyomi TEXT NOT NULL,
+    stroke_count INTEGER NOT NULL,
+    radical_hint TEXT,
+    examples_json TEXT NOT NULL,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_kanji_unit ON kanji_item(unit_id, sort_order);
+CREATE INDEX IF NOT EXISTS idx_kanji_level ON kanji_item(jlpt_level, sort_order);
+
+CREATE TABLE IF NOT EXISTS grammar_item (
+    id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    unit_id TEXT NOT NULL,
+    pattern TEXT NOT NULL,
+    title TEXT NOT NULL,
+    short_meaning TEXT NOT NULL,
+    formation TEXT NOT NULL,
+    explanation TEXT NOT NULL,
+    examples_json TEXT NOT NULL,
+    quiz_json TEXT NOT NULL,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_grammar_unit ON grammar_item(unit_id, sort_order);
+CREATE INDEX IF NOT EXISTS idx_grammar_level ON grammar_item(jlpt_level, sort_order);

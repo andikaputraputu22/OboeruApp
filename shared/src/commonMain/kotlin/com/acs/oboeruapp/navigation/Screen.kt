@@ -38,4 +38,10 @@ sealed class Screen {
     data class ReviewSession(
         val blockId: String? = null,
     ) : Screen()
+
+    @Serializable
+    data class JlptModuleUnits(
+        val level: String,
+        val moduleType: String,
+    ) : Screen()
 }

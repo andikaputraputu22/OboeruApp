@@ -2,6 +2,7 @@ package com.acs.oboeruapp.features.myjapanese.ui
 
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleSummary
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.myjapanese.StudyStatistics
 
@@ -15,7 +16,7 @@ enum class CurriculumLevel(
     val isAvailable: Boolean,
 ) {
     KANA(shortLabel = "Kana", isAvailable = true),
-    N5(shortLabel = "N5", isAvailable = false),
+    N5(shortLabel = "N5", isAvailable = true),
     N4(shortLabel = "N4", isAvailable = false),
     N3(shortLabel = "N3", isAvailable = false),
     N2(shortLabel = "N2", isAvailable = false),
@@ -48,7 +49,9 @@ data class MyJapaneseUiState(
     val totalKanaMastered: Int = 0,
     val totalKanaLearning: Int = 0,
     val totalKanaCount: Int = 208,
-    val dueReviewCount: Int = 0,
+    val kanaDueReviewCount: Int = 0,
+    val n5ModuleSummaries: List<JlptModuleSummary> = emptyList(),
+    val n5DueReviewCount: Int = 0,
     val reviewBlockId: String? = null,
     val statistics: StudyStatistics = StudyStatistics(),
 ) {
@@ -61,4 +64,23 @@ data class MyJapaneseUiState(
 
     val overallKanaPercent: Int
         get() = (overallKanaFraction * 100f).toInt()
+
+    val totalN5Mastered: Int
+        get() = n5ModuleSummaries.sumOf { it.masteredCount }
+
+    val totalN5Learning: Int
+        get() = n5ModuleSummaries.sumOf { it.learningCount }
+
+    val totalN5Count: Int
+        get() = n5ModuleSummaries.sumOf { it.totalCount }
+
+    val overallN5Fraction: Float
+        get() = if (totalN5Count == 0) {
+            0f
+        } else {
+            (totalN5Mastered.toFloat() / totalN5Count.toFloat()).coerceIn(0f, 1f)
+        }
+
+    val overallN5Percent: Int
+        get() = (overallN5Fraction * 100f).toInt()
 }
