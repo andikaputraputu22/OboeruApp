@@ -2,6 +2,7 @@ package com.acs.oboeruapp.core.di
 
 import com.acs.oboeruapp.AppViewModel
 import com.acs.oboeruapp.core.data.local.KanaDatabaseSeeder
+import com.acs.oboeruapp.core.data.local.N5VocabSeeder
 import com.acs.oboeruapp.core.data.local.StarterBlockSeedState
 import com.acs.oboeruapp.core.data.local.StudyPreferencesStore
 import com.acs.oboeruapp.core.data.local.ThemePreferencesStore
@@ -25,6 +26,9 @@ import com.acs.oboeruapp.features.home.HomeViewModel
 import com.acs.oboeruapp.features.jlpt.data.repository.JlptCurriculumRepositoryImpl
 import com.acs.oboeruapp.features.jlpt.domain.repository.JlptCurriculumRepository
 import com.acs.oboeruapp.features.jlpt.units.JlptModuleUnitsViewModel
+import com.acs.oboeruapp.features.jlpt.vocab.VocabUnitDetailViewModel
+import com.acs.oboeruapp.features.jlpt.vocab.data.repository.VocabRepositoryImpl
+import com.acs.oboeruapp.features.jlpt.vocab.domain.repository.VocabRepository
 import com.acs.oboeruapp.features.kana.chart.KanaChartViewModel
 import com.acs.oboeruapp.features.kana.data.repository.KanaRepositoryImpl
 import com.acs.oboeruapp.features.kana.data.repository.ProgressRepositoryImpl
@@ -53,8 +57,15 @@ val repositoryModule = module {
     single<JlptCurriculumRepository> {
         JlptCurriculumRepositoryImpl(
             database = get(),
+            n5VocabSeeder = get(),
             entitlementProvider = get(),
             timeProvider = get(),
+        )
+    }
+    single<VocabRepository> {
+        VocabRepositoryImpl(
+            database = get(),
+            seeder = get(),
         )
     }
     single<ProgressRepository> {
@@ -152,6 +163,14 @@ val viewModelModule = module {
             studyPreferencesStore = get(),
         )
     }
+    viewModel { (unitId: String) ->
+        VocabUnitDetailViewModel(
+            unitId = unitId,
+            vocabRepository = get(),
+            progressRepository = get(),
+            studyPreferencesStore = get(),
+        )
+    }
     viewModel {
         ProfileViewModel(
             authRepository = get(),
@@ -166,6 +185,7 @@ val databaseModule = module {
     single<TimeProvider> { SystemTimeProvider() }
     single { provideOboeruDatabase(driverFactory = get()) }
     single { KanaDatabaseSeeder(database = get()) }
+    single { N5VocabSeeder(database = get(), timeProvider = get()) }
     single { StarterBlockSeedState() }
     single { SyncPreferencesStore(dataStore = get()) }
     single { ThemePreferencesStore(dataStore = get()) }

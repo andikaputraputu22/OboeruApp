@@ -9,6 +9,7 @@ CREATE TABLE vocab_item (
     part_of_speech TEXT NOT NULL,
     example_jp TEXT,
     example_reading TEXT,
+    example_romaji TEXT,
     example_en TEXT,
     sort_order INTEGER NOT NULL
 );
@@ -31,6 +32,7 @@ INSERT OR REPLACE INTO vocab_item(
     part_of_speech,
     example_jp,
     example_reading,
+    example_romaji,
     example_en,
     sort_order
 ) VALUES (
@@ -44,6 +46,7 @@ INSERT OR REPLACE INTO vocab_item(
     :partOfSpeech,
     :exampleJp,
     :exampleReading,
+    :exampleRomaji,
     :exampleEn,
     :sortOrder
 );
@@ -63,6 +66,7 @@ SELECT
     v.part_of_speech,
     v.example_jp,
     v.example_reading,
+    v.example_romaji,
     v.example_en,
     v.sort_order,
     COALESCE(p.status, 'NEW') AS progress_status,
@@ -111,6 +115,7 @@ SELECT
     v.part_of_speech,
     v.example_jp,
     v.example_reading,
+    v.example_romaji,
     v.example_en,
     v.sort_order,
     p.status AS progress_status,

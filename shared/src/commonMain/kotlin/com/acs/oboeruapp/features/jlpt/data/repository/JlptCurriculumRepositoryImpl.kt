@@ -3,11 +3,11 @@ package com.acs.oboeruapp.features.jlpt.data.repository
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import app.cash.sqldelight.coroutines.mapToOne
+import com.acs.oboeruapp.core.data.local.N5VocabSeeder
 import com.acs.oboeruapp.core.domain.entitlement.EntitlementProvider
 import com.acs.oboeruapp.core.domain.time.TimeProvider
-import com.acs.oboeruapp.db.Curriculum_unit
 import com.acs.oboeruapp.db.OboeruDatabase
-import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
+import com.acs.oboeruapp.features.jlpt.data.mapper.toDomain
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnitWithProgress
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleSummary
@@ -20,9 +20,11 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 
 class JlptCurriculumRepositoryImpl(
     private val database: OboeruDatabase,
+    private val n5VocabSeeder: N5VocabSeeder,
     private val entitlementProvider: EntitlementProvider,
     private val timeProvider: TimeProvider,
 ) : JlptCurriculumRepository {
@@ -83,6 +85,10 @@ class JlptCurriculumRepositoryImpl(
                     unitCount = unitCountByModule[JlptModuleType.GRAMMAR] ?: 0,
                 ),
             )
+        }.onStart {
+            if (level == JlptLevel.N5) {
+                n5VocabSeeder.ensureSeeded()
+            }
         }
     }
 
@@ -162,6 +168,10 @@ class JlptCurriculumRepositoryImpl(
                     isUnlocked = domainUnit.isFree || isPro,
                 )
             }
+        }.onStart {
+            if (level == JlptLevel.N5 && moduleType == JlptModuleType.VOCABULARY) {
+                n5VocabSeeder.ensureSeeded()
+            }
         }
     }
 
@@ -175,18 +185,6 @@ class JlptCurriculumRepositoryImpl(
                 timestamps.count { it <= now }
             }
             .distinctUntilChanged()
-
-    private fun Curriculum_unit.toDomain(): CurriculumUnit = CurriculumUnit(
-        id = id,
-        level = JlptLevel.fromString(jlpt_level),
-        moduleType = JlptModuleType.fromString(module_type),
-        unitNumber = unit_number.toInt(),
-        title = title,
-        subtitle = subtitle,
-        itemCount = item_count.toInt(),
-        isFree = is_free != 0L,
-        sortOrder = sort_order.toInt(),
-    )
 
     private data class UnitMasteryRow(
         val totalCount: Int,
