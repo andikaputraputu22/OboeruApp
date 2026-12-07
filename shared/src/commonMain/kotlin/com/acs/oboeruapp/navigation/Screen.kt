@@ -44,4 +44,9 @@ sealed class Screen {
         val level: String,
         val moduleType: String,
     ) : Screen()
+
+    @Serializable
+    data class VocabUnitDetail(
+        val unitId: String,
+    ) : Screen()
 }

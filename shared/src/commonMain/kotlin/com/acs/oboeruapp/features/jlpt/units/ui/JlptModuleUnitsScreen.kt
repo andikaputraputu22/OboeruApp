@@ -43,18 +43,17 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.acs.oboeruapp.core.designsystem.components.FuriganaTogglePill
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnitWithProgress
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
+import com.acs.oboeruapp.features.jlpt.ui.components.JlptTopBar
 import com.acs.oboeruapp.features.jlpt.units.JlptModuleUnitsViewModel
 import com.acs.oboeruapp.features.myjapanese.ui.components.jlptModuleAccent
 import com.acs.oboeruapp.features.myjapanese.ui.components.jlptModuleIcon
 import oboeruapp.shared.generated.resources.Res
-import oboeruapp.shared.generated.resources.ic_back
 import oboeruapp.shared.generated.resources.ic_check
 import oboeruapp.shared.generated.resources.ic_lock
 import org.jetbrains.compose.resources.vectorResource
@@ -128,7 +127,7 @@ private fun JlptModuleUnitsScreenContent(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "top_bar") {
-            JlptUnitsTopBar(
+            JlptTopBar(
                 title = uiState.level.displayLabel,
                 showFurigana = uiState.showFurigana,
                 onBackClick = onBackClick,
@@ -215,56 +214,6 @@ private fun JlptModuleUnitsScreenContent(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun JlptUnitsTopBar(
-    title: String,
-    showFurigana: Boolean,
-    onBackClick: () -> Unit,
-    onToggleFurigana: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = OboeruTheme.colors
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, colors.cardBorder, CircleShape)
-                .clickable(onClick = onBackClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = vectorResource(Res.drawable.ic_back),
-                contentDescription = "Back",
-                tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(20.dp),
-            )
-        }
-
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontSize = 18.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onBackground,
-            ),
-        )
-
-        FuriganaTogglePill(
-            enabled = showFurigana,
-            onToggle = onToggleFurigana,
-            modifier = Modifier.align(Alignment.CenterEnd),
-        )
     }
 }
 

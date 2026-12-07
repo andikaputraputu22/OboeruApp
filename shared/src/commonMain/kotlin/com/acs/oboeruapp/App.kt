@@ -43,6 +43,7 @@ import com.acs.oboeruapp.features.home.ui.HomeScreen
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
 import com.acs.oboeruapp.features.jlpt.units.ui.JlptModuleUnitsScreen
+import com.acs.oboeruapp.features.jlpt.vocab.ui.VocabUnitDetailScreen
 import com.acs.oboeruapp.features.kana.chart.ui.KanaChartScreen
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.kana.flashcard.ui.KanaFlashcardScreen
@@ -507,6 +508,26 @@ private fun OboeruNavContent(
                         animationSpec = tween(350, easing = FastOutSlowInEasing)
                     ) + fadeIn(animationSpec = tween(300))
                 },
+                exitTransition = {
+                    val isPushingUnit = targetState.destination.hasRoute(Screen.VocabUnitDetail::class)
+                    if (isPushingUnit) {
+                        slideOutOfContainer(
+                            towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            targetOffset = { it / 3 }
+                        ) + fadeOut(animationSpec = tween(300))
+                    } else null
+                },
+                popEnterTransition = {
+                    val isPoppingUnit = initialState.destination.hasRoute(Screen.VocabUnitDetail::class)
+                    if (isPoppingUnit) {
+                        slideIntoContainer(
+                            towards = AnimatedContentTransitionScope.SlideDirection.End,
+                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            initialOffset = { it / 3 }
+                        ) + fadeIn(animationSpec = tween(300))
+                    } else null
+                },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -518,6 +539,48 @@ private fun OboeruNavContent(
                 JlptModuleUnitsScreen(
                     level = JlptLevel.fromString(route.level),
                     initialModule = JlptModuleType.fromString(route.moduleType),
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                    onUnitClick = { unitWithProgress ->
+                        if (unitWithProgress.isUnlocked) {
+                            when (unitWithProgress.unit.moduleType) {
+                                JlptModuleType.VOCABULARY -> {
+                                    navController.navigate(
+                                        Screen.VocabUnitDetail(unitId = unitWithProgress.unit.id)
+                                    ) {
+                                        launchSingleTop = true
+                                    }
+                                }
+
+                                else -> Unit
+                            }
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.VocabUnitDetail>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.VocabUnitDetail>()
+                VocabUnitDetailScreen(
+                    unitId = route.unitId,
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
                     onBackClick = {
