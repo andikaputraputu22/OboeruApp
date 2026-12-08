@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,6 +57,11 @@ import com.acs.oboeruapp.features.jlpt.vocab.VocabUnitDetailViewModel
 import com.acs.oboeruapp.features.jlpt.vocab.domain.model.VocabItem
 import com.acs.oboeruapp.features.jlpt.vocab.domain.model.VocabItemWithProgress
 import com.acs.oboeruapp.features.jlpt.vocab.ui.components.VocabDetailBottomSheet
+import oboeruapp.shared.generated.resources.Res
+import oboeruapp.shared.generated.resources.ic_play
+import oboeruapp.shared.generated.resources.ic_question
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -66,6 +72,8 @@ fun VocabUnitDetailScreen(
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
+    onStartFlashcards: () -> Unit = {},
+    onStartQuiz: () -> Unit = {},
     viewModel: VocabUnitDetailViewModel = koinViewModel(
         key = "vocab_unit_$unitId",
         parameters = { parametersOf(unitId) },
@@ -83,6 +91,14 @@ fun VocabUnitDetailScreen(
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
         onBackClick = onBackClick,
+        onStartFlashcards = {
+            speechPlayer.stop()
+            onStartFlashcards()
+        },
+        onStartQuiz = {
+            speechPlayer.stop()
+            onStartQuiz()
+        },
         onToggleFurigana = viewModel::onToggleFurigana,
         onFilterSelected = viewModel::onFilterSelected,
         onItemClick = viewModel::onItemClick,
@@ -111,6 +127,8 @@ private fun VocabUnitDetailScreenContent(
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
+    onStartFlashcards: () -> Unit = {},
+    onStartQuiz: () -> Unit = {},
     onToggleFurigana: () -> Unit = {},
     onFilterSelected: (VocabListFilter) -> Unit = {},
     onItemClick: (VocabItemWithProgress) -> Unit = {},
@@ -165,6 +183,16 @@ private fun VocabUnitDetailScreenContent(
                     accentColor = accentColor,
                     modifier = Modifier.padding(top = 4.dp),
                 )
+            }
+
+            if (uiState.totalCount > 0) {
+                item(key = "study_actions") {
+                    VocabPracticeActionRow(
+                        onFlashcardsClick = onStartFlashcards,
+                        onQuizClick = onStartQuiz,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
             }
 
             item(key = "filter_chips") {
@@ -351,6 +379,95 @@ private fun VocabUnitBanner(
                         .background(activeColor),
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun VocabPracticeActionRow(
+    onFlashcardsClick: () -> Unit,
+    onQuizClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = OboeruTheme.colors
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        VocabPracticeActionCard(
+            title = "Flashcards",
+            subtitle = "SRS cards",
+            icon = Res.drawable.ic_play,
+            accentColor = colors.sky,
+            onClick = onFlashcardsClick,
+            modifier = Modifier.weight(1f),
+        )
+        VocabPracticeActionCard(
+            title = "Quiz",
+            subtitle = "3 modes",
+            icon = Res.drawable.ic_question,
+            accentColor = colors.violet,
+            onClick = onQuizClick,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun VocabPracticeActionCard(
+    title: String,
+    subtitle: String,
+    icon: DrawableResource,
+    accentColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = OboeruTheme.colors
+    val shape = RoundedCornerShape(18.dp)
+
+    Row(
+        modifier = modifier
+            .clip(shape)
+            .background(accentColor.copy(alpha = if (colors.isDark) 0.13f else 0.09f))
+            .border(1.dp, accentColor.copy(alpha = 0.30f), shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(accentColor.copy(alpha = 0.18f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = vectorResource(icon),
+                contentDescription = null,
+                tint = accentColor,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+
+        Spacer(Modifier.width(10.dp))
+
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                fontSize = 14.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = subtitle,
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Medium,
+                color = accentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

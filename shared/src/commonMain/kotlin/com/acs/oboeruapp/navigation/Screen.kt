@@ -49,4 +49,14 @@ sealed class Screen {
     data class VocabUnitDetail(
         val unitId: String,
     ) : Screen()
+
+    @Serializable
+    data class VocabFlashcard(
+        val unitId: String,
+    ) : Screen()
+
+    @Serializable
+    data class VocabQuiz(
+        val unitId: String,
+    ) : Screen()
 }

@@ -29,6 +29,8 @@ import com.acs.oboeruapp.features.jlpt.units.JlptModuleUnitsViewModel
 import com.acs.oboeruapp.features.jlpt.vocab.VocabUnitDetailViewModel
 import com.acs.oboeruapp.features.jlpt.vocab.data.repository.VocabRepositoryImpl
 import com.acs.oboeruapp.features.jlpt.vocab.domain.repository.VocabRepository
+import com.acs.oboeruapp.features.jlpt.vocab.flashcard.VocabFlashcardViewModel
+import com.acs.oboeruapp.features.jlpt.vocab.quiz.VocabQuizViewModel
 import com.acs.oboeruapp.features.kana.chart.KanaChartViewModel
 import com.acs.oboeruapp.features.kana.data.repository.KanaRepositoryImpl
 import com.acs.oboeruapp.features.kana.data.repository.ProgressRepositoryImpl
@@ -165,6 +167,23 @@ val viewModelModule = module {
     }
     viewModel { (unitId: String) ->
         VocabUnitDetailViewModel(
+            unitId = unitId,
+            vocabRepository = get(),
+            progressRepository = get(),
+            studyPreferencesStore = get(),
+        )
+    }
+    viewModel { (unitId: String) ->
+        VocabFlashcardViewModel(
+            unitId = unitId,
+            vocabRepository = get(),
+            progressRepository = get(),
+            studyPreferencesStore = get(),
+            timeProvider = get(),
+        )
+    }
+    viewModel { (unitId: String) ->
+        VocabQuizViewModel(
             unitId = unitId,
             vocabRepository = get(),
             progressRepository = get(),

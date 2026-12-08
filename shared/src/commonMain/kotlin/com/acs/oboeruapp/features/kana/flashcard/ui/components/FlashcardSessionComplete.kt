@@ -44,6 +44,7 @@ fun FlashcardSessionComplete(
     againCount: Int,
     accuracyPercent: Int,
     primaryButtonText: String = "Practice Again",
+    doneButtonText: String = "Back to Home",
     onPrimaryClick: (() -> Unit)? = null,
     onDoneClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -184,7 +185,7 @@ fun FlashcardSessionComplete(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Home",
+                    text = doneButtonText,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -201,7 +202,7 @@ fun FlashcardSessionComplete(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Home",
+                    text = doneButtonText,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,
