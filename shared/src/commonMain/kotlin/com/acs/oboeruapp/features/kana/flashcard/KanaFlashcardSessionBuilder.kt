@@ -132,14 +132,18 @@ object KanaFlashcardSessionBuilder {
         }
     }
 
-    fun intervalHintsFor(item: KanaItemWithProgress): SrsIntervalHints {
-        val currentState = SrsState(
-            status = item.status,
-            srsStage = item.srsStage,
-            nextReviewAt = item.nextReviewAt,
-            correctCount = item.correctCount,
-            wrongCount = item.wrongCount,
+    fun intervalHintsFor(item: KanaItemWithProgress): SrsIntervalHints =
+        intervalHintsFor(
+            SrsState(
+                status = item.status,
+                srsStage = item.srsStage,
+                nextReviewAt = item.nextReviewAt,
+                correctCount = item.correctCount,
+                wrongCount = item.wrongCount,
+            )
         )
+
+    fun intervalHintsFor(currentState: SrsState): SrsIntervalHints {
         val againNext = SrsCalculator.calculateNext(currentState, SrsRating.AGAIN, 0L)
         val goodNext = SrsCalculator.calculateNext(currentState, SrsRating.GOOD, 0L)
         val easyNext = SrsCalculator.calculateNext(currentState, SrsRating.EASY, 0L)

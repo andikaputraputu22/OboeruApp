@@ -43,6 +43,8 @@ import com.acs.oboeruapp.features.home.ui.HomeScreen
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
 import com.acs.oboeruapp.features.jlpt.units.ui.JlptModuleUnitsScreen
+import com.acs.oboeruapp.features.jlpt.vocab.flashcard.ui.VocabFlashcardScreen
+import com.acs.oboeruapp.features.jlpt.vocab.quiz.ui.VocabQuizScreen
 import com.acs.oboeruapp.features.jlpt.vocab.ui.VocabUnitDetailScreen
 import com.acs.oboeruapp.features.kana.chart.ui.KanaChartScreen
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
@@ -571,6 +573,28 @@ private fun OboeruNavContent(
                         animationSpec = tween(350, easing = FastOutSlowInEasing)
                     ) + fadeIn(animationSpec = tween(300))
                 },
+                exitTransition = {
+                    val isPushingPractice = targetState.destination.hasRoute(Screen.VocabFlashcard::class) ||
+                        targetState.destination.hasRoute(Screen.VocabQuiz::class)
+                    if (isPushingPractice) {
+                        slideOutOfContainer(
+                            towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            targetOffset = { it / 3 }
+                        ) + fadeOut(animationSpec = tween(300))
+                    } else null
+                },
+                popEnterTransition = {
+                    val isPoppingPractice = initialState.destination.hasRoute(Screen.VocabFlashcard::class) ||
+                        initialState.destination.hasRoute(Screen.VocabQuiz::class)
+                    if (isPoppingPractice) {
+                        slideIntoContainer(
+                            towards = AnimatedContentTransitionScope.SlideDirection.End,
+                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            initialOffset = { it / 3 }
+                        ) + fadeIn(animationSpec = tween(300))
+                    } else null
+                },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -580,6 +604,70 @@ private fun OboeruNavContent(
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.VocabUnitDetail>()
                 VocabUnitDetailScreen(
+                    unitId = route.unitId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                    onStartFlashcards = {
+                        navController.navigate(Screen.VocabFlashcard(unitId = route.unitId)) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onStartQuiz = {
+                        navController.navigate(Screen.VocabQuiz(unitId = route.unitId)) {
+                            launchSingleTop = true
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.VocabFlashcard>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.VocabFlashcard>()
+                VocabFlashcardScreen(
+                    unitId = route.unitId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.VocabQuiz>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.VocabQuiz>()
+                VocabQuizScreen(
                     unitId = route.unitId,
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
