@@ -1,0 +1,2400 @@
+{
+  "packId": "n5_kanji",
+  "jlptLevel": "N5",
+  "moduleType": "KANJI",
+  "version": 1,
+  "units": [
+    {
+      "id": "n5_kanji_u01",
+      "unitNumber": 1,
+      "title": "Numbers 1–10",
+      "subtitle": "Essential digits & basic counting",
+      "isFree": true,
+      "items": [
+        {
+          "id": "n5_kanji_001",
+          "character": "一",
+          "meaning": "One",
+          "onyomi": "イチ・イツ",
+          "kunyomi": "ひと.つ",
+          "strokeCount": 1,
+          "radicalHint": "Single horizontal stroke",
+          "examples": [
+            {
+              "word": "一つ",
+              "reading": "ひとつ",
+              "romaji": "hitotsu",
+              "meaning": "One (thing)"
+            },
+            {
+              "word": "一人",
+              "reading": "ひとり",
+              "romaji": "hitori",
+              "meaning": "One person"
+            },
+            {
+              "word": "一月",
+              "reading": "いちがつ",
+              "romaji": "ichigatsu",
+              "meaning": "January"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_002",
+          "character": "二",
+          "meaning": "Two",
+          "onyomi": "ニ",
+          "kunyomi": "ふた.つ",
+          "strokeCount": 2,
+          "radicalHint": "Two horizontal strokes",
+          "examples": [
+            {
+              "word": "二つ",
+              "reading": "ふたつ",
+              "romaji": "futatsu",
+              "meaning": "Two (things)"
+            },
+            {
+              "word": "二人",
+              "reading": "ふたり",
+              "romaji": "futari",
+              "meaning": "Two people"
+            },
+            {
+              "word": "二月",
+              "reading": "にがつ",
+              "romaji": "nigatsu",
+              "meaning": "February"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_003",
+          "character": "三",
+          "meaning": "Three",
+          "onyomi": "サン",
+          "kunyomi": "みっ.つ",
+          "strokeCount": 3,
+          "radicalHint": "Three horizontal strokes",
+          "examples": [
+            {
+              "word": "三つ",
+              "reading": "みっつ",
+              "romaji": "mittsu",
+              "meaning": "Three (things)"
+            },
+            {
+              "word": "三日",
+              "reading": "みっか",
+              "romaji": "mikka",
+              "meaning": "3rd day / 3 days"
+            },
+            {
+              "word": "三月",
+              "reading": "さんがつ",
+              "romaji": "sangatsu",
+              "meaning": "March"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_004",
+          "character": "四",
+          "meaning": "Four",
+          "onyomi": "シ",
+          "kunyomi": "よん・よっ.つ",
+          "strokeCount": 5,
+          "radicalHint": "Two curved legs inside an enclosure",
+          "examples": [
+            {
+              "word": "四つ",
+              "reading": "よっつ",
+              "romaji": "yottsu",
+              "meaning": "Four (things)"
+            },
+            {
+              "word": "四月",
+              "reading": "しがつ",
+              "romaji": "shigatsu",
+              "meaning": "April"
+            },
+            {
+              "word": "四日",
+              "reading": "よっか",
+              "romaji": "yokka",
+              "meaning": "4th day / 4 days"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_005",
+          "character": "五",
+          "meaning": "Five",
+          "onyomi": "ゴ",
+          "kunyomi": "いつ.つ",
+          "strokeCount": 4,
+          "radicalHint": "Five crossbars in a frame",
+          "examples": [
+            {
+              "word": "五つ",
+              "reading": "いつつ",
+              "romaji": "itsutsu",
+              "meaning": "Five (things)"
+            },
+            {
+              "word": "五月",
+              "reading": "ごがつ",
+              "romaji": "gogatsu",
+              "meaning": "May"
+            },
+            {
+              "word": "五分",
+              "reading": "ごふん",
+              "romaji": "gofun",
+              "meaning": "Five minutes"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_006",
+          "character": "六",
+          "meaning": "Six",
+          "onyomi": "ロク",
+          "kunyomi": "むっ.つ",
+          "strokeCount": 4,
+          "radicalHint": "Lid (亠) over two legs (ハ)",
+          "examples": [
+            {
+              "word": "六つ",
+              "reading": "むっつ",
+              "romaji": "muttsu",
+              "meaning": "Six (things)"
+            },
+            {
+              "word": "六月",
+              "reading": "ろくがつ",
+              "romaji": "rokugatsu",
+              "meaning": "June"
+            },
+            {
+              "word": "六時",
+              "reading": "ろくじ",
+              "romaji": "rokuji",
+              "meaning": "Six o'clock"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_007",
+          "character": "七",
+          "meaning": "Seven",
+          "onyomi": "シチ",
+          "kunyomi": "なな.つ",
+          "strokeCount": 2,
+          "radicalHint": "Upside-down 7 with a cross stroke",
+          "examples": [
+            {
+              "word": "七つ",
+              "reading": "ななつ",
+              "romaji": "nanatsu",
+              "meaning": "Seven (things)"
+            },
+            {
+              "word": "七月",
+              "reading": "しちがつ",
+              "romaji": "shichigatsu",
+              "meaning": "July"
+            },
+            {
+              "word": "七時",
+              "reading": "しちじ",
+              "romaji": "shichiji",
+              "meaning": "Seven o'clock"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_008",
+          "character": "八",
+          "meaning": "Eight",
+          "onyomi": "ハチ",
+          "kunyomi": "やっ.つ",
+          "strokeCount": 2,
+          "radicalHint": "Two strokes parting open",
+          "examples": [
+            {
+              "word": "八つ",
+              "reading": "やっつ",
+              "romaji": "yattsu",
+              "meaning": "Eight (things)"
+            },
+            {
+              "word": "八月",
+              "reading": "はちがつ",
+              "romaji": "hachigatsu",
+              "meaning": "August"
+            },
+            {
+              "word": "八日",
+              "reading": "ようか",
+              "romaji": "youka",
+              "meaning": "8th day / 8 days"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_009",
+          "character": "九",
+          "meaning": "Nine",
+          "onyomi": "キュウ・ク",
+          "kunyomi": "ここの.つ",
+          "strokeCount": 2,
+          "radicalHint": "Bent arm reaching for nine",
+          "examples": [
+            {
+              "word": "九つ",
+              "reading": "ここのつ",
+              "romaji": "kokonotsu",
+              "meaning": "Nine (things)"
+            },
+            {
+              "word": "九月",
+              "reading": "くがつ",
+              "romaji": "kugatsu",
+              "meaning": "September"
+            },
+            {
+              "word": "九時",
+              "reading": "くじ",
+              "romaji": "kuji",
+              "meaning": "Nine o'clock"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_010",
+          "character": "十",
+          "meaning": "Ten",
+          "onyomi": "ジュウ",
+          "kunyomi": "とお",
+          "strokeCount": 2,
+          "radicalHint": "Cross of ten fingers",
+          "examples": [
+            {
+              "word": "十",
+              "reading": "じゅう",
+              "romaji": "juu",
+              "meaning": "Ten"
+            },
+            {
+              "word": "十月",
+              "reading": "じゅうがつ",
+              "romaji": "juugatsu",
+              "meaning": "October"
+            },
+            {
+              "word": "十日",
+              "reading": "とおか",
+              "romaji": "tooka",
+              "meaning": "10th day / 10 days"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_kanji_u02",
+      "unitNumber": 2,
+      "title": "Time & Calendar",
+      "subtitle": "Days of the week, years & clock time",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_kanji_011",
+          "character": "日",
+          "meaning": "Day / Sun",
+          "onyomi": "ニチ・ジツ",
+          "kunyomi": "ひ・か",
+          "strokeCount": 4,
+          "radicalHint": "Pictograph of the sun",
+          "examples": [
+            {
+              "word": "毎日",
+              "reading": "まいにち",
+              "romaji": "mainichi",
+              "meaning": "Every day"
+            },
+            {
+              "word": "日曜日",
+              "reading": "にちようび",
+              "romaji": "nichiyoubi",
+              "meaning": "Sunday"
+            },
+            {
+              "word": "日本",
+              "reading": "にほん",
+              "romaji": "nihon",
+              "meaning": "Japan"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_012",
+          "character": "月",
+          "meaning": "Month / Moon",
+          "onyomi": "ゲツ・ガツ",
+          "kunyomi": "つき",
+          "strokeCount": 4,
+          "radicalHint": "Crescent moon pictograph",
+          "examples": [
+            {
+              "word": "月曜日",
+              "reading": "げつようび",
+              "romaji": "getsuyoubi",
+              "meaning": "Monday"
+            },
+            {
+              "word": "今月",
+              "reading": "こんげつ",
+              "romaji": "kongetsu",
+              "meaning": "This month"
+            },
+            {
+              "word": "一か月",
+              "reading": "いっかげつ",
+              "romaji": "ikkagetsu",
+              "meaning": "One month"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_013",
+          "character": "火",
+          "meaning": "Fire",
+          "onyomi": "カ",
+          "kunyomi": "ひ",
+          "strokeCount": 4,
+          "radicalHint": "Flames rising from logs",
+          "examples": [
+            {
+              "word": "火曜日",
+              "reading": "かようび",
+              "romaji": "kayoubi",
+              "meaning": "Tuesday"
+            },
+            {
+              "word": "花火",
+              "reading": "はなび",
+              "romaji": "hanabi",
+              "meaning": "Fireworks"
+            },
+            {
+              "word": "火事",
+              "reading": "かじ",
+              "romaji": "kaji",
+              "meaning": "Fire (disaster)"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_014",
+          "character": "水",
+          "meaning": "Water",
+          "onyomi": "スイ",
+          "kunyomi": "みず",
+          "strokeCount": 4,
+          "radicalHint": "Flowing stream with splashes",
+          "examples": [
+            {
+              "word": "水",
+              "reading": "みず",
+              "romaji": "mizu",
+              "meaning": "Water"
+            },
+            {
+              "word": "水曜日",
+              "reading": "すいようび",
+              "romaji": "suiyoubi",
+              "meaning": "Wednesday"
+            },
+            {
+              "word": "水泳",
+              "reading": "すいえい",
+              "romaji": "suiei",
+              "meaning": "Swimming"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_015",
+          "character": "木",
+          "meaning": "Tree / Wood",
+          "onyomi": "モク・ボク",
+          "kunyomi": "き",
+          "strokeCount": 4,
+          "radicalHint": "Tree trunk, branches & roots",
+          "examples": [
+            {
+              "word": "木",
+              "reading": "き",
+              "romaji": "ki",
+              "meaning": "Tree / wood"
+            },
+            {
+              "word": "木曜日",
+              "reading": "もくようび",
+              "romaji": "mokuyoubi",
+              "meaning": "Thursday"
+            },
+            {
+              "word": "大木",
+              "reading": "たいぼく",
+              "romaji": "taiboku",
+              "meaning": "Large tree"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_016",
+          "character": "金",
+          "meaning": "Gold / Money",
+          "onyomi": "キン・コン",
+          "kunyomi": "かね",
+          "strokeCount": 8,
+          "radicalHint": "Roof over gleaming gold nuggets",
+          "examples": [
+            {
+              "word": "お金",
+              "reading": "おかね",
+              "romaji": "okane",
+              "meaning": "Money"
+            },
+            {
+              "word": "金曜日",
+              "reading": "きんようび",
+              "romaji": "kinyoubi",
+              "meaning": "Friday"
+            },
+            {
+              "word": "金色",
+              "reading": "きんいろ",
+              "romaji": "kin'iro",
+              "meaning": "Gold color"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_017",
+          "character": "土",
+          "meaning": "Earth / Soil",
+          "onyomi": "ド・ト",
+          "kunyomi": "つち",
+          "strokeCount": 3,
+          "radicalHint": "Cross sprout growing from ground",
+          "examples": [
+            {
+              "word": "土曜日",
+              "reading": "どようび",
+              "romaji": "doyoubi",
+              "meaning": "Saturday"
+            },
+            {
+              "word": "土地",
+              "reading": "とち",
+              "romaji": "tochi",
+              "meaning": "Land / plot"
+            },
+            {
+              "word": "お土産",
+              "reading": "おみやげ",
+              "romaji": "omiyage",
+              "meaning": "Souvenir"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_018",
+          "character": "年",
+          "meaning": "Year",
+          "onyomi": "ネン",
+          "kunyomi": "とし",
+          "strokeCount": 6,
+          "radicalHint": "Harvest cycle of one year",
+          "examples": [
+            {
+              "word": "今年",
+              "reading": "ことし",
+              "romaji": "kotoshi",
+              "meaning": "This year"
+            },
+            {
+              "word": "来年",
+              "reading": "らいねん",
+              "romaji": "rainen",
+              "meaning": "Next year"
+            },
+            {
+              "word": "一年",
+              "reading": "いちねん",
+              "romaji": "ichinen",
+              "meaning": "One year"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_019",
+          "character": "時",
+          "meaning": "Time / Hour",
+          "onyomi": "ジ",
+          "kunyomi": "とき",
+          "strokeCount": 10,
+          "radicalHint": "Sun (日) + temple (寺) measuring hours",
+          "examples": [
+            {
+              "word": "時間",
+              "reading": "じかん",
+              "romaji": "jikan",
+              "meaning": "Time / hour"
+            },
+            {
+              "word": "何時",
+              "reading": "なんじ",
+              "romaji": "nanji",
+              "meaning": "What time"
+            },
+            {
+              "word": "時々",
+              "reading": "ときどき",
+              "romaji": "tokidoki",
+              "meaning": "Sometimes"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_020",
+          "character": "分",
+          "meaning": "Minute / Part",
+          "onyomi": "ブン・フン",
+          "kunyomi": "わ.ける",
+          "strokeCount": 4,
+          "radicalHint": "Eight (八) cut by sword (刀) into parts",
+          "examples": [
+            {
+              "word": "十分",
+              "reading": "じゅっぷん",
+              "romaji": "juppun",
+              "meaning": "Ten minutes"
+            },
+            {
+              "word": "自分",
+              "reading": "じぶん",
+              "romaji": "jibun",
+              "meaning": "Oneself"
+            },
+            {
+              "word": "分かる",
+              "reading": "わかる",
+              "romaji": "wakaru",
+              "meaning": "To understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_kanji_u03",
+      "unitNumber": 3,
+      "title": "Nature & Weather",
+      "subtitle": "Landscapes, sky, rain & elements",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_kanji_021",
+          "character": "山",
+          "meaning": "Mountain",
+          "onyomi": "サン",
+          "kunyomi": "やま",
+          "strokeCount": 3,
+          "radicalHint": "Three mountain peaks",
+          "examples": [
+            {
+              "word": "山",
+              "reading": "やま",
+              "romaji": "yama",
+              "meaning": "Mountain"
+            },
+            {
+              "word": "富士山",
+              "reading": "ふじさん",
+              "romaji": "fujisan",
+              "meaning": "Mount Fuji"
+            },
+            {
+              "word": "火山",
+              "reading": "かざん",
+              "romaji": "kazan",
+              "meaning": "Volcano"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_022",
+          "character": "川",
+          "meaning": "River",
+          "onyomi": "セン",
+          "kunyomi": "かわ",
+          "strokeCount": 3,
+          "radicalHint": "Three flowing river currents",
+          "examples": [
+            {
+              "word": "川",
+              "reading": "かわ",
+              "romaji": "kawa",
+              "meaning": "River"
+            },
+            {
+              "word": "小川",
+              "reading": "おがわ",
+              "romaji": "ogawa",
+              "meaning": "Stream / brook"
+            },
+            {
+              "word": "山川",
+              "reading": "やまかわ",
+              "romaji": "yamakawa",
+              "meaning": "Mountains and rivers"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_023",
+          "character": "田",
+          "meaning": "Rice Field",
+          "onyomi": "デン",
+          "kunyomi": "た",
+          "strokeCount": 5,
+          "radicalHint": "Grid of irrigated rice paddies",
+          "examples": [
+            {
+              "word": "田んぼ",
+              "reading": "たんぼ",
+              "romaji": "tanbo",
+              "meaning": "Rice field"
+            },
+            {
+              "word": "山田",
+              "reading": "やまだ",
+              "romaji": "yamada",
+              "meaning": "Yamada (surname)"
+            },
+            {
+              "word": "水田",
+              "reading": "すいでん",
+              "romaji": "suiden",
+              "meaning": "Paddy field"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_024",
+          "character": "天",
+          "meaning": "Heaven / Sky",
+          "onyomi": "テン",
+          "kunyomi": "あま・あめ",
+          "strokeCount": 4,
+          "radicalHint": "One line above big (大) = sky",
+          "examples": [
+            {
+              "word": "天気",
+              "reading": "てんき",
+              "romaji": "tenki",
+              "meaning": "Weather"
+            },
+            {
+              "word": "天ぷら",
+              "reading": "てんぷら",
+              "romaji": "tenpura",
+              "meaning": "Tempura"
+            },
+            {
+              "word": "天井",
+              "reading": "てんじょう",
+              "romaji": "tenjou",
+              "meaning": "Ceiling"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_025",
+          "character": "気",
+          "meaning": "Spirit / Air",
+          "onyomi": "キ・ケ",
+          "kunyomi": "",
+          "strokeCount": 6,
+          "radicalHint": "Rising steam / vital energy",
+          "examples": [
+            {
+              "word": "元気",
+              "reading": "げんき",
+              "romaji": "genki",
+              "meaning": "Healthy / energetic"
+            },
+            {
+              "word": "天気",
+              "reading": "てんき",
+              "romaji": "tenki",
+              "meaning": "Weather"
+            },
+            {
+              "word": "電気",
+              "reading": "でんき",
+              "romaji": "denki",
+              "meaning": "Electricity / light"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_026",
+          "character": "雨",
+          "meaning": "Rain",
+          "onyomi": "ウ",
+          "kunyomi": "あめ",
+          "strokeCount": 8,
+          "radicalHint": "Raindrops falling from a cloud",
+          "examples": [
+            {
+              "word": "雨",
+              "reading": "あめ",
+              "romaji": "ame",
+              "meaning": "Rain"
+            },
+            {
+              "word": "大雨",
+              "reading": "おおあめ",
+              "romaji": "ooame",
+              "meaning": "Heavy rain"
+            },
+            {
+              "word": "雨具",
+              "reading": "あまぐ",
+              "romaji": "amagu",
+              "meaning": "Rain gear"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_027",
+          "character": "電",
+          "meaning": "Electricity",
+          "onyomi": "デン",
+          "kunyomi": "",
+          "strokeCount": 13,
+          "radicalHint": "Rain (雨) + lightning bolt",
+          "examples": [
+            {
+              "word": "電車",
+              "reading": "でんしゃ",
+              "romaji": "densha",
+              "meaning": "Train"
+            },
+            {
+              "word": "電話",
+              "reading": "でんわ",
+              "romaji": "denwa",
+              "meaning": "Telephone"
+            },
+            {
+              "word": "電気",
+              "reading": "でんき",
+              "romaji": "denki",
+              "meaning": "Electricity / light"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_028",
+          "character": "花",
+          "meaning": "Flower",
+          "onyomi": "カ",
+          "kunyomi": "はな",
+          "strokeCount": 7,
+          "radicalHint": "Grass radical (艹) + change (化)",
+          "examples": [
+            {
+              "word": "花",
+              "reading": "はな",
+              "romaji": "hana",
+              "meaning": "Flower"
+            },
+            {
+              "word": "花見",
+              "reading": "はなみ",
+              "romaji": "hanami",
+              "meaning": "Cherry blossom viewing"
+            },
+            {
+              "word": "花屋",
+              "reading": "はなや",
+              "romaji": "hanaya",
+              "meaning": "Flower shop"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_029",
+          "character": "空",
+          "meaning": "Sky / Empty",
+          "onyomi": "クウ",
+          "kunyomi": "そら・あ.く",
+          "strokeCount": 8,
+          "radicalHint": "Hole/cave (穴) + craft (工) = open space",
+          "examples": [
+            {
+              "word": "空",
+              "reading": "そら",
+              "romaji": "sora",
+              "meaning": "Sky"
+            },
+            {
+              "word": "空港",
+              "reading": "くうこう",
+              "romaji": "kuukou",
+              "meaning": "Airport"
+            },
+            {
+              "word": "空気",
+              "reading": "くうき",
+              "romaji": "kuuki",
+              "meaning": "Air / atmosphere"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_030",
+          "character": "海",
+          "meaning": "Sea / Ocean",
+          "onyomi": "カイ",
+          "kunyomi": "うみ",
+          "strokeCount": 9,
+          "radicalHint": "Water (氵) + every (毎) = endless water",
+          "examples": [
+            {
+              "word": "海",
+              "reading": "うみ",
+              "romaji": "umi",
+              "meaning": "Sea / ocean"
+            },
+            {
+              "word": "海外",
+              "reading": "かいがい",
+              "romaji": "kaigai",
+              "meaning": "Overseas / abroad"
+            },
+            {
+              "word": "海岸",
+              "reading": "かいがん",
+              "romaji": "kaigan",
+              "meaning": "Coast / beach"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_kanji_u04",
+      "unitNumber": 4,
+      "title": "People & Body",
+      "subtitle": "Family members, friends & body parts",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_kanji_031",
+          "character": "人",
+          "meaning": "Person",
+          "onyomi": "ジン・ニン",
+          "kunyomi": "ひと",
+          "strokeCount": 2,
+          "radicalHint": "Two legs walking forward",
+          "examples": [
+            {
+              "word": "人",
+              "reading": "ひと",
+              "romaji": "hito",
+              "meaning": "Person"
+            },
+            {
+              "word": "日本人",
+              "reading": "にほんじん",
+              "romaji": "nihonjin",
+              "meaning": "Japanese person"
+            },
+            {
+              "word": "大人",
+              "reading": "おとな",
+              "romaji": "otona",
+              "meaning": "Adult"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_032",
+          "character": "子",
+          "meaning": "Child",
+          "onyomi": "シ・ス",
+          "kunyomi": "こ",
+          "strokeCount": 3,
+          "radicalHint": "Baby with outstretched arms",
+          "examples": [
+            {
+              "word": "子ども",
+              "reading": "こども",
+              "romaji": "kodomo",
+              "meaning": "Child"
+            },
+            {
+              "word": "女の子",
+              "reading": "おんなのこ",
+              "romaji": "onnanoko",
+              "meaning": "Girl"
+            },
+            {
+              "word": "男の子",
+              "reading": "おとこのこ",
+              "romaji": "otokonoko",
+              "meaning": "Boy"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_033",
+          "character": "女",
+          "meaning": "Woman / Female",
+          "onyomi": "ジョ・ニョ",
+          "kunyomi": "おんな",
+          "strokeCount": 3,
+          "radicalHint": "Graceful kneeling figure",
+          "examples": [
+            {
+              "word": "女の人",
+              "reading": "おんなのひと",
+              "romaji": "onna no hito",
+              "meaning": "Woman"
+            },
+            {
+              "word": "彼女",
+              "reading": "かのじょ",
+              "romaji": "kanojo",
+              "meaning": "She / girlfriend"
+            },
+            {
+              "word": "女性",
+              "reading": "じょせい",
+              "romaji": "josei",
+              "meaning": "Female / woman"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_034",
+          "character": "男",
+          "meaning": "Man / Male",
+          "onyomi": "ダン・ナン",
+          "kunyomi": "おとこ",
+          "strokeCount": 7,
+          "radicalHint": "Field (田) + power (力)",
+          "examples": [
+            {
+              "word": "男の人",
+              "reading": "おとこのひと",
+              "romaji": "otoko no hito",
+              "meaning": "Man"
+            },
+            {
+              "word": "男の子",
+              "reading": "おとこのこ",
+              "romaji": "otokonoko",
+              "meaning": "Boy"
+            },
+            {
+              "word": "男性",
+              "reading": "だんせい",
+              "romaji": "dansei",
+              "meaning": "Male / man"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_035",
+          "character": "父",
+          "meaning": "Father",
+          "onyomi": "フ",
+          "kunyomi": "ちち",
+          "strokeCount": 4,
+          "radicalHint": "Hands holding crossed tools",
+          "examples": [
+            {
+              "word": "父",
+              "reading": "ちち",
+              "romaji": "chichi",
+              "meaning": "My father"
+            },
+            {
+              "word": "お父さん",
+              "reading": "おとうさん",
+              "romaji": "otousan",
+              "meaning": "Father (polite)"
+            },
+            {
+              "word": "父母",
+              "reading": "ふぼ",
+              "romaji": "fubo",
+              "meaning": "Parents"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_036",
+          "character": "母",
+          "meaning": "Mother",
+          "onyomi": "ボ",
+          "kunyomi": "はは",
+          "strokeCount": 5,
+          "radicalHint": "Woman (女) nurturing a child",
+          "examples": [
+            {
+              "word": "母",
+              "reading": "はは",
+              "romaji": "haha",
+              "meaning": "My mother"
+            },
+            {
+              "word": "お母さん",
+              "reading": "おかあさん",
+              "romaji": "okaasan",
+              "meaning": "Mother (polite)"
+            },
+            {
+              "word": "母国",
+              "reading": "ぼこく",
+              "romaji": "bokoku",
+              "meaning": "Home country"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_037",
+          "character": "友",
+          "meaning": "Friend",
+          "onyomi": "ユウ",
+          "kunyomi": "とも",
+          "strokeCount": 4,
+          "radicalHint": "Two right hands joined together",
+          "examples": [
+            {
+              "word": "友達",
+              "reading": "ともだち",
+              "romaji": "tomodachi",
+              "meaning": "Friend"
+            },
+            {
+              "word": "友人",
+              "reading": "ゆうじん",
+              "romaji": "yuujin",
+              "meaning": "Friend (formal)"
+            },
+            {
+              "word": "親友",
+              "reading": "しんゆう",
+              "romaji": "shinyuu",
+              "meaning": "Close friend"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_038",
+          "character": "目",
+          "meaning": "Eye",
+          "onyomi": "モク",
+          "kunyomi": "め",
+          "strokeCount": 5,
+          "radicalHint": "An eye turned upright",
+          "examples": [
+            {
+              "word": "目",
+              "reading": "め",
+              "romaji": "me",
+              "meaning": "Eye"
+            },
+            {
+              "word": "目的",
+              "reading": "もくてき",
+              "romaji": "mokuteki",
+              "meaning": "Purpose / goal"
+            },
+            {
+              "word": "一日目",
+              "reading": "いちにちめ",
+              "romaji": "ichinichime",
+              "meaning": "First day"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_039",
+          "character": "口",
+          "meaning": "Mouth / Entrance",
+          "onyomi": "コウ・ク",
+          "kunyomi": "くち",
+          "strokeCount": 3,
+          "radicalHint": "Wide-open mouth box",
+          "examples": [
+            {
+              "word": "口",
+              "reading": "くち",
+              "romaji": "kuchi",
+              "meaning": "Mouth"
+            },
+            {
+              "word": "入口",
+              "reading": "いりぐち",
+              "romaji": "iriguchi",
+              "meaning": "Entrance"
+            },
+            {
+              "word": "出口",
+              "reading": "でぐち",
+              "romaji": "deguchi",
+              "meaning": "Exit"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_040",
+          "character": "手",
+          "meaning": "Hand",
+          "onyomi": "シュ",
+          "kunyomi": "て",
+          "strokeCount": 4,
+          "radicalHint": "Palm with outstretched fingers",
+          "examples": [
+            {
+              "word": "手",
+              "reading": "て",
+              "romaji": "te",
+              "meaning": "Hand"
+            },
+            {
+              "word": "手紙",
+              "reading": "てがみ",
+              "romaji": "tegami",
+              "meaning": "Letter"
+            },
+            {
+              "word": "上手",
+              "reading": "じょうず",
+              "romaji": "jouzu",
+              "meaning": "Skillful / good at"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_kanji_u05",
+      "unitNumber": 5,
+      "title": "Directions & Position",
+      "subtitle": "Spatial orientation & compass points",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_kanji_041",
+          "character": "上",
+          "meaning": "Up / Above",
+          "onyomi": "ジョウ",
+          "kunyomi": "うえ・あ.がる",
+          "strokeCount": 3,
+          "radicalHint": "Flag pointing above a base line",
+          "examples": [
+            {
+              "word": "上",
+              "reading": "うえ",
+              "romaji": "ue",
+              "meaning": "Up / above / on"
+            },
+            {
+              "word": "上手",
+              "reading": "じょうず",
+              "romaji": "jouzu",
+              "meaning": "Good at / skillful"
+            },
+            {
+              "word": "上がる",
+              "reading": "あがる",
+              "romaji": "agaru",
+              "meaning": "To rise / go up"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_042",
+          "character": "下",
+          "meaning": "Down / Below",
+          "onyomi": "カ・ゲ",
+          "kunyomi": "した・さ.がる",
+          "strokeCount": 3,
+          "radicalHint": "Pointer hanging below a line",
+          "examples": [
+            {
+              "word": "下",
+              "reading": "した",
+              "romaji": "shita",
+              "meaning": "Down / below / under"
+            },
+            {
+              "word": "地下鉄",
+              "reading": "ちかてつ",
+              "romaji": "chikatetsu",
+              "meaning": "Subway"
+            },
+            {
+              "word": "下さい",
+              "reading": "ください",
+              "romaji": "kudasai",
+              "meaning": "Please give me"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_043",
+          "character": "左",
+          "meaning": "Left",
+          "onyomi": "サ",
+          "kunyomi": "ひだり",
+          "strokeCount": 5,
+          "radicalHint": "Hand holding a carpenter's square (工)",
+          "examples": [
+            {
+              "word": "左",
+              "reading": "ひだり",
+              "romaji": "hidari",
+              "meaning": "Left"
+            },
+            {
+              "word": "左手",
+              "reading": "ひだりて",
+              "romaji": "hidarite",
+              "meaning": "Left hand"
+            },
+            {
+              "word": "左側",
+              "reading": "ひだりがわ",
+              "romaji": "hidarigawa",
+              "meaning": "Left side"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_044",
+          "character": "右",
+          "meaning": "Right",
+          "onyomi": "ウ・ユウ",
+          "kunyomi": "みぎ",
+          "strokeCount": 5,
+          "radicalHint": "Hand bringing food to mouth (口)",
+          "examples": [
+            {
+              "word": "右",
+              "reading": "みぎ",
+              "romaji": "migi",
+              "meaning": "Right"
+            },
+            {
+              "word": "右手",
+              "reading": "みぎて",
+              "romaji": "migite",
+              "meaning": "Right hand"
+            },
+            {
+              "word": "右側",
+              "reading": "みぎがわ",
+              "romaji": "migigawa",
+              "meaning": "Right side"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_045",
+          "character": "中",
+          "meaning": "Inside / Middle",
+          "onyomi": "チュウ",
+          "kunyomi": "なか",
+          "strokeCount": 4,
+          "radicalHint": "Vertical line piercing the center",
+          "examples": [
+            {
+              "word": "中",
+              "reading": "なか",
+              "romaji": "naka",
+              "meaning": "Inside / middle"
+            },
+            {
+              "word": "一日中",
+              "reading": "いちにちじゅう",
+              "romaji": "ichinichijuu",
+              "meaning": "All day long"
+            },
+            {
+              "word": "中国",
+              "reading": "ちゅうごく",
+              "romaji": "chuugoku",
+              "meaning": "China"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_046",
+          "character": "外",
+          "meaning": "Outside",
+          "onyomi": "ガイ・ゲ",
+          "kunyomi": "そと・はず.す",
+          "strokeCount": 5,
+          "radicalHint": "Evening (夕) + divination (ト) outside",
+          "examples": [
+            {
+              "word": "外",
+              "reading": "そと",
+              "romaji": "soto",
+              "meaning": "Outside"
+            },
+            {
+              "word": "外国人",
+              "reading": "がいこくじん",
+              "romaji": "gaikokujin",
+              "meaning": "Foreigner"
+            },
+            {
+              "word": "外国",
+              "reading": "がいこく",
+              "romaji": "gaikoku",
+              "meaning": "Foreign country"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_047",
+          "character": "東",
+          "meaning": "East",
+          "onyomi": "トウ",
+          "kunyomi": "ひがし",
+          "strokeCount": 8,
+          "radicalHint": "Sun (日) rising behind a tree (木)",
+          "examples": [
+            {
+              "word": "東",
+              "reading": "ひがし",
+              "romaji": "higashi",
+              "meaning": "East"
+            },
+            {
+              "word": "東京",
+              "reading": "とうきょう",
+              "romaji": "toukyou",
+              "meaning": "Tokyo"
+            },
+            {
+              "word": "東口",
+              "reading": "ひがしぐち",
+              "romaji": "higashiguchi",
+              "meaning": "East exit"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_048",
+          "character": "西",
+          "meaning": "West",
+          "onyomi": "セイ・サイ",
+          "kunyomi": "にし",
+          "strokeCount": 6,
+          "radicalHint": "Bird settling in its nest at sunset",
+          "examples": [
+            {
+              "word": "西",
+              "reading": "にし",
+              "romaji": "nishi",
+              "meaning": "West"
+            },
+            {
+              "word": "西口",
+              "reading": "にしぐち",
+              "romaji": "nishiguchi",
+              "meaning": "West exit"
+            },
+            {
+              "word": "東西",
+              "reading": "とうざい",
+              "romaji": "touzai",
+              "meaning": "East and west"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_049",
+          "character": "南",
+          "meaning": "South",
+          "onyomi": "ナン",
+          "kunyomi": "みなみ",
+          "strokeCount": 9,
+          "radicalHint": "Warm southern shelter facing sun",
+          "examples": [
+            {
+              "word": "南",
+              "reading": "みなみ",
+              "romaji": "minami",
+              "meaning": "South"
+            },
+            {
+              "word": "南口",
+              "reading": "みなみぐち",
+              "romaji": "minamiguchi",
+              "meaning": "South exit"
+            },
+            {
+              "word": "南米",
+              "reading": "なんべい",
+              "romaji": "nanbei",
+              "meaning": "South America"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_050",
+          "character": "北",
+          "meaning": "North",
+          "onyomi": "ホク",
+          "kunyomi": "きた",
+          "strokeCount": 5,
+          "radicalHint": "Two people back-to-back from cold wind",
+          "examples": [
+            {
+              "word": "北",
+              "reading": "きた",
+              "romaji": "kita",
+              "meaning": "North"
+            },
+            {
+              "word": "北海道",
+              "reading": "ほっかいどう",
+              "romaji": "hokkaidou",
+              "meaning": "Hokkaido"
+            },
+            {
+              "word": "北口",
+              "reading": "きたぐち",
+              "romaji": "kitaguchi",
+              "meaning": "North exit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_kanji_u06",
+      "unitNumber": 6,
+      "title": "Money, Size & Quality",
+      "subtitle": "Large numbers, yen & core adjectives",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_kanji_051",
+          "character": "百",
+          "meaning": "Hundred",
+          "onyomi": "ヒャク",
+          "kunyomi": "",
+          "strokeCount": 6,
+          "radicalHint": "One (一) over white (白)",
+          "examples": [
+            {
+              "word": "百",
+              "reading": "ひゃく",
+              "romaji": "hyaku",
+              "meaning": "One hundred"
+            },
+            {
+              "word": "三百",
+              "reading": "さんびゃく",
+              "romaji": "sanbyaku",
+              "meaning": "Three hundred"
+            },
+            {
+              "word": "百円",
+              "reading": "ひゃくえん",
+              "romaji": "hyakuen",
+              "meaning": "100 yen"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_052",
+          "character": "千",
+          "meaning": "Thousand",
+          "onyomi": "セン",
+          "kunyomi": "ち",
+          "strokeCount": 3,
+          "radicalHint": "Top stroke over ten (十)",
+          "examples": [
+            {
+              "word": "千",
+              "reading": "せん",
+              "romaji": "sen",
+              "meaning": "One thousand"
+            },
+            {
+              "word": "三千",
+              "reading": "さんぜん",
+              "romaji": "sanzen",
+              "meaning": "Three thousand"
+            },
+            {
+              "word": "千円",
+              "reading": "せんえん",
+              "romaji": "sen'en",
+              "meaning": "1,000 yen"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_053",
+          "character": "万",
+          "meaning": "Ten Thousand",
+          "onyomi": "マン・バン",
+          "kunyomi": "",
+          "strokeCount": 3,
+          "radicalHint": "Sweep of a myriad count",
+          "examples": [
+            {
+              "word": "一万",
+              "reading": "いちまん",
+              "romaji": "ichiman",
+              "meaning": "Ten thousand"
+            },
+            {
+              "word": "一万円",
+              "reading": "いちまんえん",
+              "romaji": "ichiman'en",
+              "meaning": "10,000 yen"
+            },
+            {
+              "word": "万歳",
+              "reading": "ばんざい",
+              "romaji": "banzai",
+              "meaning": "Hurrah / cheers"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_054",
+          "character": "円",
+          "meaning": "Yen / Circle",
+          "onyomi": "エン",
+          "kunyomi": "まる.い",
+          "strokeCount": 4,
+          "radicalHint": "Round coin inside a frame",
+          "examples": [
+            {
+              "word": "円",
+              "reading": "えん",
+              "romaji": "en",
+              "meaning": "Yen"
+            },
+            {
+              "word": "五百円",
+              "reading": "ごひゃくえん",
+              "romaji": "gohyakuen",
+              "meaning": "500 yen"
+            },
+            {
+              "word": "円高",
+              "reading": "えんだか",
+              "romaji": "endaka",
+              "meaning": "Strong yen"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_055",
+          "character": "大",
+          "meaning": "Big / Large",
+          "onyomi": "ダイ・タイ",
+          "kunyomi": "おお.きい",
+          "strokeCount": 3,
+          "radicalHint": "Person stretching arms wide",
+          "examples": [
+            {
+              "word": "大きい",
+              "reading": "おおきい",
+              "romaji": "ookii",
+              "meaning": "Big / large"
+            },
+            {
+              "word": "大学",
+              "reading": "だいがく",
+              "romaji": "daigaku",
+              "meaning": "University"
+            },
+            {
+              "word": "大切",
+              "reading": "たいせつ",
+              "romaji": "taisetsu",
+              "meaning": "Important / precious"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_056",
+          "character": "小",
+          "meaning": "Small / Little",
+          "onyomi": "ショウ",
+          "kunyomi": "ちい.さい・こ",
+          "strokeCount": 3,
+          "radicalHint": "Small drop divided in two",
+          "examples": [
+            {
+              "word": "小さい",
+              "reading": "ちいさい",
+              "romaji": "chiisai",
+              "meaning": "Small / little"
+            },
+            {
+              "word": "小学校",
+              "reading": "しょうがっこう",
+              "romaji": "shougakkou",
+              "meaning": "Elementary school"
+            },
+            {
+              "word": "小説",
+              "reading": "しょうせつ",
+              "romaji": "shousetsu",
+              "meaning": "Novel"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_057",
+          "character": "高",
+          "meaning": "High / Expensive",
+          "onyomi": "コウ",
+          "kunyomi": "たか.い",
+          "strokeCount": 10,
+          "radicalHint": "Tall tower with a high roof",
+          "examples": [
+            {
+              "word": "高い",
+              "reading": "たかい",
+              "romaji": "takai",
+              "meaning": "High / expensive"
+            },
+            {
+              "word": "高校",
+              "reading": "こうこう",
+              "romaji": "koukou",
+              "meaning": "High school"
+            },
+            {
+              "word": "最高",
+              "reading": "さいこう",
+              "romaji": "saikou",
+              "meaning": "The best / highest"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_058",
+          "character": "安",
+          "meaning": "Cheap / Safe",
+          "onyomi": "アン",
+          "kunyomi": "やす.い",
+          "strokeCount": 6,
+          "radicalHint": "Woman (女) safe under a roof (宀)",
+          "examples": [
+            {
+              "word": "安い",
+              "reading": "やすい",
+              "romaji": "yasui",
+              "meaning": "Cheap / inexpensive"
+            },
+            {
+              "word": "安心",
+              "reading": "あんしん",
+              "romaji": "anshin",
+              "meaning": "Relief / peace of mind"
+            },
+            {
+              "word": "安全",
+              "reading": "あんぜん",
+              "romaji": "anzen",
+              "meaning": "Safety"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_059",
+          "character": "新",
+          "meaning": "New",
+          "onyomi": "シン",
+          "kunyomi": "あたら.しい",
+          "strokeCount": 13,
+          "radicalHint": "Standing tree (立木) cut fresh with axe (斤)",
+          "examples": [
+            {
+              "word": "新しい",
+              "reading": "あたらしい",
+              "romaji": "atarashii",
+              "meaning": "New"
+            },
+            {
+              "word": "新聞",
+              "reading": "しんぶん",
+              "romaji": "shinbun",
+              "meaning": "Newspaper"
+            },
+            {
+              "word": "新年",
+              "reading": "しんねん",
+              "romaji": "shinnen",
+              "meaning": "New Year"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_060",
+          "character": "古",
+          "meaning": "Old",
+          "onyomi": "コ",
+          "kunyomi": "ふる.い",
+          "strokeCount": 5,
+          "radicalHint": "Ten (十) mouths (口) passing down tales",
+          "examples": [
+            {
+              "word": "古い",
+              "reading": "ふるい",
+              "romaji": "furui",
+              "meaning": "Old (things)"
+            },
+            {
+              "word": "古本",
+              "reading": "ふるほん",
+              "romaji": "furuhon",
+              "meaning": "Used book"
+            },
+            {
+              "word": "中古",
+              "reading": "ちゅうこ",
+              "romaji": "chuuko",
+              "meaning": "Secondhand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_kanji_u07",
+      "unitNumber": 7,
+      "title": "Daily Actions",
+      "subtitle": "High-frequency verbs for everyday life",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_kanji_061",
+          "character": "行",
+          "meaning": "Go",
+          "onyomi": "コウ・ギョウ",
+          "kunyomi": "い.く",
+          "strokeCount": 6,
+          "radicalHint": "Crossroads street intersection",
+          "examples": [
+            {
+              "word": "行く",
+              "reading": "いく",
+              "romaji": "iku",
+              "meaning": "To go"
+            },
+            {
+              "word": "旅行",
+              "reading": "りょこう",
+              "romaji": "ryokou",
+              "meaning": "Travel / trip"
+            },
+            {
+              "word": "銀行",
+              "reading": "ぎんこう",
+              "romaji": "ginkou",
+              "meaning": "Bank"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_062",
+          "character": "来",
+          "meaning": "Come",
+          "onyomi": "ライ",
+          "kunyomi": "く.る",
+          "strokeCount": 7,
+          "radicalHint": "Wheat stalk bringing the harvest",
+          "examples": [
+            {
+              "word": "来る",
+              "reading": "くる",
+              "romaji": "kuru",
+              "meaning": "To come"
+            },
+            {
+              "word": "来週",
+              "reading": "らいしゅう",
+              "romaji": "raishuu",
+              "meaning": "Next week"
+            },
+            {
+              "word": "来年",
+              "reading": "らいねん",
+              "romaji": "rainen",
+              "meaning": "Next year"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_063",
+          "character": "見",
+          "meaning": "See / Look",
+          "onyomi": "ケン",
+          "kunyomi": "み.る",
+          "strokeCount": 7,
+          "radicalHint": "Eye (目) on walking legs (儿)",
+          "examples": [
+            {
+              "word": "見る",
+              "reading": "みる",
+              "romaji": "miru",
+              "meaning": "To see / watch"
+            },
+            {
+              "word": "花見",
+              "reading": "はなみ",
+              "romaji": "hanami",
+              "meaning": "Flower viewing"
+            },
+            {
+              "word": "意見",
+              "reading": "いけん",
+              "romaji": "iken",
+              "meaning": "Opinion"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_064",
+          "character": "聞",
+          "meaning": "Hear / Ask",
+          "onyomi": "ブン・モン",
+          "kunyomi": "き.く",
+          "strokeCount": 14,
+          "radicalHint": "Ear (耳) listening at a gate (門)",
+          "examples": [
+            {
+              "word": "聞く",
+              "reading": "きく",
+              "romaji": "kiku",
+              "meaning": "To listen / ask"
+            },
+            {
+              "word": "新聞",
+              "reading": "しんぶん",
+              "romaji": "shinbun",
+              "meaning": "Newspaper"
+            },
+            {
+              "word": "聞こえる",
+              "reading": "きこえる",
+              "romaji": "kikoeru",
+              "meaning": "To be audible"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_065",
+          "character": "食",
+          "meaning": "Eat / Food",
+          "onyomi": "ショク",
+          "kunyomi": "た.べる",
+          "strokeCount": 9,
+          "radicalHint": "Roof over good food in a bowl",
+          "examples": [
+            {
+              "word": "食べる",
+              "reading": "たべる",
+              "romaji": "taberu",
+              "meaning": "To eat"
+            },
+            {
+              "word": "食べ物",
+              "reading": "たべもの",
+              "romaji": "tabemono",
+              "meaning": "Food"
+            },
+            {
+              "word": "食堂",
+              "reading": "しょくどう",
+              "romaji": "shokudou",
+              "meaning": "Cafeteria / dining hall"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_066",
+          "character": "飲",
+          "meaning": "Drink",
+          "onyomi": "イン",
+          "kunyomi": "の.む",
+          "strokeCount": 12,
+          "radicalHint": "Food radical (飠) + yawning mouth (欠)",
+          "examples": [
+            {
+              "word": "飲む",
+              "reading": "のむ",
+              "romaji": "nomu",
+              "meaning": "To drink"
+            },
+            {
+              "word": "飲み物",
+              "reading": "のみもの",
+              "romaji": "nomimono",
+              "meaning": "Drink / beverage"
+            },
+            {
+              "word": "飲食店",
+              "reading": "いんしょくてん",
+              "romaji": "inshokuten",
+              "meaning": "Restaurant"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_067",
+          "character": "読",
+          "meaning": "Read",
+          "onyomi": "ドク",
+          "kunyomi": "よ.む",
+          "strokeCount": 14,
+          "radicalHint": "Words (言) + sell (売) = reading aloud",
+          "examples": [
+            {
+              "word": "読む",
+              "reading": "よむ",
+              "romaji": "yomu",
+              "meaning": "To read"
+            },
+            {
+              "word": "読書",
+              "reading": "どくしょ",
+              "romaji": "dokusho",
+              "meaning": "Reading books"
+            },
+            {
+              "word": "読み方",
+              "reading": "よみかた",
+              "romaji": "yomikata",
+              "meaning": "How to read"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_068",
+          "character": "書",
+          "meaning": "Write / Book",
+          "onyomi": "ショ",
+          "kunyomi": "か.く",
+          "strokeCount": 10,
+          "radicalHint": "Brush hand writing over a page (日)",
+          "examples": [
+            {
+              "word": "書く",
+              "reading": "かく",
+              "romaji": "kaku",
+              "meaning": "To write"
+            },
+            {
+              "word": "辞書",
+              "reading": "じしょ",
+              "romaji": "jisho",
+              "meaning": "Dictionary"
+            },
+            {
+              "word": "図書館",
+              "reading": "としょかん",
+              "romaji": "toshokan",
+              "meaning": "Library"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_069",
+          "character": "話",
+          "meaning": "Speak / Story",
+          "onyomi": "ワ",
+          "kunyomi": "はな.す・はなし",
+          "strokeCount": 13,
+          "radicalHint": "Words (言) + tongue (舌)",
+          "examples": [
+            {
+              "word": "話す",
+              "reading": "はなす",
+              "romaji": "hanasu",
+              "meaning": "To speak / talk"
+            },
+            {
+              "word": "電話",
+              "reading": "でんわ",
+              "romaji": "denwa",
+              "meaning": "Telephone"
+            },
+            {
+              "word": "会話",
+              "reading": "かいわ",
+              "romaji": "kaiwa",
+              "meaning": "Conversation"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_070",
+          "character": "買",
+          "meaning": "Buy",
+          "onyomi": "バイ",
+          "kunyomi": "か.う",
+          "strokeCount": 12,
+          "radicalHint": "Net (罒) over shell money (貝)",
+          "examples": [
+            {
+              "word": "買う",
+              "reading": "かう",
+              "romaji": "kau",
+              "meaning": "To buy"
+            },
+            {
+              "word": "買い物",
+              "reading": "かいもの",
+              "romaji": "kaimono",
+              "meaning": "Shopping"
+            },
+            {
+              "word": "売買",
+              "reading": "ばいばい",
+              "romaji": "baibai",
+              "meaning": "Buying and selling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_kanji_u08",
+      "unitNumber": 8,
+      "title": "School, Places & Life",
+      "subtitle": "Study, transport, shops & country",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_kanji_071",
+          "character": "学",
+          "meaning": "Study / Learning",
+          "onyomi": "ガク",
+          "kunyomi": "まな.ぶ",
+          "strokeCount": 8,
+          "radicalHint": "Child (子) learning under a school roof",
+          "examples": [
+            {
+              "word": "学生",
+              "reading": "がくせい",
+              "romaji": "gakusei",
+              "meaning": "Student"
+            },
+            {
+              "word": "学校",
+              "reading": "がっこう",
+              "romaji": "gakkou",
+              "meaning": "School"
+            },
+            {
+              "word": "大学",
+              "reading": "だいがく",
+              "romaji": "daigaku",
+              "meaning": "University"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_072",
+          "character": "校",
+          "meaning": "School",
+          "onyomi": "コウ",
+          "kunyomi": "",
+          "strokeCount": 10,
+          "radicalHint": "Tree (木) + mingle (交) = school grounds",
+          "examples": [
+            {
+              "word": "学校",
+              "reading": "がっこう",
+              "romaji": "gakkou",
+              "meaning": "School"
+            },
+            {
+              "word": "高校",
+              "reading": "こうこう",
+              "romaji": "koukou",
+              "meaning": "High school"
+            },
+            {
+              "word": "校長",
+              "reading": "こうちょう",
+              "romaji": "kouchou",
+              "meaning": "School principal"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_073",
+          "character": "生",
+          "meaning": "Life / Birth",
+          "onyomi": "セイ・ショウ",
+          "kunyomi": "い.きる・う.まれる",
+          "strokeCount": 5,
+          "radicalHint": "Plant sprouting from the earth",
+          "examples": [
+            {
+              "word": "先生",
+              "reading": "せんせい",
+              "romaji": "sensei",
+              "meaning": "Teacher"
+            },
+            {
+              "word": "学生",
+              "reading": "がくせい",
+              "romaji": "gakusei",
+              "meaning": "Student"
+            },
+            {
+              "word": "生活",
+              "reading": "せいかつ",
+              "romaji": "seikatsu",
+              "meaning": "Daily life"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_074",
+          "character": "先",
+          "meaning": "Previous / Ahead",
+          "onyomi": "セン",
+          "kunyomi": "さき",
+          "strokeCount": 6,
+          "radicalHint": "Foot stepping ahead of others",
+          "examples": [
+            {
+              "word": "先生",
+              "reading": "せんせい",
+              "romaji": "sensei",
+              "meaning": "Teacher"
+            },
+            {
+              "word": "先週",
+              "reading": "せんしゅう",
+              "romaji": "senshuu",
+              "meaning": "Last week"
+            },
+            {
+              "word": "先月",
+              "reading": "せんげつ",
+              "romaji": "sengetsu",
+              "meaning": "Last month"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_075",
+          "character": "本",
+          "meaning": "Book / Origin",
+          "onyomi": "ホン",
+          "kunyomi": "もと",
+          "strokeCount": 5,
+          "radicalHint": "Tree (木) with root marked at base",
+          "examples": [
+            {
+              "word": "本",
+              "reading": "ほん",
+              "romaji": "hon",
+              "meaning": "Book"
+            },
+            {
+              "word": "日本",
+              "reading": "にほん",
+              "romaji": "nihon",
+              "meaning": "Japan"
+            },
+            {
+              "word": "本屋",
+              "reading": "ほんや",
+              "romaji": "honya",
+              "meaning": "Bookstore"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_076",
+          "character": "語",
+          "meaning": "Language / Word",
+          "onyomi": "ゴ",
+          "kunyomi": "かた.る",
+          "strokeCount": 14,
+          "radicalHint": "Words (言) + five (五) + mouth (口)",
+          "examples": [
+            {
+              "word": "日本語",
+              "reading": "にほんご",
+              "romaji": "nihongo",
+              "meaning": "Japanese language"
+            },
+            {
+              "word": "英語",
+              "reading": "えいご",
+              "romaji": "eigo",
+              "meaning": "English language"
+            },
+            {
+              "word": "外国語",
+              "reading": "がいこくご",
+              "romaji": "gaikokugo",
+              "meaning": "Foreign language"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_077",
+          "character": "駅",
+          "meaning": "Station",
+          "onyomi": "エキ",
+          "kunyomi": "",
+          "strokeCount": 14,
+          "radicalHint": "Horse (馬) relay stop for travelers",
+          "examples": [
+            {
+              "word": "駅",
+              "reading": "えき",
+              "romaji": "eki",
+              "meaning": "Station"
+            },
+            {
+              "word": "駅前",
+              "reading": "えきまえ",
+              "romaji": "ekimae",
+              "meaning": "In front of the station"
+            },
+            {
+              "word": "東京駅",
+              "reading": "とうきょうえき",
+              "romaji": "toukyou-eki",
+              "meaning": "Tokyo Station"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_078",
+          "character": "車",
+          "meaning": "Car / Vehicle",
+          "onyomi": "シャ",
+          "kunyomi": "くるま",
+          "strokeCount": 7,
+          "radicalHint": "Top-down view of a wheeled cart",
+          "examples": [
+            {
+              "word": "車",
+              "reading": "くるま",
+              "romaji": "kuruma",
+              "meaning": "Car"
+            },
+            {
+              "word": "電車",
+              "reading": "でんしゃ",
+              "romaji": "densha",
+              "meaning": "Train"
+            },
+            {
+              "word": "自転車",
+              "reading": "じてんしゃ",
+              "romaji": "jitensha",
+              "meaning": "Bicycle"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_079",
+          "character": "店",
+          "meaning": "Shop / Store",
+          "onyomi": "テン",
+          "kunyomi": "みせ",
+          "strokeCount": 8,
+          "radicalHint": "Roof awning (广) over a display stall (占)",
+          "examples": [
+            {
+              "word": "店",
+              "reading": "みせ",
+              "romaji": "mise",
+              "meaning": "Shop / store"
+            },
+            {
+              "word": "店員",
+              "reading": "てんいん",
+              "romaji": "ten'in",
+              "meaning": "Store clerk"
+            },
+            {
+              "word": "喫茶店",
+              "reading": "きっさてん",
+              "romaji": "kissaten",
+              "meaning": "Coffee shop"
+            }
+          ]
+        },
+        {
+          "id": "n5_kanji_080",
+          "character": "国",
+          "meaning": "Country",
+          "onyomi": "コク",
+          "kunyomi": "くに",
+          "strokeCount": 8,
+          "radicalHint": "Jewel (玉) protected inside borders (囗)",
+          "examples": [
+            {
+              "word": "国",
+              "reading": "くに",
+              "romaji": "kuni",
+              "meaning": "Country"
+            },
+            {
+              "word": "外国",
+              "reading": "がいこく",
+              "romaji": "gaikoku",
+              "meaning": "Foreign country"
+            },
+            {
+              "word": "国際",
+              "reading": "こくさい",
+              "romaji": "kokusai",
+              "meaning": "International"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

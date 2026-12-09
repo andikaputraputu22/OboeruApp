@@ -3,6 +3,7 @@ package com.acs.oboeruapp.features.jlpt.data.repository
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import app.cash.sqldelight.coroutines.mapToOne
+import com.acs.oboeruapp.core.data.local.N5KanjiSeeder
 import com.acs.oboeruapp.core.data.local.N5VocabSeeder
 import com.acs.oboeruapp.core.domain.entitlement.EntitlementProvider
 import com.acs.oboeruapp.core.domain.time.TimeProvider
@@ -25,6 +26,7 @@ import kotlinx.coroutines.flow.onStart
 class JlptCurriculumRepositoryImpl(
     private val database: OboeruDatabase,
     private val n5VocabSeeder: N5VocabSeeder,
+    private val n5KanjiSeeder: N5KanjiSeeder,
     private val entitlementProvider: EntitlementProvider,
     private val timeProvider: TimeProvider,
 ) : JlptCurriculumRepository {
@@ -88,6 +90,7 @@ class JlptCurriculumRepositoryImpl(
         }.onStart {
             if (level == JlptLevel.N5) {
                 n5VocabSeeder.ensureSeeded()
+                n5KanjiSeeder.ensureSeeded()
             }
         }
     }
@@ -169,8 +172,12 @@ class JlptCurriculumRepositoryImpl(
                 )
             }
         }.onStart {
-            if (level == JlptLevel.N5 && moduleType == JlptModuleType.VOCABULARY) {
-                n5VocabSeeder.ensureSeeded()
+            if (level == JlptLevel.N5) {
+                when (moduleType) {
+                    JlptModuleType.VOCABULARY -> n5VocabSeeder.ensureSeeded()
+                    JlptModuleType.KANJI -> n5KanjiSeeder.ensureSeeded()
+                    else -> Unit
+                }
             }
         }
     }
