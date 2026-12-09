@@ -59,4 +59,9 @@ sealed class Screen {
     data class VocabQuiz(
         val unitId: String,
     ) : Screen()
+
+    @Serializable
+    data class KanjiUnitDetail(
+        val unitId: String,
+    ) : Screen()
 }

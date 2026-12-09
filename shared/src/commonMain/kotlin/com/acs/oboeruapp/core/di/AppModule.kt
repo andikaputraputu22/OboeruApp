@@ -2,6 +2,7 @@ package com.acs.oboeruapp.core.di
 
 import com.acs.oboeruapp.AppViewModel
 import com.acs.oboeruapp.core.data.local.KanaDatabaseSeeder
+import com.acs.oboeruapp.core.data.local.N5KanjiSeeder
 import com.acs.oboeruapp.core.data.local.N5VocabSeeder
 import com.acs.oboeruapp.core.data.local.StarterBlockSeedState
 import com.acs.oboeruapp.core.data.local.StudyPreferencesStore
@@ -25,6 +26,9 @@ import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
 import com.acs.oboeruapp.features.home.HomeViewModel
 import com.acs.oboeruapp.features.jlpt.data.repository.JlptCurriculumRepositoryImpl
 import com.acs.oboeruapp.features.jlpt.domain.repository.JlptCurriculumRepository
+import com.acs.oboeruapp.features.jlpt.kanji.KanjiUnitDetailViewModel
+import com.acs.oboeruapp.features.jlpt.kanji.data.repository.KanjiRepositoryImpl
+import com.acs.oboeruapp.features.jlpt.kanji.domain.repository.KanjiRepository
 import com.acs.oboeruapp.features.jlpt.units.JlptModuleUnitsViewModel
 import com.acs.oboeruapp.features.jlpt.vocab.VocabUnitDetailViewModel
 import com.acs.oboeruapp.features.jlpt.vocab.data.repository.VocabRepositoryImpl
@@ -60,12 +64,19 @@ val repositoryModule = module {
         JlptCurriculumRepositoryImpl(
             database = get(),
             n5VocabSeeder = get(),
+            n5KanjiSeeder = get(),
             entitlementProvider = get(),
             timeProvider = get(),
         )
     }
     single<VocabRepository> {
         VocabRepositoryImpl(
+            database = get(),
+            seeder = get(),
+        )
+    }
+    single<KanjiRepository> {
+        KanjiRepositoryImpl(
             database = get(),
             seeder = get(),
         )
@@ -190,6 +201,14 @@ val viewModelModule = module {
             studyPreferencesStore = get(),
         )
     }
+    viewModel { (unitId: String) ->
+        KanjiUnitDetailViewModel(
+            unitId = unitId,
+            kanjiRepository = get(),
+            progressRepository = get(),
+            studyPreferencesStore = get(),
+        )
+    }
     viewModel {
         ProfileViewModel(
             authRepository = get(),
@@ -205,6 +224,7 @@ val databaseModule = module {
     single { provideOboeruDatabase(driverFactory = get()) }
     single { KanaDatabaseSeeder(database = get()) }
     single { N5VocabSeeder(database = get(), timeProvider = get()) }
+    single { N5KanjiSeeder(database = get(), timeProvider = get()) }
     single { StarterBlockSeedState() }
     single { SyncPreferencesStore(dataStore = get()) }
     single { ThemePreferencesStore(dataStore = get()) }
