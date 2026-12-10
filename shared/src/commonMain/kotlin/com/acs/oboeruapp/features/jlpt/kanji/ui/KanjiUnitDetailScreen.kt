@@ -55,6 +55,7 @@ import com.acs.oboeruapp.features.jlpt.kanji.domain.model.KanjiExample
 import com.acs.oboeruapp.features.jlpt.kanji.domain.model.KanjiItem
 import com.acs.oboeruapp.features.jlpt.kanji.domain.model.KanjiItemWithProgress
 import com.acs.oboeruapp.features.jlpt.kanji.ui.components.KanjiDetailBottomSheet
+import com.acs.oboeruapp.features.jlpt.ui.components.JlptPracticeActionRow
 import com.acs.oboeruapp.features.jlpt.ui.components.JlptTopBar
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -66,6 +67,8 @@ fun KanjiUnitDetailScreen(
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
+    onStartFlashcards: () -> Unit = {},
+    onStartQuiz: () -> Unit = {},
     viewModel: KanjiUnitDetailViewModel = koinViewModel(
         key = "kanji_unit_$unitId",
         parameters = { parametersOf(unitId) },
@@ -83,6 +86,14 @@ fun KanjiUnitDetailScreen(
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
         onBackClick = onBackClick,
+        onStartFlashcards = {
+            speechPlayer.stop()
+            onStartFlashcards()
+        },
+        onStartQuiz = {
+            speechPlayer.stop()
+            onStartQuiz()
+        },
         onToggleFurigana = viewModel::onToggleFurigana,
         onFilterSelected = viewModel::onFilterSelected,
         onItemClick = viewModel::onItemClick,
@@ -109,6 +120,8 @@ private fun KanjiUnitDetailScreenContent(
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
+    onStartFlashcards: () -> Unit = {},
+    onStartQuiz: () -> Unit = {},
     onToggleFurigana: () -> Unit = {},
     onFilterSelected: (KanjiListFilter) -> Unit = {},
     onItemClick: (KanjiItemWithProgress) -> Unit = {},
@@ -163,6 +176,20 @@ private fun KanjiUnitDetailScreenContent(
                     accentColor = accentColor,
                     modifier = Modifier.padding(top = 4.dp),
                 )
+            }
+
+            if (uiState.totalCount > 0) {
+                item(key = "study_actions") {
+                    JlptPracticeActionRow(
+                        flashcardsSubtitle = "SRS cards",
+                        quizSubtitle = "2 modes",
+                        flashcardsAccent = colors.violet,
+                        quizAccent = colors.sky,
+                        onFlashcardsClick = onStartFlashcards,
+                        onQuizClick = onStartQuiz,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
             }
 
             item(key = "filter_chips") {

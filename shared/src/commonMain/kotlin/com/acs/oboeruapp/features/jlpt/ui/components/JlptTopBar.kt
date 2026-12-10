@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,6 +33,9 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaTogglePill
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_back
+import oboeruapp.shared.generated.resources.ic_play
+import oboeruapp.shared.generated.resources.ic_question
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.vectorResource
 
 @Composable
@@ -137,6 +142,98 @@ fun JlptSessionProgressHeader(
                         .background(badgeAccent),
                 )
             }
+        }
+    }
+}
+
+@Composable
+fun JlptPracticeActionRow(
+    flashcardsSubtitle: String,
+    quizSubtitle: String,
+    flashcardsAccent: Color,
+    quizAccent: Color,
+    onFlashcardsClick: () -> Unit,
+    onQuizClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        JlptPracticeActionCard(
+            title = "Flashcards",
+            subtitle = flashcardsSubtitle,
+            icon = Res.drawable.ic_play,
+            accentColor = flashcardsAccent,
+            onClick = onFlashcardsClick,
+            modifier = Modifier.weight(1f),
+        )
+        JlptPracticeActionCard(
+            title = "Quiz",
+            subtitle = quizSubtitle,
+            icon = Res.drawable.ic_question,
+            accentColor = quizAccent,
+            onClick = onQuizClick,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun JlptPracticeActionCard(
+    title: String,
+    subtitle: String,
+    icon: DrawableResource,
+    accentColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = OboeruTheme.colors
+    val shape = RoundedCornerShape(18.dp)
+
+    Row(
+        modifier = modifier
+            .clip(shape)
+            .background(accentColor.copy(alpha = if (colors.isDark) 0.13f else 0.09f))
+            .border(1.dp, accentColor.copy(alpha = 0.30f), shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(accentColor.copy(alpha = 0.18f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = vectorResource(icon),
+                contentDescription = null,
+                tint = accentColor,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+
+        Spacer(Modifier.width(10.dp))
+
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                fontSize = 14.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = subtitle,
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Medium,
+                color = accentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

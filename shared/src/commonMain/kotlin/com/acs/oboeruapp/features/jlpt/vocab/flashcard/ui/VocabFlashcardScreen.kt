@@ -189,7 +189,7 @@ private fun VocabFlashcardScreenContent(
             )
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(12.dp))
 
         when {
             uiState.isLoading -> {
@@ -266,13 +266,13 @@ private fun VocabFlashcardScreenContent(
                             onPlayExample = { sentence -> onPlayAudio(sentence) },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(max = 440.dp)
+                                .heightIn(max = 580.dp)
                                 .fillMaxHeight(),
                         )
                     }
                 }
 
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(16.dp))
 
                 SrsRatingBar(
                     isFlipped = uiState.isFlipped,

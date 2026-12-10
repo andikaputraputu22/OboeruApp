@@ -297,13 +297,13 @@ private fun ReviewSessionScreenContent(
                             onPlayExample = { word -> onPlayAudio(word) },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(max = 400.dp)
+                                .heightIn(max = 580.dp)
                                 .fillMaxHeight(),
                         )
                     }
                 }
 
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(16.dp))
 
                 SrsRatingBar(
                     isFlipped = uiState.isFlipped,

@@ -29,6 +29,8 @@ import com.acs.oboeruapp.features.jlpt.domain.repository.JlptCurriculumRepositor
 import com.acs.oboeruapp.features.jlpt.kanji.KanjiUnitDetailViewModel
 import com.acs.oboeruapp.features.jlpt.kanji.data.repository.KanjiRepositoryImpl
 import com.acs.oboeruapp.features.jlpt.kanji.domain.repository.KanjiRepository
+import com.acs.oboeruapp.features.jlpt.kanji.flashcard.KanjiFlashcardViewModel
+import com.acs.oboeruapp.features.jlpt.kanji.quiz.KanjiQuizViewModel
 import com.acs.oboeruapp.features.jlpt.units.JlptModuleUnitsViewModel
 import com.acs.oboeruapp.features.jlpt.vocab.VocabUnitDetailViewModel
 import com.acs.oboeruapp.features.jlpt.vocab.data.repository.VocabRepositoryImpl
@@ -203,6 +205,23 @@ val viewModelModule = module {
     }
     viewModel { (unitId: String) ->
         KanjiUnitDetailViewModel(
+            unitId = unitId,
+            kanjiRepository = get(),
+            progressRepository = get(),
+            studyPreferencesStore = get(),
+        )
+    }
+    viewModel { (unitId: String) ->
+        KanjiFlashcardViewModel(
+            unitId = unitId,
+            kanjiRepository = get(),
+            progressRepository = get(),
+            studyPreferencesStore = get(),
+            timeProvider = get(),
+        )
+    }
+    viewModel { (unitId: String) ->
+        KanjiQuizViewModel(
             unitId = unitId,
             kanjiRepository = get(),
             progressRepository = get(),
