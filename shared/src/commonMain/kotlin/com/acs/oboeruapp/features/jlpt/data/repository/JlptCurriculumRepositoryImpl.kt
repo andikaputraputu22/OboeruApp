@@ -3,6 +3,7 @@ package com.acs.oboeruapp.features.jlpt.data.repository
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import app.cash.sqldelight.coroutines.mapToOne
+import com.acs.oboeruapp.core.data.local.N5GrammarSeeder
 import com.acs.oboeruapp.core.data.local.N5KanjiSeeder
 import com.acs.oboeruapp.core.data.local.N5VocabSeeder
 import com.acs.oboeruapp.core.domain.entitlement.EntitlementProvider
@@ -27,6 +28,7 @@ class JlptCurriculumRepositoryImpl(
     private val database: OboeruDatabase,
     private val n5VocabSeeder: N5VocabSeeder,
     private val n5KanjiSeeder: N5KanjiSeeder,
+    private val n5GrammarSeeder: N5GrammarSeeder,
     private val entitlementProvider: EntitlementProvider,
     private val timeProvider: TimeProvider,
 ) : JlptCurriculumRepository {
@@ -91,6 +93,7 @@ class JlptCurriculumRepositoryImpl(
             if (level == JlptLevel.N5) {
                 n5VocabSeeder.ensureSeeded()
                 n5KanjiSeeder.ensureSeeded()
+                n5GrammarSeeder.ensureSeeded()
             }
         }
     }
@@ -176,6 +179,7 @@ class JlptCurriculumRepositoryImpl(
                 when (moduleType) {
                     JlptModuleType.VOCABULARY -> n5VocabSeeder.ensureSeeded()
                     JlptModuleType.KANJI -> n5KanjiSeeder.ensureSeeded()
+                    JlptModuleType.GRAMMAR -> n5GrammarSeeder.ensureSeeded()
                     else -> Unit
                 }
             }
