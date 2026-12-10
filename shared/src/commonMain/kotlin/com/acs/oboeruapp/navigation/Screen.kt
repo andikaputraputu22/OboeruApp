@@ -64,4 +64,14 @@ sealed class Screen {
     data class KanjiUnitDetail(
         val unitId: String,
     ) : Screen()
+
+    @Serializable
+    data class KanjiFlashcard(
+        val unitId: String,
+    ) : Screen()
+
+    @Serializable
+    data class KanjiQuiz(
+        val unitId: String,
+    ) : Screen()
 }

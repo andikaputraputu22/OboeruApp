@@ -42,6 +42,8 @@ import com.acs.oboeruapp.features.deck.ui.components.AddBlockBottomSheet
 import com.acs.oboeruapp.features.home.ui.HomeScreen
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
+import com.acs.oboeruapp.features.jlpt.kanji.flashcard.ui.KanjiFlashcardScreen
+import com.acs.oboeruapp.features.jlpt.kanji.quiz.ui.KanjiQuizScreen
 import com.acs.oboeruapp.features.jlpt.kanji.ui.KanjiUnitDetailScreen
 import com.acs.oboeruapp.features.jlpt.units.ui.JlptModuleUnitsScreen
 import com.acs.oboeruapp.features.jlpt.vocab.flashcard.ui.VocabFlashcardScreen
@@ -697,6 +699,28 @@ private fun OboeruNavContent(
                         animationSpec = tween(350, easing = FastOutSlowInEasing)
                     ) + fadeIn(animationSpec = tween(300))
                 },
+                exitTransition = {
+                    val isPushingPractice = targetState.destination.hasRoute(Screen.KanjiFlashcard::class) ||
+                        targetState.destination.hasRoute(Screen.KanjiQuiz::class)
+                    if (isPushingPractice) {
+                        slideOutOfContainer(
+                            towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            targetOffset = { it / 3 }
+                        ) + fadeOut(animationSpec = tween(300))
+                    } else null
+                },
+                popEnterTransition = {
+                    val isPoppingPractice = initialState.destination.hasRoute(Screen.KanjiFlashcard::class) ||
+                        initialState.destination.hasRoute(Screen.KanjiQuiz::class)
+                    if (isPoppingPractice) {
+                        slideIntoContainer(
+                            towards = AnimatedContentTransitionScope.SlideDirection.End,
+                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            initialOffset = { it / 3 }
+                        ) + fadeIn(animationSpec = tween(300))
+                    } else null
+                },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -706,6 +730,70 @@ private fun OboeruNavContent(
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.KanjiUnitDetail>()
                 KanjiUnitDetailScreen(
+                    unitId = route.unitId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                    onStartFlashcards = {
+                        navController.navigate(Screen.KanjiFlashcard(unitId = route.unitId)) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onStartQuiz = {
+                        navController.navigate(Screen.KanjiQuiz(unitId = route.unitId)) {
+                            launchSingleTop = true
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.KanjiFlashcard>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.KanjiFlashcard>()
+                KanjiFlashcardScreen(
+                    unitId = route.unitId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.KanjiQuiz>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.KanjiQuiz>()
+                KanjiQuizScreen(
                     unitId = route.unitId,
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
