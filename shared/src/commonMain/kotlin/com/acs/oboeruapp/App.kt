@@ -42,6 +42,7 @@ import com.acs.oboeruapp.features.deck.ui.components.AddBlockBottomSheet
 import com.acs.oboeruapp.features.home.ui.HomeScreen
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
+import com.acs.oboeruapp.features.jlpt.grammar.ui.GrammarUnitDetailScreen
 import com.acs.oboeruapp.features.jlpt.kanji.flashcard.ui.KanjiFlashcardScreen
 import com.acs.oboeruapp.features.jlpt.kanji.quiz.ui.KanjiQuizScreen
 import com.acs.oboeruapp.features.jlpt.kanji.ui.KanjiUnitDetailScreen
@@ -515,7 +516,8 @@ private fun OboeruNavContent(
                 },
                 exitTransition = {
                     val isPushingUnit = targetState.destination.hasRoute(Screen.VocabUnitDetail::class) ||
-                        targetState.destination.hasRoute(Screen.KanjiUnitDetail::class)
+                        targetState.destination.hasRoute(Screen.KanjiUnitDetail::class) ||
+                        targetState.destination.hasRoute(Screen.GrammarUnitDetail::class)
                     if (isPushingUnit) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
@@ -526,7 +528,8 @@ private fun OboeruNavContent(
                 },
                 popEnterTransition = {
                     val isPoppingUnit = initialState.destination.hasRoute(Screen.VocabUnitDetail::class) ||
-                        initialState.destination.hasRoute(Screen.KanjiUnitDetail::class)
+                        initialState.destination.hasRoute(Screen.KanjiUnitDetail::class) ||
+                        initialState.destination.hasRoute(Screen.GrammarUnitDetail::class)
                     if (isPoppingUnit) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -567,6 +570,14 @@ private fun OboeruNavContent(
                                 JlptModuleType.KANJI -> {
                                     navController.navigate(
                                         Screen.KanjiUnitDetail(unitId = unitWithProgress.unit.id)
+                                    ) {
+                                        launchSingleTop = true
+                                    }
+                                }
+
+                                JlptModuleType.GRAMMAR -> {
+                                    navController.navigate(
+                                        Screen.GrammarUnitDetail(unitId = unitWithProgress.unit.id)
                                     ) {
                                         launchSingleTop = true
                                     }
@@ -794,6 +805,33 @@ private fun OboeruNavContent(
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.KanjiQuiz>()
                 KanjiQuizScreen(
+                    unitId = route.unitId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.GrammarUnitDetail>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.GrammarUnitDetail>()
+                GrammarUnitDetailScreen(
                     unitId = route.unitId,
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),

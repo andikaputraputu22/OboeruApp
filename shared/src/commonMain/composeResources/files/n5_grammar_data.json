@@ -1,0 +1,1820 @@
+{
+  "packId": "n5_grammar",
+  "jlptLevel": "N5",
+  "moduleType": "GRAMMAR",
+  "version": 2,
+  "units": [
+    {
+      "id": "n5_grammar_u01",
+      "unitNumber": 1,
+      "title": "Basic Sentences & です",
+      "subtitle": "Simple statements, questions & pointing things out",
+      "isFree": true,
+      "items": [
+        {
+          "id": "n5_grammar_001",
+          "pattern": "〜は〜です",
+          "title": "Saying 'A is B'",
+          "shortMeaning": "A is B",
+          "formation": "Noun A + は + Noun B + です",
+          "explanation": "The particle は (pronounced 'wa') marks the topic, while です politely means 'is / am / are'. Use this basic pattern to introduce yourself, people, and everyday objects.",
+          "examples": [
+            {
+              "jp": "私は学生です。",
+              "reading": "わたしはがくせいです。",
+              "romaji": "Watashi wa gakusei desu.",
+              "en": "I am a student."
+            },
+            {
+              "jp": "田中さんは先生です。",
+              "reading": "たなかさんはせんせいです。",
+              "romaji": "Tanaka-san wa sensei desu.",
+              "en": "Mr. Tanaka is a teacher."
+            },
+            {
+              "jp": "これは日本語の本です。",
+              "reading": "これはにほんごのほんです。",
+              "romaji": "Kore wa Nihongo no hon desu.",
+              "en": "This is a Japanese book."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "私___学生です。",
+              "sentenceReading": "わたし___がくせいです。",
+              "sentenceRomaji": "Watashi ___ gakusei desu.",
+              "sentenceEn": "I am a student.",
+              "correctAnswer": "は",
+              "distractors": [
+                "を",
+                "で",
+                "へ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_002",
+          "pattern": "〜じゃありません",
+          "title": "Saying 'A is not B'",
+          "shortMeaning": "A is not B",
+          "formation": "Noun / な-Adj + じゃありません (or ではありません)",
+          "explanation": "Turns a です sentence into its polite negative form ('is not'). じゃありません is natural in everyday conversation, while ではありません sounds a bit more formal.",
+          "examples": [
+            {
+              "jp": "私は先生じゃありません。",
+              "reading": "わたしはせんせいじゃありません。",
+              "romaji": "Watashi wa sensei ja arimasen.",
+              "en": "I am not a teacher."
+            },
+            {
+              "jp": "今日は日曜日じゃありません。",
+              "reading": "きょうはにちようびじゃありません。",
+              "romaji": "Kyou wa nichiyoubi ja arimasen.",
+              "en": "Today is not Sunday."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "あれは私の傘___。",
+              "sentenceReading": "あれはわたしのかさ___。",
+              "sentenceRomaji": "Are wa watashi no kasa ___.",
+              "sentenceEn": "That over there is not my umbrella.",
+              "correctAnswer": "じゃありません",
+              "distractors": [
+                "です",
+                "ます",
+                "でした"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_003",
+          "pattern": "〜か",
+          "title": "Asking Questions",
+          "shortMeaning": "Is it ~? / Do you ~?",
+          "formation": "Polite Sentence + か",
+          "explanation": "Adding か to the end of any polite sentence turns it into a question without changing word order. A question mark is optional because か already signals a question.",
+          "examples": [
+            {
+              "jp": "あなたは学生ですか。",
+              "reading": "あなたはがくせいですか。",
+              "romaji": "Anata wa gakusei desu ka.",
+              "en": "Are you a student?"
+            },
+            {
+              "jp": "それは何ですか。",
+              "reading": "それはなんですか。",
+              "romaji": "Sore wa nan desu ka.",
+              "en": "What is that?"
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "木村さんは日本人です___。",
+              "sentenceReading": "きむらさんはにほんじんです___。",
+              "sentenceRomaji": "Kimura-san wa Nihonjin desu ___.",
+              "sentenceEn": "Is Ms. Kimura Japanese?",
+              "correctAnswer": "か",
+              "distractors": [
+                "の",
+                "を",
+                "も"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_004",
+          "pattern": "〜の〜",
+          "title": "Showing Ownership & Connection",
+          "shortMeaning": "A's B / B of A",
+          "formation": "Noun A + の + Noun B",
+          "explanation": "Connects two nouns so that the first noun describes, owns, or specifies the second noun. Always place the modifier before の and the main noun after it.",
+          "examples": [
+            {
+              "jp": "これは私の辞書です。",
+              "reading": "これはわたしのじしょです。",
+              "romaji": "Kore wa watashi no jisho desu.",
+              "en": "This is my dictionary."
+            },
+            {
+              "jp": "東京の天気はいいです。",
+              "reading": "とうきょうのてんきはいいです。",
+              "romaji": "Toukyou no tenki wa ii desu.",
+              "en": "The weather in Tokyo is nice."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "あれは山田さん___車です。",
+              "sentenceReading": "あれはやまださん___くるまです。",
+              "sentenceRomaji": "Are wa Yamada-san ___ kuruma desu.",
+              "sentenceEn": "That is Mr. Yamada's car.",
+              "correctAnswer": "の",
+              "distractors": [
+                "を",
+                "で",
+                "へ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_005",
+          "pattern": "これ・それ・あれ",
+          "title": "This, That & Over There",
+          "shortMeaning": "This / That / That over there",
+          "formation": "これ / それ / あれ + は + Noun + です",
+          "explanation": "これ refers to something near the speaker, それ to something near the listener, and あれ to something far from both. Before a noun, use この・その・あの instead.",
+          "examples": [
+            {
+              "jp": "これはおいしいりんごです。",
+              "reading": "これはおいしいりんごです。",
+              "romaji": "Kore wa oishii ringo desu.",
+              "en": "This is a delicious apple."
+            },
+            {
+              "jp": "それは私のかばんです。",
+              "reading": "それはわたしのかばんです。",
+              "romaji": "Sore wa watashi no kaban desu.",
+              "en": "That (near you) is my bag."
+            },
+            {
+              "jp": "あれは東京駅です。",
+              "reading": "あれはとうきょうえきです。",
+              "romaji": "Are wa Toukyou-eki desu.",
+              "en": "That over there is Tokyo Station."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "___は私の新しいペンです。(near speaker)",
+              "sentenceReading": "___はわたしのあたらしいぺんです。",
+              "sentenceRomaji": "___ wa watashi no atarashii pen desu.",
+              "sentenceEn": "This is my new pen.",
+              "correctAnswer": "これ",
+              "distractors": [
+                "それ",
+                "あれ",
+                "どれ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_006",
+          "pattern": "〜も",
+          "title": "Saying 'Also' / 'Too'",
+          "shortMeaning": "Also / Too",
+          "formation": "Noun + も (replaces は / が / を)",
+          "explanation": "Indicates that the same statement applies to another item or person, like 'also' or 'too'. When used with a topic or subject, も replaces は or が completely.",
+          "examples": [
+            {
+              "jp": "私も学生です。",
+              "reading": "わたしもがくせいです。",
+              "romaji": "Watashi mo gakusei desu.",
+              "en": "I am also a student."
+            },
+            {
+              "jp": "コーヒーも飲みます。",
+              "reading": "こーひーものみます。",
+              "romaji": "Koohii mo nomimasu.",
+              "en": "I drink coffee too."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "鈴木さんは学生です。林さん___学生です。",
+              "sentenceReading": "すずきさんはがくせいです。はやしさん___がくせいです。",
+              "sentenceRomaji": "Suzuki-san wa gakusei desu. Hayashi-san ___ gakusei desu.",
+              "sentenceEn": "Suzuki is a student. Hayashi is also a student.",
+              "correctAnswer": "も",
+              "distractors": [
+                "は",
+                "を",
+                "で"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_grammar_u02",
+      "unitNumber": 2,
+      "title": "Core Particles",
+      "subtitle": "Marking subjects, objects, locations & companions",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_grammar_007",
+          "pattern": "〜が",
+          "title": "Subject Marker",
+          "shortMeaning": "Marks the grammatical subject",
+          "formation": "Noun + が + Verb / Adjective",
+          "explanation": "Identifies the specific subject performing an action or possessing a quality. Essential with question words as subjects (だれが), likes/abilities (すき・じょうず), and existence verbs.",
+          "examples": [
+            {
+              "jp": "雨が降っています。",
+              "reading": "あめがふっています。",
+              "romaji": "Ame ga futte imasu.",
+              "en": "It is raining."
+            },
+            {
+              "jp": "私は日本語が好きです。",
+              "reading": "わたしはにほんごがすきです。",
+              "romaji": "Watashi wa Nihongo ga suki desu.",
+              "en": "I like Japanese."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "だれ___来ましたか。",
+              "sentenceReading": "だれ___きましたか。",
+              "sentenceRomaji": "Dare ___ kimashita ka.",
+              "sentenceEn": "Who came?",
+              "correctAnswer": "が",
+              "distractors": [
+                "を",
+                "で",
+                "へ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_008",
+          "pattern": "〜を",
+          "title": "Direct Object Marker",
+          "shortMeaning": "Marks what an action acts on",
+          "formation": "Noun + を + Action Verb",
+          "explanation": "Marks the thing directly receiving the verb's action (pronounced 'o'). Place the object and を right before the action verb.",
+          "examples": [
+            {
+              "jp": "朝ごはんを食べます。",
+              "reading": "あさごはんをたべます。",
+              "romaji": "Asagohan o tabemasu.",
+              "en": "I eat breakfast."
+            },
+            {
+              "jp": "毎日新聞を読みます。",
+              "reading": "まいにちしんぶんをよみます。",
+              "romaji": "Mainichi shinbun o yomimasu.",
+              "en": "I read the newspaper every day."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "毎朝みず___飲みます。",
+              "sentenceReading": "まいあさみず___のみます。",
+              "sentenceRomaji": "Maiasa mizu ___ nomimasu.",
+              "sentenceEn": "I drink water every morning.",
+              "correctAnswer": "を",
+              "distractors": [
+                "に",
+                "で",
+                "へ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_009",
+          "pattern": "〜に",
+          "title": "Time Point & Destination",
+          "shortMeaning": "At [time] / To [place]",
+          "formation": "Specific Time / Place + に + Verb",
+          "explanation": "Marks exact clock times, days of the week, and destinations of movement or existence. Do not use に with relative time words like 今日 (today) or 毎日 (every day).",
+          "examples": [
+            {
+              "jp": "七時に起きます。",
+              "reading": "しちじにおきます。",
+              "romaji": "Shichiji ni okimasu.",
+              "en": "I wake up at 7 o'clock."
+            },
+            {
+              "jp": "日曜日に東京に行きます。",
+              "reading": "にちようびにとうきょうにいきます。",
+              "romaji": "Nichiyoubi ni Toukyou ni ikimasu.",
+              "en": "I will go to Tokyo on Sunday."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "毎晩十一時___寝ます。",
+              "sentenceReading": "まいばんじゅういちじ___ねます。",
+              "sentenceRomaji": "Maiban juuichiji ___ nemasu.",
+              "sentenceEn": "I go to bed at 11 o'clock every night.",
+              "correctAnswer": "に",
+              "distractors": [
+                "を",
+                "で",
+                "が"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_010",
+          "pattern": "〜で",
+          "title": "Location of Action & Means",
+          "shortMeaning": "At [place] / By [means]",
+          "formation": "Place / Tool / Transport + で + Verb",
+          "explanation": "Marks where an active event takes place or the tool, language, or transport used to do it. Contrast with に, which marks static existence rather than action.",
+          "examples": [
+            {
+              "jp": "図書館で勉強します。",
+              "reading": "としょかんでべんきょうします。",
+              "romaji": "Toshokan de benkyou shimasu.",
+              "en": "I study at the library."
+            },
+            {
+              "jp": "電車で学校に行きます。",
+              "reading": "でんしゃでがっこうにいきます。",
+              "romaji": "Densha de gakkou ni ikimasu.",
+              "en": "I go to school by train."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "レストラン___昼ごはんを食べました。",
+              "sentenceReading": "れすとらん___ひるごはんをたべました。",
+              "sentenceRomaji": "Resutoran ___ hirugohan o tabemashita.",
+              "sentenceEn": "I ate lunch at a restaurant.",
+              "correctAnswer": "で",
+              "distractors": [
+                "に",
+                "を",
+                "へ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_011",
+          "pattern": "〜へ",
+          "title": "Direction Particle",
+          "shortMeaning": "Toward / To [direction]",
+          "formation": "Place + へ + 行く / 来る / 帰る",
+          "explanation": "Pronounced 'e', this particle highlights the direction of movement with verbs like 行く (go), 来る (come), and 帰る (return).",
+          "examples": [
+            {
+              "jp": "明日京都へ行きます。",
+              "reading": "あしたきょうとへいきます。",
+              "romaji": "Ashita Kyouto e ikimasu.",
+              "en": "I am going to Kyoto tomorrow."
+            },
+            {
+              "jp": "五時に家へ帰ります。",
+              "reading": "ごじにいえへかえります。",
+              "romaji": "Goji ni ie e kaerimasu.",
+              "en": "I return home at 5 o'clock."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "来年日本___行きます。",
+              "sentenceReading": "らいねんにほん___いきます。",
+              "sentenceRomaji": "Rainen Nihon ___ ikimasu.",
+              "sentenceEn": "I will go to Japan next year.",
+              "correctAnswer": "へ",
+              "distractors": [
+                "を",
+                "で",
+                "が"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_012",
+          "pattern": "〜と",
+          "title": "Listing & Companion",
+          "shortMeaning": "And / With [person]",
+          "formation": "Noun A + と + Noun B  /  Person + と + Verb",
+          "explanation": "Links a complete list of nouns ('A and B') or marks the person you do an activity together with ('with ~').",
+          "examples": [
+            {
+              "jp": "パンと卵を食べました。",
+              "reading": "ぱんとたまごをたべました。",
+              "romaji": "Pan to tamago o tabemashita.",
+              "en": "I ate bread and eggs."
+            },
+            {
+              "jp": "友達と映画を見ます。",
+              "reading": "ともだちとえいがをみます。",
+              "romaji": "Tomodachi to eiga o mimasu.",
+              "en": "I watch a movie with a friend."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "日曜日、家族___公園に行きます。",
+              "sentenceReading": "にちようび、かぞく___こうえんにいきます。",
+              "sentenceRomaji": "Nichiyoubi, kazoku ___ kouen ni ikimasu.",
+              "sentenceEn": "On Sunday, I will go to the park with my family.",
+              "correctAnswer": "と",
+              "distractors": [
+                "を",
+                "で",
+                "へ"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_grammar_u03",
+      "unitNumber": 3,
+      "title": "Existence, Range & Nuance",
+      "subtitle": "Describing what exists, limits & natural sentence endings",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_grammar_013",
+          "pattern": "〜があります",
+          "title": "There Is / Have (Things)",
+          "shortMeaning": "There is / I have [thing]",
+          "formation": "Place + に + Thing + が + あります",
+          "explanation": "Used for non-living things, plants, and abstract concepts like time or plans. The location takes に and the thing that exists takes が.",
+          "examples": [
+            {
+              "jp": "机の上に本があります。",
+              "reading": "つくえのうえにほんがあります。",
+              "romaji": "Tsukue no ue ni hon ga arimasu.",
+              "en": "There is a book on the desk."
+            },
+            {
+              "jp": "駅の近くに銀行があります。",
+              "reading": "えきのちかくにぎんこうがあります。",
+              "romaji": "Eki no chikaku ni ginkou ga arimasu.",
+              "en": "There is a bank near the station."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "部屋に大きいテレビが___。",
+              "sentenceReading": "へやにおおきいてれびが___。",
+              "sentenceRomaji": "Heya ni ookii terebi ga ___.",
+              "sentenceEn": "There is a big TV in the room.",
+              "correctAnswer": "あります",
+              "distractors": [
+                "います",
+                "します",
+                "いきます"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_014",
+          "pattern": "〜がいます",
+          "title": "There Is / Have (People & Animals)",
+          "shortMeaning": "There is / I have [person/animal]",
+          "formation": "Place + に + Person/Animal + が + います",
+          "explanation": "Used exclusively for living beings that can move on their own—people and animals. Never use あります for people or pets.",
+          "examples": [
+            {
+              "jp": "公園に子どもがいます。",
+              "reading": "こうえんにこどもがいます。",
+              "romaji": "Kouen ni kodomo ga imasu.",
+              "en": "There are children in the park."
+            },
+            {
+              "jp": "家に猫が二匹います。",
+              "reading": "いえにねこがにひきいます。",
+              "romaji": "Ie ni neko ga nihiki imasu.",
+              "en": "I have two cats at home."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "教室に先生が___。",
+              "sentenceReading": "きょうしつにせんせいが___。",
+              "sentenceRomaji": "Kyoushitsu ni sensei ga ___.",
+              "sentenceEn": "The teacher is in the classroom.",
+              "correctAnswer": "います",
+              "distractors": [
+                "あります",
+                "です",
+                "します"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_015",
+          "pattern": "〜から〜まで",
+          "title": "Starting & Ending Range",
+          "shortMeaning": "From A to B",
+          "formation": "Time/Place A + から + Time/Place B + まで",
+          "explanation": "Expresses a span of time or distance from a starting point (から) to an ending point (まで). Either half can also be used independently.",
+          "examples": [
+            {
+              "jp": "授業は九時から三時までです。",
+              "reading": "じゅぎょうはくじからさんじまでです。",
+              "romaji": "Jugyou wa kuji kara sanji made desu.",
+              "en": "Class is from 9 to 3 o'clock."
+            },
+            {
+              "jp": "家から駅まで歩きます。",
+              "reading": "いえからえきまであるきます。",
+              "romaji": "Ie kara eki made arukimasu.",
+              "en": "I walk from home to the station."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "この店は十時___八時までです。",
+              "sentenceReading": "このみせはじゅうじ___はちじまでです。",
+              "sentenceRomaji": "Kono mise wa juuji ___ hachiji made desu.",
+              "sentenceEn": "This shop is open from 10 to 8.",
+              "correctAnswer": "から",
+              "distractors": [
+                "まで",
+                "より",
+                "だけ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_016",
+          "pattern": "〜や〜など",
+          "title": "Listing Examples (A, B, etc.)",
+          "shortMeaning": "A, B, and so on",
+          "formation": "Noun A + や + Noun B (+ など)",
+          "explanation": "Lists representative examples while implying there are other items too. Unlike と (which lists everything), や leaves the list open-ended.",
+          "examples": [
+            {
+              "jp": "かばんに本やペンなどがあります。",
+              "reading": "かばんにほんやぺんなどがあります。",
+              "romaji": "Kaban ni hon ya pen nado ga arimasu.",
+              "en": "There are books, pens, etc. in the bag."
+            },
+            {
+              "jp": "店でりんごやバナナを買いました。",
+              "reading": "みせでりんごやばななをかいました。",
+              "romaji": "Mise de ringo ya banana o kaimashita.",
+              "en": "I bought apples, bananas, and so on at the shop."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "部屋に机___いすなどがあります。",
+              "sentenceReading": "へやにつくえ___いすなどがあります。",
+              "sentenceRomaji": "Heya ni tsukue ___ isu nado ga arimasu.",
+              "sentenceEn": "There is a desk, chair, and so on in the room.",
+              "correctAnswer": "や",
+              "distractors": [
+                "を",
+                "で",
+                "へ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_017",
+          "pattern": "〜ね / 〜よ",
+          "title": "Adding Nuance (Right? / You know!)",
+          "shortMeaning": "Right? (ね) / You know! (よ)",
+          "formation": "Sentence + ね  /  Sentence + よ",
+          "explanation": "ね invites agreement or expresses shared feeling ('isn't it?'), while よ delivers new information or gentle emphasis the listener may not know.",
+          "examples": [
+            {
+              "jp": "今日はいい天気ですね。",
+              "reading": "きょうはいいてんきですね。",
+              "romaji": "Kyou wa ii tenki desu ne.",
+              "en": "Nice weather today, isn't it?"
+            },
+            {
+              "jp": "このケーキはおいしいですよ。",
+              "reading": "このけーきはおいしいですよ。",
+              "romaji": "Kono keeki wa oishii desu yo.",
+              "en": "This cake is really delicious, you know!"
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "あ、今日はとても寒いですね。— そうですね、本当に寒い___。",
+              "sentenceReading": "あ、きょうはとてもさむいですね。— そうですね、ほんとうにさむい___。",
+              "sentenceRomaji": "Hontou ni samui desu ___.",
+              "sentenceEn": "It really is cold, isn't it?",
+              "correctAnswer": "ね",
+              "distractors": [
+                "か",
+                "を",
+                "に"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_018",
+          "pattern": "〜だけ",
+          "title": "Saying 'Only' / 'Just'",
+          "shortMeaning": "Only / Just ~",
+          "formation": "Noun / Counter + だけ",
+          "explanation": "Limits a statement to a single thing, amount, or person ('only ~'). Used with affirmative sentences, unlike しか which requires a negative verb.",
+          "examples": [
+            {
+              "jp": "水だけ飲みました。",
+              "reading": "みずだけのみました。",
+              "romaji": "Mizu dake nomimashita.",
+              "en": "I drank only water."
+            },
+            {
+              "jp": "十分だけ待ちます。",
+              "reading": "じゅっぷんだけまちます。",
+              "romaji": "Juppun dake machimasu.",
+              "en": "I will wait for just ten minutes."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "日曜日___休みです。",
+              "sentenceReading": "にちようび___やすみです。",
+              "sentenceRomaji": "Nichiyoubi ___ yasumi desu.",
+              "sentenceEn": "Only Sunday is a day off.",
+              "correctAnswer": "だけ",
+              "distractors": [
+                "まで",
+                "から",
+                "より"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_grammar_u04",
+      "unitNumber": 4,
+      "title": "Polite Verbs & Invitations",
+      "subtitle": "Masu-form tenses, suggestions & polite offers",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_grammar_019",
+          "pattern": "〜ます",
+          "title": "Polite Present & Future Verbs",
+          "shortMeaning": "Do / Will do",
+          "formation": "Verb Stem + ます",
+          "explanation": "The standard polite verb form used for both habitual actions ('I study every day') and future intentions ('I will go tomorrow').",
+          "examples": [
+            {
+              "jp": "毎日日本語を勉強します。",
+              "reading": "まいにちにほんごをべんきょうします。",
+              "romaji": "Mainichi Nihongo o benkyou shimasu.",
+              "en": "I study Japanese every day."
+            },
+            {
+              "jp": "明日友達に会います。",
+              "reading": "あしたともだちにあいます。",
+              "romaji": "Ashita tomodachi ni aimasu.",
+              "en": "I will meet a friend tomorrow."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "毎朝六時に起き___。",
+              "sentenceReading": "まいあさろくじにおき___。",
+              "sentenceRomaji": "Maiasa rokuji ni oki___.",
+              "sentenceEn": "I wake up at 6 every morning.",
+              "correctAnswer": "ます",
+              "distractors": [
+                "です",
+                "ました",
+                "ません"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_020",
+          "pattern": "〜ません",
+          "title": "Polite Negative Verbs",
+          "shortMeaning": "Do not / Will not",
+          "formation": "Verb Stem + ません",
+          "explanation": "Negates a non-past polite verb to express something you do not do habitually or will not do in the future.",
+          "examples": [
+            {
+              "jp": "私はお酒を飲みません。",
+              "reading": "わたしはおさけをのみません。",
+              "romaji": "Watashi wa osake o nomimasen.",
+              "en": "I do not drink alcohol."
+            },
+            {
+              "jp": "今日は出かけません。",
+              "reading": "きょうはでかけません。",
+              "romaji": "Kyou wa dekakemasen.",
+              "en": "I will not go out today."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "私は肉を食べ___。",
+              "sentenceReading": "わたしはにくをたべ___。",
+              "sentenceRomaji": "Watashi wa niku o tabe___.",
+              "sentenceEn": "I do not eat meat.",
+              "correctAnswer": "ません",
+              "distractors": [
+                "ます",
+                "ました",
+                "ましょう"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_021",
+          "pattern": "〜ました",
+          "title": "Polite Past Verbs",
+          "shortMeaning": "Did [action]",
+          "formation": "Verb Stem + ました",
+          "explanation": "Expresses a completed action in the past politely. Pair it with past time words like きのう (yesterday) or 先週 (last week).",
+          "examples": [
+            {
+              "jp": "昨日映画を見ました。",
+              "reading": "きのうえいがをみました。",
+              "romaji": "Kinou eiga o mimashita.",
+              "en": "I watched a movie yesterday."
+            },
+            {
+              "jp": "新しいくつを買いました。",
+              "reading": "あたらしいくつをかいました。",
+              "romaji": "Atarashii kutsu o kaimashita.",
+              "en": "I bought new shoes."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "昨日図書館で本を読み___。",
+              "sentenceReading": "きのうとしょかんでほんをよみ___。",
+              "sentenceRomaji": "Kinou toshokan de hon o yomi___.",
+              "sentenceEn": "Yesterday I read a book at the library.",
+              "correctAnswer": "ました",
+              "distractors": [
+                "ます",
+                "ません",
+                "ましょう"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_022",
+          "pattern": "〜ませんでした",
+          "title": "Polite Past Negative Verbs",
+          "shortMeaning": "Did not [action]",
+          "formation": "Verb Stem + ませんでした",
+          "explanation": "Indicates that an action did not happen in the past. Built by adding でした directly after ません.",
+          "examples": [
+            {
+              "jp": "今朝は朝ごはんを食べませんでした。",
+              "reading": "けさはあさごはんをたべませんでした。",
+              "romaji": "Kesa wa asagohan o tabemasen deshita.",
+              "en": "I didn't eat breakfast this morning."
+            },
+            {
+              "jp": "昨日は雨が降りませんでした。",
+              "reading": "きのうはあめがふりませんでした。",
+              "romaji": "Kinou wa ame ga furimasen deshita.",
+              "en": "It did not rain yesterday."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "昨日テレビを見___。",
+              "sentenceReading": "きのうてれびをみ___。",
+              "sentenceRomaji": "Kinou terebi o mi___.",
+              "sentenceEn": "I did not watch TV yesterday.",
+              "correctAnswer": "ませんでした",
+              "distractors": [
+                "ません",
+                "ました",
+                "ます"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_023",
+          "pattern": "〜ましょう",
+          "title": "Polite Suggestion",
+          "shortMeaning": "Let's ~ / Shall I ~?",
+          "formation": "Verb Stem + ましょう (+ か)",
+          "explanation": "Used to propose doing something together ('Let's ~'). Adding か (〜ましょうか) turns it into a polite offer to help ('Shall I ~?').",
+          "examples": [
+            {
+              "jp": "少し休みましょう。",
+              "reading": "すこしやすみましょう。",
+              "romaji": "Sukoshi yasumimashou.",
+              "en": "Let's rest a little."
+            },
+            {
+              "jp": "荷物を持ちましょうか。",
+              "reading": "にもつをもちましょうか。",
+              "romaji": "Nimotsu o mochimashou ka.",
+              "en": "Shall I carry your luggage?"
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "いっしょに昼ごはんを食べ___。",
+              "sentenceReading": "いっしょにひるごはんをたべ___。",
+              "sentenceRomaji": "Issho ni hirugohan o tabe___.",
+              "sentenceEn": "Let's eat lunch together.",
+              "correctAnswer": "ましょう",
+              "distractors": [
+                "ません",
+                "ました",
+                "ます"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_024",
+          "pattern": "〜ませんか",
+          "title": "Polite Invitation",
+          "shortMeaning": "Won't you ~? / Would you like to ~?",
+          "formation": "Verb Stem + ませんか",
+          "explanation": "A softer, more considerate way to invite someone than 〜ましょう, leaving room for them to decide comfortably.",
+          "examples": [
+            {
+              "jp": "いっしょにお茶を飲みませんか。",
+              "reading": "いっしょにおちゃをのみませんか。",
+              "romaji": "Issho ni ocha o nomimasen ka.",
+              "en": "Would you like to have tea together?"
+            },
+            {
+              "jp": "週末映画を見に行きませんか。",
+              "reading": "しゅうまつえいがをみにいきませんか。",
+              "romaji": "Shuumatsu eiga o mi ni ikimasen ka.",
+              "en": "Won't you go see a movie this weekend?"
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "明日いっしょに買い物に行き___。",
+              "sentenceReading": "あしたいっしょにかいものにいき___。",
+              "sentenceRomaji": "Ashita issho ni kaimono ni iki___.",
+              "sentenceEn": "Would you like to go shopping together tomorrow?",
+              "correctAnswer": "ませんか",
+              "distractors": [
+                "ました",
+                "ませんでした",
+                "ます"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_grammar_u05",
+      "unitNumber": 5,
+      "title": "Te-Form Essentials",
+      "subtitle": "Requests, ongoing actions, permission & sequence",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_grammar_025",
+          "pattern": "〜てください",
+          "title": "Polite Request",
+          "shortMeaning": "Please do ~",
+          "formation": "Verb (て-form) + ください",
+          "explanation": "Makes a polite request or instruction. Very common in classrooms, shops, and daily conversations.",
+          "examples": [
+            {
+              "jp": "ここに名前を書いてください。",
+              "reading": "ここになまえをかいてください。",
+              "romaji": "Koko ni namae o kaite kudasai.",
+              "en": "Please write your name here."
+            },
+            {
+              "jp": "もう一度ゆっくり話してください。",
+              "reading": "もういちどゆっくりはなしてください。",
+              "romaji": "Mou ichido yukkuri hanashite kudasai.",
+              "en": "Please speak slowly one more time."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "ちょっと待っ___ください。",
+              "sentenceReading": "ちょっとまっ___ください。",
+              "sentenceRomaji": "Chotto mat___ kudasai.",
+              "sentenceEn": "Please wait a moment.",
+              "correctAnswer": "て",
+              "distractors": [
+                "た",
+                "に",
+                "を"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_026",
+          "pattern": "〜ています",
+          "title": "Ongoing Action & Current State",
+          "shortMeaning": "Is ~ing / Ongoing state",
+          "formation": "Verb (て-form) + います",
+          "explanation": "Describes an action happening right now ('is eating'), a current habit, or a resulting state (like being married or living somewhere).",
+          "examples": [
+            {
+              "jp": "今音楽を聞いています。",
+              "reading": "いまおんがくをきいています。",
+              "romaji": "Ima ongaku o kiite imasu.",
+              "en": "I am listening to music right now."
+            },
+            {
+              "jp": "姉は東京に住んでいます。",
+              "reading": "あねはとうきょうにすんでいます。",
+              "romaji": "Ane wa Toukyou ni sunde imasu.",
+              "en": "My older sister lives in Tokyo."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "今、友達と電話で話し___。",
+              "sentenceReading": "いま、ともだちとでんわではなし___。",
+              "sentenceRomaji": "Ima, tomodachi to denwa de hanashi___.",
+              "sentenceEn": "Right now I am talking on the phone with a friend.",
+              "correctAnswer": "ています",
+              "distractors": [
+                "てください",
+                "てから",
+                "たいです"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_027",
+          "pattern": "〜てもいいです",
+          "title": "Asking & Giving Permission",
+          "shortMeaning": "May I ~? / It's okay to ~",
+          "formation": "Verb (て-form) + もいいです(か)",
+          "explanation": "Asks for or grants permission. Adding か at the end is the standard polite way to ask 'May I ~?' in Japan.",
+          "examples": [
+            {
+              "jp": "ここで写真を撮ってもいいですか。",
+              "reading": "ここでしゃしんをとってもいいですか。",
+              "romaji": "Koko de shashin o totte mo ii desu ka.",
+              "en": "May I take a photo here?"
+            },
+            {
+              "jp": "はい、座ってもいいですよ。",
+              "reading": "はい、すわってもいいですよ。",
+              "romaji": "Hai, suwatte mo ii desu yo.",
+              "en": "Yes, you may sit down."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "窓を開け___いいですか。",
+              "sentenceReading": "まどをあけ___いいですか。",
+              "sentenceRomaji": "Mado o ake___ ii desu ka.",
+              "sentenceEn": "May I open the window?",
+              "correctAnswer": "ても",
+              "distractors": [
+                "ては",
+                "てから",
+                "たり"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_028",
+          "pattern": "〜てはいけません",
+          "title": "Saying 'Must Not ~'",
+          "shortMeaning": "Must not / Do not ~",
+          "formation": "Verb (て-form) + はいけません",
+          "explanation": "States a rule or prohibition ('must not do ~'). Often paired with signs and regulations in public places.",
+          "examples": [
+            {
+              "jp": "ここでタバコを吸ってはいけません。",
+              "reading": "ここでたばこをすってはいけません。",
+              "romaji": "Koko de tabako o sutte wa ikemasen.",
+              "en": "You must not smoke here."
+            },
+            {
+              "jp": "図書館で大きく話してはいけません。",
+              "reading": "としょかんでおおきくはなしてはいけません。",
+              "romaji": "Toshokan de ookiku hanashite wa ikemasen.",
+              "en": "You must not speak loudly in the library."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "教室で食べ___いけません。",
+              "sentenceReading": "きょうしつでたべ___いけません。",
+              "sentenceRomaji": "Kyoushitsu de tabe___ ikemasen.",
+              "sentenceEn": "You must not eat in the classroom.",
+              "correctAnswer": "ては",
+              "distractors": [
+                "ても",
+                "てから",
+                "たい"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_029",
+          "pattern": "〜てから",
+          "title": "Action Sequence",
+          "shortMeaning": "After doing A, do B",
+          "formation": "Verb A (て-form) + から + Clause B",
+          "explanation": "Clearly emphasizes that action A must finish before action B begins ('after doing A, B').",
+          "examples": [
+            {
+              "jp": "手を洗ってから食べます。",
+              "reading": "てをあらってからたべます。",
+              "romaji": "Te o aratte kara tabemasu.",
+              "en": "I eat after washing my hands."
+            },
+            {
+              "jp": "仕事が終わってから買い物に行きます。",
+              "reading": "しごとがおわってからかいものにいきます。",
+              "romaji": "Shigoto ga owatte kara kaimono ni ikimasu.",
+              "en": "I will go shopping after work finishes."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "家に帰っ___、宿題をします。",
+              "sentenceReading": "いえにかえっ___、しゅくだいをします。",
+              "sentenceRomaji": "Ie ni kaet___, shukudai o shimasu.",
+              "sentenceEn": "After returning home, I do my homework.",
+              "correctAnswer": "てから",
+              "distractors": [
+                "ても",
+                "ては",
+                "たり"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_030",
+          "pattern": "〜て、〜",
+          "title": "Chaining Actions",
+          "shortMeaning": "Do A, and then B",
+          "formation": "Verb A (て-form) + Verb B",
+          "explanation": "Connects two or more actions smoothly in chronological order inside a single sentence. Only the final verb carries the overall tense.",
+          "examples": [
+            {
+              "jp": "朝起きて、顔を洗います。",
+              "reading": "あさおきて、かおをあらいます。",
+              "romaji": "Asa okite, kao o araimasu.",
+              "en": "I wake up in the morning and wash my face."
+            },
+            {
+              "jp": "駅へ行って、切符を買いました。",
+              "reading": "えきへいって、きっぷをかいました。",
+              "romaji": "Eki e itte, kippu o kaimashita.",
+              "en": "I went to the station and bought a ticket."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "スーパーへ行っ___、野菜を買いました。",
+              "sentenceReading": "すーぱーへいっ___、やさいをかいました。",
+              "sentenceRomaji": "Suupaa e it___, yasai o kaimashita.",
+              "sentenceEn": "I went to the supermarket and bought vegetables.",
+              "correctAnswer": "て",
+              "distractors": [
+                "た",
+                "ます",
+                "ない"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_grammar_u06",
+      "unitNumber": 6,
+      "title": "Adjectives & Comparisons",
+      "subtitle": "Describing things, comparing options & adverbs",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_grammar_031",
+          "pattern": "い-Adjective (〜くない)",
+          "title": "I-Adjectives (Is / Is Not)",
+          "shortMeaning": "Is ~ / Is not ~",
+          "formation": "Affirmative: 〜いです  /  Negative: Drop い + くないです",
+          "explanation": "I-adjectives end in い and conjugate directly without changing the noun form. Note the irregular exception: いい (good) becomes よくないです.",
+          "examples": [
+            {
+              "jp": "このかばんは安いです。",
+              "reading": "このかばんはやすいです。",
+              "romaji": "Kono kaban wa yasui desu.",
+              "en": "This bag is cheap."
+            },
+            {
+              "jp": "今日はあまり寒くないです。",
+              "reading": "きょうはあまりさむくないです。",
+              "romaji": "Kyou wa amari samukunai desu.",
+              "en": "Today is not very cold."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "このコーヒーは熱___です。",
+              "sentenceReading": "このこーひーはあつ___です。",
+              "sentenceRomaji": "Kono koohii wa atsu___ desu.",
+              "sentenceEn": "This coffee is not hot.",
+              "correctAnswer": "くない",
+              "distractors": [
+                "じゃない",
+                "くなかった",
+                "な"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_032",
+          "pattern": "な-Adjective (〜な / じゃありません)",
+          "title": "Na-Adjectives (Before Nouns & Negative)",
+          "shortMeaning": "Describing with な-adjectives",
+          "formation": "Before Noun: Adj + な + Noun  /  Negative: Adj + じゃありません",
+          "explanation": "Na-adjectives need な when placed directly before a noun (静かな町), and conjugate like nouns at the end of a sentence.",
+          "examples": [
+            {
+              "jp": "ここは静かな公園です。",
+              "reading": "ここはしずかなこうえんです。",
+              "romaji": "Koko wa shizuka na kouen desu.",
+              "en": "This is a quiet park."
+            },
+            {
+              "jp": "その部屋はきれいじゃありません。",
+              "reading": "そのへやはきれいじゃありません。",
+              "romaji": "Sono heya wa kirei ja arimasen.",
+              "en": "That room is not clean."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "京都は有名___町です。",
+              "sentenceReading": "きょうとはゆうめい___まちです。",
+              "sentenceRomaji": "Kyouto wa yuumei ___ machi desu.",
+              "sentenceEn": "Kyoto is a famous city.",
+              "correctAnswer": "な",
+              "distractors": [
+                "の",
+                "い",
+                "に"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_033",
+          "pattern": "〜かったです / 〜でした",
+          "title": "Past Tense Adjectives",
+          "shortMeaning": "Was ~",
+          "formation": "い-Adj: Drop い + かったです  /  な-Adj: Adj + でした",
+          "explanation": "For past tense, い-adjectives change い to かった + です (楽しかった → たのしかったです), while な-adjectives simply take でした.",
+          "examples": [
+            {
+              "jp": "昨日のパーティーは楽しかったです。",
+              "reading": "きのうのぱーてぃーはたのしかったです。",
+              "romaji": "Kinou no paatii wa tanoshikatta desu.",
+              "en": "Yesterday's party was fun."
+            },
+            {
+              "jp": "先週はひまでした。",
+              "reading": "せんしゅうはひまでした。",
+              "romaji": "Senshuu wa hima deshita.",
+              "en": "I was free last week."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "昨日の試験は難し___です。",
+              "sentenceReading": "きのうのしけんはむずかし___です。",
+              "sentenceRomaji": "Kinou no shiken wa muzukashi___ desu.",
+              "sentenceEn": "Yesterday's exam was difficult.",
+              "correctAnswer": "かった",
+              "distractors": [
+                "くない",
+                "でした",
+                "い"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_034",
+          "pattern": "〜より〜のほうが",
+          "title": "Comparing Two Things",
+          "shortMeaning": "B is more ~ than A",
+          "formation": "Noun A + より + Noun B + のほうが + Adj",
+          "explanation": "Compares two items: the item before より is the benchmark ('than A'), and the item before のほうが is the one with more of the quality.",
+          "examples": [
+            {
+              "jp": "バスより電車のほうが速いです。",
+              "reading": "ばすよりでんしゃのほうがはやいです。",
+              "romaji": "Basu yori densha no hou ga hayai desu.",
+              "en": "The train is faster than the bus."
+            },
+            {
+              "jp": "夏より冬のほうが好きです。",
+              "reading": "なつよりふゆのほうがすきです。",
+              "romaji": "Natsu yori fuyu no hou ga suki desu.",
+              "en": "I like winter more than summer."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "りんご___バナナのほうが安いです。",
+              "sentenceReading": "りんご___ばななのほうがやすいです。",
+              "sentenceRomaji": "Ringo ___ banana no hou ga yasui desu.",
+              "sentenceEn": "Bananas are cheaper than apples.",
+              "correctAnswer": "より",
+              "distractors": [
+                "から",
+                "まで",
+                "だけ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_035",
+          "pattern": "〜で〜がいちばん",
+          "title": "Saying 'The Most ~'",
+          "shortMeaning": "The most ~ in [category]",
+          "formation": "Category + で + Item + が + いちばん + Adj",
+          "explanation": "Expresses the #1 item within a group or category. Use で for the scope (e.g. 日本で, 果物の中で) and が for the winning item.",
+          "examples": [
+            {
+              "jp": "季節の中で春がいちばん好きです。",
+              "reading": "きせつのなかではるがいちばんすきです。",
+              "romaji": "Kisetsu no naka de haru ga ichiban suki desu.",
+              "en": "Among the seasons, I like spring the most."
+            },
+            {
+              "jp": "日本で富士山がいちばん高いです。",
+              "reading": "にほんでふじさんがいちばんたかいです。",
+              "romaji": "Nihon de Fujisan ga ichiban takai desu.",
+              "en": "Mount Fuji is the tallest in Japan."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "クラスの中で田中さん___いちばん背が高いです。",
+              "sentenceReading": "くらすのなかでたなかさん___いちばんせがたかいです。",
+              "sentenceRomaji": "Kurasu no naka de Tanaka-san ___ ichiban se ga takai desu.",
+              "sentenceEn": "Tanaka is the tallest in the class.",
+              "correctAnswer": "が",
+              "distractors": [
+                "を",
+                "に",
+                "へ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_036",
+          "pattern": "〜く / 〜に + Verb",
+          "title": "Describing How You Do Something",
+          "shortMeaning": "Do [verb] ~ly",
+          "formation": "い-Adj: Drop い + く + Verb  /  な-Adj: Adj + に + Verb",
+          "explanation": "Turns an adjective into an adverb to describe how an action is performed or how something changes (e.g., 早く起きる, 静かに話す).",
+          "examples": [
+            {
+              "jp": "毎朝早く起きます。",
+              "reading": "まいあさはやくおきます。",
+              "romaji": "Maiasa hayaku okimasu.",
+              "en": "I wake up early every morning."
+            },
+            {
+              "jp": "部屋をきれいにしました。",
+              "reading": "へやをきれいにしました。",
+              "romaji": "Heya o kirei ni shimashita.",
+              "en": "I made the room clean."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "黒板に大き___書いてください。",
+              "sentenceReading": "こくばんにおおき___かいてください。",
+              "sentenceRomaji": "Kokuban ni ooki___ kaite kudasai.",
+              "sentenceEn": "Please write big on the blackboard.",
+              "correctAnswer": "く",
+              "distractors": [
+                "い",
+                "に",
+                "な"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_grammar_u07",
+      "unitNumber": 7,
+      "title": "Desire, Ability & Experience",
+      "subtitle": "Wants, skills, past experiences & listing activities",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_grammar_037",
+          "pattern": "〜たいです",
+          "title": "Desire to Do Something",
+          "shortMeaning": "Want to do ~",
+          "formation": "Verb Stem + たいです (Neg: 〜たくないです)",
+          "explanation": "Expresses what the speaker wants to do (or asks the listener directly). It conjugates just like an い-adjective.",
+          "examples": [
+            {
+              "jp": "日本へ行きたいです。",
+              "reading": "にほんへいきたいです。",
+              "romaji": "Nihon e ikitai desu.",
+              "en": "I want to go to Japan."
+            },
+            {
+              "jp": "冷たい水が飲みたいです。",
+              "reading": "つめたいみずがのみたいです。",
+              "romaji": "Tsumetai mizu ga nomitai desu.",
+              "en": "I want to drink cold water."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "夏休みに海へ行き___。",
+              "sentenceReading": "なつやすみにうみへいき___。",
+              "sentenceRomaji": "Natsuyasumi ni umi e iki___.",
+              "sentenceEn": "I want to go to the sea during summer vacation.",
+              "correctAnswer": "たいです",
+              "distractors": [
+                "ています",
+                "てください",
+                "たことがあります"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_038",
+          "pattern": "〜がほしいです",
+          "title": "Wanting an Object",
+          "shortMeaning": "Want [noun]",
+          "formation": "Noun + が + ほしいです",
+          "explanation": "Expresses wanting a tangible thing or person (e.g. a new phone, time). Mark the desired noun with が, not を.",
+          "examples": [
+            {
+              "jp": "新しいカメラがほしいです。",
+              "reading": "あたらしいかめらがほしいです。",
+              "romaji": "Atarashii kamera ga hoshii desu.",
+              "en": "I want a new camera."
+            },
+            {
+              "jp": "今、休み時間がほしいです。",
+              "reading": "いま、やすみじかんがほしいです。",
+              "romaji": "Ima, yasumi jikan ga hoshii desu.",
+              "en": "Right now I want some break time."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "誕生日に時計___ほしいです。",
+              "sentenceReading": "たんじょうびにとけい___ほしいです。",
+              "sentenceRomaji": "Tanjoubi ni tokei ___ hoshii desu.",
+              "sentenceEn": "I want a watch for my birthday.",
+              "correctAnswer": "が",
+              "distractors": [
+                "を",
+                "で",
+                "へ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_039",
+          "pattern": "〜ことができます",
+          "title": "Ability & Possibility",
+          "shortMeaning": "Can do ~",
+          "formation": "Verb (Dictionary Form) + ことができます",
+          "explanation": "States that someone has the skill or possibility to do an action. Always use the plain dictionary form of the verb before こと.",
+          "examples": [
+            {
+              "jp": "私は漢字を読むことができます。",
+              "reading": "わたしはかんじをよむことができます。",
+              "romaji": "Watashi wa kanji o yomu koto ga dekimasu.",
+              "en": "I can read Kanji."
+            },
+            {
+              "jp": "ここでカードを使うことができますか。",
+              "reading": "ここでかーどをつかうことができますか。",
+              "romaji": "Koko de kaado o tsukau koto ga dekimasu ka.",
+              "en": "Can I use a card here?"
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "日本語を話す___ができます。",
+              "sentenceReading": "にほんごをはなす___ができます。",
+              "sentenceRomaji": "Nihongo o hanasu ___ ga dekimasu.",
+              "sentenceEn": "I can speak Japanese.",
+              "correctAnswer": "こと",
+              "distractors": [
+                "もの",
+                "とき",
+                "まえ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_040",
+          "pattern": "〜たことがあります",
+          "title": "Past Experience",
+          "shortMeaning": "Have done ~ before",
+          "formation": "Verb (た-form) + ことがあります",
+          "explanation": "Talks about life experiences ('have done ~ before'). Use the negative ありません to say you have never done something.",
+          "examples": [
+            {
+              "jp": "富士山に登ったことがあります。",
+              "reading": "ふじさんにのぼったことがあります。",
+              "romaji": "Fujisan ni nobotta koto ga arimasu.",
+              "en": "I have climbed Mount Fuji before."
+            },
+            {
+              "jp": "すしを食べたことがありません。",
+              "reading": "すしをたべたことがありません。",
+              "romaji": "Sushi o tabeta koto ga arimasen.",
+              "en": "I have never eaten sushi."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "北海道へ行っ___ことがありますか。",
+              "sentenceReading": "ほっかいどうへいっ___ことがありますか。",
+              "sentenceRomaji": "Hokkaidou e it___ koto ga arimasu ka.",
+              "sentenceEn": "Have you ever been to Hokkaido?",
+              "correctAnswer": "た",
+              "distractors": [
+                "て",
+                "る",
+                "ない"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_041",
+          "pattern": "〜のがすき / じょうず",
+          "title": "Like / Good at Doing ~",
+          "shortMeaning": "Like / Good at doing ~",
+          "formation": "Verb (Dictionary Form) + のが + 好き / 上手 / 下手",
+          "explanation": "Adding の turns a verb into a noun phrase ('doing ~') so you can talk about activities you like (好き), are good at (上手), or not good at (下手).",
+          "examples": [
+            {
+              "jp": "料理を作るのが好きです。",
+              "reading": "りょうりをつくるのがすきです。",
+              "romaji": "Ryouri o tsukuru no ga suki desu.",
+              "en": "I like cooking."
+            },
+            {
+              "jp": "林さんは歌を歌うのが上手です。",
+              "reading": "はやしさんはうたをうたうのがじょうずです。",
+              "romaji": "Hayashi-san wa uta o utau no ga jouzu desu.",
+              "en": "Hayashi is good at singing."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "私は絵を描く___が好きです。",
+              "sentenceReading": "わたしはえをかく___がすきです。",
+              "sentenceRomaji": "Watashi wa e o kaku ___ ga suki desu.",
+              "sentenceEn": "I like drawing pictures.",
+              "correctAnswer": "の",
+              "distractors": [
+                "を",
+                "に",
+                "で"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_042",
+          "pattern": "〜たり〜たりします",
+          "title": "Doing Things Like A and B",
+          "shortMeaning": "Do things like A and B",
+          "formation": "Verb A (た-form) + り + Verb B (た-form) + り + します",
+          "explanation": "Lists representative activities without implying a strict order or that those were the only things done. Tense is shown on the final します.",
+          "examples": [
+            {
+              "jp": "週末は本を読んだり、映画を見たりします。",
+              "reading": "しゅうまつはほんをよんだり、えいがをみたりします。",
+              "romaji": "Shuumatsu wa hon o yondari, eiga o mitari shimasu.",
+              "en": "On weekends I do things like read books and watch movies."
+            },
+            {
+              "jp": "休みの日に掃除したり、買い物したりしました。",
+              "reading": "やすみのひにそうじしたり、かいものしたりしました。",
+              "romaji": "Yasumi no hi ni souji shitari, kaimono shitari shimashita.",
+              "en": "On my day off I cleaned, shopped, and so on."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "日曜日は音楽を聞い___、散歩したりします。",
+              "sentenceReading": "にちようびはおんがくをきい___、さんぽしたりします。",
+              "sentenceRomaji": "Nichiyoubi wa ongaku o kii___, sanpo shitari shimasu.",
+              "sentenceEn": "On Sundays I listen to music, take walks, etc.",
+              "correctAnswer": "たり",
+              "distractors": [
+                "てから",
+                "ても",
+                "たい"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5_grammar_u08",
+      "unitNumber": 8,
+      "title": "Connectors, Time & Opinions",
+      "subtitle": "Explaining reasons, contrast, sequence & thoughts",
+      "isFree": false,
+      "items": [
+        {
+          "id": "n5_grammar_043",
+          "pattern": "〜から (Reason)",
+          "title": "Stating a Reason",
+          "shortMeaning": "Because A, B",
+          "formation": "Reason Clause + から、Result Clause",
+          "explanation": "Places the reason before から and the result after it ('because A, B'). Works smoothly after both polite forms (です・ます) and plain forms.",
+          "examples": [
+            {
+              "jp": "雨が降っていますから、傘を持って行きます。",
+              "reading": "あめがふっていますから、かさをもっていきます。",
+              "romaji": "Ame ga futte imasu kara, kasa o motte ikimasu.",
+              "en": "Because it is raining, I will take an umbrella."
+            },
+            {
+              "jp": "時間がありますから、歩いて行きましょう。",
+              "reading": "じかんがありますから、あるいていきましょう。",
+              "romaji": "Jikan ga arimasu kara, aruite ikimashou.",
+              "en": "Since we have time, let's walk."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "今日は暑い___、冷たいお茶を飲みます。",
+              "sentenceReading": "きょうはあつい___、つめたいおちゃをのみます。",
+              "sentenceRomaji": "Kyou wa atsui ___, tsumetai ocha o nomimasu.",
+              "sentenceEn": "Because today is hot, I will drink cold tea.",
+              "correctAnswer": "から",
+              "distractors": [
+                "より",
+                "まで",
+                "だけ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_044",
+          "pattern": "〜が / 〜けれど",
+          "title": "Soft Contrast",
+          "shortMeaning": "A, but B",
+          "formation": "Clause A + が (or けれど)、Clause B",
+          "explanation": "Connects two contrasting clauses politely ('but / although'). Often also used as a gentle conversation opener before making a request.",
+          "examples": [
+            {
+              "jp": "この店は高いですが、とてもおいしいです。",
+              "reading": "このみせはたかいですが、とてもおいしいです。",
+              "romaji": "Kono mise wa takai desu ga, totemo oishii desu.",
+              "en": "This restaurant is expensive, but it's very delicious."
+            },
+            {
+              "jp": "日本語は難しいけれど、面白いです。",
+              "reading": "にほんごはむずかしいけれど、おもしろいです。",
+              "romaji": "Nihongo wa muzukashii keredo, omoshiroi desu.",
+              "en": "Japanese is difficult, but interesting."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "この部屋は狭い___、きれいです。",
+              "sentenceReading": "このへやはせまい___、きれいです。",
+              "sentenceRomaji": "Kono heya wa semai ___, kirei desu.",
+              "sentenceEn": "This room is small, but clean.",
+              "correctAnswer": "ですが",
+              "distractors": [
+                "から",
+                "ので",
+                "まで"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_045",
+          "pattern": "〜まえに",
+          "title": "Before Doing ~",
+          "shortMeaning": "Before A, do B",
+          "formation": "Verb (Dict.) / Noun の + まえに + Clause B",
+          "explanation": "States that action B happens before action A. Important N5 trap: always use the dictionary form (never past tense) before まえに, even for past events.",
+          "examples": [
+            {
+              "jp": "寝る前に本を読みます。",
+              "reading": "ねるまえにほんをよみます。",
+              "romaji": "Neru mae ni hon o yomimasu.",
+              "en": "I read a book before sleeping."
+            },
+            {
+              "jp": "食事の前に手を洗いました。",
+              "reading": "しょくじのまえにてをあらいました。",
+              "romaji": "Shokuji no mae ni te o araimashita.",
+              "en": "I washed my hands before the meal."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "日本へ行く___、日本語を勉強しました。",
+              "sentenceReading": "にほんへいく___、にほんごをべんきょうしました。",
+              "sentenceRomaji": "Nihon e iku ___, Nihongo o benkyou shimashita.",
+              "sentenceEn": "Before going to Japan, I studied Japanese.",
+              "correctAnswer": "まえに",
+              "distractors": [
+                "あとで",
+                "から",
+                "たり"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_046",
+          "pattern": "〜あとで",
+          "title": "After Doing ~",
+          "shortMeaning": "After A, do B",
+          "formation": "Verb (た-form) / Noun の + あとで + Clause B",
+          "explanation": "States that action B takes place after action A finishes. Unlike まえに, verbs before あとで must be in the た-form.",
+          "examples": [
+            {
+              "jp": "映画を見たあとで、晩ごはんを食べました。",
+              "reading": "えいがをみたあとで、ばんごはんをたべました。",
+              "romaji": "Eiga o mita ato de, bangohan o tabemashita.",
+              "en": "After watching the movie, we ate dinner."
+            },
+            {
+              "jp": "授業のあとで、友達とカフェに行きます。",
+              "reading": "じゅぎょうのあとで、ともだちとかふぇにいきます。",
+              "romaji": "Jugyou no ato de, tomodachi to kafe ni ikimasu.",
+              "en": "After class, I'll go to a cafe with a friend."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "仕事が終わった___、ジムに行きます。",
+              "sentenceReading": "しごとがおわった___、じむにいきます。",
+              "sentenceRomaji": "Shigoto ga owatta ___, jimu ni ikimasu.",
+              "sentenceEn": "After work ends, I will go to the gym.",
+              "correctAnswer": "あとで",
+              "distractors": [
+                "まえに",
+                "より",
+                "だけ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_047",
+          "pattern": "〜つもりです",
+          "title": "Expressing Plans & Intentions",
+          "shortMeaning": "Plan to / Intend to ~",
+          "formation": "Verb (Dict. / ない-form) + つもりです",
+          "explanation": "Expresses a firm personal plan or intention ('I plan to ~'). Use the ない-form before つもりです to express an intention not to do something.",
+          "examples": [
+            {
+              "jp": "来年大学に入るつもりです。",
+              "reading": "らいねんだいがくにはいるつもりです。",
+              "romaji": "Rainen daigaku ni hairu tsumori desu.",
+              "en": "I plan to enter university next year."
+            },
+            {
+              "jp": "今晩はあまり食べないつもりです。",
+              "reading": "こんばんはあまりたべないつもりです。",
+              "romaji": "Konban wa amari tabenai tsumori desu.",
+              "en": "I don't intend to eat much tonight."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "夏休みに国へ帰る___です。",
+              "sentenceReading": "なつやすみにくにへかえる___です。",
+              "sentenceRomaji": "Natsuyasumi ni kuni e kaeru ___ desu.",
+              "sentenceEn": "I plan to return to my home country during summer break.",
+              "correctAnswer": "つもり",
+              "distractors": [
+                "こと",
+                "まえ",
+                "あと"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5_grammar_048",
+          "pattern": "〜とおもいます",
+          "title": "Expressing Opinions",
+          "shortMeaning": "I think that ~",
+          "formation": "Plain Form Clause + と思います",
+          "explanation": "Shares your opinion, guess, or judgment politely. The clause right before と思います must be in plain form (e.g. いいと思います, 高いと思います, 雨だと思います).",
+          "examples": [
+            {
+              "jp": "明日は雨が降ると思います。",
+              "reading": "あしたはあめがふるとおもいます。",
+              "romaji": "Ashita wa ame ga furu to omoimasu.",
+              "en": "I think it will rain tomorrow."
+            },
+            {
+              "jp": "日本語はとても面白いと思います。",
+              "reading": "にほんごはとてもおもしろいとおもいます。",
+              "romaji": "Nihongo wa totemo omoshiroi to omoimasu.",
+              "en": "I think Japanese is very interesting."
+            }
+          ],
+          "quiz": [
+            {
+              "sentenceJp": "この映画は面白い___思います。",
+              "sentenceReading": "このえいがはおもしろい___おもいます。",
+              "sentenceRomaji": "Kono eiga wa omoshiroi ___ omoimasu.",
+              "sentenceEn": "I think this movie is interesting.",
+              "correctAnswer": "と",
+              "distractors": [
+                "を",
+                "に",
+                "で"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
