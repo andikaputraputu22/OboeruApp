@@ -7,6 +7,9 @@ import com.acs.oboeruapp.core.domain.srs.SrsCalculator
 import com.acs.oboeruapp.core.domain.srs.SrsRating
 import com.acs.oboeruapp.core.domain.srs.SrsState
 import com.acs.oboeruapp.core.domain.time.TimeProvider
+import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
+import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
+import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
 import com.acs.oboeruapp.features.jlpt.vocab.domain.model.VocabItemWithProgress
 import com.acs.oboeruapp.features.jlpt.vocab.domain.repository.VocabRepository
 import com.acs.oboeruapp.features.jlpt.vocab.flashcard.ui.VocabFlashcardUiState
@@ -26,6 +29,7 @@ class VocabFlashcardViewModel(
     private val unitId: String,
     private val vocabRepository: VocabRepository,
     private val progressRepository: ProgressRepository,
+    private val deckRepository: DeckRepository,
     private val studyPreferencesStore: StudyPreferencesStore,
     private val timeProvider: TimeProvider,
 ) : ViewModel() {
@@ -96,6 +100,15 @@ class VocabFlashcardViewModel(
                     rating = rating,
                 )
 
+                val passedCard = rating != SrsRating.AGAIN
+                if (passedCard) {
+                    deckRepository.incrementDailyActivity(
+                        topic = DeckTopic.N5_VOCAB,
+                        activityType = DeckActivityType.FLASHCARD,
+                        delta = 1,
+                    )
+                }
+
                 // Ignore stale completion if user switched filter / restarted mid-write.
                 if (capturedGeneration != sessionLoadGeneration) return@launch
 
@@ -103,7 +116,6 @@ class VocabFlashcardViewModel(
                     queue.removeFirst()
                 }
 
-                val passedCard = rating != SrsRating.AGAIN
                 if (!passedCard) {
                     val updatedSrs = SrsCalculator.calculateNext(
                         current = SrsState(

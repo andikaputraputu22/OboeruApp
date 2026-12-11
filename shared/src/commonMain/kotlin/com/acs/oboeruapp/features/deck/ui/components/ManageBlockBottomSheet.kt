@@ -57,6 +57,7 @@ fun ManageBlockBottomSheet(
 
     val statusSubtitle = when (block.activityType) {
         DeckActivityType.CHART -> "${block.topic.badgeLabel} · Reference table"
+        DeckActivityType.UNITS -> "${block.topic.badgeLabel} · Curriculum units"
         DeckActivityType.REVIEW -> if (block.dueCount <= 0) "All caught up" else "${block.dueCount} items due"
         DeckActivityType.FLASHCARD,
         DeckActivityType.QUIZ -> "${block.topic.badgeLabel} · ${block.completedToday}/${block.dailyTarget} today"

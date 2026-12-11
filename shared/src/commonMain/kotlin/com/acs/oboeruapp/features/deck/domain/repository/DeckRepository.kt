@@ -21,4 +21,10 @@ interface DeckRepository {
     suspend fun updateDailyTarget(blockId: String, dailyTarget: Int)
     suspend fun removeBlock(blockId: String)
     suspend fun incrementDailyLog(blockId: String, delta: Int = 1)
+    suspend fun incrementDailyActivity(
+        topic: DeckTopic,
+        activityType: DeckActivityType,
+        blockId: String? = null,
+        delta: Int = 1,
+    )
 }

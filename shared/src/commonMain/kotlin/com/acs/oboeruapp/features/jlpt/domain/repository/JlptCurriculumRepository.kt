@@ -1,5 +1,6 @@
 package com.acs.oboeruapp.features.jlpt.domain.repository
 
+import com.acs.oboeruapp.features.jlpt.domain.model.ActiveModuleUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnitWithProgress
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleSummary
@@ -15,4 +16,11 @@ interface JlptCurriculumRepository {
     ): Flow<List<CurriculumUnitWithProgress>>
 
     fun observeDueReviewCount(level: JlptLevel): Flow<Int>
+
+    fun observeActiveModuleUnits(level: JlptLevel): Flow<Map<JlptModuleType, ActiveModuleUnit>>
+
+    suspend fun resolveNextPracticeUnitId(
+        level: JlptLevel,
+        moduleType: JlptModuleType,
+    ): String?
 }

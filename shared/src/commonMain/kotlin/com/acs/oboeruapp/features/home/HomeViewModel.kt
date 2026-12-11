@@ -5,29 +5,54 @@ import androidx.lifecycle.viewModelScope
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
 import com.acs.oboeruapp.features.deck.domain.model.DailySummary
+import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
 import com.acs.oboeruapp.features.home.ui.HomeUiState
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
+import com.acs.oboeruapp.features.jlpt.domain.repository.JlptCurriculumRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
     authRepository: AuthRepository,
     private val deckRepository: DeckRepository,
+    jlptCurriculumRepository: JlptCurriculumRepository,
 ) : ViewModel() {
 
     val uiState: StateFlow<HomeUiState> = combine(
         authRepository.authState,
         deckRepository.observeActiveBlocks(),
         deckRepository.observeDailyStreak(),
-    ) { authState, blocks, streakDays ->
+        jlptCurriculumRepository.observeActiveModuleUnits(JlptLevel.N5).onStart { emit(emptyMap()) },
+    ) { authState, blocks, streakDays, activeN5Units ->
         val authenticatedUser = (authState as? AuthState.Authenticated)?.user
         val resolvedName = authenticatedUser?.displayName
             ?: authenticatedUser?.email?.substringBefore("@")
 
-        val goalBlocks = blocks.filter { it.isGoalBased }
+        val enrichedBlocks = blocks.map { block ->
+            val moduleType = when (block.topic) {
+                DeckTopic.N5_VOCAB -> JlptModuleType.VOCABULARY
+                DeckTopic.N5_KANJI -> JlptModuleType.KANJI
+                DeckTopic.N5_GRAMMAR -> JlptModuleType.GRAMMAR
+                else -> null
+            }
+            val activeUnit = moduleType?.let { activeN5Units[it] }
+            if (activeUnit != null) {
+                block.copy(
+                    activeUnitHint = activeUnit.displayLabel,
+                    activeUnitShortTag = activeUnit.shortTag,
+                )
+            } else {
+                block
+            }
+        }
+
+        val goalBlocks = enrichedBlocks.filter { it.isGoalBased }
         val completedGoals = goalBlocks.count { it.isCompletedToday }
 
         HomeUiState(
@@ -35,7 +60,7 @@ class HomeViewModel(
             isAuthenticated = authenticatedUser != null,
             photoUrl = authenticatedUser?.photoUrl,
             displayName = resolvedName,
-            deckBlocks = blocks,
+            deckBlocks = enrichedBlocks,
             dailySummary = DailySummary(
                 completedGoals = completedGoals,
                 totalGoals = goalBlocks.size,

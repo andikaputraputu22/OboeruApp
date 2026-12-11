@@ -6,7 +6,13 @@ enum class DeckTopic(
 ) {
     HIRAGANA(title = "Hiragana", badgeLabel = "Kana"),
     KATAKANA(title = "Katakana", badgeLabel = "Kana"),
+    N5_VOCAB(title = "N5 Vocabulary", badgeLabel = "JLPT N5"),
+    N5_KANJI(title = "N5 Kanji", badgeLabel = "JLPT N5"),
+    N5_GRAMMAR(title = "N5 Grammar", badgeLabel = "JLPT N5"),
     ALL_REVIEW(title = "Today's Review", badgeLabel = "SRS");
+
+    val isJlptN5: Boolean
+        get() = this == N5_VOCAB || this == N5_KANJI || this == N5_GRAMMAR
 
     companion object {
         fun fromString(value: String): DeckTopic =
@@ -19,6 +25,7 @@ enum class DeckActivityType(
     val defaultDailyTarget: Int,
 ) {
     CHART(label = "Character Table", defaultDailyTarget = 0),
+    UNITS(label = "Units", defaultDailyTarget = 0),
     FLASHCARD(label = "Flashcards", defaultDailyTarget = 15),
     QUIZ(label = "Quiz", defaultDailyTarget = 10),
     REVIEW(label = "Review", defaultDailyTarget = 0);
@@ -37,6 +44,8 @@ data class UserDeckBlock(
     val sortOrder: Int,
     val completedToday: Int = 0,
     val dueCount: Int = 0,
+    val activeUnitHint: String? = null,
+    val activeUnitShortTag: String? = null,
 ) {
     val isGoalBased: Boolean
         get() = dailyTarget > 0
@@ -88,6 +97,9 @@ object DeckCatalog {
     val selectableTopics: List<DeckTopic> = listOf(
         DeckTopic.HIRAGANA,
         DeckTopic.KATAKANA,
+        DeckTopic.N5_VOCAB,
+        DeckTopic.N5_KANJI,
+        DeckTopic.N5_GRAMMAR,
         DeckTopic.ALL_REVIEW,
     )
 
@@ -96,6 +108,14 @@ object DeckCatalog {
             DeckTopic.HIRAGANA,
             DeckTopic.KATAKANA -> listOf(
                 DeckActivityType.CHART,
+                DeckActivityType.FLASHCARD,
+                DeckActivityType.QUIZ,
+            )
+
+            DeckTopic.N5_VOCAB,
+            DeckTopic.N5_KANJI,
+            DeckTopic.N5_GRAMMAR -> listOf(
+                DeckActivityType.UNITS,
                 DeckActivityType.FLASHCARD,
                 DeckActivityType.QUIZ,
             )
@@ -133,6 +153,28 @@ object DeckCatalog {
             blocks = listOf(
                 BlockOptionSpec(DeckTopic.HIRAGANA, DeckActivityType.FLASHCARD),
                 BlockOptionSpec(DeckTopic.KATAKANA, DeckActivityType.FLASHCARD),
+                BlockOptionSpec(DeckTopic.ALL_REVIEW, DeckActivityType.REVIEW),
+            ),
+        ),
+        StarterPack(
+            id = "pack_n5_starter",
+            title = "JLPT N5 Starter",
+            subtitle = "Vocab & Kanji Flashcards, Grammar Quiz & SRS",
+            blocks = listOf(
+                BlockOptionSpec(DeckTopic.N5_VOCAB, DeckActivityType.FLASHCARD),
+                BlockOptionSpec(DeckTopic.N5_KANJI, DeckActivityType.FLASHCARD),
+                BlockOptionSpec(DeckTopic.N5_GRAMMAR, DeckActivityType.QUIZ),
+                BlockOptionSpec(DeckTopic.ALL_REVIEW, DeckActivityType.REVIEW),
+            ),
+        ),
+        StarterPack(
+            id = "pack_n5_units",
+            title = "JLPT N5 Curriculum",
+            subtitle = "Quick-access Units for Vocab, Kanji & Grammar",
+            blocks = listOf(
+                BlockOptionSpec(DeckTopic.N5_VOCAB, DeckActivityType.UNITS),
+                BlockOptionSpec(DeckTopic.N5_KANJI, DeckActivityType.UNITS),
+                BlockOptionSpec(DeckTopic.N5_GRAMMAR, DeckActivityType.UNITS),
                 BlockOptionSpec(DeckTopic.ALL_REVIEW, DeckActivityType.REVIEW),
             ),
         ),

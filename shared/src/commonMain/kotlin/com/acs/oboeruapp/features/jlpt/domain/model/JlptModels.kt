@@ -116,3 +116,18 @@ data class JlptModuleSummary(
     val masteryPercent: Int
         get() = (progressFraction * 100f).toInt()
 }
+
+data class ActiveModuleUnit(
+    val unit: CurriculumUnit,
+    val allUnitsCompleted: Boolean = false,
+) {
+    val shortTag: String
+        get() = "Unit ${unit.unitNumber}"
+
+    val displayLabel: String
+        get() = if (allUnitsCompleted) {
+            "All units mastered"
+        } else {
+            "Up next: Unit ${unit.unitNumber} · ${unit.title}"
+        }
+}

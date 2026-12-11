@@ -268,8 +268,45 @@ private fun StepChooseTopicOrPack(
                 )
 
                 Spacer(Modifier.height(20.dp))
-                SectionLabel("JLPT LEVELS")
+                SectionLabel("JLPT N5")
                 Spacer(Modifier.height(8.dp))
+
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    TopicEntryRow(
+                        glyph = "語",
+                        title = DeckTopic.N5_VOCAB.title,
+                        accentColor = colors.sky,
+                        addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_VOCAB).count {
+                            ActiveBlockKey(DeckTopic.N5_VOCAB, it) in activeBlockKeys
+                        },
+                        totalCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_VOCAB).size,
+                        onClick = { onTopicSelected(DeckTopic.N5_VOCAB) },
+                    )
+
+                    TopicEntryRow(
+                        glyph = "漢",
+                        title = DeckTopic.N5_KANJI.title,
+                        accentColor = colors.violet,
+                        addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_KANJI).count {
+                            ActiveBlockKey(DeckTopic.N5_KANJI, it) in activeBlockKeys
+                        },
+                        totalCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_KANJI).size,
+                        onClick = { onTopicSelected(DeckTopic.N5_KANJI) },
+                    )
+
+                    TopicEntryRow(
+                        glyph = "文",
+                        title = DeckTopic.N5_GRAMMAR.title,
+                        accentColor = colors.emerald,
+                        addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_GRAMMAR).count {
+                            ActiveBlockKey(DeckTopic.N5_GRAMMAR, it) in activeBlockKeys
+                        },
+                        totalCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_GRAMMAR).size,
+                        onClick = { onTopicSelected(DeckTopic.N5_GRAMMAR) },
+                    )
+                }
+
+                Spacer(Modifier.height(14.dp))
 
                 Box(
                     modifier = Modifier
@@ -277,7 +314,7 @@ private fun StepChooseTopicOrPack(
                         .clip(RoundedCornerShape(18.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
                         .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -286,14 +323,14 @@ private fun StepChooseTopicOrPack(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "JLPT N5 – N1",
-                                fontSize = 15.sp,
+                                text = "JLPT N4 – N1",
+                                fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Text(
-                                text = "Vocabulary, Kanji & Grammar",
-                                fontSize = 12.sp,
+                                text = "More levels arriving in future updates",
+                                fontSize = 11.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                             )
                         }
@@ -643,6 +680,8 @@ private fun getPackAccentColor(packId: String): Color {
         "pack_hiragana" -> colors.sky
         "pack_katakana" -> colors.violet
         "pack_kana_review" -> colors.orange
+        "pack_n5_starter" -> colors.emerald
+        "pack_n5_units" -> colors.sky
         else -> MaterialTheme.colorScheme.primary
     }
 }
@@ -739,6 +778,7 @@ private fun ActivityModeOptionRow(
     val shape = RoundedCornerShape(18.dp)
     val description = when (activity) {
         DeckActivityType.CHART -> "Interactive character reference table"
+        DeckActivityType.UNITS -> "Browse themed units, lessons & progress"
         DeckActivityType.FLASHCARD -> "Flip cards with spaced repetition"
         DeckActivityType.QUIZ -> "Multiple-choice recognition practice"
         DeckActivityType.REVIEW -> "All scheduled SRS items due today"

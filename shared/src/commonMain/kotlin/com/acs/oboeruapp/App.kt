@@ -18,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -42,6 +43,7 @@ import com.acs.oboeruapp.features.deck.ui.components.AddBlockBottomSheet
 import com.acs.oboeruapp.features.home.ui.HomeScreen
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
+import com.acs.oboeruapp.features.jlpt.domain.repository.JlptCurriculumRepository
 import com.acs.oboeruapp.features.jlpt.grammar.flashcard.ui.GrammarFlashcardScreen
 import com.acs.oboeruapp.features.jlpt.grammar.quiz.ui.GrammarQuizScreen
 import com.acs.oboeruapp.features.jlpt.grammar.ui.GrammarUnitDetailScreen
@@ -63,6 +65,9 @@ import com.acs.oboeruapp.features.profile.ui.ProfileScreen
 import com.acs.oboeruapp.features.review.ui.ReviewSessionScreen
 import com.acs.oboeruapp.navigation.Screen
 import com.acs.oboeruapp.navigation.components.AppBottomNavigationBar
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -121,6 +126,9 @@ private fun OboeruNavContent(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination
     var showAddBlockSheet by remember { mutableStateOf(false) }
+    val jlptCurriculumRepository: JlptCurriculumRepository = koinInject()
+    val navScope = rememberCoroutineScope()
+    var pendingBlockNavJob by remember { mutableStateOf<Job?>(null) }
 
     val topLevelRoutes = remember {
         setOf(
@@ -135,6 +143,7 @@ private fun OboeruNavContent(
 
     LaunchedEffect(authState) {
         if (authState is AuthState.Unauthenticated) {
+            pendingBlockNavJob?.cancel()
             showAddBlockSheet = false
             val destination = navController.currentDestination ?: return@LaunchedEffect
             val isOnAuthRoute = destination.hierarchy.any {
@@ -225,7 +234,14 @@ private fun OboeruNavContent(
                         targetState.destination.hasRoute(Screen.KanaChart::class) ||
                         targetState.destination.hasRoute(Screen.KanaFlashcard::class) ||
                         targetState.destination.hasRoute(Screen.KanaQuiz::class) ||
-                        targetState.destination.hasRoute(Screen.ReviewSession::class)
+                        targetState.destination.hasRoute(Screen.ReviewSession::class) ||
+                        targetState.destination.hasRoute(Screen.JlptModuleUnits::class) ||
+                        targetState.destination.hasRoute(Screen.VocabFlashcard::class) ||
+                        targetState.destination.hasRoute(Screen.VocabQuiz::class) ||
+                        targetState.destination.hasRoute(Screen.KanjiFlashcard::class) ||
+                        targetState.destination.hasRoute(Screen.KanjiQuiz::class) ||
+                        targetState.destination.hasRoute(Screen.GrammarFlashcard::class) ||
+                        targetState.destination.hasRoute(Screen.GrammarQuiz::class)
                     if (isPushingDetail) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
@@ -239,7 +255,14 @@ private fun OboeruNavContent(
                         initialState.destination.hasRoute(Screen.KanaChart::class) ||
                         initialState.destination.hasRoute(Screen.KanaFlashcard::class) ||
                         initialState.destination.hasRoute(Screen.KanaQuiz::class) ||
-                        initialState.destination.hasRoute(Screen.ReviewSession::class)
+                        initialState.destination.hasRoute(Screen.ReviewSession::class) ||
+                        initialState.destination.hasRoute(Screen.JlptModuleUnits::class) ||
+                        initialState.destination.hasRoute(Screen.VocabFlashcard::class) ||
+                        initialState.destination.hasRoute(Screen.VocabQuiz::class) ||
+                        initialState.destination.hasRoute(Screen.KanjiFlashcard::class) ||
+                        initialState.destination.hasRoute(Screen.KanjiQuiz::class) ||
+                        initialState.destination.hasRoute(Screen.GrammarFlashcard::class) ||
+                        initialState.destination.hasRoute(Screen.GrammarQuiz::class)
                     if (isPoppingDetail) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -256,12 +279,84 @@ private fun OboeruNavContent(
                         navController.navigate(Screen.Profile)
                     },
                     onBlockClick = { block ->
+                        if (block.activityType == DeckActivityType.REVIEW || block.topic == DeckTopic.ALL_REVIEW) {
+                            navController.navigate(
+                                Screen.ReviewSession(blockId = block.id)
+                            ) {
+                                launchSingleTop = true
+                            }
+                            return@HomeScreen
+                        }
+
+                        if (block.topic.isJlptN5) {
+                            val moduleType = when (block.topic) {
+                                DeckTopic.N5_VOCAB -> JlptModuleType.VOCABULARY
+                                DeckTopic.N5_KANJI -> JlptModuleType.KANJI
+                                DeckTopic.N5_GRAMMAR -> JlptModuleType.GRAMMAR
+                                else -> JlptModuleType.VOCABULARY
+                            }
+                            if (block.activityType == DeckActivityType.UNITS || block.activityType == DeckActivityType.CHART) {
+                                navController.navigate(
+                                    Screen.JlptModuleUnits(
+                                        level = JlptLevel.N5.code,
+                                        moduleType = moduleType.name,
+                                        lockToModule = true,
+                                    )
+                                ) {
+                                    launchSingleTop = true
+                                }
+                            } else {
+                                if (pendingBlockNavJob?.isActive == true) return@HomeScreen
+                                pendingBlockNavJob = navScope.launch {
+                                    val targetUnitId = jlptCurriculumRepository.resolveNextPracticeUnitId(
+                                        level = JlptLevel.N5,
+                                        moduleType = moduleType,
+                                    )
+                                    if (navController.currentDestination?.hasRoute(Screen.Home::class) != true) {
+                                        return@launch
+                                    }
+                                    val destination: Screen = if (targetUnitId == null) {
+                                        Screen.JlptModuleUnits(
+                                            level = JlptLevel.N5.code,
+                                            moduleType = moduleType.name,
+                                            lockToModule = true,
+                                        )
+                                    } else {
+                                        when (moduleType to block.activityType) {
+                                            JlptModuleType.VOCABULARY to DeckActivityType.FLASHCARD ->
+                                                Screen.VocabFlashcard(unitId = targetUnitId)
+                                            JlptModuleType.VOCABULARY to DeckActivityType.QUIZ ->
+                                                Screen.VocabQuiz(unitId = targetUnitId)
+                                            JlptModuleType.KANJI to DeckActivityType.FLASHCARD ->
+                                                Screen.KanjiFlashcard(unitId = targetUnitId)
+                                            JlptModuleType.KANJI to DeckActivityType.QUIZ ->
+                                                Screen.KanjiQuiz(unitId = targetUnitId)
+                                            JlptModuleType.GRAMMAR to DeckActivityType.FLASHCARD ->
+                                                Screen.GrammarFlashcard(unitId = targetUnitId)
+                                            JlptModuleType.GRAMMAR to DeckActivityType.QUIZ ->
+                                                Screen.GrammarQuiz(unitId = targetUnitId)
+                                            else -> Screen.JlptModuleUnits(
+                                                level = JlptLevel.N5.code,
+                                                moduleType = moduleType.name,
+                                                lockToModule = true,
+                                            )
+                                        }
+                                    }
+                                    navController.navigate(destination) {
+                                        launchSingleTop = true
+                                    }
+                                }
+                            }
+                            return@HomeScreen
+                        }
+
                         val script = when (block.topic) {
                             DeckTopic.KATAKANA -> KanaScript.KATAKANA
                             else -> KanaScript.HIRAGANA
                         }
                         when (block.activityType) {
-                            DeckActivityType.CHART -> {
+                            DeckActivityType.CHART,
+                            DeckActivityType.UNITS -> {
                                 navController.navigate(Screen.KanaChart(script = script.name)) {
                                     launchSingleTop = true
                                 }
@@ -551,6 +646,7 @@ private fun OboeruNavContent(
                 JlptModuleUnitsScreen(
                     level = JlptLevel.fromString(route.level),
                     initialModule = JlptModuleType.fromString(route.moduleType),
+                    lockToModule = route.lockToModule,
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
                     onBackClick = {
