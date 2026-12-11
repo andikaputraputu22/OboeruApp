@@ -10,6 +10,7 @@ import com.acs.oboeruapp.core.domain.entitlement.EntitlementProvider
 import com.acs.oboeruapp.core.domain.time.TimeProvider
 import com.acs.oboeruapp.db.OboeruDatabase
 import com.acs.oboeruapp.features.jlpt.data.mapper.toDomain
+import com.acs.oboeruapp.features.jlpt.domain.model.ActiveModuleUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnitWithProgress
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleSummary
@@ -20,6 +21,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
@@ -196,6 +198,40 @@ class JlptCurriculumRepositoryImpl(
                 timestamps.count { it <= now }
             }
             .distinctUntilChanged()
+
+    override fun observeActiveModuleUnits(level: JlptLevel): Flow<Map<JlptModuleType, ActiveModuleUnit>> =
+        combine(
+            observeUnitsWithProgress(level, JlptModuleType.VOCABULARY),
+            observeUnitsWithProgress(level, JlptModuleType.KANJI),
+            observeUnitsWithProgress(level, JlptModuleType.GRAMMAR),
+        ) { vocabUnits, kanjiUnits, grammarUnits ->
+            buildMap {
+                resolveActiveUnit(vocabUnits)?.let { put(JlptModuleType.VOCABULARY, it) }
+                resolveActiveUnit(kanjiUnits)?.let { put(JlptModuleType.KANJI, it) }
+                resolveActiveUnit(grammarUnits)?.let { put(JlptModuleType.GRAMMAR, it) }
+            }
+        }.distinctUntilChanged()
+
+    override suspend fun resolveNextPracticeUnitId(
+        level: JlptLevel,
+        moduleType: JlptModuleType,
+    ): String? {
+        val units = observeUnitsWithProgress(level, moduleType).first()
+        return resolveActiveUnit(units)?.unit?.id
+    }
+
+    private fun resolveActiveUnit(units: List<CurriculumUnitWithProgress>): ActiveModuleUnit? {
+        val unlocked = units.filter { it.isUnlocked }
+        if (unlocked.isEmpty()) return null
+        val nextIncomplete = unlocked.firstOrNull { !it.isCompleted }
+        return if (nextIncomplete != null) {
+            ActiveModuleUnit(unit = nextIncomplete.unit, allUnitsCompleted = false)
+        } else {
+            unlocked.firstOrNull()?.let { first ->
+                ActiveModuleUnit(unit = first.unit, allUnitsCompleted = true)
+            }
+        }
+    }
 
     private data class UnitMasteryRow(
         val totalCount: Int,

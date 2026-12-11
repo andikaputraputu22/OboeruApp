@@ -43,6 +43,7 @@ sealed class Screen {
     data class JlptModuleUnits(
         val level: String,
         val moduleType: String,
+        val lockToModule: Boolean = false,
     ) : Screen()
 
     @Serializable

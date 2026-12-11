@@ -2,19 +2,22 @@ package com.acs.oboeruapp.features.review
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.acs.oboeruapp.core.data.local.StudyPreferencesStore
 import com.acs.oboeruapp.core.domain.srs.SrsCalculator
 import com.acs.oboeruapp.core.domain.srs.SrsRating
-import com.acs.oboeruapp.core.domain.srs.SrsState
 import com.acs.oboeruapp.core.domain.time.TimeProvider
+import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
+import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
-import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
-import com.acs.oboeruapp.features.kana.domain.model.StudyItemType
 import com.acs.oboeruapp.features.kana.domain.repository.ProgressRepository
+import com.acs.oboeruapp.features.review.domain.model.ReviewCard
 import com.acs.oboeruapp.features.review.ui.ReviewUiState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -22,13 +25,24 @@ class ReviewViewModel(
     private val blockId: String?,
     private val progressRepository: ProgressRepository,
     private val deckRepository: DeckRepository,
+    private val studyPreferencesStore: StudyPreferencesStore,
     private val timeProvider: TimeProvider,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(ReviewUiState())
-    val uiState: StateFlow<ReviewUiState> = _uiState.asStateFlow()
+    private val _sessionState = MutableStateFlow(ReviewUiState())
 
-    private var queue: ArrayDeque<KanaItemWithProgress> = ArrayDeque()
+    val uiState: StateFlow<ReviewUiState> = combine(
+        _sessionState,
+        studyPreferencesStore.showFurigana,
+    ) { session, showFurigana ->
+        session.copy(showFurigana = showFurigana)
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = ReviewUiState(),
+    )
+
+    private var queue: ArrayDeque<ReviewCard> = ArrayDeque()
     private var transitionCounter: Int = 0
     private var sessionLoadGeneration: Int = 0
     private var loadJob: Job? = null
@@ -38,39 +52,63 @@ class ReviewViewModel(
         loadDueItems()
     }
 
+    fun onToggleFurigana() {
+        viewModelScope.launch {
+            studyPreferencesStore.toggleFurigana()
+        }
+    }
+
     fun onRefreshDueItems() {
         if (isProcessingRating.value) return
         loadDueItems()
     }
 
     fun onFlipCard() {
-        val current = _uiState.value
-        if (current.isLoading || current.isAllCaughtUp || current.isSessionComplete || current.currentCard == null) {
+        val current = _sessionState.value
+        if (
+            isProcessingRating.value ||
+            loadJob?.isActive == true ||
+            current.isLoading ||
+            current.isAllCaughtUp ||
+            current.isSessionComplete ||
+            current.currentCard == null
+        ) {
             return
         }
-        _uiState.update { it.copy(isFlipped = !it.isFlipped) }
+        _sessionState.update { it.copy(isFlipped = !it.isFlipped) }
     }
 
     fun onRateCard(rating: SrsRating) {
-        val state = _uiState.value
+        val state = _sessionState.value
         val activeCard = state.currentCard ?: return
-        if (state.isLoading || state.isAllCaughtUp || state.isSessionComplete || !state.isFlipped) return
+        if (
+            loadJob?.isActive == true ||
+            state.isLoading ||
+            state.isAllCaughtUp ||
+            state.isSessionComplete ||
+            !state.isFlipped
+        ) return
         if (!isProcessingRating.compareAndSet(expect = false, update = true)) return
 
         val capturedGeneration = sessionLoadGeneration
-        _uiState.update { it.copy(isSubmittingRating = true) }
+        _sessionState.update { it.copy(isSubmittingRating = true) }
 
         viewModelScope.launch {
             try {
                 progressRepository.recordReview(
-                    itemType = StudyItemType.KANA,
-                    itemId = activeCard.item.id,
+                    itemType = activeCard.itemType,
+                    itemId = activeCard.itemId,
                     rating = rating,
                 )
 
                 val passedCard = rating != SrsRating.AGAIN
-                if (passedCard && blockId != null) {
-                    deckRepository.incrementDailyLog(blockId = blockId, delta = 1)
+                if (passedCard) {
+                    deckRepository.incrementDailyActivity(
+                        topic = DeckTopic.ALL_REVIEW,
+                        activityType = DeckActivityType.REVIEW,
+                        blockId = blockId,
+                        delta = 1,
+                    )
                 }
 
                 if (capturedGeneration != sessionLoadGeneration) return@launch
@@ -81,23 +119,11 @@ class ReviewViewModel(
 
                 if (!passedCard) {
                     val updatedSrs = SrsCalculator.calculateNext(
-                        current = SrsState(
-                            status = activeCard.status,
-                            srsStage = activeCard.srsStage,
-                            nextReviewAt = activeCard.nextReviewAt,
-                            correctCount = activeCard.correctCount,
-                            wrongCount = activeCard.wrongCount,
-                        ),
+                        current = activeCard.srsState,
                         rating = SrsRating.AGAIN,
                         nowEpochMillis = timeProvider.nowEpochMillis(),
                     )
-                    val updatedCard = activeCard.copy(
-                        status = updatedSrs.status,
-                        srsStage = updatedSrs.srsStage,
-                        nextReviewAt = updatedSrs.nextReviewAt,
-                        correctCount = updatedSrs.correctCount,
-                        wrongCount = updatedSrs.wrongCount,
-                    )
+                    val updatedCard = activeCard.withUpdatedSrs(updatedSrs)
                     val requeued = ReviewQueueBuilder.requeueAfterAgain(
                         remainingQueue = queue.toList(),
                         missedCard = updatedCard,
@@ -108,7 +134,7 @@ class ReviewViewModel(
                 val nextCard = queue.firstOrNull()
                 transitionCounter++
 
-                _uiState.update { current ->
+                _sessionState.update { current ->
                     current.copy(
                         currentCard = nextCard,
                         cardTransitionKey = transitionCounter,
@@ -125,7 +151,7 @@ class ReviewViewModel(
             } finally {
                 isProcessingRating.value = false
                 if (capturedGeneration == sessionLoadGeneration) {
-                    _uiState.update { it.copy(isSubmittingRating = false) }
+                    _sessionState.update { it.copy(isSubmittingRating = false) }
                 }
             }
         }
@@ -134,7 +160,7 @@ class ReviewViewModel(
     private fun loadDueItems() {
         val generation = ++sessionLoadGeneration
         loadJob?.cancel()
-        _uiState.update {
+        _sessionState.update {
             it.copy(
                 isLoading = true,
                 isFlipped = false,
@@ -145,15 +171,15 @@ class ReviewViewModel(
         }
 
         loadJob = viewModelScope.launch {
-            val dueItems = progressRepository.getDueKanaItems()
+            val dueCards = progressRepository.getDueReviewCards()
             if (generation != sessionLoadGeneration) return@launch
 
-            val builtQueue = ReviewQueueBuilder.buildDueQueue(dueItems = dueItems)
+            val builtQueue = ReviewQueueBuilder.buildDueQueue(dueItems = dueCards)
             queue = ArrayDeque(builtQueue)
             val firstCard = queue.firstOrNull()
             transitionCounter++
 
-            _uiState.value = ReviewUiState(
+            _sessionState.value = ReviewUiState(
                 isLoading = false,
                 currentCard = firstCard,
                 cardTransitionKey = transitionCounter,

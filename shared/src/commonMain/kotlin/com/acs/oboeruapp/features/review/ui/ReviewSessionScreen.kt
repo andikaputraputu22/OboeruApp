@@ -44,17 +44,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
+import com.acs.oboeruapp.core.designsystem.components.FuriganaTogglePill
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsRating
+import com.acs.oboeruapp.features.jlpt.grammar.flashcard.ui.components.GrammarFlipCard
+import com.acs.oboeruapp.features.jlpt.kanji.flashcard.ui.components.KanjiFlipCard
+import com.acs.oboeruapp.features.jlpt.vocab.flashcard.ui.components.VocabFlipCard
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItem
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
@@ -64,6 +70,7 @@ import com.acs.oboeruapp.features.kana.flashcard.ui.components.FlashcardSessionC
 import com.acs.oboeruapp.features.kana.flashcard.ui.components.KanaFlipCard
 import com.acs.oboeruapp.features.kana.flashcard.ui.components.SrsRatingBar
 import com.acs.oboeruapp.features.review.ReviewViewModel
+import com.acs.oboeruapp.features.review.domain.model.ReviewCard
 import com.acs.oboeruapp.features.review.ui.components.SrsInfoBottomSheet
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_back
@@ -103,6 +110,7 @@ fun ReviewSessionScreen(
         bottomBarPadding = bottomBarPadding,
         onBackClick = onBackClick,
         onInfoClick = { showSrsInfoSheet = true },
+        onToggleFurigana = viewModel::onToggleFurigana,
         onFlipCard = viewModel::onFlipCard,
         onRateCard = viewModel::onRateCard,
         onRefreshDueItems = viewModel::onRefreshDueItems,
@@ -123,6 +131,7 @@ private fun ReviewSessionScreenContent(
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
     onInfoClick: () -> Unit = {},
+    onToggleFurigana: () -> Unit = {},
     onFlipCard: () -> Unit = {},
     onRateCard: (SrsRating) -> Unit = {},
     onRefreshDueItems: () -> Unit = {},
@@ -179,12 +188,19 @@ private fun ReviewSessionScreenContent(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    val queueLabel = uiState.currentCard?.let {
+                        "SRS QUEUE · ${it.moduleLabel}"
+                    } ?: "SRS QUEUE"
+
                     Text(
-                        text = "SRS QUEUE",
+                        text = queueLabel,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 1.sp,
+                        letterSpacing = 0.9.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
                     )
                     Text(
                         text = "${uiState.completedCards} / ${uiState.totalDueCards}",
@@ -216,7 +232,24 @@ private fun ReviewSessionScreenContent(
             }
         }
 
-        Spacer(Modifier.height(16.dp))
+        if (!uiState.isLoading && !uiState.isSessionComplete && uiState.currentCard?.supportsFurigana == true) {
+            Spacer(Modifier.height(10.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FuriganaTogglePill(
+                    enabled = uiState.showFurigana,
+                    onToggle = onToggleFurigana,
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+        } else {
+            Spacer(Modifier.height(16.dp))
+        }
 
         when {
             uiState.isLoading -> {
@@ -252,11 +285,7 @@ private fun ReviewSessionScreenContent(
 
             uiState.currentCard != null -> {
                 val activeCard = uiState.currentCard
-                val activeScriptAccent = if (activeCard.item.script == KanaScript.HIRAGANA) {
-                    colors.sky
-                } else {
-                    colors.violet
-                }
+                val activeCardAccent = cardAccentColor(activeCard)
 
                 Box(
                     modifier = Modifier
@@ -274,32 +303,79 @@ private fun ReviewSessionScreenContent(
                         label = "review_card_transition",
                     ) { transitionKey ->
                         val displayedCard = remember(transitionKey) { activeCard }
-                        val displayedAccent = if (displayedCard.item.script == KanaScript.HIRAGANA) {
-                            colors.sky
-                        } else {
-                            colors.violet
-                        }
+                        val displayedAccent = cardAccentColor(displayedCard)
                         var displayedFlipped by remember(transitionKey) { mutableStateOf(false) }
                         if (transitionKey == uiState.cardTransitionKey) {
                             displayedFlipped = uiState.isFlipped
                         }
 
-                        KanaFlipCard(
-                            itemWithProgress = displayedCard,
-                            isFlipped = displayedFlipped,
-                            accentColor = displayedAccent,
-                            onFlip = {
-                                if (transitionKey == uiState.cardTransitionKey) {
-                                    onFlipCard()
-                                }
-                            },
-                            onPlayCharacter = { onPlayAudio(displayedCard.item.character) },
-                            onPlayExample = { word -> onPlayAudio(word) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(max = 580.dp)
-                                .fillMaxHeight(),
-                        )
+                        val cardModifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 580.dp)
+                            .fillMaxHeight()
+                        val handleFlip: () -> Unit = {
+                            if (transitionKey == uiState.cardTransitionKey) {
+                                onFlipCard()
+                            }
+                        }
+
+                        when (displayedCard) {
+                            is ReviewCard.Kana -> {
+                                KanaFlipCard(
+                                    itemWithProgress = displayedCard.data,
+                                    isFlipped = displayedFlipped,
+                                    accentColor = displayedAccent,
+                                    onFlip = handleFlip,
+                                    onPlayCharacter = { onPlayAudio(displayedCard.data.item.character) },
+                                    onPlayExample = { word -> onPlayAudio(word) },
+                                    modifier = cardModifier,
+                                )
+                            }
+
+                            is ReviewCard.Vocab -> {
+                                VocabFlipCard(
+                                    itemWithProgress = displayedCard.data,
+                                    unitNumber = null,
+                                    showFurigana = uiState.showFurigana,
+                                    isFlipped = displayedFlipped,
+                                    accentColor = displayedAccent,
+                                    onFlip = handleFlip,
+                                    onPlayWord = {
+                                        val spoken = displayedCard.data.item.reading
+                                            .ifBlank { displayedCard.data.item.word }
+                                        onPlayAudio(spoken)
+                                    },
+                                    onPlayExample = onPlayAudio,
+                                    modifier = cardModifier,
+                                )
+                            }
+
+                            is ReviewCard.Kanji -> {
+                                KanjiFlipCard(
+                                    itemWithProgress = displayedCard.data,
+                                    unitNumber = null,
+                                    showFurigana = uiState.showFurigana,
+                                    isFlipped = displayedFlipped,
+                                    accentColor = displayedAccent,
+                                    onFlip = handleFlip,
+                                    onPlayExample = onPlayAudio,
+                                    modifier = cardModifier,
+                                )
+                            }
+
+                            is ReviewCard.Grammar -> {
+                                GrammarFlipCard(
+                                    itemWithProgress = displayedCard.data,
+                                    unitNumber = null,
+                                    showFurigana = uiState.showFurigana,
+                                    isFlipped = displayedFlipped,
+                                    accentColor = displayedAccent,
+                                    onFlip = handleFlip,
+                                    onPlayExample = onPlayAudio,
+                                    modifier = cardModifier,
+                                )
+                            }
+                        }
                     }
                 }
 
@@ -309,13 +385,24 @@ private fun ReviewSessionScreenContent(
                     isFlipped = uiState.isFlipped,
                     isSubmitting = uiState.isSubmittingRating,
                     intervalHints = uiState.intervalHints,
-                    goodAccentColor = activeScriptAccent,
+                    goodAccentColor = activeCardAccent,
                     onRevealClick = onFlipCard,
                     onRateClick = onRateCard,
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun cardAccentColor(card: ReviewCard): Color {
+    val colors = OboeruTheme.colors
+    return when (card) {
+        is ReviewCard.Kana -> if (card.data.item.script == KanaScript.HIRAGANA) colors.sky else colors.violet
+        is ReviewCard.Vocab -> colors.sky
+        is ReviewCard.Kanji -> colors.violet
+        is ReviewCard.Grammar -> colors.emerald
     }
 }
 
@@ -448,7 +535,7 @@ private fun ReviewAllCaughtUpView(
             Spacer(Modifier.height(10.dp))
 
             Text(
-                text = "No reviews are due right now.\nPractice Flashcards or Quiz to build your queue.",
+                text = "No reviews are due right now.\nPractice Kana or JLPT N5 Flashcards & Quizzes to build your queue.",
                 fontSize = 14.sp,
                 lineHeight = 22.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -498,23 +585,25 @@ private fun ReviewAllCaughtUpView(
 @Preview
 @Composable
 private fun ReviewSessionActivePreview() {
-    val sampleCard = KanaItemWithProgress(
-        item = KanaItem(
-            id = "katakana_shi",
-            script = KanaScript.KATAKANA,
-            category = KanaCategory.BASIC,
-            groupKey = "sa",
-            character = "シ",
-            romaji = "shi",
-            exampleWord = "シャツ (shatsu)",
-            exampleMeaning = "Shirt",
-            rowIndex = 2,
-            colIndex = 1,
-            sortOrder = 11,
-        ),
-        status = ProgressStatus.LEARNING,
-        correctCount = 1,
-        wrongCount = 2,
+    val sampleCard = ReviewCard.Kana(
+        KanaItemWithProgress(
+            item = KanaItem(
+                id = "katakana_shi",
+                script = KanaScript.KATAKANA,
+                category = KanaCategory.BASIC,
+                groupKey = "sa",
+                character = "シ",
+                romaji = "shi",
+                exampleWord = "シャツ (shatsu)",
+                exampleMeaning = "Shirt",
+                rowIndex = 2,
+                colIndex = 1,
+                sortOrder = 11,
+            ),
+            status = ProgressStatus.LEARNING,
+            correctCount = 1,
+            wrongCount = 2,
+        )
     )
 
     OboeruTheme {

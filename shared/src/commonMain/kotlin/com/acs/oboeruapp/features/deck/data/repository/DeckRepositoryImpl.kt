@@ -211,6 +211,7 @@ class DeckRepositoryImpl(
                 if (existing == null) {
                     val sanitizedTarget = if (
                         spec.activityType == DeckActivityType.CHART ||
+                        spec.activityType == DeckActivityType.UNITS ||
                         spec.activityType == DeckActivityType.REVIEW
                     ) {
                         0L
@@ -281,6 +282,45 @@ class DeckRepositoryImpl(
 
                 database.userDailyLogQueries.upsert(
                     blockId = blockId,
+                    logDate = today,
+                    completedCount = newCount,
+                    updatedAt = now,
+                    isSynced = 0L,
+                )
+            }
+        }
+        syncScheduler.scheduleSync()
+    }
+
+    override suspend fun incrementDailyActivity(
+        topic: DeckTopic,
+        activityType: DeckActivityType,
+        blockId: String?,
+        delta: Int,
+    ) {
+        if (delta <= 0) return
+        withContext(Dispatchers.IO) {
+            val now = timeProvider.nowEpochMillis()
+            val today = timeProvider.todayIsoDate()
+
+            database.transaction {
+                val resolvedBlockId = blockId
+                    ?: database.userDeckBlockQueries
+                        .selectActiveByTopicAndActivity(
+                            topic = topic.name,
+                            activityType = activityType.name,
+                        )
+                        .executeAsOneOrNull()
+                        ?.id
+                    ?: "activity_${topic.name.lowercase()}_${activityType.name.lowercase()}"
+
+                val existing = database.userDailyLogQueries
+                    .selectByBlockAndDate(blockId = resolvedBlockId, logDate = today)
+                    .executeAsOneOrNull()
+                val newCount = (existing?.completed_count ?: 0L) + delta.toLong()
+
+                database.userDailyLogQueries.upsert(
+                    blockId = resolvedBlockId,
                     logDate = today,
                     completedCount = newCount,
                     updatedAt = now,

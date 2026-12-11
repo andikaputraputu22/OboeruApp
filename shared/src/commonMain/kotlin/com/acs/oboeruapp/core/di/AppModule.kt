@@ -100,6 +100,9 @@ val repositoryModule = module {
         ProgressRepositoryImpl(
             database = get(),
             seeder = get(),
+            n5VocabSeeder = get(),
+            n5KanjiSeeder = get(),
+            n5GrammarSeeder = get(),
             timeProvider = get(),
             syncScheduler = get(),
         )
@@ -133,6 +136,7 @@ val viewModelModule = module {
         HomeViewModel(
             authRepository = get(),
             deckRepository = get(),
+            jlptCurriculumRepository = get(),
         )
     }
     viewModel {
@@ -171,6 +175,7 @@ val viewModelModule = module {
             blockId = params.getOrNull(),
             progressRepository = get(),
             deckRepository = get(),
+            studyPreferencesStore = get(),
             timeProvider = get(),
         )
     }
@@ -204,6 +209,7 @@ val viewModelModule = module {
             unitId = unitId,
             vocabRepository = get(),
             progressRepository = get(),
+            deckRepository = get(),
             studyPreferencesStore = get(),
             timeProvider = get(),
         )
@@ -213,6 +219,7 @@ val viewModelModule = module {
             unitId = unitId,
             vocabRepository = get(),
             progressRepository = get(),
+            deckRepository = get(),
             studyPreferencesStore = get(),
         )
     }
@@ -229,6 +236,7 @@ val viewModelModule = module {
             unitId = unitId,
             kanjiRepository = get(),
             progressRepository = get(),
+            deckRepository = get(),
             studyPreferencesStore = get(),
             timeProvider = get(),
         )
@@ -238,6 +246,7 @@ val viewModelModule = module {
             unitId = unitId,
             kanjiRepository = get(),
             progressRepository = get(),
+            deckRepository = get(),
             studyPreferencesStore = get(),
         )
     }
@@ -254,6 +263,7 @@ val viewModelModule = module {
             unitId = unitId,
             grammarRepository = get(),
             progressRepository = get(),
+            deckRepository = get(),
             studyPreferencesStore = get(),
             timeProvider = get(),
         )
@@ -263,6 +273,7 @@ val viewModelModule = module {
             unitId = unitId,
             grammarRepository = get(),
             progressRepository = get(),
+            deckRepository = get(),
             studyPreferencesStore = get(),
         )
     }

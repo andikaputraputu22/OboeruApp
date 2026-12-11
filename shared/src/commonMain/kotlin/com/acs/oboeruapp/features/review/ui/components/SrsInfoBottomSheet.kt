@@ -89,7 +89,7 @@ fun SrsInfoBottomSheet(
             Spacer(Modifier.height(14.dp))
 
             Text(
-                text = "Spaced Repetition schedules every character you study or miss to return right before you forget it, helping move it into long-term memory.",
+                text = "Spaced Repetition schedules every Kana, Vocabulary, Kanji, and Grammar item you study or miss to return right before you forget it, helping move it into long-term memory.",
                 fontSize = 13.sp,
                 lineHeight = 20.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

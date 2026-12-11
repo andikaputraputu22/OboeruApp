@@ -5,6 +5,7 @@ import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItem
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
+import com.acs.oboeruapp.features.review.domain.model.ReviewCard
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -24,8 +25,8 @@ class ReviewQueueBuilderTest {
 
         val queue = ReviewQueueBuilder.buildDueQueue(dueItems, random = Random(42))
 
-        assertEquals(dueItems.map { it.item.id }.toSet(), queue.map { it.item.id }.toSet())
-        assertNotEquals(dueItems.map { it.item.id }, queue.map { it.item.id })
+        assertEquals(dueItems.map { it.itemId }.toSet(), queue.map { it.itemId }.toSet())
+        assertNotEquals(dueItems.map { it.itemId }, queue.map { it.itemId })
     }
 
     @Test
@@ -47,7 +48,7 @@ class ReviewQueueBuilderTest {
             missedCard = missed,
             offset = 3,
         )
-        assertEquals(listOf("h_a", "h_i", "k_shi"), requeued.map { it.item.id })
+        assertEquals(listOf("h_a", "h_i", "k_shi"), requeued.map { it.itemId })
 
         val hints = ReviewQueueBuilder.intervalHintsFor(missed)
         assertEquals("10m", hints.againLabel)
@@ -60,21 +61,23 @@ class ReviewQueueBuilderTest {
         script: KanaScript,
         sortOrder: Int,
         srsStage: Int = 0,
-    ) = KanaItemWithProgress(
-        item = KanaItem(
-            id = id,
-            script = script,
-            category = KanaCategory.BASIC,
-            groupKey = "a",
-            character = if (script == KanaScript.HIRAGANA) "あ" else "ア",
-            romaji = "a",
-            exampleWord = null,
-            exampleMeaning = null,
-            rowIndex = 0,
-            colIndex = 0,
-            sortOrder = sortOrder,
-        ),
-        status = ProgressStatus.LEARNING,
-        srsStage = srsStage,
+    ): ReviewCard.Kana = ReviewCard.Kana(
+        KanaItemWithProgress(
+            item = KanaItem(
+                id = id,
+                script = script,
+                category = KanaCategory.BASIC,
+                groupKey = "a",
+                character = if (script == KanaScript.HIRAGANA) "あ" else "ア",
+                romaji = "a",
+                exampleWord = null,
+                exampleMeaning = null,
+                rowIndex = 0,
+                colIndex = 0,
+                sortOrder = sortOrder,
+            ),
+            status = ProgressStatus.LEARNING,
+            srsStage = srsStage,
+        )
     )
 }

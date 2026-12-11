@@ -4,6 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.acs.oboeruapp.core.data.local.StudyPreferencesStore
 import com.acs.oboeruapp.core.domain.srs.SrsRating
+import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
+import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
+import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
 import com.acs.oboeruapp.features.jlpt.grammar.domain.model.GrammarItemWithProgress
 import com.acs.oboeruapp.features.jlpt.grammar.domain.repository.GrammarRepository
 import com.acs.oboeruapp.features.jlpt.grammar.quiz.ui.GrammarQuizUiState
@@ -23,6 +26,7 @@ class GrammarQuizViewModel(
     private val unitId: String,
     private val grammarRepository: GrammarRepository,
     private val progressRepository: ProgressRepository,
+    private val deckRepository: DeckRepository,
     private val studyPreferencesStore: StudyPreferencesStore,
 ) : ViewModel() {
 
@@ -95,6 +99,11 @@ class GrammarQuizViewModel(
                 itemType = StudyItemType.GRAMMAR,
                 itemId = question.target.item.id,
                 rating = if (isCorrect) SrsRating.GOOD else SrsRating.AGAIN,
+            )
+            deckRepository.incrementDailyActivity(
+                topic = DeckTopic.N5_GRAMMAR,
+                activityType = DeckActivityType.QUIZ,
+                delta = 1,
             )
         }
     }

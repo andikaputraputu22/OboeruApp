@@ -64,12 +64,13 @@ import org.koin.core.parameter.parametersOf
 fun JlptModuleUnitsScreen(
     level: JlptLevel = JlptLevel.N5,
     initialModule: JlptModuleType = JlptModuleType.VOCABULARY,
+    lockToModule: Boolean = false,
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
     onUnitClick: (CurriculumUnitWithProgress) -> Unit = {},
     viewModel: JlptModuleUnitsViewModel = koinViewModel(
-        key = "jlpt_units_${level.code}_${initialModule.name}",
+        key = "jlpt_units_${level.code}_${initialModule.name}_$lockToModule",
         parameters = { parametersOf(level, initialModule) },
     ),
 ) {
@@ -77,6 +78,7 @@ fun JlptModuleUnitsScreen(
 
     JlptModuleUnitsScreenContent(
         uiState = uiState,
+        lockToModule = lockToModule,
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
         onBackClick = onBackClick,
@@ -89,6 +91,7 @@ fun JlptModuleUnitsScreen(
 @Composable
 private fun JlptModuleUnitsScreenContent(
     uiState: JlptModuleUnitsUiState,
+    lockToModule: Boolean = false,
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
@@ -127,22 +130,29 @@ private fun JlptModuleUnitsScreenContent(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "top_bar") {
+            val topTitle = if (lockToModule) {
+                "${uiState.level.code} ${uiState.selectedModule.label}"
+            } else {
+                uiState.level.displayLabel
+            }
             JlptTopBar(
-                title = uiState.level.displayLabel,
+                title = topTitle,
                 showFurigana = uiState.showFurigana,
                 onBackClick = onBackClick,
                 onToggleFurigana = onToggleFurigana,
             )
         }
 
-        item(key = "module_switcher") {
-            OboeruSegmentedSwitcher(
-                options = moduleOptions,
-                selectedOption = uiState.selectedModule,
-                onOptionSelected = onModuleSelected,
-                containerColor = MaterialTheme.colorScheme.surface,
-                modifier = Modifier.padding(top = 4.dp),
-            )
+        if (!lockToModule) {
+            item(key = "module_switcher") {
+                OboeruSegmentedSwitcher(
+                    options = moduleOptions,
+                    selectedOption = uiState.selectedModule,
+                    onOptionSelected = onModuleSelected,
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
         }
 
         item(key = "module_header") {

@@ -4,6 +4,7 @@ import com.acs.oboeruapp.core.domain.srs.SrsRating
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
 import com.acs.oboeruapp.features.kana.domain.model.PracticeAccuracyTotals
 import com.acs.oboeruapp.features.kana.domain.model.StudyItemType
+import com.acs.oboeruapp.features.review.domain.model.ReviewCard
 import kotlinx.coroutines.flow.Flow
 
 interface ProgressRepository {
@@ -12,6 +13,7 @@ interface ProgressRepository {
     fun observeScheduledReviewTimestamps(): Flow<List<Long>>
     fun observePracticeTotals(): Flow<PracticeAccuracyTotals>
     suspend fun getDueKanaItems(): List<KanaItemWithProgress>
+    suspend fun getDueReviewCards(): List<ReviewCard>
     suspend fun recordReview(itemType: StudyItemType, itemId: String, rating: SrsRating)
     suspend fun setManualMastery(itemType: StudyItemType, itemId: String, mastered: Boolean)
 }

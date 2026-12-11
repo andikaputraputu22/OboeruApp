@@ -59,13 +59,20 @@ fun getBlockAccentColor(topic: DeckTopic, activityType: DeckActivityType): Color
         topic == DeckTopic.KATAKANA && activityType == DeckActivityType.CHART -> colors.cyan
         topic == DeckTopic.KATAKANA && activityType == DeckActivityType.FLASHCARD -> colors.violet
         topic == DeckTopic.KATAKANA && activityType == DeckActivityType.QUIZ -> colors.teal
+        topic == DeckTopic.N5_VOCAB && activityType == DeckActivityType.QUIZ -> colors.indigo
+        topic == DeckTopic.N5_VOCAB -> colors.sky
+        topic == DeckTopic.N5_KANJI && activityType == DeckActivityType.QUIZ -> colors.indigo
+        topic == DeckTopic.N5_KANJI -> colors.violet
+        topic == DeckTopic.N5_GRAMMAR && activityType == DeckActivityType.QUIZ -> colors.teal
+        topic == DeckTopic.N5_GRAMMAR -> colors.emerald
         else -> colors.sky
     }
 }
 
 fun getBlockIcon(activityType: DeckActivityType): DrawableResource =
     when (activityType) {
-        DeckActivityType.CHART -> Res.drawable.ic_book
+        DeckActivityType.CHART,
+        DeckActivityType.UNITS -> Res.drawable.ic_book
         DeckActivityType.FLASHCARD -> Res.drawable.ic_vocabulary
         DeckActivityType.QUIZ -> Res.drawable.ic_grammar
         DeckActivityType.REVIEW -> Res.drawable.ic_timer
@@ -84,7 +91,6 @@ fun DeckBlockCard(
     val accentColor = getBlockAccentColor(block.topic, block.activityType)
     val icon = getBlockIcon(block.activityType)
     val cardShape = RoundedCornerShape(22.dp)
-    val iconShape = RoundedCornerShape(14.dp)
 
     val hasDueReviews = block.activityType == DeckActivityType.REVIEW && block.dueCount > 0
     val borderColor = when {
@@ -95,13 +101,20 @@ fun DeckBlockCard(
 
     val subtitle = when (block.activityType) {
         DeckActivityType.CHART -> "${block.topic.badgeLabel} · 104 characters"
+        DeckActivityType.UNITS -> block.activeUnitHint ?: when (block.topic) {
+            DeckTopic.N5_VOCAB -> "JLPT N5 · 12 units · 240 words"
+            DeckTopic.N5_KANJI -> "JLPT N5 · 8 units · 80 kanji"
+            DeckTopic.N5_GRAMMAR -> "JLPT N5 · 8 units · 48 patterns"
+            else -> "${block.topic.badgeLabel} · Browse units"
+        }
         DeckActivityType.REVIEW -> {
-            if (block.dueCount > 0) "Spaced repetition queue" else "All caught up for now"
+            if (block.dueCount > 0) "Unified SRS queue · Kana & N5" else "All caught up for now"
         }
         DeckActivityType.FLASHCARD,
         DeckActivityType.QUIZ -> {
+            val contextTag = block.activeUnitShortTag ?: block.topic.badgeLabel
             if (!block.isGoalBased) {
-                "${block.topic.badgeLabel} · ${block.completedToday} today"
+                "$contextTag · ${block.completedToday} today"
             } else {
                 val extraCount = (block.completedToday - block.dailyTarget).coerceAtLeast(0)
                 when {
@@ -109,7 +122,7 @@ fun DeckBlockCard(
                     block.isCompletedToday -> "Daily goal completed"
                     else -> {
                         val remaining = (block.dailyTarget - block.completedToday).coerceAtLeast(0)
-                        "${block.topic.badgeLabel} · $remaining left today"
+                        "$contextTag · $remaining left today"
                     }
                 }
             }
@@ -143,13 +156,12 @@ fun DeckBlockCard(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Left tinted squircle icon badge
+            // Left tinted circular icon badge
             Box(
                 modifier = Modifier
                     .size(44.dp)
-                    .clip(iconShape)
-                    .background(accentColor.copy(alpha = 0.14f))
-                    .border(1.dp, accentColor.copy(alpha = 0.26f), iconShape),
+                    .clip(CircleShape)
+                    .background(accentColor.copy(alpha = 0.15f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -228,7 +240,8 @@ fun DeckBlockCard(
                     Spacer(Modifier.width(8.dp))
                 }
 
-                DeckActivityType.CHART -> Unit
+                DeckActivityType.CHART,
+                DeckActivityType.UNITS -> Unit
             }
 
             Icon(

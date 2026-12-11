@@ -1,11 +1,12 @@
 package com.acs.oboeruapp.features.review.ui
 
-import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
 import com.acs.oboeruapp.features.kana.flashcard.SrsIntervalHints
+import com.acs.oboeruapp.features.review.domain.model.ReviewCard
 
 data class ReviewUiState(
     val isLoading: Boolean = true,
-    val currentCard: KanaItemWithProgress? = null,
+    val showFurigana: Boolean = true,
+    val currentCard: ReviewCard? = null,
     val cardTransitionKey: Int = 0,
     val isFlipped: Boolean = false,
     val isSubmittingRating: Boolean = false,
