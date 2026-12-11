@@ -30,6 +30,8 @@ import com.acs.oboeruapp.features.jlpt.domain.repository.JlptCurriculumRepositor
 import com.acs.oboeruapp.features.jlpt.grammar.GrammarUnitDetailViewModel
 import com.acs.oboeruapp.features.jlpt.grammar.data.repository.GrammarRepositoryImpl
 import com.acs.oboeruapp.features.jlpt.grammar.domain.repository.GrammarRepository
+import com.acs.oboeruapp.features.jlpt.grammar.flashcard.GrammarFlashcardViewModel
+import com.acs.oboeruapp.features.jlpt.grammar.quiz.GrammarQuizViewModel
 import com.acs.oboeruapp.features.jlpt.kanji.KanjiUnitDetailViewModel
 import com.acs.oboeruapp.features.jlpt.kanji.data.repository.KanjiRepositoryImpl
 import com.acs.oboeruapp.features.jlpt.kanji.domain.repository.KanjiRepository
@@ -241,6 +243,23 @@ val viewModelModule = module {
     }
     viewModel { (unitId: String) ->
         GrammarUnitDetailViewModel(
+            unitId = unitId,
+            grammarRepository = get(),
+            progressRepository = get(),
+            studyPreferencesStore = get(),
+        )
+    }
+    viewModel { (unitId: String) ->
+        GrammarFlashcardViewModel(
+            unitId = unitId,
+            grammarRepository = get(),
+            progressRepository = get(),
+            studyPreferencesStore = get(),
+            timeProvider = get(),
+        )
+    }
+    viewModel { (unitId: String) ->
+        GrammarQuizViewModel(
             unitId = unitId,
             grammarRepository = get(),
             progressRepository = get(),

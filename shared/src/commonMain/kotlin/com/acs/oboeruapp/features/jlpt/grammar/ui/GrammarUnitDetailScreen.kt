@@ -54,6 +54,7 @@ import com.acs.oboeruapp.features.jlpt.grammar.domain.model.GrammarExample
 import com.acs.oboeruapp.features.jlpt.grammar.domain.model.GrammarItem
 import com.acs.oboeruapp.features.jlpt.grammar.domain.model.GrammarItemWithProgress
 import com.acs.oboeruapp.features.jlpt.grammar.ui.components.GrammarLessonBottomSheet
+import com.acs.oboeruapp.features.jlpt.ui.components.JlptPracticeActionRow
 import com.acs.oboeruapp.features.jlpt.ui.components.JlptTopBar
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -65,6 +66,8 @@ fun GrammarUnitDetailScreen(
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
+    onStartFlashcards: () -> Unit = {},
+    onStartQuiz: () -> Unit = {},
     viewModel: GrammarUnitDetailViewModel = koinViewModel(
         key = "grammar_unit_$unitId",
         parameters = { parametersOf(unitId) },
@@ -82,6 +85,14 @@ fun GrammarUnitDetailScreen(
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
         onBackClick = onBackClick,
+        onStartFlashcards = {
+            speechPlayer.stop()
+            onStartFlashcards()
+        },
+        onStartQuiz = {
+            speechPlayer.stop()
+            onStartQuiz()
+        },
         onToggleFurigana = viewModel::onToggleFurigana,
         onFilterSelected = viewModel::onFilterSelected,
         onItemClick = viewModel::onItemClick,
@@ -120,6 +131,8 @@ private fun GrammarUnitDetailScreenContent(
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
+    onStartFlashcards: () -> Unit = {},
+    onStartQuiz: () -> Unit = {},
     onToggleFurigana: () -> Unit = {},
     onFilterSelected: (GrammarListFilter) -> Unit = {},
     onItemClick: (GrammarItemWithProgress) -> Unit = {},
@@ -173,6 +186,20 @@ private fun GrammarUnitDetailScreenContent(
                     accentColor = accentColor,
                     modifier = Modifier.padding(top = 4.dp),
                 )
+            }
+
+            if (uiState.totalCount > 0) {
+                item(key = "study_actions") {
+                    JlptPracticeActionRow(
+                        flashcardsSubtitle = "SRS cards",
+                        quizSubtitle = "2 modes",
+                        flashcardsAccent = colors.emerald,
+                        quizAccent = colors.teal,
+                        onFlashcardsClick = onStartFlashcards,
+                        onQuizClick = onStartQuiz,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
             }
 
             item(key = "filter_chips") {
