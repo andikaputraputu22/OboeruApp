@@ -79,4 +79,14 @@ sealed class Screen {
     data class GrammarUnitDetail(
         val unitId: String,
     ) : Screen()
+
+    @Serializable
+    data class GrammarFlashcard(
+        val unitId: String,
+    ) : Screen()
+
+    @Serializable
+    data class GrammarQuiz(
+        val unitId: String,
+    ) : Screen()
 }

@@ -42,6 +42,8 @@ import com.acs.oboeruapp.features.deck.ui.components.AddBlockBottomSheet
 import com.acs.oboeruapp.features.home.ui.HomeScreen
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
+import com.acs.oboeruapp.features.jlpt.grammar.flashcard.ui.GrammarFlashcardScreen
+import com.acs.oboeruapp.features.jlpt.grammar.quiz.ui.GrammarQuizScreen
 import com.acs.oboeruapp.features.jlpt.grammar.ui.GrammarUnitDetailScreen
 import com.acs.oboeruapp.features.jlpt.kanji.flashcard.ui.KanjiFlashcardScreen
 import com.acs.oboeruapp.features.jlpt.kanji.quiz.ui.KanjiQuizScreen
@@ -823,6 +825,28 @@ private fun OboeruNavContent(
                         animationSpec = tween(350, easing = FastOutSlowInEasing)
                     ) + fadeIn(animationSpec = tween(300))
                 },
+                exitTransition = {
+                    val isPushingPractice = targetState.destination.hasRoute(Screen.GrammarFlashcard::class) ||
+                        targetState.destination.hasRoute(Screen.GrammarQuiz::class)
+                    if (isPushingPractice) {
+                        slideOutOfContainer(
+                            towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            targetOffset = { it / 3 }
+                        ) + fadeOut(animationSpec = tween(300))
+                    } else null
+                },
+                popEnterTransition = {
+                    val isPoppingPractice = initialState.destination.hasRoute(Screen.GrammarFlashcard::class) ||
+                        initialState.destination.hasRoute(Screen.GrammarQuiz::class)
+                    if (isPoppingPractice) {
+                        slideIntoContainer(
+                            towards = AnimatedContentTransitionScope.SlideDirection.End,
+                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            initialOffset = { it / 3 }
+                        ) + fadeIn(animationSpec = tween(300))
+                    } else null
+                },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -832,6 +856,70 @@ private fun OboeruNavContent(
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.GrammarUnitDetail>()
                 GrammarUnitDetailScreen(
+                    unitId = route.unitId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                    onStartFlashcards = {
+                        navController.navigate(Screen.GrammarFlashcard(unitId = route.unitId)) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onStartQuiz = {
+                        navController.navigate(Screen.GrammarQuiz(unitId = route.unitId)) {
+                            launchSingleTop = true
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.GrammarFlashcard>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.GrammarFlashcard>()
+                GrammarFlashcardScreen(
+                    unitId = route.unitId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.GrammarQuiz>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.GrammarQuiz>()
+                GrammarQuizScreen(
                     unitId = route.unitId,
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
