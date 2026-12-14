@@ -90,4 +90,9 @@ sealed class Screen {
     data class GrammarQuiz(
         val unitId: String,
     ) : Screen()
+
+    @Serializable
+    data class ReadingUnits(
+        val level: String = "N5",
+    ) : Screen()
 }

@@ -230,7 +230,8 @@ fun JlptModuleCatalogCard(
 
     val subtitleLine = if (summary.totalCount > 0) {
         val unitLabel = if (summary.unitCount == 1) "1 unit" else "${summary.unitCount} units"
-        "${summary.masteredCount} / ${summary.totalCount} mastered · $unitLabel"
+        val verbLabel = if (summary.moduleType == JlptModuleType.READING) "read" else "mastered"
+        "${summary.masteredCount} / ${summary.totalCount} $verbLabel · $unitLabel"
     } else {
         summary.moduleType.subtitle
     }
@@ -251,9 +252,8 @@ fun JlptModuleCatalogCard(
             Box(
                 modifier = Modifier
                     .size(44.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(accentColor.copy(alpha = 0.14f))
-                    .border(1.dp, accentColor.copy(alpha = 0.28f), RoundedCornerShape(14.dp)),
+                    .clip(CircleShape)
+                    .background(accentColor.copy(alpha = 0.15f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -330,8 +330,78 @@ fun UpcomingJlptModulesRow(
     modules: List<JlptModuleType>,
     modifier: Modifier = Modifier,
 ) {
+    if (modules.isEmpty()) return
     val colors = OboeruTheme.colors
     val cardShape = RoundedCornerShape(20.dp)
+
+    val singleModule = modules.singleOrNull()
+    if (singleModule != null) {
+        val icon = jlptModuleIcon(singleModule)
+        val accent = jlptModuleAccent(singleModule)
+        Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(cardShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, colors.cardBorderSubtle, cardShape)
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(accent.copy(alpha = 0.15f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = vectorResource(icon),
+                    contentDescription = null,
+                    tint = accent.copy(alpha = 0.85f),
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+
+            Spacer(Modifier.width(12.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = singleModule.label,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = singleModule.subtitle,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+
+            Spacer(Modifier.width(10.dp))
+
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(colors.subtleFill)
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    text = "Soon",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        return
+    }
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -356,8 +426,8 @@ fun UpcomingJlptModulesRow(
                     Box(
                         modifier = Modifier
                             .size(34.dp)
-                            .clip(RoundedCornerShape(11.dp))
-                            .background(accent.copy(alpha = 0.12f)),
+                            .clip(CircleShape)
+                            .background(accent.copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(

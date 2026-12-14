@@ -4,6 +4,7 @@ import com.acs.oboeruapp.AppViewModel
 import com.acs.oboeruapp.core.data.local.KanaDatabaseSeeder
 import com.acs.oboeruapp.core.data.local.N5GrammarSeeder
 import com.acs.oboeruapp.core.data.local.N5KanjiSeeder
+import com.acs.oboeruapp.core.data.local.N5ReadingSeeder
 import com.acs.oboeruapp.core.data.local.N5VocabSeeder
 import com.acs.oboeruapp.core.data.local.StarterBlockSeedState
 import com.acs.oboeruapp.core.data.local.StudyPreferencesStore
@@ -37,6 +38,9 @@ import com.acs.oboeruapp.features.jlpt.kanji.data.repository.KanjiRepositoryImpl
 import com.acs.oboeruapp.features.jlpt.kanji.domain.repository.KanjiRepository
 import com.acs.oboeruapp.features.jlpt.kanji.flashcard.KanjiFlashcardViewModel
 import com.acs.oboeruapp.features.jlpt.kanji.quiz.KanjiQuizViewModel
+import com.acs.oboeruapp.features.jlpt.reading.ReadingUnitsViewModel
+import com.acs.oboeruapp.features.jlpt.reading.data.repository.ReadingRepositoryImpl
+import com.acs.oboeruapp.features.jlpt.reading.domain.repository.ReadingRepository
 import com.acs.oboeruapp.features.jlpt.units.JlptModuleUnitsViewModel
 import com.acs.oboeruapp.features.jlpt.vocab.VocabUnitDetailViewModel
 import com.acs.oboeruapp.features.jlpt.vocab.data.repository.VocabRepositoryImpl
@@ -74,6 +78,7 @@ val repositoryModule = module {
             n5VocabSeeder = get(),
             n5KanjiSeeder = get(),
             n5GrammarSeeder = get(),
+            n5ReadingSeeder = get(),
             entitlementProvider = get(),
             timeProvider = get(),
         )
@@ -92,6 +97,12 @@ val repositoryModule = module {
     }
     single<GrammarRepository> {
         GrammarRepositoryImpl(
+            database = get(),
+            seeder = get(),
+        )
+    }
+    single<ReadingRepository> {
+        ReadingRepositoryImpl(
             database = get(),
             seeder = get(),
         )
@@ -277,6 +288,14 @@ val viewModelModule = module {
             studyPreferencesStore = get(),
         )
     }
+    viewModel { params ->
+        ReadingUnitsViewModel(
+            level = params.get(),
+            curriculumRepository = get(),
+            readingRepository = get(),
+            studyPreferencesStore = get(),
+        )
+    }
     viewModel {
         ProfileViewModel(
             authRepository = get(),
@@ -294,6 +313,7 @@ val databaseModule = module {
     single { N5VocabSeeder(database = get(), timeProvider = get()) }
     single { N5KanjiSeeder(database = get(), timeProvider = get()) }
     single { N5GrammarSeeder(database = get(), timeProvider = get()) }
+    single { N5ReadingSeeder(database = get(), timeProvider = get()) }
     single { StarterBlockSeedState() }
     single { SyncPreferencesStore(dataStore = get()) }
     single { ThemePreferencesStore(dataStore = get()) }

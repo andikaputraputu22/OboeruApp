@@ -24,6 +24,7 @@ class JlptFoundationTest {
         assertEquals(StudyItemType.VOCAB, StudyItemType.fromString("VOCAB"))
         assertEquals(StudyItemType.KANJI, StudyItemType.fromString("Kanji"))
         assertEquals(StudyItemType.GRAMMAR, StudyItemType.fromString("grammar"))
+        assertEquals(StudyItemType.READING, StudyItemType.fromString("reading"))
         assertEquals(StudyItemType.KANA, StudyItemType.fromString("UNKNOWN_FUTURE_TYPE"))
     }
 
@@ -44,7 +45,16 @@ class JlptFoundationTest {
             JlptModuleType.coreModules,
         )
         assertEquals(
-            listOf(JlptModuleType.READING, JlptModuleType.LISTENING),
+            listOf(
+                JlptModuleType.VOCABULARY,
+                JlptModuleType.KANJI,
+                JlptModuleType.GRAMMAR,
+                JlptModuleType.READING,
+            ),
+            JlptModuleType.activeModules,
+        )
+        assertEquals(
+            listOf(JlptModuleType.LISTENING),
             JlptModuleType.upcomingModules,
         )
     }

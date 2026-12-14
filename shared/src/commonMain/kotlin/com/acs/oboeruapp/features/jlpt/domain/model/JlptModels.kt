@@ -21,41 +21,48 @@ enum class JlptModuleType(
     val shortLabel: String,
     val subtitle: String,
     val isCoreStudyModule: Boolean,
+    val isAvailable: Boolean,
 ) {
     VOCABULARY(
         label = "Vocabulary",
         shortLabel = "Vocab",
         subtitle = "Essential words in bite-sized units",
         isCoreStudyModule = true,
+        isAvailable = true,
     ),
     KANJI(
         label = "Kanji",
         shortLabel = "Kanji",
         subtitle = "Core characters, readings & examples",
         isCoreStudyModule = true,
+        isAvailable = true,
     ),
     GRAMMAR(
         label = "Grammar",
         shortLabel = "Grammar",
         subtitle = "Sentence patterns & practice exercises",
         isCoreStudyModule = true,
+        isAvailable = true,
     ),
     READING(
         label = "Reading · Dokkai",
         shortLabel = "Dokkai",
-        subtitle = "Short JLPT-style reading passages",
+        subtitle = "Short passages & comprehension",
         isCoreStudyModule = false,
+        isAvailable = true,
     ),
     LISTENING(
         label = "Listening · Choukai",
         shortLabel = "Choukai",
         subtitle = "JLPT-style listening comprehension",
         isCoreStudyModule = false,
+        isAvailable = false,
     );
 
     companion object {
         val coreModules: List<JlptModuleType> = entries.filter { it.isCoreStudyModule }
-        val upcomingModules: List<JlptModuleType> = entries.filter { !it.isCoreStudyModule }
+        val activeModules: List<JlptModuleType> = entries.filter { it.isAvailable }
+        val upcomingModules: List<JlptModuleType> = entries.filter { !it.isAvailable }
 
         fun fromString(value: String?): JlptModuleType =
             entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: VOCABULARY
