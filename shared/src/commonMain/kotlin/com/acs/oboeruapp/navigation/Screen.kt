@@ -95,4 +95,9 @@ sealed class Screen {
     data class ReadingUnits(
         val level: String = "N5",
     ) : Screen()
+
+    @Serializable
+    data class ReadingPassage(
+        val passageId: String,
+    ) : Screen()
 }

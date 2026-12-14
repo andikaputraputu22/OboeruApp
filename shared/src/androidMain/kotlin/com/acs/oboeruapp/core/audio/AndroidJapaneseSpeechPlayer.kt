@@ -2,6 +2,8 @@ package com.acs.oboeruapp.core.audio
 
 import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import java.util.Locale
@@ -15,6 +17,7 @@ class AndroidJapaneseSpeechPlayer(
 ) : JapaneseSpeechPlayer {
 
     private val appContext = context.applicationContext
+    private val mainHandler = Handler(Looper.getMainLooper())
     private val lock = Any()
     private val utteranceCounter = AtomicLong(0L)
 
@@ -24,6 +27,7 @@ class AndroidJapaneseSpeechPlayer(
     private var pendingInitStatus: Int? = null
     private var pendingUtterance: PendingUtterance? = null
     private var activeUtteranceId: String? = null
+    private var watchdogRunnable: Runnable? = null
 
     private val _isSpeaking = MutableStateFlow(false)
     override val isSpeaking: StateFlow<Boolean> = _isSpeaking.asStateFlow()
@@ -52,6 +56,7 @@ class AndroidJapaneseSpeechPlayer(
 
     override fun stop() {
         synchronized(lock) {
+            cancelWatchdogLocked()
             pendingUtterance = null
             activeUtteranceId = null
             runCatching { tts?.stop() }
@@ -112,21 +117,61 @@ class AndroidJapaneseSpeechPlayer(
 
     private fun speakLocked(text: String, slow: Boolean) {
         val engine = tts ?: return
+        cancelWatchdogLocked()
         val utteranceId = "oboeru_jp_${utteranceCounter.incrementAndGet()}"
         activeUtteranceId = utteranceId
         engine.setSpeechRate(if (slow) SLOW_SPEECH_RATE else NORMAL_SPEECH_RATE)
         engine.setPitch(1.0f)
 
+        val params = Bundle().apply {
+            putString(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, utteranceId)
+        }
         val result = runCatching {
-            engine.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), utteranceId)
+            engine.speak(text, TextToSpeech.QUEUE_FLUSH, params, utteranceId)
         }.getOrDefault(TextToSpeech.ERROR)
 
         if (result == TextToSpeech.SUCCESS) {
             _isSpeaking.value = true
+            scheduleCompletionWatchdogLocked(utteranceId)
         } else {
             activeUtteranceId = null
             _isSpeaking.value = false
         }
+    }
+
+    private fun scheduleCompletionWatchdogLocked(utteranceId: String) {
+        var sawEngineSpeaking = false
+        var idleTicks = 0
+        val runnable = object : Runnable {
+            override fun run() {
+                synchronized(lock) {
+                    if (activeUtteranceId != utteranceId) return
+                    val currentlySpeaking = runCatching { tts?.isSpeaking == true }.getOrDefault(false)
+                    if (currentlySpeaking) {
+                        sawEngineSpeaking = true
+                        idleTicks = 0
+                    } else {
+                        idleTicks++
+                    }
+                    // Fallback if OEM/emulator TTS engine drops onDone callback.
+                    val finishedWithoutCallback = (sawEngineSpeaking && idleTicks >= 2) || idleTicks >= 4
+                    if (finishedWithoutCallback) {
+                        activeUtteranceId = null
+                        watchdogRunnable = null
+                        _isSpeaking.value = false
+                    } else {
+                        mainHandler.postDelayed(this, WATCHDOG_POLL_MS)
+                    }
+                }
+            }
+        }
+        watchdogRunnable = runnable
+        mainHandler.postDelayed(runnable, WATCHDOG_INITIAL_DELAY_MS)
+    }
+
+    private fun cancelWatchdogLocked() {
+        watchdogRunnable?.let { mainHandler.removeCallbacks(it) }
+        watchdogRunnable = null
     }
 
     private val progressListener = object : UtteranceProgressListener() {
@@ -141,6 +186,7 @@ class AndroidJapaneseSpeechPlayer(
         override fun onDone(utteranceId: String?) {
             synchronized(lock) {
                 if (utteranceId == activeUtteranceId) {
+                    cancelWatchdogLocked()
                     activeUtteranceId = null
                     _isSpeaking.value = false
                 }
@@ -151,6 +197,7 @@ class AndroidJapaneseSpeechPlayer(
         override fun onError(utteranceId: String?) {
             synchronized(lock) {
                 if (utteranceId == activeUtteranceId) {
+                    cancelWatchdogLocked()
                     activeUtteranceId = null
                     _isSpeaking.value = false
                 }
@@ -160,6 +207,7 @@ class AndroidJapaneseSpeechPlayer(
         override fun onError(utteranceId: String?, errorCode: Int) {
             synchronized(lock) {
                 if (utteranceId == activeUtteranceId) {
+                    cancelWatchdogLocked()
                     activeUtteranceId = null
                     _isSpeaking.value = false
                 }
@@ -169,6 +217,7 @@ class AndroidJapaneseSpeechPlayer(
         override fun onStop(utteranceId: String?, interrupted: Boolean) {
             synchronized(lock) {
                 if (utteranceId == activeUtteranceId) {
+                    cancelWatchdogLocked()
                     activeUtteranceId = null
                     _isSpeaking.value = false
                 }
@@ -184,5 +233,7 @@ class AndroidJapaneseSpeechPlayer(
     private companion object {
         const val NORMAL_SPEECH_RATE = 0.92f
         const val SLOW_SPEECH_RATE = 0.62f
+        const val WATCHDOG_INITIAL_DELAY_MS = 600L
+        const val WATCHDOG_POLL_MS = 250L
     }
 }

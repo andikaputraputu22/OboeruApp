@@ -16,4 +16,14 @@ interface ProgressRepository {
     suspend fun getDueReviewCards(): List<ReviewCard>
     suspend fun recordReview(itemType: StudyItemType, itemId: String, rating: SrsRating)
     suspend fun setManualMastery(itemType: StudyItemType, itemId: String, mastered: Boolean)
+    suspend fun recordReadingQuizResult(
+        passageId: String,
+        passed: Boolean,
+        correctDelta: Int,
+        wrongDelta: Int,
+    )
+    suspend fun setReadingCompleted(
+        passageId: String,
+        completed: Boolean,
+    )
 }

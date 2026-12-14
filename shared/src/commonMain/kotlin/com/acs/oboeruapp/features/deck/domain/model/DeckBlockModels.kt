@@ -9,10 +9,11 @@ enum class DeckTopic(
     N5_VOCAB(title = "N5 Vocabulary", badgeLabel = "JLPT N5"),
     N5_KANJI(title = "N5 Kanji", badgeLabel = "JLPT N5"),
     N5_GRAMMAR(title = "N5 Grammar", badgeLabel = "JLPT N5"),
+    N5_READING(title = "N5 Reading", badgeLabel = "JLPT N5"),
     ALL_REVIEW(title = "Today's Review", badgeLabel = "SRS");
 
     val isJlptN5: Boolean
-        get() = this == N5_VOCAB || this == N5_KANJI || this == N5_GRAMMAR
+        get() = this == N5_VOCAB || this == N5_KANJI || this == N5_GRAMMAR || this == N5_READING
 
     companion object {
         fun fromString(value: String): DeckTopic =
@@ -100,6 +101,7 @@ object DeckCatalog {
         DeckTopic.N5_VOCAB,
         DeckTopic.N5_KANJI,
         DeckTopic.N5_GRAMMAR,
+        DeckTopic.N5_READING,
         DeckTopic.ALL_REVIEW,
     )
 
@@ -119,6 +121,8 @@ object DeckCatalog {
                 DeckActivityType.FLASHCARD,
                 DeckActivityType.QUIZ,
             )
+
+            DeckTopic.N5_READING -> listOf(DeckActivityType.UNITS)
 
             DeckTopic.ALL_REVIEW -> listOf(DeckActivityType.REVIEW)
         }

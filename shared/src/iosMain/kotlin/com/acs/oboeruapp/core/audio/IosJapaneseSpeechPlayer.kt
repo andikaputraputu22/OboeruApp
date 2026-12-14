@@ -35,8 +35,10 @@ class IosJapaneseSpeechPlayer : JapaneseSpeechPlayer {
             synthesizer: AVSpeechSynthesizer,
             didStartSpeechUtterance: AVSpeechUtterance,
         ) {
-            if (didStartSpeechUtterance === activeUtterance) {
-                _isSpeaking.value = true
+            dispatch_async(dispatch_get_main_queue()) {
+                if (didStartSpeechUtterance == activeUtterance) {
+                    _isSpeaking.value = true
+                }
             }
         }
 
@@ -45,9 +47,11 @@ class IosJapaneseSpeechPlayer : JapaneseSpeechPlayer {
             synthesizer: AVSpeechSynthesizer,
             didFinishSpeechUtterance: AVSpeechUtterance,
         ) {
-            if (didFinishSpeechUtterance === activeUtterance) {
-                activeUtterance = null
-                _isSpeaking.value = false
+            dispatch_async(dispatch_get_main_queue()) {
+                if (activeUtterance == null || didFinishSpeechUtterance == activeUtterance) {
+                    activeUtterance = null
+                    _isSpeaking.value = false
+                }
             }
         }
 
@@ -56,9 +60,11 @@ class IosJapaneseSpeechPlayer : JapaneseSpeechPlayer {
             synthesizer: AVSpeechSynthesizer,
             didCancelSpeechUtterance: AVSpeechUtterance,
         ) {
-            if (didCancelSpeechUtterance === activeUtterance) {
-                activeUtterance = null
-                _isSpeaking.value = false
+            dispatch_async(dispatch_get_main_queue()) {
+                if (activeUtterance == null || didCancelSpeechUtterance == activeUtterance) {
+                    activeUtterance = null
+                    _isSpeaking.value = false
+                }
             }
         }
     }
@@ -74,10 +80,6 @@ class IosJapaneseSpeechPlayer : JapaneseSpeechPlayer {
         dispatch_async(dispatch_get_main_queue()) {
             configureAudioSession()
 
-            if (synthesizer.isSpeaking()) {
-                synthesizer.stopSpeakingAtBoundary(AVSpeechBoundary.AVSpeechBoundaryImmediate)
-            }
-
             val voiceToUse = cachedJapaneseVoice
                 ?: AVSpeechSynthesisVoice.voiceWithLanguage("ja-JP").also { cachedJapaneseVoice = it }
 
@@ -87,8 +89,13 @@ class IosJapaneseSpeechPlayer : JapaneseSpeechPlayer {
                 pitchMultiplier = 1.0f
             }
 
+            // Assign activeUtterance before stopping the previous utterance so didCancel for the old
+            // utterance never flickers _isSpeaking back to false while switching sentences.
             activeUtterance = utterance
             _isSpeaking.value = true
+            if (synthesizer.isSpeaking()) {
+                synthesizer.stopSpeakingAtBoundary(AVSpeechBoundary.AVSpeechBoundaryImmediate)
+            }
             synthesizer.speakUtterance(utterance)
         }
     }

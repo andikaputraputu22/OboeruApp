@@ -235,11 +235,13 @@ class JlptCurriculumRepositoryImpl(
             observeUnitsWithProgress(level, JlptModuleType.VOCABULARY),
             observeUnitsWithProgress(level, JlptModuleType.KANJI),
             observeUnitsWithProgress(level, JlptModuleType.GRAMMAR),
-        ) { vocabUnits, kanjiUnits, grammarUnits ->
+            observeUnitsWithProgress(level, JlptModuleType.READING),
+        ) { vocabUnits, kanjiUnits, grammarUnits, readingUnits ->
             buildMap {
                 resolveActiveUnit(vocabUnits)?.let { put(JlptModuleType.VOCABULARY, it) }
                 resolveActiveUnit(kanjiUnits)?.let { put(JlptModuleType.KANJI, it) }
                 resolveActiveUnit(grammarUnits)?.let { put(JlptModuleType.GRAMMAR, it) }
+                resolveActiveUnit(readingUnits)?.let { put(JlptModuleType.READING, it) }
             }
         }.distinctUntilChanged()
 

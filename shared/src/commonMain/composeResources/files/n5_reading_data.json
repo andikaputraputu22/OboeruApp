@@ -2,7 +2,7 @@
   "packId": "n5_reading",
   "jlptLevel": "N5",
   "moduleType": "READING",
-  "version": 1,
+  "version": 2,
   "units": [
     {
       "id": "n5_reading_u01",
@@ -39,10 +39,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "机", "reading": "つくえ", "romaji": "tsukue", "meaning": "desk" },
-            { "word": "冷蔵庫", "reading": "れいぞうこ", "romaji": "reizouko", "meaning": "refrigerator" },
-            { "word": "帰る", "reading": "かえる", "romaji": "kaeru", "meaning": "to return home" },
-            { "word": "晩ごはん", "reading": "ばんごはん", "romaji": "bangohan", "meaning": "dinner" }
+            {
+              "word": "机",
+              "reading": "つくえ",
+              "romaji": "tsukue",
+              "meaning": "desk"
+            },
+            {
+              "word": "冷蔵庫",
+              "reading": "れいぞうこ",
+              "romaji": "reizouko",
+              "meaning": "refrigerator"
+            },
+            {
+              "word": "帰る",
+              "reading": "かえる",
+              "romaji": "kaeru",
+              "meaning": "to return home"
+            },
+            {
+              "word": "晩ごはん",
+              "reading": "ばんごはん",
+              "romaji": "bangohan",
+              "meaning": "dinner"
+            }
           ],
           "questions": [
             {
@@ -51,13 +71,34 @@
               "promptReading": "ケーキはどこにありますか。",
               "promptEn": "Where is the cake?",
               "options": [
-                { "jp": "机の上", "reading": "つくえのうえ", "en": "On the desk" },
-                { "jp": "冷蔵庫の中", "reading": "れいぞうこのなか", "en": "Inside the refrigerator" },
-                { "jp": "駅の前", "reading": "えきのまえ", "en": "In front of the station" },
-                { "jp": "テーブルの下", "reading": "テーブルのした", "en": "Under the table" }
+                {
+                  "jp": "机の上",
+                  "reading": "つくえのうえ",
+                  "en": "On the desk",
+                  "romaji": "Tsukue no ue"
+                },
+                {
+                  "jp": "冷蔵庫の中",
+                  "reading": "れいぞうこのなか",
+                  "en": "Inside the refrigerator",
+                  "romaji": "Reizouko no naka"
+                },
+                {
+                  "jp": "駅の前",
+                  "reading": "えきのまえ",
+                  "en": "In front of the station",
+                  "romaji": "Eki no mae"
+                },
+                {
+                  "jp": "テーブルの下",
+                  "reading": "テーブルのした",
+                  "en": "Under the table",
+                  "romaji": "Teeburu no shita"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "Yuka writes 「冷蔵庫の中にケーキがあります」 (There is cake inside the refrigerator)."
+              "explanation": "Yuka writes 「冷蔵庫の中にケーキがあります」 (There is cake inside the refrigerator).",
+              "promptRomaji": "Keeki wa doko ni arimasu ka."
             },
             {
               "id": "n5_reading_001_q2",
@@ -65,13 +106,34 @@
               "promptReading": "ふたりはなんじにばんごはんをたべますか。",
               "promptEn": "What time will the two of them eat dinner?",
               "options": [
-                { "jp": "五時", "reading": "ごじ", "en": "5 o'clock" },
-                { "jp": "六時", "reading": "ろくじ", "en": "6 o'clock" },
-                { "jp": "七時", "reading": "しちじ", "en": "7 o'clock" },
-                { "jp": "八時", "reading": "はちじ", "en": "8 o'clock" }
+                {
+                  "jp": "五時",
+                  "reading": "ごじ",
+                  "en": "5 o'clock",
+                  "romaji": "Goji"
+                },
+                {
+                  "jp": "六時",
+                  "reading": "ろくじ",
+                  "en": "6 o'clock",
+                  "romaji": "Rokuji"
+                },
+                {
+                  "jp": "七時",
+                  "reading": "しちじ",
+                  "en": "7 o'clock",
+                  "romaji": "Shichiji"
+                },
+                {
+                  "jp": "八時",
+                  "reading": "はちじ",
+                  "en": "8 o'clock",
+                  "romaji": "Hachiji"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The last line says 「晩ごはんは七時にいっしょに食べましょう」 (Let's eat dinner together at 7 o'clock). Five o'clock is when Yuka comes home."
+              "explanation": "The last line says 「晩ごはんは七時にいっしょに食べましょう」 (Let's eat dinner together at 7 o'clock). Five o'clock is when Yuka comes home.",
+              "promptRomaji": "Futari wa nanji ni bangohan wo tabemasu ka."
             }
           ]
         },
@@ -103,10 +165,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "約束", "reading": "やくそく", "romaji": "yakusoku", "meaning": "plan / promise" },
-            { "word": "南口", "reading": "みなみぐち", "romaji": "minamiguchi", "meaning": "south exit" },
-            { "word": "始まる", "reading": "はじまる", "romaji": "hajimaru", "meaning": "to begin" },
-            { "word": "近く", "reading": "ちかく", "romaji": "chikaku", "meaning": "nearby" }
+            {
+              "word": "約束",
+              "reading": "やくそく",
+              "romaji": "yakusoku",
+              "meaning": "plan / promise"
+            },
+            {
+              "word": "南口",
+              "reading": "みなみぐち",
+              "romaji": "minamiguchi",
+              "meaning": "south exit"
+            },
+            {
+              "word": "始まる",
+              "reading": "はじまる",
+              "romaji": "hajimaru",
+              "meaning": "to begin"
+            },
+            {
+              "word": "近く",
+              "reading": "ちかく",
+              "romaji": "chikaku",
+              "meaning": "nearby"
+            }
           ],
           "questions": [
             {
@@ -115,13 +197,34 @@
               "promptReading": "ふたりはどこであいますか。",
               "promptEn": "Where will the two of them meet?",
               "options": [
-                { "jp": "映画館の中", "reading": "えいがかんのなか", "en": "Inside the movie theater" },
-                { "jp": "駅の南口", "reading": "えきのみなみぐち", "en": "The south exit of the station" },
-                { "jp": "駅の北口", "reading": "えきのきたぐち", "en": "The north exit of the station" },
-                { "jp": "近くのカフェ", "reading": "ちかくのカフェ", "en": "A nearby café" }
+                {
+                  "jp": "映画館の中",
+                  "reading": "えいがかんのなか",
+                  "en": "Inside the movie theater",
+                  "romaji": "Eigakan no naka"
+                },
+                {
+                  "jp": "駅の南口",
+                  "reading": "えきのみなみぐち",
+                  "en": "The south exit of the station",
+                  "romaji": "Eki no minamiguchi"
+                },
+                {
+                  "jp": "駅の北口",
+                  "reading": "えきのきたぐち",
+                  "en": "The north exit of the station",
+                  "romaji": "Eki no kitaguchi"
+                },
+                {
+                  "jp": "近くのカフェ",
+                  "reading": "ちかくのカフェ",
+                  "en": "A nearby café",
+                  "romaji": "Chikaku no kafe"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The first sentence says 「二時に駅の南口で会いましょう」 (Let's meet at 2 o'clock at the station's south exit)."
+              "explanation": "The first sentence says 「二時に駅の南口で会いましょう」 (Let's meet at 2 o'clock at the station's south exit).",
+              "promptRomaji": "Futari wa doko de aimasu ka."
             },
             {
               "id": "n5_reading_002_q2",
@@ -129,13 +232,34 @@
               "promptReading": "チケットはどうしましたか。",
               "promptEn": "What about the movie tickets?",
               "options": [
-                { "jp": "あみさんが買います", "reading": "あみさんがかいます", "en": "Ami will buy them" },
-                { "jp": "明日、駅で買います", "reading": "あした、えきでかいます", "en": "They will buy them at the station tomorrow" },
-                { "jp": "もう買いました", "reading": "もうかいました", "en": "The sender already bought them" },
-                { "jp": "まだ買っていません", "reading": "まだかっていません", "en": "Nobody has bought them yet" }
+                {
+                  "jp": "あみさんが買います",
+                  "reading": "あみさんがかいます",
+                  "en": "Ami will buy them",
+                  "romaji": "Ami-san ga kaimasu"
+                },
+                {
+                  "jp": "明日、駅で買います",
+                  "reading": "あした、えきでかいます",
+                  "en": "They will buy them at the station tomorrow",
+                  "romaji": "Ashita, eki de kaimasu"
+                },
+                {
+                  "jp": "もう買いました",
+                  "reading": "もうかいました",
+                  "en": "The sender already bought them",
+                  "romaji": "Mou kaimashita"
+                },
+                {
+                  "jp": "まだ買っていません",
+                  "reading": "まだかっていません",
+                  "en": "Nobody has bought them yet",
+                  "romaji": "Mada katte imasen"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The message clearly states 「チケットはもう買いましたよ」 (I already bought the tickets)."
+              "explanation": "The message clearly states 「チケットはもう買いましたよ」 (I already bought the tickets).",
+              "promptRomaji": "Chiketto wa dou shimashita ka."
             }
           ]
         },
@@ -167,10 +291,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "買い物", "reading": "かいもの", "romaji": "kaimono", "meaning": "shopping" },
-            { "word": "冷たい", "reading": "つめたい", "romaji": "tsumetai", "meaning": "cold (to the touch)" },
-            { "word": "温める", "reading": "あたためる", "romaji": "atatameru", "meaning": "to warm up" },
-            { "word": "洗う", "reading": "あらう", "romaji": "arau", "meaning": "to wash" }
+            {
+              "word": "買い物",
+              "reading": "かいもの",
+              "romaji": "kaimono",
+              "meaning": "shopping"
+            },
+            {
+              "word": "冷たい",
+              "reading": "つめたい",
+              "romaji": "tsumetai",
+              "meaning": "cold (to the touch)"
+            },
+            {
+              "word": "温める",
+              "reading": "あたためる",
+              "romaji": "atatameru",
+              "meaning": "to warm up"
+            },
+            {
+              "word": "洗う",
+              "reading": "あらう",
+              "romaji": "arau",
+              "meaning": "to wash"
+            }
           ],
           "questions": [
             {
@@ -179,13 +323,34 @@
               "promptReading": "おかあさんはいまどこにいますか。",
               "promptEn": "Where is Mom right now?",
               "options": [
-                { "jp": "学校", "reading": "がっこう", "en": "At school" },
-                { "jp": "スーパー", "reading": "スーパー", "en": "At the supermarket" },
-                { "jp": "レストラン", "reading": "レストラン", "en": "At a restaurant" },
-                { "jp": "病院", "reading": "びょういん", "en": "At the hospital" }
+                {
+                  "jp": "学校",
+                  "reading": "がっこう",
+                  "en": "At school",
+                  "romaji": "Gakkou"
+                },
+                {
+                  "jp": "スーパー",
+                  "reading": "スーパー",
+                  "en": "At the supermarket",
+                  "romaji": "Suupaa"
+                },
+                {
+                  "jp": "レストラン",
+                  "reading": "レストラン",
+                  "en": "At a restaurant",
+                  "romaji": "Resutoran"
+                },
+                {
+                  "jp": "病院",
+                  "reading": "びょういん",
+                  "en": "At the hospital",
+                  "romaji": "Byouin"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The first line says 「お母さんは今、スーパーへ買い物に行っています」 (Mom is shopping at the supermarket right now)."
+              "explanation": "The first line says 「お母さんは今、スーパーへ買い物に行っています」 (Mom is shopping at the supermarket right now).",
+              "promptRomaji": "Okaasan wa ima doko ni imasu ka."
             },
             {
               "id": "n5_reading_003_q2",
@@ -193,13 +358,34 @@
               "promptReading": "たろうさんはなにをしなければなりませんか。",
               "promptEn": "What did Mom ask Taro to do?",
               "options": [
-                { "jp": "おにぎりを作ります", "reading": "おにぎりをつくります", "en": "Make rice balls" },
-                { "jp": "お皿を洗います", "reading": "おさらをあらいます", "en": "Wash the dishes" },
-                { "jp": "みそ汁を温めます", "reading": "みそしるをあたためます", "en": "Warm up the miso soup" },
-                { "jp": "スーパーへ行きます", "reading": "スーパーへいきます", "en": "Go to the supermarket" }
+                {
+                  "jp": "おにぎりを作ります",
+                  "reading": "おにぎりをつくります",
+                  "en": "Make rice balls",
+                  "romaji": "Onigiri wo tsukurimasu"
+                },
+                {
+                  "jp": "お皿を洗います",
+                  "reading": "おさらをあらいます",
+                  "en": "Wash the dishes",
+                  "romaji": "Osara wo araimasu"
+                },
+                {
+                  "jp": "みそ汁を温めます",
+                  "reading": "みそしるをあたためます",
+                  "en": "Warm up the miso soup",
+                  "romaji": "Misoshiru wo atatamemasu"
+                },
+                {
+                  "jp": "スーパーへ行きます",
+                  "reading": "スーパーへいきます",
+                  "en": "Go to the supermarket",
+                  "romaji": "Suupaa e ikimasu"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "She writes 「みそ汁は少し冷たいですから、温めてください」 (Please warm up the miso soup) and says he does NOT need to wash the dishes."
+              "explanation": "She writes 「みそ汁は少し冷たいですから、温めてください」 (Please warm up the miso soup) and says he does NOT need to wash the dishes.",
+              "promptRomaji": "Tarou-san wa nani wo shinakereba narimasen ka."
             }
           ]
         },
@@ -231,10 +417,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "誕生日", "reading": "たんじょうび", "romaji": "tanjoubi", "meaning": "birthday" },
-            { "word": "用意する", "reading": "よういする", "romaji": "youi suru", "meaning": "to prepare" },
-            { "word": "持って来る", "reading": "もってくる", "romaji": "motte kuru", "meaning": "to bring" },
-            { "word": "教える", "reading": "おしえる", "romaji": "oshieru", "meaning": "to tell / let know" }
+            {
+              "word": "誕生日",
+              "reading": "たんじょうび",
+              "romaji": "tanjoubi",
+              "meaning": "birthday"
+            },
+            {
+              "word": "用意する",
+              "reading": "よういする",
+              "romaji": "youi suru",
+              "meaning": "to prepare"
+            },
+            {
+              "word": "持って来る",
+              "reading": "もってくる",
+              "romaji": "motte kuru",
+              "meaning": "to bring"
+            },
+            {
+              "word": "教える",
+              "reading": "おしえる",
+              "romaji": "oshieru",
+              "meaning": "to tell / let know"
+            }
           ],
           "questions": [
             {
@@ -243,13 +449,34 @@
               "promptReading": "パーティーはいつですか。",
               "promptEn": "When is the party?",
               "options": [
-                { "jp": "金曜日の三時から", "reading": "きんようびのさんじから", "en": "Friday from 3:00 PM" },
-                { "jp": "土曜日の三時から", "reading": "どようびのさんじから", "en": "Saturday from 3:00 PM" },
-                { "jp": "日曜日の三時から", "reading": "にちようびのさんじから", "en": "Sunday from 3:00 PM" },
-                { "jp": "日曜日の六時から", "reading": "にちようびのろくじから", "en": "Sunday from 6:00 PM" }
+                {
+                  "jp": "金曜日の三時から",
+                  "reading": "きんようびのさんじから",
+                  "en": "Friday from 3:00 PM",
+                  "romaji": "Kinyoubi no sanji kara"
+                },
+                {
+                  "jp": "土曜日の三時から",
+                  "reading": "どようびのさんじから",
+                  "en": "Saturday from 3:00 PM",
+                  "romaji": "Doyoubi no sanji kara"
+                },
+                {
+                  "jp": "日曜日の三時から",
+                  "reading": "にちようびのさんじから",
+                  "en": "Sunday from 3:00 PM",
+                  "romaji": "Nichiyoubi no sanji kara"
+                },
+                {
+                  "jp": "日曜日の六時から",
+                  "reading": "にちようびのろくじから",
+                  "en": "Sunday from 6:00 PM",
+                  "romaji": "Nichiyoubi no rokuji kara"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The invite states Sunday (日曜日) from 3:00 PM to 6:00 PM (午後三時から六時まで). Friday is the RSVP deadline."
+              "explanation": "The invite states Sunday (日曜日) from 3:00 PM to 6:00 PM (午後三時から六時まで). Friday is the RSVP deadline.",
+              "promptRomaji": "Paatii wa itsu desu ka."
             },
             {
               "id": "n5_reading_004_q2",
@@ -257,13 +484,34 @@
               "promptReading": "パーティーへいくひとは、なにをもっていきますか。",
               "promptEn": "What should guests bring to the party?",
               "options": [
-                { "jp": "食べ物だけ", "reading": "たべものだけ", "en": "Only food" },
-                { "jp": "飲み物だけ", "reading": "のみものだけ", "en": "Only drinks" },
-                { "jp": "食べ物と飲み物", "reading": "たべものとのみもの", "en": "Food and drinks" },
-                { "jp": "何も持って行かなくてもいい", "reading": "なにももっていかなくてもいい", "en": "Nothing is needed" }
+                {
+                  "jp": "食べ物だけ",
+                  "reading": "たべものだけ",
+                  "en": "Only food",
+                  "romaji": "Tabemono dake"
+                },
+                {
+                  "jp": "飲み物だけ",
+                  "reading": "のみものだけ",
+                  "en": "Only drinks",
+                  "romaji": "Nomimono dake"
+                },
+                {
+                  "jp": "食べ物と飲み物",
+                  "reading": "たべものとのみもの",
+                  "en": "Food and drinks",
+                  "romaji": "Tabemono to nomimono"
+                },
+                {
+                  "jp": "何も持って行かなくてもいい",
+                  "reading": "なにももっていかなくてもいい",
+                  "en": "Nothing is needed",
+                  "romaji": "Nani mo motte ikanakute mo ii"
+                }
               ],
               "correctIndex": 3,
-              "explanation": "「何も持って来なくてもいいです」 means you don't have to bring anything because the host is preparing food and drinks."
+              "explanation": "「何も持って来なくてもいいです」 means you don't have to bring anything because the host is preparing food and drinks.",
+              "promptRomaji": "Paatii e iku hito wa, nani wo motte ikimasu ka."
             },
             {
               "id": "n5_reading_004_q3",
@@ -271,13 +519,34 @@
               "promptReading": "こられるひとはいつまでにメールをしますか。",
               "promptEn": "By when should people email if they can come?",
               "options": [
-                { "jp": "木曜日まで", "reading": "もくようびまで", "en": "By Thursday" },
-                { "jp": "金曜日まで", "reading": "きんようびまで", "en": "By Friday" },
-                { "jp": "土曜日まで", "reading": "どようびまで", "en": "By Saturday" },
-                { "jp": "日曜日まで", "reading": "にちようびまで", "en": "By Sunday" }
+                {
+                  "jp": "木曜日まで",
+                  "reading": "もくようびまで",
+                  "en": "By Thursday",
+                  "romaji": "Mokuyoubi made"
+                },
+                {
+                  "jp": "金曜日まで",
+                  "reading": "きんようびまで",
+                  "en": "By Friday",
+                  "romaji": "Kinyoubi made"
+                },
+                {
+                  "jp": "土曜日まで",
+                  "reading": "どようびまで",
+                  "en": "By Saturday",
+                  "romaji": "Doyoubi made"
+                },
+                {
+                  "jp": "日曜日まで",
+                  "reading": "にちようびまで",
+                  "en": "By Sunday",
+                  "romaji": "Nichiyoubi made"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The final sentence asks guests to email by Friday: 「金曜日までにメールで教えてください」."
+              "explanation": "The final sentence asks guests to email by Friday: 「金曜日までにメールで教えてください」.",
+              "promptRomaji": "Korareru hito wa itsu made ni meeru wo shimasu ka."
             }
           ]
         }
@@ -318,10 +587,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "営業時間", "reading": "えいぎょうじかん", "romaji": "eigyou jikan", "meaning": "business hours" },
-            { "word": "変わる", "reading": "かわる", "romaji": "kawaru", "meaning": "to change" },
-            { "word": "毎週", "reading": "まいしゅう", "romaji": "maishuu", "meaning": "every week" },
-            { "word": "開く", "reading": "あく", "romaji": "aku", "meaning": "to open" }
+            {
+              "word": "営業時間",
+              "reading": "えいぎょうじかん",
+              "romaji": "eigyou jikan",
+              "meaning": "business hours"
+            },
+            {
+              "word": "変わる",
+              "reading": "かわる",
+              "romaji": "kawaru",
+              "meaning": "to change"
+            },
+            {
+              "word": "毎週",
+              "reading": "まいしゅう",
+              "romaji": "maishuu",
+              "meaning": "every week"
+            },
+            {
+              "word": "開く",
+              "reading": "あく",
+              "romaji": "aku",
+              "meaning": "to open"
+            }
           ],
           "questions": [
             {
@@ -330,13 +619,34 @@
               "promptReading": "このパンやはなんようびがやすみですか。",
               "promptEn": "What day of the week is this bakery closed?",
               "options": [
-                { "jp": "月曜日", "reading": "げつようび", "en": "Monday" },
-                { "jp": "水曜日", "reading": "すいようび", "en": "Wednesday" },
-                { "jp": "土曜日", "reading": "どようび", "en": "Saturday" },
-                { "jp": "日曜日", "reading": "にちようび", "en": "Sunday" }
+                {
+                  "jp": "月曜日",
+                  "reading": "げつようび",
+                  "en": "Monday",
+                  "romaji": "Getsuyoubi"
+                },
+                {
+                  "jp": "水曜日",
+                  "reading": "すいようび",
+                  "en": "Wednesday",
+                  "romaji": "Suiyoubi"
+                },
+                {
+                  "jp": "土曜日",
+                  "reading": "どようび",
+                  "en": "Saturday",
+                  "romaji": "Doyoubi"
+                },
+                {
+                  "jp": "日曜日",
+                  "reading": "にちようび",
+                  "en": "Sunday",
+                  "romaji": "Nichiyoubi"
+                }
               ],
               "correctIndex": 0,
-              "explanation": "The notice says 「毎週月曜日は休みです」 (Closed every Monday)."
+              "explanation": "The notice says 「毎週月曜日は休みです」 (Closed every Monday).",
+              "promptRomaji": "Kono pan-ya wa nanyoubi ga yasumi desu ka."
             },
             {
               "id": "n5_reading_005_q2",
@@ -344,13 +654,34 @@
               "promptReading": "らいげつ、にちようびのあさはちじはんにパンをかえますか。",
               "promptEn": "Next month, can you buy bread at 8:30 AM on Sunday?",
               "options": [
-                { "jp": "はい、買えます", "reading": "はい、かえます", "en": "Yes, you can" },
-                { "jp": "いいえ、九時からです", "reading": "いいえ、くじからです", "en": "No, it opens at 9:00 AM" },
-                { "jp": "いいえ、日曜日は休みです", "reading": "いいえ、にちようびはやすみです", "en": "No, it is closed on Sunday" },
-                { "jp": "いいえ、十時からです", "reading": "いいえ、じゅうじからです", "en": "No, it opens at 10:00 AM" }
+                {
+                  "jp": "はい、買えます",
+                  "reading": "はい、かえます",
+                  "en": "Yes, you can",
+                  "romaji": "Hai, kaemasu"
+                },
+                {
+                  "jp": "いいえ、九時からです",
+                  "reading": "いいえ、くじからです",
+                  "en": "No, it opens at 9:00 AM",
+                  "romaji": "Iie, kuji kara desu"
+                },
+                {
+                  "jp": "いいえ、日曜日は休みです",
+                  "reading": "いいえ、にちようびはやすみです",
+                  "en": "No, it is closed on Sunday",
+                  "romaji": "Iie, nichiyoubi wa yasumi desu"
+                },
+                {
+                  "jp": "いいえ、十時からです",
+                  "reading": "いいえ、じゅうじからです",
+                  "en": "No, it opens at 10:00 AM",
+                  "romaji": "Iie, juuji kara desu"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "On Saturdays and Sundays the bakery opens at 9:00 AM (「土曜日と日曜日は朝九時から開きます」), so 8:30 AM is too early."
+              "explanation": "On Saturdays and Sundays the bakery opens at 9:00 AM (「土曜日と日曜日は朝九時から開きます」), so 8:30 AM is too early.",
+              "promptRomaji": "Raigetsu, nichiyoubi no asa hachijihan ni pan wo kaemasu ka."
             }
           ]
         },
@@ -382,10 +713,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "図書館", "reading": "としょかん", "romaji": "toshokan", "meaning": "library" },
-            { "word": "静か", "reading": "しずか", "romaji": "shizuka", "meaning": "quiet" },
-            { "word": "携帯電話", "reading": "けいたいでんわ", "romaji": "keitai denwa", "meaning": "mobile phone" },
-            { "word": "借りる", "reading": "かりる", "romaji": "kariru", "meaning": "to borrow" }
+            {
+              "word": "図書館",
+              "reading": "としょかん",
+              "romaji": "toshokan",
+              "meaning": "library"
+            },
+            {
+              "word": "静か",
+              "reading": "しずか",
+              "romaji": "shizuka",
+              "meaning": "quiet"
+            },
+            {
+              "word": "携帯電話",
+              "reading": "けいたいでんわ",
+              "romaji": "keitai denwa",
+              "meaning": "mobile phone"
+            },
+            {
+              "word": "借りる",
+              "reading": "かりる",
+              "romaji": "kariru",
+              "meaning": "to borrow"
+            }
           ],
           "questions": [
             {
@@ -394,13 +745,34 @@
               "promptReading": "としょかんのなかでしてもいいことはどれですか。",
               "promptEn": "Which of these is allowed inside the library?",
               "options": [
-                { "jp": "パンを食べる", "reading": "パンをたべる", "en": "Eating bread" },
-                { "jp": "携帯電話で話す", "reading": "けいたいでんわではなす", "en": "Talking on a mobile phone" },
-                { "jp": "ペットボトルの水を飲む", "reading": "ペットボトルのみずをのむ", "en": "Drinking bottled water with a lid" },
-                { "jp": "大きい声で話す", "reading": "おおきいこえではなす", "en": "Speaking in a loud voice" }
+                {
+                  "jp": "パンを食べる",
+                  "reading": "パンをたべる",
+                  "en": "Eating bread",
+                  "romaji": "Pan wo taberu"
+                },
+                {
+                  "jp": "携帯電話で話す",
+                  "reading": "けいたいでんわではなす",
+                  "en": "Talking on a mobile phone",
+                  "romaji": "Keitai denwa de hanasu"
+                },
+                {
+                  "jp": "ペットボトルの水を飲む",
+                  "reading": "ペットボトルのみずをのむ",
+                  "en": "Drinking bottled water with a lid",
+                  "romaji": "Pettobotoru no mizu wo nomu"
+                },
+                {
+                  "jp": "大きい声で話す",
+                  "reading": "おおきいこえではなす",
+                  "en": "Speaking in a loud voice",
+                  "romaji": "Ookii koe de hanasu"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The poster says 「ふたがあるペットボトルの水やお茶は飲んでもいいです」 (You may drink water or tea from a lidded bottle)."
+              "explanation": "The poster says 「ふたがあるペットボトルの水やお茶は飲んでもいいです」 (You may drink water or tea from a lidded bottle).",
+              "promptRomaji": "Toshokan no naka de shite mo ii koto wa dore desu ka."
             },
             {
               "id": "n5_reading_006_q2",
@@ -408,13 +780,34 @@
               "promptReading": "ほんはなんさつまでかりられますか。",
               "promptEn": "How many books can one person borrow?",
               "options": [
-                { "jp": "二冊", "reading": "にさつ", "en": "2 books" },
-                { "jp": "三冊", "reading": "さんさつ", "en": "3 books" },
-                { "jp": "五冊", "reading": "ごさつ", "en": "5 books" },
-                { "jp": "十冊", "reading": "じゅっさつ", "en": "10 books" }
+                {
+                  "jp": "二冊",
+                  "reading": "にさつ",
+                  "en": "2 books",
+                  "romaji": "Nisatsu"
+                },
+                {
+                  "jp": "三冊",
+                  "reading": "さんさつ",
+                  "en": "3 books",
+                  "romaji": "Sansatsu"
+                },
+                {
+                  "jp": "五冊",
+                  "reading": "ごさつ",
+                  "en": "5 books",
+                  "romaji": "Gosatsu"
+                },
+                {
+                  "jp": "十冊",
+                  "reading": "じゅっさつ",
+                  "en": "10 books",
+                  "romaji": "Jussatsu"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The last line states 「本は一人五冊まで、二週間借りることができます」 (Up to 5 books per person, for 2 weeks)."
+              "explanation": "The last line states 「本は一人五冊まで、二週間借りることができます」 (Up to 5 books per person, for 2 weeks).",
+              "promptRomaji": "Hon wa nansatsu made kariraremasu ka."
             }
           ]
         },
@@ -446,10 +839,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "予定", "reading": "よてい", "romaji": "yotei", "meaning": "schedule / plan" },
-            { "word": "教室", "reading": "きょうしつ", "romaji": "kyoushitsu", "meaning": "classroom" },
-            { "word": "授業", "reading": "じゅぎょう", "romaji": "jugyou", "meaning": "class / lesson" },
-            { "word": "二階", "reading": "にかい", "romaji": "nikai", "meaning": "second floor" }
+            {
+              "word": "予定",
+              "reading": "よてい",
+              "romaji": "yotei",
+              "meaning": "schedule / plan"
+            },
+            {
+              "word": "教室",
+              "reading": "きょうしつ",
+              "romaji": "kyoushitsu",
+              "meaning": "classroom"
+            },
+            {
+              "word": "授業",
+              "reading": "じゅぎょう",
+              "romaji": "jugyou",
+              "meaning": "class / lesson"
+            },
+            {
+              "word": "二階",
+              "reading": "にかい",
+              "romaji": "nikai",
+              "meaning": "second floor"
+            }
           ],
           "questions": [
             {
@@ -458,13 +871,34 @@
               "promptReading": "げつようびになにがありますか。",
               "promptEn": "What is happening on Monday?",
               "options": [
-                { "jp": "学校のイベント", "reading": "がっこうのイベント", "en": "A school event" },
-                { "jp": "漢字のテスト", "reading": "かんじのテスト", "en": "A Kanji test" },
-                { "jp": "パソコンのテスト", "reading": "パソコンのテスト", "en": "A computer test" },
-                { "jp": "休み", "reading": "やすみ", "en": "A day off" }
+                {
+                  "jp": "学校のイベント",
+                  "reading": "がっこうのイベント",
+                  "en": "A school event",
+                  "romaji": "Gakkou no ibento"
+                },
+                {
+                  "jp": "漢字のテスト",
+                  "reading": "かんじのテスト",
+                  "en": "A Kanji test",
+                  "romaji": "Kanji no tesuto"
+                },
+                {
+                  "jp": "パソコンのテスト",
+                  "reading": "パソコンのテスト",
+                  "en": "A computer test",
+                  "romaji": "Pasokon no tesuto"
+                },
+                {
+                  "jp": "休み",
+                  "reading": "やすみ",
+                  "en": "A day off",
+                  "romaji": "Yasumi"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The notice states 「月曜日は漢字のテストがあります」 (There is a Kanji test on Monday)."
+              "explanation": "The notice states 「月曜日は漢字のテストがあります」 (There is a Kanji test on Monday).",
+              "promptRomaji": "Getsuyoubi ni nani ga arimasu ka."
             },
             {
               "id": "n5_reading_007_q2",
@@ -472,13 +906,34 @@
               "promptReading": "すいようびのじゅぎょうはどこですか。",
               "promptEn": "Where is Wednesday's class?",
               "options": [
-                { "jp": "一階の教室", "reading": "いっかいのきょうしつ", "en": "1st-floor classroom" },
-                { "jp": "二階のパソコン室", "reading": "にかいのパソコンしつ", "en": "2nd-floor computer room" },
-                { "jp": "三階の教室", "reading": "さんがいのきょうしつ", "en": "3rd-floor classroom" },
-                { "jp": "図書館", "reading": "としょかん", "en": "The library" }
+                {
+                  "jp": "一階の教室",
+                  "reading": "いっかいのきょうしつ",
+                  "en": "1st-floor classroom",
+                  "romaji": "Ikkai no kyoushitsu"
+                },
+                {
+                  "jp": "二階のパソコン室",
+                  "reading": "にかいのパソコンしつ",
+                  "en": "2nd-floor computer room",
+                  "romaji": "Nikai no pasokon-shitsu"
+                },
+                {
+                  "jp": "三階の教室",
+                  "reading": "さんがいのきょうしつ",
+                  "en": "3rd-floor classroom",
+                  "romaji": "Sangai no kyoushitsu"
+                },
+                {
+                  "jp": "図書館",
+                  "reading": "としょかん",
+                  "en": "The library",
+                  "romaji": "Toshokan"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "Wednesday's class moves to the 2nd-floor computer room (「二階のパソコン室で行います」), NOT the 3rd-floor classroom."
+              "explanation": "Wednesday's class moves to the 2nd-floor computer room (「二階のパソコン室で行います」), NOT the 3rd-floor classroom.",
+              "promptRomaji": "Suiyoubi no jugyou wa doko desu ka."
             },
             {
               "id": "n5_reading_007_q3",
@@ -486,13 +941,34 @@
               "promptReading": "なぜきんようびにじゅぎょうがありませんか。",
               "promptEn": "Why is there no class on Friday?",
               "options": [
-                { "jp": "先生が休みだから", "reading": "せんせいがやすみだから", "en": "Because the teacher is absent" },
-                { "jp": "テストがあるから", "reading": "テストがあるから", "en": "Because there is a test" },
-                { "jp": "学校のイベントがあるから", "reading": "がっこうのイベントがあるから", "en": "Because there is a school event" },
-                { "jp": "祝日だから", "reading": "しゅくじつだから", "en": "Because it is a national holiday" }
+                {
+                  "jp": "先生が休みだから",
+                  "reading": "せんせいがやすみだから",
+                  "en": "Because the teacher is absent",
+                  "romaji": "Sensei ga yasumi da kara"
+                },
+                {
+                  "jp": "テストがあるから",
+                  "reading": "テストがあるから",
+                  "en": "Because there is a test",
+                  "romaji": "Tesuto ga aru kara"
+                },
+                {
+                  "jp": "学校のイベントがあるから",
+                  "reading": "がっこうのイベントがあるから",
+                  "en": "Because there is a school event",
+                  "romaji": "Gakkou no ibento ga aru kara"
+                },
+                {
+                  "jp": "祝日だから",
+                  "reading": "しゅくじつだから",
+                  "en": "Because it is a national holiday",
+                  "romaji": "Shukujitsu da kara"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The last line explains 「金曜日は学校のイベントがあるため、授業はありません」 (Because there is a school event)."
+              "explanation": "The last line explains 「金曜日は学校のイベントがあるため、授業はありません」 (Because there is a school event).",
+              "promptRomaji": "Naze kinyoubi ni jugyou ga arimasen ka."
             }
           ]
         },
@@ -524,10 +1000,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "午前", "reading": "ごぜん", "romaji": "gozen", "meaning": "morning / AM" },
-            { "word": "午後", "reading": "ごご", "romaji": "gogo", "meaning": "afternoon / PM" },
-            { "word": "紅茶", "reading": "こうちゃ", "romaji": "koucha", "meaning": "black tea" },
-            { "word": "八百円", "reading": "はっぴゃくえん", "romaji": "happyaku-en", "meaning": "800 yen" }
+            {
+              "word": "午前",
+              "reading": "ごぜん",
+              "romaji": "gozen",
+              "meaning": "morning / AM"
+            },
+            {
+              "word": "午後",
+              "reading": "ごご",
+              "romaji": "gogo",
+              "meaning": "afternoon / PM"
+            },
+            {
+              "word": "紅茶",
+              "reading": "こうちゃ",
+              "romaji": "koucha",
+              "meaning": "black tea"
+            },
+            {
+              "word": "八百円",
+              "reading": "はっぴゃくえん",
+              "romaji": "happyaku-en",
+              "meaning": "800 yen"
+            }
           ],
           "questions": [
             {
@@ -536,13 +1032,34 @@
               "promptReading": "Bセットにはなにがはいっていますか。",
               "promptEn": "What comes in Set B?",
               "options": [
-                { "jp": "カレーとサラダ", "reading": "カレーとサラダ", "en": "Curry and salad" },
-                { "jp": "サンドイッチとスープ", "reading": "サンドイッチとスープ", "en": "Sandwich and soup" },
-                { "jp": "カレーとスープ", "reading": "カレーとスープ", "en": "Curry and soup" },
-                { "jp": "サンドイッチとサラダ", "reading": "サンドイッチとサラダ", "en": "Sandwich and salad" }
+                {
+                  "jp": "カレーとサラダ",
+                  "reading": "カレーとサラダ",
+                  "en": "Curry and salad",
+                  "romaji": "Karee to sarada"
+                },
+                {
+                  "jp": "サンドイッチとスープ",
+                  "reading": "サンドイッチとスープ",
+                  "en": "Sandwich and soup",
+                  "romaji": "Sandoicchi to suupu"
+                },
+                {
+                  "jp": "カレーとスープ",
+                  "reading": "カレーとスープ",
+                  "en": "Curry and soup",
+                  "romaji": "Karee to suupu"
+                },
+                {
+                  "jp": "サンドイッチとサラダ",
+                  "reading": "サンドイッチとサラダ",
+                  "en": "Sandwich and salad",
+                  "romaji": "Sandoicchi to sarada"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The menu states 「Bセットはサンドイッチとスープで七百円です」 (Set B is sandwich and soup for 700 yen)."
+              "explanation": "The menu states 「Bセットはサンドイッチとスープで七百円です」 (Set B is sandwich and soup for 700 yen).",
+              "promptRomaji": "Bii setto ni wa nani ga haitte imasu ka."
             },
             {
               "id": "n5_reading_008_q2",
@@ -550,13 +1067,34 @@
               "promptReading": "Aセットとアイスクリームをたのむと、いくらですか。",
               "promptEn": "How much is it if you order Set A with ice cream?",
               "options": [
-                { "jp": "七百円", "reading": "ななひゃくえん", "en": "700 yen" },
-                { "jp": "八百円", "reading": "はっぴゃくえん", "en": "800 yen" },
-                { "jp": "九百円", "reading": "きゅうひゃくえん", "en": "900 yen" },
-                { "jp": "千円", "reading": "せんえん", "en": "1,000 yen" }
+                {
+                  "jp": "七百円",
+                  "reading": "ななひゃくえん",
+                  "en": "700 yen",
+                  "romaji": "Nanahyaku-en"
+                },
+                {
+                  "jp": "八百円",
+                  "reading": "はっぴゃくえん",
+                  "en": "800 yen",
+                  "romaji": "Happyaku-en"
+                },
+                {
+                  "jp": "九百円",
+                  "reading": "きゅうひゃくえん",
+                  "en": "900 yen",
+                  "romaji": "Kyuuhyaku-en"
+                },
+                {
+                  "jp": "千円",
+                  "reading": "せんえん",
+                  "en": "1,000 yen",
+                  "romaji": "Sen-en"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "Set A is 800 yen (八百円) and adding ice cream costs +100 yen (百円プラス), making 900 yen (九百円)."
+              "explanation": "Set A is 800 yen (八百円) and adding ice cream costs +100 yen (百円プラス), making 900 yen (九百円).",
+              "promptRomaji": "Ee setto to aisukuriimu wo tanomu to, ikura desu ka."
             },
             {
               "id": "n5_reading_008_q3",
@@ -564,13 +1102,34 @@
               "promptReading": "ランチセットはなんじまでたのめますか。",
               "promptEn": "Until what time can you order the lunch set?",
               "options": [
-                { "jp": "午前十一時半", "reading": "ごぜんじゅういちじはん", "en": "11:30 AM" },
-                { "jp": "午後一時", "reading": "ごごいちじ", "en": "1:00 PM" },
-                { "jp": "午後二時", "reading": "ごごにじ", "en": "2:00 PM" },
-                { "jp": "午後三時", "reading": "ごごさんじ", "en": "3:00 PM" }
+                {
+                  "jp": "午前十一時半",
+                  "reading": "ごぜんじゅういちじはん",
+                  "en": "11:30 AM",
+                  "romaji": "Gozen juuichijihan"
+                },
+                {
+                  "jp": "午後一時",
+                  "reading": "ごごいちじ",
+                  "en": "1:00 PM",
+                  "romaji": "Gogo ichiji"
+                },
+                {
+                  "jp": "午後二時",
+                  "reading": "ごごにじ",
+                  "en": "2:00 PM",
+                  "romaji": "Gogo niji"
+                },
+                {
+                  "jp": "午後三時",
+                  "reading": "ごごさんじ",
+                  "en": "3:00 PM",
+                  "romaji": "Gogo sanji"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The first line states 「午前十一時半から午後二時までです」 (From 11:30 AM until 2:00 PM)."
+              "explanation": "The first line states 「午前十一時半から午後二時までです」 (From 11:30 AM until 2:00 PM).",
+              "promptRomaji": "Ranchi setto wa nanji made tanomemasu ka."
             }
           ]
         }
@@ -611,10 +1170,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "起きる", "reading": "おきる", "romaji": "okiru", "meaning": "to wake up" },
-            { "word": "卵", "reading": "たまご", "romaji": "tamago", "meaning": "egg" },
-            { "word": "歩く", "reading": "あるく", "romaji": "aruku", "meaning": "to walk" },
-            { "word": "音楽", "reading": "おんがく", "romaji": "ongaku", "meaning": "music" }
+            {
+              "word": "起きる",
+              "reading": "おきる",
+              "romaji": "okiru",
+              "meaning": "to wake up"
+            },
+            {
+              "word": "卵",
+              "reading": "たまご",
+              "romaji": "tamago",
+              "meaning": "egg"
+            },
+            {
+              "word": "歩く",
+              "reading": "あるく",
+              "romaji": "aruku",
+              "meaning": "to walk"
+            },
+            {
+              "word": "音楽",
+              "reading": "おんがく",
+              "romaji": "ongaku",
+              "meaning": "music"
+            }
           ],
           "questions": [
             {
@@ -623,13 +1202,34 @@
               "promptReading": "このひとはいえからえきまでどうやっていきますか。",
               "promptEn": "How does this person get from home to the station?",
               "options": [
-                { "jp": "バスで行きます", "reading": "バスでいきます", "en": "By bus" },
-                { "jp": "自転車で行きます", "reading": "じてんしゃでいきます", "en": "By bicycle" },
-                { "jp": "歩いて行きます", "reading": "あるいていきます", "en": "On foot (walking)" },
-                { "jp": "車で行きます", "reading": "くるまでいきます", "en": "By car" }
+                {
+                  "jp": "バスで行きます",
+                  "reading": "バスでいきます",
+                  "en": "By bus",
+                  "romaji": "Basu de ikimasu"
+                },
+                {
+                  "jp": "自転車で行きます",
+                  "reading": "じてんしゃでいきます",
+                  "en": "By bicycle",
+                  "romaji": "Jitensha de ikimasu"
+                },
+                {
+                  "jp": "歩いて行きます",
+                  "reading": "あるいていきます",
+                  "en": "On foot (walking)",
+                  "romaji": "Aruite ikimasu"
+                },
+                {
+                  "jp": "車で行きます",
+                  "reading": "くるまでいきます",
+                  "en": "By car",
+                  "romaji": "Kuruma de ikimasu"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The passage says 「駅まで十分ぐらい歩きます」 (I walk about 10 minutes to the station)."
+              "explanation": "The passage says 「駅まで十分ぐらい歩きます」 (I walk about 10 minutes to the station).",
+              "promptRomaji": "Kono hito wa ie kara eki made dou yatte ikimasu ka."
             },
             {
               "id": "n5_reading_009_q2",
@@ -637,13 +1237,34 @@
               "promptReading": "でんしゃのなかでよくなにをしますか。",
               "promptEn": "What does the writer often do on the train?",
               "options": [
-                { "jp": "本を読みます", "reading": "ほんをよみます", "en": "Reads a book" },
-                { "jp": "音楽を聞きます", "reading": "おんがくをききます", "en": "Listens to music" },
-                { "jp": "朝ごはんを食べます", "reading": "あさごはんをたべます", "en": "Eats breakfast" },
-                { "jp": "寝ます", "reading": "ねます", "en": "Sleeps" }
+                {
+                  "jp": "本を読みます",
+                  "reading": "ほんをよみます",
+                  "en": "Reads a book",
+                  "romaji": "Hon wo yomimasu"
+                },
+                {
+                  "jp": "音楽を聞きます",
+                  "reading": "おんがくをききます",
+                  "en": "Listens to music",
+                  "romaji": "Ongaku wo kikimasu"
+                },
+                {
+                  "jp": "朝ごはんを食べます",
+                  "reading": "あさごはんをたべます",
+                  "en": "Eats breakfast",
+                  "romaji": "Asagohan wo tabemasu"
+                },
+                {
+                  "jp": "寝ます",
+                  "reading": "ねます",
+                  "en": "Sleeps",
+                  "romaji": "Nemasu"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The final sentence says 「電車の中でよく音楽を聞きます」 (I often listen to music on the train)."
+              "explanation": "The final sentence says 「電車の中でよく音楽を聞きます」 (I often listen to music on the train).",
+              "promptRomaji": "Densha no naka de yoku nani wo shimasu ka."
             }
           ]
         },
@@ -675,10 +1296,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "妹", "reading": "いもうと", "romaji": "imouto", "meaning": "younger sister" },
-            { "word": "欲しい", "reading": "ほしい", "romaji": "hoshii", "meaning": "to want (something)" },
-            { "word": "高い", "reading": "たかい", "romaji": "takai", "meaning": "expensive" },
-            { "word": "靴", "reading": "くつ", "romaji": "kutsu", "meaning": "shoes" }
+            {
+              "word": "妹",
+              "reading": "いもうと",
+              "romaji": "imouto",
+              "meaning": "younger sister"
+            },
+            {
+              "word": "欲しい",
+              "reading": "ほしい",
+              "romaji": "hoshii",
+              "meaning": "to want (something)"
+            },
+            {
+              "word": "高い",
+              "reading": "たかい",
+              "romaji": "takai",
+              "meaning": "expensive"
+            },
+            {
+              "word": "靴",
+              "reading": "くつ",
+              "romaji": "kutsu",
+              "meaning": "shoes"
+            }
           ],
           "questions": [
             {
@@ -687,13 +1328,34 @@
               "promptReading": "いもうとはなにいろのセーターをかいましたか。",
               "promptEn": "What color sweater did the younger sister buy?",
               "options": [
-                { "jp": "赤", "reading": "あか", "en": "Red" },
-                { "jp": "白", "reading": "しろ", "en": "White" },
-                { "jp": "黒", "reading": "くろ", "en": "Black" },
-                { "jp": "青", "reading": "あお", "en": "Blue" }
+                {
+                  "jp": "赤",
+                  "reading": "あか",
+                  "en": "Red",
+                  "romaji": "Aka"
+                },
+                {
+                  "jp": "白",
+                  "reading": "しろ",
+                  "en": "White",
+                  "romaji": "Shiro"
+                },
+                {
+                  "jp": "黒",
+                  "reading": "くろ",
+                  "en": "Black",
+                  "romaji": "Kuro"
+                },
+                {
+                  "jp": "青",
+                  "reading": "あお",
+                  "en": "Blue",
+                  "romaji": "Ao"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "She wanted a red sweater, but it was expensive, so 「妹は白いセーターを買いました」 (she bought a white sweater)."
+              "explanation": "She wanted a red sweater, but it was expensive, so 「妹は白いセーターを買いました」 (she bought a white sweater).",
+              "promptRomaji": "Imouto wa nani iro no seetaa wo kaimashita ka."
             },
             {
               "id": "n5_reading_010_q2",
@@ -701,13 +1363,34 @@
               "promptReading": "なぜいもうとはあかいセーターをかいませんでしたか。",
               "promptEn": "Why didn't the sister buy the red sweater?",
               "options": [
-                { "jp": "小さかったから", "reading": "ちいさかったから", "en": "Because it was too small" },
-                { "jp": "古かったから", "reading": "ふるかったから", "en": "Because it was old" },
-                { "jp": "少し高かったから", "reading": "すこしたかかったから", "en": "Because it was a bit expensive" },
-                { "jp": "店になかったから", "reading": "みせになかったから", "en": "Because the shop didn't have it" }
+                {
+                  "jp": "小さかったから",
+                  "reading": "ちいさかったから",
+                  "en": "Because it was too small",
+                  "romaji": "Chiisakatta kara"
+                },
+                {
+                  "jp": "古かったから",
+                  "reading": "ふるかったから",
+                  "en": "Because it was old",
+                  "romaji": "Furukatta kara"
+                },
+                {
+                  "jp": "少し高かったから",
+                  "reading": "すこしたかかったから",
+                  "en": "Because it was a bit expensive",
+                  "romaji": "Sukoshi takakatta kara"
+                },
+                {
+                  "jp": "店になかったから",
+                  "reading": "みせになかったから",
+                  "en": "Because the shop didn't have it",
+                  "romaji": "Mise ni nakatta kara"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The passage says 「赤いセーターは少し高かったです」 (The red sweater was a bit expensive)."
+              "explanation": "The passage says 「赤いセーターは少し高かったです」 (The red sweater was a bit expensive).",
+              "promptRomaji": "Naze imouto wa akai seetaa wo kaimasen deshita ka."
             },
             {
               "id": "n5_reading_010_q3",
@@ -715,13 +1398,34 @@
               "promptReading": "ふたりはかえるまえになにをしましたか。",
               "promptEn": "What did the two of them do before going home?",
               "options": [
-                { "jp": "映画を見ました", "reading": "えいがをみました", "en": "Watched a movie" },
-                { "jp": "コーヒーを飲みました", "reading": "コーヒーをのみました", "en": "Drank coffee" },
-                { "jp": "ラーメンを食べました", "reading": "ラーメンをたべました", "en": "Ate ramen" },
-                { "jp": "公園を歩きました", "reading": "こうえんをあるきました", "en": "Walked in the park" }
+                {
+                  "jp": "映画を見ました",
+                  "reading": "えいがをみました",
+                  "en": "Watched a movie",
+                  "romaji": "Eiga wo mimashita"
+                },
+                {
+                  "jp": "コーヒーを飲みました",
+                  "reading": "コーヒーをのみました",
+                  "en": "Drank coffee",
+                  "romaji": "Koohii wo nomimashita"
+                },
+                {
+                  "jp": "ラーメンを食べました",
+                  "reading": "ラーメンをたべました",
+                  "en": "Ate ramen",
+                  "romaji": "Raamen wo tabemashita"
+                },
+                {
+                  "jp": "公園を歩きました",
+                  "reading": "こうえんをあるきました",
+                  "en": "Walked in the park",
+                  "romaji": "Kouen wo arukimashita"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The last sentence says 「帰る前に、二人でラーメンを食べて」 (Before going home, the two of us ate ramen)."
+              "explanation": "The last sentence says 「帰る前に、二人でラーメンを食べて」 (Before going home, the two of us ate ramen).",
+              "promptRomaji": "Futari wa kaeru mae ni nani wo shimashita ka."
             }
           ]
         },
@@ -753,10 +1457,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "降る", "reading": "ふる", "romaji": "furu", "meaning": "to fall (rain/snow)" },
-            { "word": "公園", "reading": "こうえん", "romaji": "kouen", "meaning": "park" },
-            { "word": "掃除", "reading": "そうじ", "romaji": "souji", "meaning": "cleaning" },
-            { "word": "宿題", "reading": "しゅくだい", "romaji": "shukudai", "meaning": "homework" }
+            {
+              "word": "降る",
+              "reading": "ふる",
+              "romaji": "furu",
+              "meaning": "to fall (rain/snow)"
+            },
+            {
+              "word": "公園",
+              "reading": "こうえん",
+              "romaji": "kouen",
+              "meaning": "park"
+            },
+            {
+              "word": "掃除",
+              "reading": "そうじ",
+              "romaji": "souji",
+              "meaning": "cleaning"
+            },
+            {
+              "word": "宿題",
+              "reading": "しゅくだい",
+              "romaji": "shukudai",
+              "meaning": "homework"
+            }
           ],
           "questions": [
             {
@@ -765,13 +1489,34 @@
               "promptReading": "どうしてこうえんでテニスをしませんでしたか。",
               "promptEn": "Why didn't they play tennis in the park?",
               "options": [
-                { "jp": "宿題が多かったから", "reading": "しゅくだいがおおかったから", "en": "Because there was too much homework" },
-                { "jp": "雨が降っていたから", "reading": "あめがふっていたから", "en": "Because it was raining" },
-                { "jp": "友達が忙しかったから", "reading": "ともだちがいそがしかったから", "en": "Because the friend was busy" },
-                { "jp": "公園が遠かったから", "reading": "こうえんがとおかったから", "en": "Because the park was far" }
+                {
+                  "jp": "宿題が多かったから",
+                  "reading": "しゅくだいがおおかったから",
+                  "en": "Because there was too much homework",
+                  "romaji": "Shukudai ga ookatta kara"
+                },
+                {
+                  "jp": "雨が降っていたから",
+                  "reading": "あめがふっていたから",
+                  "en": "Because it was raining",
+                  "romaji": "Ame ga futte ita kara"
+                },
+                {
+                  "jp": "友達が忙しかったから",
+                  "reading": "ともだちがいそがしかったから",
+                  "en": "Because the friend was busy",
+                  "romaji": "Tomodachi ga isogashikatta kara"
+                },
+                {
+                  "jp": "公園が遠かったから",
+                  "reading": "こうえんがとおかったから",
+                  "en": "Because the park was far",
+                  "romaji": "Kouen ga tookatta kara"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The first paragraph says 「今日は朝から雨が降っていました」 (It was raining from the morning), so they couldn't play tennis."
+              "explanation": "The first paragraph says 「今日は朝から雨が降っていました」 (It was raining from the morning), so they couldn't play tennis.",
+              "promptRomaji": "Doushite kouen de tenisu wo shimasen deshita ka."
             },
             {
               "id": "n5_reading_011_q2",
@@ -779,13 +1524,34 @@
               "promptReading": "このひとはごぜんちゅうになにをしましたか。",
               "promptEn": "What did the writer do in the morning?",
               "options": [
-                { "jp": "ゲームをしてカレーを作りました", "reading": "ゲームをしてカレーをつくりました", "en": "Played games and made curry" },
-                { "jp": "テニスをしました", "reading": "テニスをしました", "en": "Played tennis" },
-                { "jp": "部屋の掃除と宿題をしました", "reading": "へやのそうじとしゅくだいをしました", "en": "Cleaned the room and did homework" },
-                { "jp": "友達の家へ行きました", "reading": "ともだちのいえへいきました", "en": "Went to a friend's house" }
+                {
+                  "jp": "ゲームをしてカレーを作りました",
+                  "reading": "ゲームをしてカレーをつくりました",
+                  "en": "Played games and made curry",
+                  "romaji": "Geemu wo shite karee wo tsukurimashita"
+                },
+                {
+                  "jp": "テニスをしました",
+                  "reading": "テニスをしました",
+                  "en": "Played tennis",
+                  "romaji": "Tenisu wo shimashita"
+                },
+                {
+                  "jp": "部屋の掃除と宿題をしました",
+                  "reading": "へやのそうじとしゅくだいをしました",
+                  "en": "Cleaned the room and did homework",
+                  "romaji": "Heya no souji to shukudai wo shimashita"
+                },
+                {
+                  "jp": "友達の家へ行きました",
+                  "reading": "ともだちのいえへいきました",
+                  "en": "Went to a friend's house",
+                  "romaji": "Tomodachi no ie e ikimashita"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "「午前中は部屋を掃除して、日本語の宿題をしました」 (In the morning I cleaned my room and did my Japanese homework). Games and curry were in the afternoon."
+              "explanation": "「午前中は部屋を掃除して、日本語の宿題をしました」 (In the morning I cleaned my room and did my Japanese homework). Games and curry were in the afternoon.",
+              "promptRomaji": "Kono hito wa gozenchuu ni nani wo shimashita ka."
             }
           ]
         },
@@ -817,10 +1583,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "趣味", "reading": "しゅみ", "romaji": "shumi", "meaning": "hobby" },
-            { "word": "写真", "reading": "しゃしん", "romaji": "shashin", "meaning": "photograph" },
-            { "word": "去年", "reading": "きょねん", "romaji": "kyonen", "meaning": "last year" },
-            { "word": "上手", "reading": "じょうず", "romaji": "jouzu", "meaning": "skilled / good at" }
+            {
+              "word": "趣味",
+              "reading": "しゅみ",
+              "romaji": "shumi",
+              "meaning": "hobby"
+            },
+            {
+              "word": "写真",
+              "reading": "しゃしん",
+              "romaji": "shashin",
+              "meaning": "photograph"
+            },
+            {
+              "word": "去年",
+              "reading": "きょねん",
+              "romaji": "kyonen",
+              "meaning": "last year"
+            },
+            {
+              "word": "上手",
+              "reading": "じょうず",
+              "romaji": "jouzu",
+              "meaning": "skilled / good at"
+            }
           ],
           "questions": [
             {
@@ -829,13 +1615,34 @@
               "promptReading": "カメラはだれにもらいましたか。",
               "promptEn": "Who gave the writer the camera?",
               "options": [
-                { "jp": "母", "reading": "はは", "en": "Mother" },
-                { "jp": "父", "reading": "ちち", "en": "Father" },
-                { "jp": "友達", "reading": "ともだち", "en": "A friend" },
-                { "jp": "兄", "reading": "あに", "en": "Older brother" }
+                {
+                  "jp": "母",
+                  "reading": "はは",
+                  "en": "Mother",
+                  "romaji": "Haha"
+                },
+                {
+                  "jp": "父",
+                  "reading": "ちち",
+                  "en": "Father",
+                  "romaji": "Chichi"
+                },
+                {
+                  "jp": "友達",
+                  "reading": "ともだち",
+                  "en": "A friend",
+                  "romaji": "Tomodachi"
+                },
+                {
+                  "jp": "兄",
+                  "reading": "あに",
+                  "en": "Older brother",
+                  "romaji": "Ani"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The first paragraph says 「去年の誕生日に父から小さいカメラをもらいました」 (I received a small camera from my father)."
+              "explanation": "The first paragraph says 「去年の誕生日に父から小さいカメラをもらいました」 (I received a small camera from my father).",
+              "promptRomaji": "Kamera wa dare ni moraimashita ka."
             },
             {
               "id": "n5_reading_012_q2",
@@ -843,13 +1650,34 @@
               "promptReading": "なんのしゃしんをとるのがいちばんすきですか。",
               "promptEn": "What does the writer like photographing the most?",
               "options": [
-                { "jp": "食べ物", "reading": "たべもの", "en": "Food" },
-                { "jp": "動物", "reading": "どうぶつ", "en": "Animals" },
-                { "jp": "花や空", "reading": "はなやそら", "en": "Flowers and the sky" },
-                { "jp": "電車", "reading": "でんしゃ", "en": "Trains" }
+                {
+                  "jp": "食べ物",
+                  "reading": "たべもの",
+                  "en": "Food",
+                  "romaji": "Tabemono"
+                },
+                {
+                  "jp": "動物",
+                  "reading": "どうぶつ",
+                  "en": "Animals",
+                  "romaji": "Doubutsu"
+                },
+                {
+                  "jp": "花や空",
+                  "reading": "はなやそら",
+                  "en": "Flowers and the sky",
+                  "romaji": "Hana ya sora"
+                },
+                {
+                  "jp": "電車",
+                  "reading": "でんしゃ",
+                  "en": "Trains",
+                  "romaji": "Densha"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The second paragraph states 「花や空の写真を撮るのがいちばん好きです」 (I like taking photos of flowers and the sky best)."
+              "explanation": "The second paragraph states 「花や空の写真を撮るのがいちばん好きです」 (I like taking photos of flowers and the sky best).",
+              "promptRomaji": "Nan no shashin wo toru no ga ichiban suki desu ka."
             },
             {
               "id": "n5_reading_012_q3",
@@ -857,13 +1685,34 @@
               "promptReading": "らいねんはなんのしゃしんをとりたいですか。",
               "promptEn": "What does the writer want to photograph next year?",
               "options": [
-                { "jp": "日本の海", "reading": "にほんのうみ", "en": "Japan's oceans" },
-                { "jp": "日本の山", "reading": "にほんのやま", "en": "Japan's mountains" },
-                { "jp": "東京の町", "reading": "とうきょうのまち", "en": "The city of Tokyo" },
-                { "jp": "家族の顔", "reading": "かぞくのかお", "en": "Family's faces" }
+                {
+                  "jp": "日本の海",
+                  "reading": "にほんのうみ",
+                  "en": "Japan's oceans",
+                  "romaji": "Nihon no umi"
+                },
+                {
+                  "jp": "日本の山",
+                  "reading": "にほんのやま",
+                  "en": "Japan's mountains",
+                  "romaji": "Nihon no yama"
+                },
+                {
+                  "jp": "東京の町",
+                  "reading": "とうきょうのまち",
+                  "en": "The city of Tokyo",
+                  "romaji": "Toukyou no machi"
+                },
+                {
+                  "jp": "家族の顔",
+                  "reading": "かぞくのかお",
+                  "en": "Family's faces",
+                  "romaji": "Kazoku no kao"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The last sentence says 「来年は日本の山の写真を撮りたいです」 (Next year I want to take photos of Japan's mountains)."
+              "explanation": "The last sentence says 「来年は日本の山の写真を撮りたいです」 (Next year I want to take photos of Japan's mountains).",
+              "promptRomaji": "Rainen wa nan no shashin wo toritai desu ka."
             }
           ]
         }
@@ -904,10 +1753,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "旅行", "reading": "りょこう", "romaji": "ryokou", "meaning": "trip / travel" },
-            { "word": "新幹線", "reading": "しんかんせん", "romaji": "shinkansen", "meaning": "bullet train" },
-            { "word": "お寺", "reading": "おてら", "romaji": "otera", "meaning": "temple" },
-            { "word": "お土産", "reading": "おみやげ", "romaji": "omiyage", "meaning": "souvenir" }
+            {
+              "word": "旅行",
+              "reading": "りょこう",
+              "romaji": "ryokou",
+              "meaning": "trip / travel"
+            },
+            {
+              "word": "新幹線",
+              "reading": "しんかんせん",
+              "romaji": "shinkansen",
+              "meaning": "bullet train"
+            },
+            {
+              "word": "お寺",
+              "reading": "おてら",
+              "romaji": "otera",
+              "meaning": "temple"
+            },
+            {
+              "word": "お土産",
+              "reading": "おみやげ",
+              "romaji": "omiyage",
+              "meaning": "souvenir"
+            }
           ],
           "questions": [
             {
@@ -916,13 +1785,34 @@
               "promptReading": "このひとはなんにちかんきょうとへいきましたか。",
               "promptEn": "How many days did the writer spend in Kyoto?",
               "options": [
-                { "jp": "二日間", "reading": "ふつかかん", "en": "2 days" },
-                { "jp": "三日間", "reading": "みっかかん", "en": "3 days" },
-                { "jp": "四日間", "reading": "よっかかん", "en": "4 days" },
-                { "jp": "一週間", "reading": "いっしゅうかん", "en": "1 week" }
+                {
+                  "jp": "二日間",
+                  "reading": "ふつかかん",
+                  "en": "2 days",
+                  "romaji": "Futsukakan"
+                },
+                {
+                  "jp": "三日間",
+                  "reading": "みっかかん",
+                  "en": "3 days",
+                  "romaji": "Mikkakan"
+                },
+                {
+                  "jp": "四日間",
+                  "reading": "よっかかん",
+                  "en": "4 days",
+                  "romaji": "Yokkakan"
+                },
+                {
+                  "jp": "一週間",
+                  "reading": "いっしゅうかん",
+                  "en": "1 week",
+                  "romaji": "Isshuukan"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The first paragraph says 「三日間京都へ旅行に行きました」 (I went on a 3-day trip to Kyoto)."
+              "explanation": "The first paragraph says 「三日間京都へ旅行に行きました」 (I went on a 3-day trip to Kyoto).",
+              "promptRomaji": "Kono hito wa nannichikan Kyouto e ikimashita ka."
             },
             {
               "id": "n5_reading_013_q2",
@@ -930,13 +1820,34 @@
               "promptReading": "とうきょうからきょうとまでどうやっていきましたか。",
               "promptEn": "How did the writer travel from Tokyo to Kyoto?",
               "options": [
-                { "jp": "飛行機", "reading": "ひこうき", "en": "By airplane" },
-                { "jp": "バス", "reading": "バス", "en": "By bus" },
-                { "jp": "新幹線", "reading": "しんかんせん", "en": "By bullet train" },
-                { "jp": "車", "reading": "くるま", "en": "By car" }
+                {
+                  "jp": "飛行機",
+                  "reading": "ひこうき",
+                  "en": "By airplane",
+                  "romaji": "Hikouki"
+                },
+                {
+                  "jp": "バス",
+                  "reading": "バス",
+                  "en": "By bus",
+                  "romaji": "Basu"
+                },
+                {
+                  "jp": "新幹線",
+                  "reading": "しんかんせん",
+                  "en": "By bullet train",
+                  "romaji": "Shinkansen"
+                },
+                {
+                  "jp": "車",
+                  "reading": "くるま",
+                  "en": "By car",
+                  "romaji": "Kuruma"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The second paragraph states 「東京から新幹線で行きました」 (I went by bullet train from Tokyo)."
+              "explanation": "The second paragraph states 「東京から新幹線で行きました」 (I went by bullet train from Tokyo).",
+              "promptRomaji": "Toukyou kara Kyouto made dou yatte ikimashita ka."
             },
             {
               "id": "n5_reading_013_q3",
@@ -944,13 +1855,34 @@
               "promptReading": "おみやげはどうしますか。",
               "promptEn": "What will the writer do with the souvenir?",
               "options": [
-                { "jp": "郵便で送ります", "reading": "ゆうびんでおくります", "en": "Send it by mail" },
-                { "jp": "今度会う時に渡します", "reading": "こんどあうときにわたします", "en": "Give it next time they meet" },
-                { "jp": "自分で食べます", "reading": "じぶんでたべます", "en": "Eat it themselves" },
-                { "jp": "まだ買っていません", "reading": "まだかっていません", "en": "Hasn't bought it yet" }
+                {
+                  "jp": "郵便で送ります",
+                  "reading": "ゆうびんでおくります",
+                  "en": "Send it by mail",
+                  "romaji": "Yuubin de okurimasu"
+                },
+                {
+                  "jp": "今度会う時に渡します",
+                  "reading": "こんどあうときにわたします",
+                  "en": "Give it next time they meet",
+                  "romaji": "Kondo au toki ni watashimasu"
+                },
+                {
+                  "jp": "自分で食べます",
+                  "reading": "じぶんでたべます",
+                  "en": "Eat it themselves",
+                  "romaji": "Jibun de tabemasu"
+                },
+                {
+                  "jp": "まだ買っていません",
+                  "reading": "まだかっていません",
+                  "en": "Hasn't bought it yet",
+                  "romaji": "Mada katte imasen"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The last sentence says 「今度会う時に渡しますね」 (I'll hand it to you next time we meet)."
+              "explanation": "The last sentence says 「今度会う時に渡しますね」 (I'll hand it to you next time we meet).",
+              "promptRomaji": "Omiyage wa dou shimasu ka."
             }
           ]
         },
@@ -982,10 +1914,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "涼しい", "reading": "すずしい", "romaji": "suzushii", "meaning": "cool (weather)" },
-            { "word": "牛乳", "reading": "ぎゅうにゅう", "romaji": "gyuunyuu", "meaning": "milk" },
-            { "word": "有名", "reading": "ゆうめい", "romaji": "yuumei", "meaning": "famous" },
-            { "word": "はがき", "reading": "はがき", "romaji": "hagaki", "meaning": "postcard" }
+            {
+              "word": "涼しい",
+              "reading": "すずしい",
+              "romaji": "suzushii",
+              "meaning": "cool (weather)"
+            },
+            {
+              "word": "牛乳",
+              "reading": "ぎゅうにゅう",
+              "romaji": "gyuunyuu",
+              "meaning": "milk"
+            },
+            {
+              "word": "有名",
+              "reading": "ゆうめい",
+              "romaji": "yuumei",
+              "meaning": "famous"
+            },
+            {
+              "word": "はがき",
+              "reading": "はがき",
+              "romaji": "hagaki",
+              "meaning": "postcard"
+            }
           ],
           "questions": [
             {
@@ -994,13 +1946,34 @@
               "promptReading": "いまのほっかいどうのてんきやきおんはどうですか。",
               "promptEn": "What is the weather/temperature like in Hokkaido right now?",
               "options": [
-                { "jp": "とても暑い", "reading": "とてもあつい", "en": "Very hot" },
-                { "jp": "とても涼しい", "reading": "とてもすずしい", "en": "Very cool" },
-                { "jp": "雪が降っている", "reading": "ゆきがふっている", "en": "It is snowing" },
-                { "jp": "風が強い", "reading": "かぜがつよい", "en": "Very windy" }
+                {
+                  "jp": "とても暑い",
+                  "reading": "とてもあつい",
+                  "en": "Very hot",
+                  "romaji": "Totemo atsui"
+                },
+                {
+                  "jp": "とても涼しい",
+                  "reading": "とてもすずしい",
+                  "en": "Very cool",
+                  "romaji": "Totemo suzushii"
+                },
+                {
+                  "jp": "雪が降っている",
+                  "reading": "ゆきがふっている",
+                  "en": "It is snowing",
+                  "romaji": "Yuki ga futte iru"
+                },
+                {
+                  "jp": "風が強い",
+                  "reading": "かぜがつよい",
+                  "en": "Very windy",
+                  "romaji": "Kaze ga tsuyoi"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The postcard contrasts hot Tokyo with Hokkaido: 「北海道はとても涼しくて気持ちがいいです」 (Hokkaido is very cool and pleasant)."
+              "explanation": "The postcard contrasts hot Tokyo with Hokkaido: 「北海道はとても涼しくて気持ちがいいです」 (Hokkaido is very cool and pleasant).",
+              "promptRomaji": "Ima no Hokkaidou no tenki ya kion wa dou desu ka."
             },
             {
               "id": "n5_reading_014_q2",
@@ -1008,13 +1981,34 @@
               "promptReading": "いつとうきょうへかえりますか。",
               "promptEn": "When will they return to Tokyo?",
               "options": [
-                { "jp": "火曜日", "reading": "かようび", "en": "Tuesday" },
-                { "jp": "水曜日", "reading": "すいようび", "en": "Wednesday" },
-                { "jp": "木曜日", "reading": "もくようび", "en": "Thursday" },
-                { "jp": "金曜日", "reading": "きんようび", "en": "Friday" }
+                {
+                  "jp": "火曜日",
+                  "reading": "かようび",
+                  "en": "Tuesday",
+                  "romaji": "Kayoubi"
+                },
+                {
+                  "jp": "水曜日",
+                  "reading": "すいようび",
+                  "en": "Wednesday",
+                  "romaji": "Suiyoubi"
+                },
+                {
+                  "jp": "木曜日",
+                  "reading": "もくようび",
+                  "en": "Thursday",
+                  "romaji": "Mokuyoubi"
+                },
+                {
+                  "jp": "金曜日",
+                  "reading": "きんようび",
+                  "en": "Friday",
+                  "romaji": "Kinyoubi"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The final sentence states 「木曜日に東京へ帰ります」 (We will return to Tokyo on Thursday)."
+              "explanation": "The final sentence states 「木曜日に東京へ帰ります」 (We will return to Tokyo on Thursday).",
+              "promptRomaji": "Itsu Toukyou e kaerimasu ka."
             }
           ]
         },
@@ -1046,10 +2040,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "便利", "reading": "べんり", "romaji": "benri", "meaning": "convenient" },
-            { "word": "銀行", "reading": "ぎんこう", "romaji": "ginkou", "meaning": "bank" },
-            { "word": "川", "reading": "かわ", "romaji": "kawa", "meaning": "river" },
-            { "word": "咲く", "reading": "さく", "romaji": "saku", "meaning": "to bloom" }
+            {
+              "word": "便利",
+              "reading": "べんり",
+              "romaji": "benri",
+              "meaning": "convenient"
+            },
+            {
+              "word": "銀行",
+              "reading": "ぎんこう",
+              "romaji": "ginkou",
+              "meaning": "bank"
+            },
+            {
+              "word": "川",
+              "reading": "かわ",
+              "romaji": "kawa",
+              "meaning": "river"
+            },
+            {
+              "word": "咲く",
+              "reading": "さく",
+              "romaji": "saku",
+              "meaning": "to bloom"
+            }
           ],
           "questions": [
             {
@@ -1058,13 +2072,34 @@
               "promptReading": "このまちにないものはどれですか。",
               "promptEn": "Which of these is NOT in this town?",
               "options": [
-                { "jp": "スーパー", "reading": "スーパー", "en": "A supermarket" },
-                { "jp": "銀行", "reading": "ぎんこう", "en": "A bank" },
-                { "jp": "大きいデパート", "reading": "おおきいデパート", "en": "A big department store" },
-                { "jp": "きれいな川", "reading": "きれいなかわ", "en": "A pretty river" }
+                {
+                  "jp": "スーパー",
+                  "reading": "スーパー",
+                  "en": "A supermarket",
+                  "romaji": "Suupaa"
+                },
+                {
+                  "jp": "銀行",
+                  "reading": "ぎんこう",
+                  "en": "A bank",
+                  "romaji": "Ginkou"
+                },
+                {
+                  "jp": "大きいデパート",
+                  "reading": "おおきいデパート",
+                  "en": "A big department store",
+                  "romaji": "Ookii depaato"
+                },
+                {
+                  "jp": "きれいな川",
+                  "reading": "きれいなかわ",
+                  "en": "A pretty river",
+                  "romaji": "Kirei na kawa"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The first paragraph explicitly says 「大きいデパートはありません」 (There are no big department stores)."
+              "explanation": "The first paragraph explicitly says 「大きいデパートはありません」 (There are no big department stores).",
+              "promptRomaji": "Kono machi ni nai mono wa dore desu ka."
             },
             {
               "id": "n5_reading_015_q2",
@@ -1072,13 +2107,34 @@
               "promptReading": "はるになると、かわのよこになにがさきますか。",
               "promptEn": "What blooms beside the river in spring?",
               "options": [
-                { "jp": "ばら", "reading": "ばら", "en": "Roses" },
-                { "jp": "桜", "reading": "さくら", "en": "Cherry blossoms" },
-                { "jp": "ひまわり", "reading": "ひまわり", "en": "Sunflowers" },
-                { "jp": "チューリップ", "reading": "チューリップ", "en": "Tulips" }
+                {
+                  "jp": "ばら",
+                  "reading": "ばら",
+                  "en": "Roses",
+                  "romaji": "Bara"
+                },
+                {
+                  "jp": "桜",
+                  "reading": "さくら",
+                  "en": "Cherry blossoms",
+                  "romaji": "Sakura"
+                },
+                {
+                  "jp": "ひまわり",
+                  "reading": "ひまわり",
+                  "en": "Sunflowers",
+                  "romaji": "Himawari"
+                },
+                {
+                  "jp": "チューリップ",
+                  "reading": "チューリップ",
+                  "en": "Tulips",
+                  "romaji": "Chuurippu"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The second paragraph says 「春になると、川の横に桜がたくさん咲きます」 (In spring, many cherry blossoms bloom beside the river)."
+              "explanation": "The second paragraph says 「春になると、川の横に桜がたくさん咲きます」 (In spring, many cherry blossoms bloom beside the river).",
+              "promptRomaji": "Haru ni naru to, kawa no yoko ni nani ga sakimasu ka."
             },
             {
               "id": "n5_reading_015_q3",
@@ -1086,13 +2142,34 @@
               "promptReading": "はるにまちのひとたちはかわのちかくでなにをしますか。",
               "promptEn": "What do the townspeople do near the river in spring?",
               "options": [
-                { "jp": "川で泳ぎます", "reading": "かわでおよぎます", "en": "Swim in the river" },
-                { "jp": "お弁当を食べます", "reading": "おべんとうをたべます", "en": "Eat lunch boxes" },
-                { "jp": "買い物をします", "reading": "かいものをします", "en": "Go shopping" },
-                { "jp": "テニスをします", "reading": "テニスをします", "en": "Play tennis" }
+                {
+                  "jp": "川で泳ぎます",
+                  "reading": "かわでおよぎます",
+                  "en": "Swim in the river",
+                  "romaji": "Kawa de oyogimasu"
+                },
+                {
+                  "jp": "お弁当を食べます",
+                  "reading": "おべんとうをたべます",
+                  "en": "Eat lunch boxes",
+                  "romaji": "Obentou wo tabemasu"
+                },
+                {
+                  "jp": "買い物をします",
+                  "reading": "かいものをします",
+                  "en": "Go shopping",
+                  "romaji": "Kaimono wo shimasu"
+                },
+                {
+                  "jp": "テニスをします",
+                  "reading": "テニスをします",
+                  "en": "Play tennis",
+                  "romaji": "Tenisu wo shimasu"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The last paragraph says 「町の人たちは川の近くでお弁当を食べます」 (The townspeople eat lunch boxes near the river)."
+              "explanation": "The last paragraph says 「町の人たちは川の近くでお弁当を食べます」 (The townspeople eat lunch boxes near the river).",
+              "promptRomaji": "Haru ni machi no hitotachi wa kawa no chikaku de nani wo shimasu ka."
             }
           ]
         },
@@ -1124,10 +2201,30 @@
             }
           ],
           "keyVocabulary": [
-            { "word": "東口", "reading": "ひがしぐち", "romaji": "higashiguchi", "meaning": "east exit" },
-            { "word": "明るい", "reading": "あかるい", "romaji": "akarui", "meaning": "bright" },
-            { "word": "安い", "reading": "やすい", "romaji": "yasui", "meaning": "inexpensive / cheap" },
-            { "word": "込む", "reading": "こむ", "romaji": "komu", "meaning": "to get crowded" }
+            {
+              "word": "東口",
+              "reading": "ひがしぐち",
+              "romaji": "higashiguchi",
+              "meaning": "east exit"
+            },
+            {
+              "word": "明るい",
+              "reading": "あかるい",
+              "romaji": "akarui",
+              "meaning": "bright"
+            },
+            {
+              "word": "安い",
+              "reading": "やすい",
+              "romaji": "yasui",
+              "meaning": "inexpensive / cheap"
+            },
+            {
+              "word": "込む",
+              "reading": "こむ",
+              "romaji": "komu",
+              "meaning": "to get crowded"
+            }
           ],
           "questions": [
             {
@@ -1136,13 +2233,34 @@
               "promptReading": "あたらしいうどんやはどこにありますか。",
               "promptEn": "Where is the new udon shop?",
               "options": [
-                { "jp": "駅の西口から三分", "reading": "えきのにしぐちからさんぷん", "en": "3 minutes from the west exit" },
-                { "jp": "駅の東口から三分", "reading": "えきのひがしぐちからさんぷん", "en": "3 minutes from the east exit" },
-                { "jp": "駅の東口から十分", "reading": "えきのひがしぐちからじゅっぷん", "en": "10 minutes from the east exit" },
-                { "jp": "会社の隣", "reading": "かいしゃのとなり", "en": "Next to the office" }
+                {
+                  "jp": "駅の西口から三分",
+                  "reading": "えきのにしぐちからさんぷん",
+                  "en": "3 minutes from the west exit",
+                  "romaji": "Eki no nishiguchi kara sanpun"
+                },
+                {
+                  "jp": "駅の東口から三分",
+                  "reading": "えきのひがしぐちからさんぷん",
+                  "en": "3 minutes from the east exit",
+                  "romaji": "Eki no higashiguchi kara sanpun"
+                },
+                {
+                  "jp": "駅の東口から十分",
+                  "reading": "えきのひがしぐちからじゅっぷん",
+                  "en": "10 minutes from the east exit",
+                  "romaji": "Eki no higashiguchi kara juppun"
+                },
+                {
+                  "jp": "会社の隣",
+                  "reading": "かいしゃのとなり",
+                  "en": "Next to the office",
+                  "romaji": "Kaisha no tonari"
+                }
               ],
               "correctIndex": 1,
-              "explanation": "The first sentence says 「駅の東口から歩いて三分の所」 (a 3-minute walk from the station's east exit)."
+              "explanation": "The first sentence says 「駅の東口から歩いて三分の所」 (a 3-minute walk from the station's east exit).",
+              "promptRomaji": "Atarashii udon-ya wa doko ni arimasu ka."
             },
             {
               "id": "n5_reading_016_q2",
@@ -1150,13 +2268,34 @@
               "promptReading": "このみせはどんなみせでしたか。",
               "promptEn": "What was the shop like?",
               "options": [
-                { "jp": "広くて静かでした", "reading": "ひろくてしずかでした", "en": "Spacious and quiet" },
-                { "jp": "狭くて暗かったです", "reading": "せまくてくらかったです", "en": "Small and dark" },
-                { "jp": "あまり広くないが、明るくてきれいでした", "reading": "あまりひろくないが、あかるくてきれいでした", "en": "Not very big, but bright and clean" },
-                { "jp": "高くておいしかったです", "reading": "たかくておいしかったです", "en": "Expensive and delicious" }
+                {
+                  "jp": "広くて静かでした",
+                  "reading": "ひろくてしずかでした",
+                  "en": "Spacious and quiet",
+                  "romaji": "Hirokute shizuka deshita"
+                },
+                {
+                  "jp": "狭くて暗かったです",
+                  "reading": "せまくてくらかったです",
+                  "en": "Small and dark",
+                  "romaji": "Semakute kurakatta desu"
+                },
+                {
+                  "jp": "あまり広くないが、明るくてきれいでした",
+                  "reading": "あまりひろくないが、あかるくてきれいでした",
+                  "en": "Not very big, but bright and clean",
+                  "romaji": "Amari hirokunai ga, akarukute kirei deshita"
+                },
+                {
+                  "jp": "高くておいしかったです",
+                  "reading": "たかくておいしかったです",
+                  "en": "Expensive and delicious",
+                  "romaji": "Takakute oishikatta desu"
+                }
               ],
               "correctIndex": 2,
-              "explanation": "The review states 「店はあまり広くありませんが、明るくてとてもきれいでした」 (Not very spacious, but bright and very clean)."
+              "explanation": "The review states 「店はあまり広くありませんが、明るくてとてもきれいでした」 (Not very spacious, but bright and very clean).",
+              "promptRomaji": "Kono mise wa donna mise deshita ka."
             },
             {
               "id": "n5_reading_016_q3",
@@ -1164,13 +2303,34 @@
               "promptReading": "なんじごろいくのがいいですか。",
               "promptEn": "Around what time is it best to go?",
               "options": [
-                { "jp": "十一時半ごろ", "reading": "じゅういちじはんごろ", "en": "Around 11:30" },
-                { "jp": "十二時ちょうど", "reading": "じゅうにじちょうど", "en": "Right at 12:00" },
-                { "jp": "午後三時ごろ", "reading": "ごごさんじごろ", "en": "Around 3:00 PM" },
-                { "jp": "夜七時ごろ", "reading": "よるしちじごろ", "en": "Around 7:00 PM" }
+                {
+                  "jp": "十一時半ごろ",
+                  "reading": "じゅういちじはんごろ",
+                  "en": "Around 11:30",
+                  "romaji": "Juuichijihan goro"
+                },
+                {
+                  "jp": "十二時ちょうど",
+                  "reading": "じゅうにじちょうど",
+                  "en": "Right at 12:00",
+                  "romaji": "Juuniji choudo"
+                },
+                {
+                  "jp": "午後三時ごろ",
+                  "reading": "ごごさんじごろ",
+                  "en": "Around 3:00 PM",
+                  "romaji": "Gogo sanji goro"
+                },
+                {
+                  "jp": "夜七時ごろ",
+                  "reading": "よるしちじごろ",
+                  "en": "Around 7:00 PM",
+                  "romaji": "Yoru shichiji goro"
+                }
               ],
               "correctIndex": 0,
-              "explanation": "Since 12:00 gets crowded, the reviewer recommends going around 11:30: 「十一時半ごろ行くのがおすすめです」."
+              "explanation": "Since 12:00 gets crowded, the reviewer recommends going around 11:30: 「十一時半ごろ行くのがおすすめです」.",
+              "promptRomaji": "Nanji goro iku no ga ii desu ka."
             }
           ]
         }

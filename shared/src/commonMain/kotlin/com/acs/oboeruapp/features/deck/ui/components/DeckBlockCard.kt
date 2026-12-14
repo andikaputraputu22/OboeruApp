@@ -65,6 +65,7 @@ fun getBlockAccentColor(topic: DeckTopic, activityType: DeckActivityType): Color
         topic == DeckTopic.N5_KANJI -> colors.violet
         topic == DeckTopic.N5_GRAMMAR && activityType == DeckActivityType.QUIZ -> colors.teal
         topic == DeckTopic.N5_GRAMMAR -> colors.emerald
+        topic == DeckTopic.N5_READING -> colors.amber
         else -> colors.sky
     }
 }
@@ -105,6 +106,7 @@ fun DeckBlockCard(
             DeckTopic.N5_VOCAB -> "JLPT N5 · 12 units · 240 words"
             DeckTopic.N5_KANJI -> "JLPT N5 · 8 units · 80 kanji"
             DeckTopic.N5_GRAMMAR -> "JLPT N5 · 8 units · 48 patterns"
+            DeckTopic.N5_READING -> "JLPT N5 · 4 units · 16 passages"
             else -> "${block.topic.badgeLabel} · Browse units"
         }
         DeckActivityType.REVIEW -> {
