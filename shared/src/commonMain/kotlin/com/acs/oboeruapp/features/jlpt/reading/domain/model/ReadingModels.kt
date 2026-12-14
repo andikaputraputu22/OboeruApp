@@ -1,0 +1,80 @@
+package com.acs.oboeruapp.features.jlpt.reading.domain.model
+
+import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnitWithProgress
+import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class ReadingParagraph(
+    val jp: String,
+    val reading: String,
+    val romaji: String,
+    val en: String,
+)
+
+@Serializable
+data class ReadingKeyWord(
+    val word: String,
+    val reading: String,
+    val romaji: String,
+    val meaning: String,
+)
+
+@Serializable
+data class ReadingQuestionOption(
+    val jp: String,
+    val reading: String,
+    val en: String,
+)
+
+@Serializable
+data class ReadingQuestion(
+    val id: String,
+    val promptJp: String,
+    val promptReading: String,
+    val promptEn: String,
+    val options: List<ReadingQuestionOption>,
+    val correctIndex: Int,
+    val explanation: String,
+)
+
+data class ReadingPassage(
+    val id: String,
+    val level: JlptLevel,
+    val unitId: String,
+    val title: String,
+    val titleReading: String,
+    val titleEn: String,
+    val category: String,
+    val readingTimeSec: Int,
+    val paragraphs: List<ReadingParagraph>,
+    val keyVocabulary: List<ReadingKeyWord>,
+    val questions: List<ReadingQuestion>,
+    val sortOrder: Int,
+) {
+    val estimatedMinutes: Int
+        get() = ((readingTimeSec + 59) / 60).coerceAtLeast(1)
+
+    val readingTimeLabel: String
+        get() = "~$estimatedMinutes min"
+
+    val questionCountLabel: String
+        get() = if (questions.size == 1) "1 question" else "${questions.size} questions"
+}
+
+data class ReadingPassageWithProgress(
+    val passage: ReadingPassage,
+    val status: ProgressStatus = ProgressStatus.NEW,
+    val lastReviewedAt: Long? = null,
+    val correctCount: Int = 0,
+    val wrongCount: Int = 0,
+) {
+    val isCompleted: Boolean
+        get() = status == ProgressStatus.MASTERED
+}
+
+data class ReadingUnitSection(
+    val unitWithProgress: CurriculumUnitWithProgress,
+    val passages: List<ReadingPassageWithProgress>,
+)

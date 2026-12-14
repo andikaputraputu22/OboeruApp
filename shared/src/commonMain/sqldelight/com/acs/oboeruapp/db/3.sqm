@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS reading_passage (
+    id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    unit_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    title_reading TEXT NOT NULL,
+    title_en TEXT NOT NULL,
+    category TEXT NOT NULL,
+    reading_time_sec INTEGER NOT NULL,
+    paragraphs_json TEXT NOT NULL,
+    key_vocab_json TEXT NOT NULL,
+    questions_json TEXT NOT NULL,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_reading_unit ON reading_passage(unit_id, sort_order);
+CREATE INDEX IF NOT EXISTS idx_reading_level ON reading_passage(jlpt_level, sort_order);

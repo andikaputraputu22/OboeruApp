@@ -5,6 +5,7 @@ import app.cash.sqldelight.coroutines.mapToList
 import app.cash.sqldelight.coroutines.mapToOne
 import com.acs.oboeruapp.core.data.local.N5GrammarSeeder
 import com.acs.oboeruapp.core.data.local.N5KanjiSeeder
+import com.acs.oboeruapp.core.data.local.N5ReadingSeeder
 import com.acs.oboeruapp.core.data.local.N5VocabSeeder
 import com.acs.oboeruapp.core.domain.entitlement.EntitlementProvider
 import com.acs.oboeruapp.core.domain.time.TimeProvider
@@ -31,6 +32,7 @@ class JlptCurriculumRepositoryImpl(
     private val n5VocabSeeder: N5VocabSeeder,
     private val n5KanjiSeeder: N5KanjiSeeder,
     private val n5GrammarSeeder: N5GrammarSeeder,
+    private val n5ReadingSeeder: N5ReadingSeeder,
     private val entitlementProvider: EntitlementProvider,
     private val timeProvider: TimeProvider,
 ) : JlptCurriculumRepository {
@@ -57,12 +59,18 @@ class JlptCurriculumRepositoryImpl(
             .asFlow()
             .mapToOne(Dispatchers.IO)
 
+        val readingFlow = database.readingPassageQueries
+            .selectReadingLevelMasterySummary(jlptLevel = levelCode)
+            .asFlow()
+            .mapToOne(Dispatchers.IO)
+
         return combine(
             unitsFlow,
             vocabFlow,
             kanjiFlow,
             grammarFlow,
-        ) { units, vocabSummary, kanjiSummary, grammarSummary ->
+            readingFlow,
+        ) { units, vocabSummary, kanjiSummary, grammarSummary, readingSummary ->
             val unitCountByModule = units.groupingBy { JlptModuleType.fromString(it.module_type) }.eachCount()
 
             listOf(
@@ -90,12 +98,21 @@ class JlptCurriculumRepositoryImpl(
                     totalCount = grammarSummary.total_count.toInt(),
                     unitCount = unitCountByModule[JlptModuleType.GRAMMAR] ?: 0,
                 ),
+                JlptModuleSummary(
+                    level = level,
+                    moduleType = JlptModuleType.READING,
+                    masteredCount = (readingSummary.mastered_count ?: 0L).toInt(),
+                    learningCount = (readingSummary.learning_count ?: 0L).toInt(),
+                    totalCount = readingSummary.total_count.toInt(),
+                    unitCount = unitCountByModule[JlptModuleType.READING] ?: 0,
+                ),
             )
         }.onStart {
             if (level == JlptLevel.N5) {
                 n5VocabSeeder.ensureSeeded()
                 n5KanjiSeeder.ensureSeeded()
                 n5GrammarSeeder.ensureSeeded()
+                n5ReadingSeeder.ensureSeeded()
             }
         }
     }
@@ -156,7 +173,20 @@ class JlptCurriculumRepositoryImpl(
                     }
                 }
 
-            JlptModuleType.READING,
+            JlptModuleType.READING -> database.readingPassageQueries
+                .selectReadingUnitMasteryByLevel(jlptLevel = levelCode)
+                .asFlow()
+                .mapToList(Dispatchers.IO)
+                .map { rows ->
+                    rows.associate { row ->
+                        row.unit_id to UnitMasteryRow(
+                            totalCount = row.total_count.toInt(),
+                            masteredCount = row.mastered_count.toInt(),
+                            learningCount = row.learning_count.toInt(),
+                        )
+                    }
+                }
+
             JlptModuleType.LISTENING -> flowOf(emptyMap())
         }
 
@@ -182,6 +212,7 @@ class JlptCurriculumRepositoryImpl(
                     JlptModuleType.VOCABULARY -> n5VocabSeeder.ensureSeeded()
                     JlptModuleType.KANJI -> n5KanjiSeeder.ensureSeeded()
                     JlptModuleType.GRAMMAR -> n5GrammarSeeder.ensureSeeded()
+                    JlptModuleType.READING -> n5ReadingSeeder.ensureSeeded()
                     else -> Unit
                 }
             }

@@ -50,6 +50,7 @@ import com.acs.oboeruapp.features.jlpt.grammar.ui.GrammarUnitDetailScreen
 import com.acs.oboeruapp.features.jlpt.kanji.flashcard.ui.KanjiFlashcardScreen
 import com.acs.oboeruapp.features.jlpt.kanji.quiz.ui.KanjiQuizScreen
 import com.acs.oboeruapp.features.jlpt.kanji.ui.KanjiUnitDetailScreen
+import com.acs.oboeruapp.features.jlpt.reading.ui.ReadingUnitsScreen
 import com.acs.oboeruapp.features.jlpt.units.ui.JlptModuleUnitsScreen
 import com.acs.oboeruapp.features.jlpt.vocab.flashcard.ui.VocabFlashcardScreen
 import com.acs.oboeruapp.features.jlpt.vocab.quiz.ui.VocabQuizScreen
@@ -402,7 +403,8 @@ private fun OboeruNavContent(
                         targetState.destination.hasRoute(Screen.KanaFlashcard::class) ||
                         targetState.destination.hasRoute(Screen.KanaQuiz::class) ||
                         targetState.destination.hasRoute(Screen.ReviewSession::class) ||
-                        targetState.destination.hasRoute(Screen.JlptModuleUnits::class)
+                        targetState.destination.hasRoute(Screen.JlptModuleUnits::class) ||
+                        targetState.destination.hasRoute(Screen.ReadingUnits::class)
                     if (isPushingDetail) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
@@ -416,7 +418,8 @@ private fun OboeruNavContent(
                         initialState.destination.hasRoute(Screen.KanaFlashcard::class) ||
                         initialState.destination.hasRoute(Screen.KanaQuiz::class) ||
                         initialState.destination.hasRoute(Screen.ReviewSession::class) ||
-                        initialState.destination.hasRoute(Screen.JlptModuleUnits::class)
+                        initialState.destination.hasRoute(Screen.JlptModuleUnits::class) ||
+                        initialState.destination.hasRoute(Screen.ReadingUnits::class)
                     if (isPoppingDetail) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -459,13 +462,25 @@ private fun OboeruNavContent(
                         showAddBlockSheet = true
                     },
                     onOpenJlptModule = { level, moduleType ->
-                        navController.navigate(
-                            Screen.JlptModuleUnits(
-                                level = level.code,
-                                moduleType = moduleType.name,
-                            )
-                        ) {
-                            launchSingleTop = true
+                        when (moduleType) {
+                            JlptModuleType.READING -> {
+                                navController.navigate(
+                                    Screen.ReadingUnits(level = level.code)
+                                ) {
+                                    launchSingleTop = true
+                                }
+                            }
+
+                            else -> {
+                                navController.navigate(
+                                    Screen.JlptModuleUnits(
+                                        level = level.code,
+                                        moduleType = moduleType.name,
+                                    )
+                                ) {
+                                    launchSingleTop = true
+                                }
+                            }
                         }
                     },
                 )
@@ -1017,6 +1032,33 @@ private fun OboeruNavContent(
                 val route = backStackEntry.toRoute<Screen.GrammarQuiz>()
                 GrammarQuizScreen(
                     unitId = route.unitId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.ReadingUnits>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.ReadingUnits>()
+                ReadingUnitsScreen(
+                    level = JlptLevel.fromString(route.level),
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
                     onBackClick = {

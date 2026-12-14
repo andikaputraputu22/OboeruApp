@@ -238,7 +238,7 @@ private fun MyJapaneseScreenContent(
 
                         item(key = "n5_section_core") {
                             Text(
-                                text = "CORE MODULES",
+                                text = "STUDY MODULES",
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 letterSpacing = 1.sp,
@@ -247,11 +247,11 @@ private fun MyJapaneseScreenContent(
                             )
                         }
 
-                        val coreSummaries = uiState.n5ModuleSummaries.ifEmpty {
-                            JlptModuleType.coreModules.map { JlptModuleSummary(JlptLevel.N5, it) }
+                        val activeSummaries = uiState.n5ModuleSummaries.ifEmpty {
+                            JlptModuleType.activeModules.map { JlptModuleSummary(JlptLevel.N5, it) }
                         }
                         items(
-                            items = coreSummaries,
+                            items = activeSummaries,
                             key = { "n5_module_${it.moduleType.name}" },
                         ) { moduleSummary ->
                             JlptModuleCatalogCard(
@@ -262,21 +262,23 @@ private fun MyJapaneseScreenContent(
                             )
                         }
 
-                        item(key = "n5_section_upcoming") {
-                            Text(
-                                text = "COMING NEXT",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                letterSpacing = 1.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp),
-                            )
-                        }
+                        if (JlptModuleType.upcomingModules.isNotEmpty()) {
+                            item(key = "n5_section_upcoming") {
+                                Text(
+                                    text = "COMING NEXT",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    letterSpacing = 1.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp),
+                                )
+                            }
 
-                        item(key = "n5_upcoming_modules") {
-                            UpcomingJlptModulesRow(
-                                modules = JlptModuleType.upcomingModules,
-                            )
+                            item(key = "n5_upcoming_modules") {
+                                UpcomingJlptModulesRow(
+                                    modules = JlptModuleType.upcomingModules,
+                                )
+                            }
                         }
                     } else {
                         item(key = "jlpt_level_${uiState.selectedLevel.name}") {

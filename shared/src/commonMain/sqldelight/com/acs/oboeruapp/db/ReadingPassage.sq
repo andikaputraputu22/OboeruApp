@@ -1,0 +1,151 @@
+CREATE TABLE reading_passage (
+    id TEXT NOT NULL PRIMARY KEY,
+    jlpt_level TEXT NOT NULL,
+    unit_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    title_reading TEXT NOT NULL,
+    title_en TEXT NOT NULL,
+    category TEXT NOT NULL,
+    reading_time_sec INTEGER NOT NULL,
+    paragraphs_json TEXT NOT NULL,
+    key_vocab_json TEXT NOT NULL,
+    questions_json TEXT NOT NULL,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE INDEX idx_reading_unit ON reading_passage(unit_id, sort_order);
+CREATE INDEX idx_reading_level ON reading_passage(jlpt_level, sort_order);
+
+countByLevel:
+SELECT COUNT(*) FROM reading_passage WHERE jlpt_level = :jlptLevel;
+
+insertOrReplace:
+INSERT OR REPLACE INTO reading_passage(
+    id,
+    jlpt_level,
+    unit_id,
+    title,
+    title_reading,
+    title_en,
+    category,
+    reading_time_sec,
+    paragraphs_json,
+    key_vocab_json,
+    questions_json,
+    sort_order
+) VALUES (
+    :id,
+    :jlptLevel,
+    :unitId,
+    :title,
+    :titleReading,
+    :titleEn,
+    :category,
+    :readingTimeSec,
+    :paragraphsJson,
+    :keyVocabJson,
+    :questionsJson,
+    :sortOrder
+);
+
+selectById:
+SELECT * FROM reading_passage WHERE id = :id;
+
+selectReadingPassagesByLevelWithProgress:
+SELECT
+    r.id,
+    r.jlpt_level,
+    r.unit_id,
+    r.title,
+    r.title_reading,
+    r.title_en,
+    r.category,
+    r.reading_time_sec,
+    r.paragraphs_json,
+    r.key_vocab_json,
+    r.questions_json,
+    r.sort_order,
+    COALESCE(p.status, 'NEW') AS progress_status,
+    COALESCE(p.srs_stage, 0) AS srs_stage,
+    p.next_review_at,
+    p.last_reviewed_at,
+    COALESCE(p.correct_count, 0) AS correct_count,
+    COALESCE(p.wrong_count, 0) AS wrong_count
+FROM reading_passage r
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'READING' AND p.item_id = r.id
+WHERE r.jlpt_level = :jlptLevel
+ORDER BY r.sort_order ASC;
+
+selectReadingPassagesByUnitWithProgress:
+SELECT
+    r.id,
+    r.jlpt_level,
+    r.unit_id,
+    r.title,
+    r.title_reading,
+    r.title_en,
+    r.category,
+    r.reading_time_sec,
+    r.paragraphs_json,
+    r.key_vocab_json,
+    r.questions_json,
+    r.sort_order,
+    COALESCE(p.status, 'NEW') AS progress_status,
+    COALESCE(p.srs_stage, 0) AS srs_stage,
+    p.next_review_at,
+    p.last_reviewed_at,
+    COALESCE(p.correct_count, 0) AS correct_count,
+    COALESCE(p.wrong_count, 0) AS wrong_count
+FROM reading_passage r
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'READING' AND p.item_id = r.id
+WHERE r.unit_id = :unitId
+ORDER BY r.sort_order ASC;
+
+selectReadingPassageByIdWithProgress:
+SELECT
+    r.id,
+    r.jlpt_level,
+    r.unit_id,
+    r.title,
+    r.title_reading,
+    r.title_en,
+    r.category,
+    r.reading_time_sec,
+    r.paragraphs_json,
+    r.key_vocab_json,
+    r.questions_json,
+    r.sort_order,
+    COALESCE(p.status, 'NEW') AS progress_status,
+    COALESCE(p.srs_stage, 0) AS srs_stage,
+    p.next_review_at,
+    p.last_reviewed_at,
+    COALESCE(p.correct_count, 0) AS correct_count,
+    COALESCE(p.wrong_count, 0) AS wrong_count
+FROM reading_passage r
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'READING' AND p.item_id = r.id
+WHERE r.id = :id;
+
+selectReadingUnitMasteryByLevel:
+SELECT
+    r.unit_id,
+    COUNT(*) AS total_count,
+    COALESCE(SUM(CASE WHEN p.status = 'MASTERED' THEN 1 ELSE 0 END), 0) AS mastered_count,
+    COALESCE(SUM(CASE WHEN p.status = 'LEARNING' THEN 1 ELSE 0 END), 0) AS learning_count
+FROM reading_passage r
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'READING' AND p.item_id = r.id
+WHERE r.jlpt_level = :jlptLevel
+GROUP BY r.unit_id;
+
+selectReadingLevelMasterySummary:
+SELECT
+    COUNT(*) AS total_count,
+    COALESCE(SUM(CASE WHEN p.status = 'MASTERED' THEN 1 ELSE 0 END), 0) AS mastered_count,
+    COALESCE(SUM(CASE WHEN p.status = 'LEARNING' THEN 1 ELSE 0 END), 0) AS learning_count
+FROM reading_passage r
+LEFT JOIN user_item_progress p
+    ON p.item_type = 'READING' AND p.item_id = r.id
+WHERE r.jlpt_level = :jlptLevel;
