@@ -304,6 +304,17 @@ private fun StepChooseTopicOrPack(
                         totalCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_GRAMMAR).size,
                         onClick = { onTopicSelected(DeckTopic.N5_GRAMMAR) },
                     )
+
+                    TopicEntryRow(
+                        glyph = "読",
+                        title = DeckTopic.N5_READING.title,
+                        accentColor = colors.amber,
+                        addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_READING).count {
+                            ActiveBlockKey(DeckTopic.N5_READING, it) in activeBlockKeys
+                        },
+                        totalCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_READING).size,
+                        onClick = { onTopicSelected(DeckTopic.N5_READING) },
+                    )
                 }
 
                 Spacer(Modifier.height(14.dp))

@@ -7,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -257,7 +256,7 @@ private fun ReadingProgressBanner(
     val colors = OboeruTheme.colors
     val allCompleted = totalCount > 0 && completedCount >= totalCount
     val accent = if (allCompleted) colors.emerald else colors.amber
-    val gradientStart = if (allCompleted) colors.bannerSuccessStart else colors.bannerPrimaryStart
+    val gradientStart = if (allCompleted) colors.bannerSuccessStart else colors.bannerWarningStart
     val shape = RoundedCornerShape(22.dp)
     val animatedProgress by animateFloatAsState(
         targetValue = progressFraction.coerceIn(0f, 1f),
@@ -633,7 +632,6 @@ private fun ReadingPassageRowCard(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReadingPassagePreviewSheetContent(
     unitNumber: Int?,

@@ -17,7 +17,12 @@ class DeckCatalogN5Test {
 
     @Test
     fun `DeckTopic includes JLPT N5 topics and parses round-trip strings`() {
-        val n5Topics = listOf(DeckTopic.N5_VOCAB, DeckTopic.N5_KANJI, DeckTopic.N5_GRAMMAR)
+        val n5Topics = listOf(
+            DeckTopic.N5_VOCAB,
+            DeckTopic.N5_KANJI,
+            DeckTopic.N5_GRAMMAR,
+            DeckTopic.N5_READING,
+        )
 
         n5Topics.forEach { topic ->
             assertTrue(topic.isJlptN5)
@@ -42,6 +47,7 @@ class DeckCatalogN5Test {
         assertEquals(expected, DeckCatalog.activitiesForTopic(DeckTopic.N5_VOCAB))
         assertEquals(expected, DeckCatalog.activitiesForTopic(DeckTopic.N5_KANJI))
         assertEquals(expected, DeckCatalog.activitiesForTopic(DeckTopic.N5_GRAMMAR))
+        assertEquals(listOf(DeckActivityType.UNITS), DeckCatalog.activitiesForTopic(DeckTopic.N5_READING))
         assertEquals(DeckActivityType.UNITS, DeckActivityType.fromString("UNITS"))
     }
 

@@ -1,5 +1,6 @@
 package com.acs.oboeruapp.features.jlpt.reading.domain.model
 
+import com.acs.oboeruapp.core.domain.japanese.KanaRomajiConverter
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnitWithProgress
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
@@ -26,7 +27,11 @@ data class ReadingQuestionOption(
     val jp: String,
     val reading: String,
     val en: String,
-)
+    val romaji: String = "",
+) {
+    val resolvedRomaji: String
+        get() = romaji.ifBlank { KanaRomajiConverter.toRomaji(reading) }
+}
 
 @Serializable
 data class ReadingQuestion(
@@ -37,7 +42,11 @@ data class ReadingQuestion(
     val options: List<ReadingQuestionOption>,
     val correctIndex: Int,
     val explanation: String,
-)
+    val promptRomaji: String = "",
+) {
+    val resolvedPromptRomaji: String
+        get() = promptRomaji.ifBlank { KanaRomajiConverter.toRomaji(promptReading) }
+}
 
 data class ReadingPassage(
     val id: String,

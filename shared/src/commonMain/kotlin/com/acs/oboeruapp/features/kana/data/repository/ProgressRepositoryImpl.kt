@@ -202,6 +202,90 @@ class ProgressRepositoryImpl(
         }
         syncScheduler.scheduleSync()
     }
+
+    override suspend fun recordReadingQuizResult(
+        passageId: String,
+        passed: Boolean,
+        correctDelta: Int,
+        wrongDelta: Int,
+    ) = withContext(Dispatchers.IO) {
+        val now = timeProvider.nowEpochMillis()
+        val safeCorrect = correctDelta.coerceAtLeast(0)
+        val safeWrong = wrongDelta.coerceAtLeast(0)
+
+        database.transaction {
+            val existing = database.userItemProgressQueries
+                .selectByKey(itemType = StudyItemType.READING.name, itemId = passageId)
+                .executeAsOneOrNull()
+
+            val alreadyMastered = existing?.status == ProgressStatus.MASTERED.name
+            val nextStatus = if (passed || alreadyMastered) {
+                ProgressStatus.MASTERED
+            } else {
+                ProgressStatus.LEARNING
+            }
+            val nextStage = if (nextStatus == ProgressStatus.MASTERED) {
+                maxOf(existing?.srs_stage?.toInt() ?: 0, SrsCalculator.MASTERED_STAGE_THRESHOLD)
+                    .coerceAtMost(SrsCalculator.MAX_STAGE)
+            } else {
+                0
+            }
+
+            database.userItemProgressQueries.upsert(
+                itemType = StudyItemType.READING.name,
+                itemId = passageId,
+                status = nextStatus.name,
+                srsStage = nextStage.toLong(),
+                nextReviewAt = null,
+                lastReviewedAt = now,
+                correctCount = (existing?.correct_count ?: 0L) + safeCorrect.toLong(),
+                wrongCount = (existing?.wrong_count ?: 0L) + safeWrong.toLong(),
+                updatedAt = now,
+                isSynced = 0L,
+            )
+        }
+        syncScheduler.scheduleSync()
+    }
+
+    override suspend fun setReadingCompleted(
+        passageId: String,
+        completed: Boolean,
+    ) = withContext(Dispatchers.IO) {
+        val now = timeProvider.nowEpochMillis()
+        database.transaction {
+            val existing = database.userItemProgressQueries
+                .selectByKey(itemType = StudyItemType.READING.name, itemId = passageId)
+                .executeAsOneOrNull()
+
+            val existingCorrect = existing?.correct_count ?: 0L
+            val existingWrong = existing?.wrong_count ?: 0L
+            val nextStatus = when {
+                completed -> ProgressStatus.MASTERED
+                existingCorrect + existingWrong > 0L -> ProgressStatus.LEARNING
+                else -> ProgressStatus.NEW
+            }
+            val nextStage = if (completed) {
+                maxOf(existing?.srs_stage?.toInt() ?: 0, SrsCalculator.MASTERED_STAGE_THRESHOLD)
+                    .coerceAtMost(SrsCalculator.MAX_STAGE)
+            } else {
+                0
+            }
+
+            database.userItemProgressQueries.upsert(
+                itemType = StudyItemType.READING.name,
+                itemId = passageId,
+                status = nextStatus.name,
+                srsStage = nextStage.toLong(),
+                nextReviewAt = null,
+                lastReviewedAt = existing?.last_reviewed_at ?: now,
+                correctCount = existingCorrect,
+                wrongCount = existingWrong,
+                updatedAt = now,
+                isSynced = 0L,
+            )
+        }
+        syncScheduler.scheduleSync()
+    }
 }
 
 private fun User_item_progress.toSrsState(): SrsState = SrsState(

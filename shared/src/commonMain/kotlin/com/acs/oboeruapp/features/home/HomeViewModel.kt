@@ -39,6 +39,7 @@ class HomeViewModel(
                 DeckTopic.N5_VOCAB -> JlptModuleType.VOCABULARY
                 DeckTopic.N5_KANJI -> JlptModuleType.KANJI
                 DeckTopic.N5_GRAMMAR -> JlptModuleType.GRAMMAR
+                DeckTopic.N5_READING -> JlptModuleType.READING
                 else -> null
             }
             val activeUnit = moduleType?.let { activeN5Units[it] }

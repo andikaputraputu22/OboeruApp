@@ -136,7 +136,7 @@ class N5ReadingSeeder(
         const val ASSET_PATH = "files/n5_reading_data.json"
         const val PACK_ID = "n5_reading"
         const val LEVEL_CODE = "N5"
-        const val PACK_VERSION = 1L
+        const val PACK_VERSION = 2L
         const val EXPECTED_PASSAGE_COUNT = 16L
     }
 }
