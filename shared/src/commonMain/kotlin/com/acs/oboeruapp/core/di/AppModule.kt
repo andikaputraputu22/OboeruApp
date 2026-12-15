@@ -38,6 +38,9 @@ import com.acs.oboeruapp.features.jlpt.kanji.data.repository.KanjiRepositoryImpl
 import com.acs.oboeruapp.features.jlpt.kanji.domain.repository.KanjiRepository
 import com.acs.oboeruapp.features.jlpt.kanji.flashcard.KanjiFlashcardViewModel
 import com.acs.oboeruapp.features.jlpt.kanji.quiz.KanjiQuizViewModel
+import com.acs.oboeruapp.features.jlpt.matome.MatomeViewModel
+import com.acs.oboeruapp.features.jlpt.matome.data.repository.MatomeRepositoryImpl
+import com.acs.oboeruapp.features.jlpt.matome.domain.repository.MatomeRepository
 import com.acs.oboeruapp.features.jlpt.reading.ReadingPassageViewModel
 import com.acs.oboeruapp.features.jlpt.reading.ReadingUnitsViewModel
 import com.acs.oboeruapp.features.jlpt.reading.data.repository.ReadingRepositoryImpl
@@ -106,6 +109,12 @@ val repositoryModule = module {
         ReadingRepositoryImpl(
             database = get(),
             seeder = get(),
+        )
+    }
+    single<MatomeRepository> {
+        MatomeRepositoryImpl(
+            database = get(),
+            timeProvider = get(),
         )
     }
     single<ProgressRepository> {
@@ -205,6 +214,7 @@ val viewModelModule = module {
             level = params.get(),
             initialModule = params.get(),
             curriculumRepository = get(),
+            matomeRepository = get(),
             studyPreferencesStore = get(),
         )
     }
@@ -302,6 +312,18 @@ val viewModelModule = module {
             passageId = passageId,
             readingRepository = get(),
             curriculumRepository = get(),
+            progressRepository = get(),
+            deckRepository = get(),
+            studyPreferencesStore = get(),
+        )
+    }
+    viewModel { (checkpointId: String) ->
+        MatomeViewModel(
+            checkpointId = checkpointId,
+            vocabRepository = get(),
+            kanjiRepository = get(),
+            grammarRepository = get(),
+            matomeRepository = get(),
             progressRepository = get(),
             deckRepository = get(),
             studyPreferencesStore = get(),

@@ -6,6 +6,9 @@ import com.acs.oboeruapp.core.data.local.StudyPreferencesStore
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
 import com.acs.oboeruapp.features.jlpt.domain.repository.JlptCurriculumRepository
+import com.acs.oboeruapp.features.jlpt.matome.domain.MatomeCheckpointCatalog
+import com.acs.oboeruapp.features.jlpt.matome.domain.model.MatomeCheckpointWithResult
+import com.acs.oboeruapp.features.jlpt.matome.domain.repository.MatomeRepository
 import com.acs.oboeruapp.features.jlpt.units.ui.JlptModuleUnitsUiState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +24,7 @@ class JlptModuleUnitsViewModel(
     private val level: JlptLevel,
     initialModule: JlptModuleType,
     private val curriculumRepository: JlptCurriculumRepository,
+    private val matomeRepository: MatomeRepository,
     private val studyPreferencesStore: StudyPreferencesStore,
 ) : ViewModel() {
 
@@ -35,16 +39,39 @@ class JlptModuleUnitsViewModel(
         )
     }
 
+    private val matomeResultsFlow = selectedModule.flatMapLatest { module ->
+        matomeRepository.observeResultsByLevelAndModule(
+            level = level,
+            moduleCode = module.name,
+        )
+    }
+
     val uiState: StateFlow<JlptModuleUnitsUiState> = combine(
         selectedModule,
         unitsFlow,
+        matomeResultsFlow,
         studyPreferencesStore.showFurigana,
-    ) { module, units, showFurigana ->
+    ) { module, units, resultsById, showFurigana ->
+        val moduleUnits = units.filter { it.unit.moduleType == module }
+        val unitsById = moduleUnits.associateBy { it.unit.id }
+        val checkpointsByAfterUnit = MatomeCheckpointCatalog
+            .checkpointsFor(level = level, moduleType = module)
+            .associate { spec ->
+                val coveredUnits = spec.unitIds.mapNotNull { unitsById[it] }
+                val unlocked = coveredUnits.isNotEmpty() && coveredUnits.all { it.isUnlocked }
+                spec.afterUnitNumber to MatomeCheckpointWithResult(
+                    spec = spec,
+                    result = resultsById[spec.id],
+                    isUnlocked = unlocked,
+                )
+            }
+
         JlptModuleUnitsUiState(
             isLoading = false,
             level = level,
             selectedModule = module,
-            units = units,
+            units = moduleUnits,
+            checkpointsByAfterUnit = checkpointsByAfterUnit,
             showFurigana = showFurigana,
         )
     }.stateIn(

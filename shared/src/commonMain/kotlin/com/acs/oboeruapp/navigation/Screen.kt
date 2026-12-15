@@ -100,4 +100,9 @@ sealed class Screen {
     data class ReadingPassage(
         val passageId: String,
     ) : Screen()
+
+    @Serializable
+    data class MatomeCheckpoint(
+        val checkpointId: String,
+    ) : Screen()
 }

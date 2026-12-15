@@ -50,6 +50,7 @@ import com.acs.oboeruapp.features.jlpt.grammar.ui.GrammarUnitDetailScreen
 import com.acs.oboeruapp.features.jlpt.kanji.flashcard.ui.KanjiFlashcardScreen
 import com.acs.oboeruapp.features.jlpt.kanji.quiz.ui.KanjiQuizScreen
 import com.acs.oboeruapp.features.jlpt.kanji.ui.KanjiUnitDetailScreen
+import com.acs.oboeruapp.features.jlpt.matome.ui.MatomeSessionScreen
 import com.acs.oboeruapp.features.jlpt.reading.ui.ReadingPassageScreen
 import com.acs.oboeruapp.features.jlpt.reading.ui.ReadingUnitsScreen
 import com.acs.oboeruapp.features.jlpt.units.ui.JlptModuleUnitsScreen
@@ -640,7 +641,8 @@ private fun OboeruNavContent(
                 exitTransition = {
                     val isPushingUnit = targetState.destination.hasRoute(Screen.VocabUnitDetail::class) ||
                         targetState.destination.hasRoute(Screen.KanjiUnitDetail::class) ||
-                        targetState.destination.hasRoute(Screen.GrammarUnitDetail::class)
+                        targetState.destination.hasRoute(Screen.GrammarUnitDetail::class) ||
+                        targetState.destination.hasRoute(Screen.MatomeCheckpoint::class)
                     if (isPushingUnit) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
@@ -652,7 +654,8 @@ private fun OboeruNavContent(
                 popEnterTransition = {
                     val isPoppingUnit = initialState.destination.hasRoute(Screen.VocabUnitDetail::class) ||
                         initialState.destination.hasRoute(Screen.KanjiUnitDetail::class) ||
-                        initialState.destination.hasRoute(Screen.GrammarUnitDetail::class)
+                        initialState.destination.hasRoute(Screen.GrammarUnitDetail::class) ||
+                        initialState.destination.hasRoute(Screen.MatomeCheckpoint::class)
                     if (isPoppingUnit) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -708,6 +711,15 @@ private fun OboeruNavContent(
                                 }
 
                                 else -> Unit
+                            }
+                        }
+                    },
+                    onCheckpointClick = { checkpoint ->
+                        if (checkpoint.isUnlocked) {
+                            navController.navigate(
+                                Screen.MatomeCheckpoint(checkpointId = checkpoint.spec.id)
+                            ) {
+                                launchSingleTop = true
                             }
                         }
                     },
@@ -1139,6 +1151,33 @@ private fun OboeruNavContent(
                                 inclusive = true
                             }
                             launchSingleTop = true
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.MatomeCheckpoint>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                val route = backStackEntry.toRoute<Screen.MatomeCheckpoint>()
+                MatomeSessionScreen(
+                    checkpointId = route.checkpointId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
                         }
                     },
                 )

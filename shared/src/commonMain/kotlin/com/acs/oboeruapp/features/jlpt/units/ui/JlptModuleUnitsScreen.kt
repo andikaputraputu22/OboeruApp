@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -33,7 +32,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -49,13 +50,16 @@ import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnitWithProgress
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
+import com.acs.oboeruapp.features.jlpt.matome.domain.model.MatomeCheckpointWithResult
 import com.acs.oboeruapp.features.jlpt.ui.components.JlptTopBar
 import com.acs.oboeruapp.features.jlpt.units.JlptModuleUnitsViewModel
 import com.acs.oboeruapp.features.myjapanese.ui.components.jlptModuleAccent
 import com.acs.oboeruapp.features.myjapanese.ui.components.jlptModuleIcon
 import oboeruapp.shared.generated.resources.Res
+import oboeruapp.shared.generated.resources.ic_arrow_right
 import oboeruapp.shared.generated.resources.ic_check
 import oboeruapp.shared.generated.resources.ic_lock
+import oboeruapp.shared.generated.resources.ic_star
 import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -69,6 +73,7 @@ fun JlptModuleUnitsScreen(
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
     onUnitClick: (CurriculumUnitWithProgress) -> Unit = {},
+    onCheckpointClick: (MatomeCheckpointWithResult) -> Unit = {},
     viewModel: JlptModuleUnitsViewModel = koinViewModel(
         key = "jlpt_units_${level.code}_${initialModule.name}_$lockToModule",
         parameters = { parametersOf(level, initialModule) },
@@ -85,6 +90,7 @@ fun JlptModuleUnitsScreen(
         onModuleSelected = viewModel::onModuleSelected,
         onToggleFurigana = viewModel::onToggleFurigana,
         onUnitClick = onUnitClick,
+        onCheckpointClick = onCheckpointClick,
     )
 }
 
@@ -98,6 +104,7 @@ private fun JlptModuleUnitsScreenContent(
     onModuleSelected: (JlptModuleType) -> Unit = {},
     onToggleFurigana: () -> Unit = {},
     onUnitClick: (CurriculumUnitWithProgress) -> Unit = {},
+    onCheckpointClick: (MatomeCheckpointWithResult) -> Unit = {},
 ) {
     val effectiveTopPadding = if (topBarPadding > 0.dp) {
         topBarPadding
@@ -201,24 +208,39 @@ private fun JlptModuleUnitsScreenContent(
                     )
                 }
             } else {
-                items(
-                    items = unitRows,
-                    key = { row -> row.joinToString("_") { it.unit.id } },
-                ) { row ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        row.forEach { unitWithProgress ->
-                            JlptUnitCard(
-                                item = unitWithProgress,
-                                accentColor = moduleAccent,
-                                onClick = { onUnitClick(unitWithProgress) },
-                                modifier = Modifier.weight(1f),
-                            )
+                unitRows.forEach { row ->
+                    item(key = row.joinToString("_") { it.unit.id }) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            row.forEach { unitWithProgress ->
+                                JlptUnitCard(
+                                    item = unitWithProgress,
+                                    accentColor = moduleAccent,
+                                    onClick = { onUnitClick(unitWithProgress) },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                            if (row.size == 1) {
+                                Spacer(Modifier.weight(1f))
+                            }
                         }
-                        if (row.size == 1) {
-                            Spacer(Modifier.weight(1f))
+                    }
+
+                    val lastUnitNumber = row.lastOrNull()?.unit?.unitNumber
+                    val checkpoint = lastUnitNumber?.let { uiState.checkpointsByAfterUnit[it] }
+                    if (checkpoint != null) {
+                        item(key = "matome_${checkpoint.spec.id}") {
+                            MatomeCheckpointCard(
+                                checkpoint = checkpoint,
+                                moduleAccent = moduleAccent,
+                                onClick = {
+                                    if (checkpoint.isUnlocked) {
+                                        onCheckpointClick(checkpoint)
+                                    }
+                                },
+                            )
                         }
                     }
                 }
@@ -374,6 +396,135 @@ private fun JlptUnitCard(
                         .background(effectiveAccent),
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun MatomeCheckpointCard(
+    checkpoint: MatomeCheckpointWithResult,
+    moduleAccent: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = OboeruTheme.colors
+    val spec = checkpoint.spec
+    val result = checkpoint.result
+    val effectiveAccent = if (checkpoint.isPassed) colors.emerald else moduleAccent
+    val cardShape = RoundedCornerShape(20.dp)
+    val gradientStart = if (checkpoint.isPassed) {
+        colors.bannerSuccessStart
+    } else {
+        effectiveAccent.copy(alpha = if (colors.isDark) 0.12f else 0.08f)
+    }
+
+    val badgeLabel = when {
+        !checkpoint.isUnlocked -> "CHECKPOINT ${spec.checkpointNumber}"
+        checkpoint.isPassed && result != null -> "PASSED · BEST ${result.bestPercent}%"
+        result != null -> "BEST ${result.bestPercent}% · PASS ≥ ${spec.passThresholdPercent}%"
+        else -> "MATOME · CHECKPOINT ${spec.checkpointNumber}"
+    }
+
+    val subtitleText = when {
+        result != null -> "${spec.questionCount} mixed questions · Best ${result.bestScore}/${result.totalQuestions}"
+        else -> "${spec.questionCount} mixed questions across ${spec.unitRangeLabel}"
+    }
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .alpha(if (checkpoint.isUnlocked) 1f else 0.65f)
+            .clip(cardShape)
+            .background(
+                Brush.horizontalGradient(
+                    colors = listOf(gradientStart, MaterialTheme.colorScheme.surface),
+                ),
+            )
+            .border(
+                width = 1.dp,
+                color = effectiveAccent.copy(alpha = if (checkpoint.isPassed) 0.36f else 0.26f),
+                shape = cardShape,
+            )
+            .clickable(enabled = checkpoint.isUnlocked, onClick = onClick)
+            .padding(horizontal = 15.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(effectiveAccent.copy(alpha = 0.15f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = vectorResource(
+                    when {
+                        !checkpoint.isUnlocked -> Res.drawable.ic_lock
+                        checkpoint.isPassed -> Res.drawable.ic_check
+                        else -> Res.drawable.ic_star
+                    },
+                ),
+                contentDescription = null,
+                tint = if (checkpoint.isUnlocked) effectiveAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(19.dp),
+            )
+        }
+
+        Spacer(Modifier.width(12.dp))
+
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = badgeLabel,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.8.sp,
+                color = if (checkpoint.isUnlocked) effectiveAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = "Matome · ${spec.unitRangeLabel}",
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = subtitleText,
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+
+        Spacer(Modifier.width(8.dp))
+
+        if (!checkpoint.isUnlocked) {
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(colors.subtleFill)
+                    .border(1.dp, colors.cardBorderSubtle, CircleShape)
+                    .padding(horizontal = 9.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    text = "Pro",
+                    fontSize = 10.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        } else {
+            Icon(
+                imageVector = vectorResource(Res.drawable.ic_arrow_right),
+                contentDescription = null,
+                tint = effectiveAccent.copy(alpha = 0.80f),
+                modifier = Modifier.size(16.dp),
+            )
         }
     }
 }

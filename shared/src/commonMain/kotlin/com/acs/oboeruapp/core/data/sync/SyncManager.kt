@@ -147,6 +147,7 @@ class SupabaseSyncManager(
                     database.userDeckBlockQueries.deleteAll()
                     database.userItemProgressQueries.deleteAll()
                     database.userDailyLogQueries.deleteAll()
+                    database.matomeResultQueries.deleteAll()
                 }
             }
             starterBlockSeedState.reset()
@@ -217,6 +218,7 @@ class SupabaseSyncManager(
                 database.userDeckBlockQueries.deleteAll()
                 database.userItemProgressQueries.deleteAll()
                 database.userDailyLogQueries.deleteAll()
+                database.matomeResultQueries.deleteAll()
             }
             starterBlockSeedState.reset()
             preferencesStore.clear()
