@@ -41,6 +41,7 @@ import com.acs.oboeruapp.features.jlpt.kanji.quiz.KanjiQuizViewModel
 import com.acs.oboeruapp.features.jlpt.matome.MatomeViewModel
 import com.acs.oboeruapp.features.jlpt.matome.data.repository.MatomeRepositoryImpl
 import com.acs.oboeruapp.features.jlpt.matome.domain.repository.MatomeRepository
+import com.acs.oboeruapp.features.jlpt.mocktest.N5MockTestViewModel
 import com.acs.oboeruapp.features.jlpt.reading.ReadingPassageViewModel
 import com.acs.oboeruapp.features.jlpt.reading.ReadingUnitsViewModel
 import com.acs.oboeruapp.features.jlpt.reading.data.repository.ReadingRepositoryImpl
@@ -204,6 +205,7 @@ val viewModelModule = module {
         MyJapaneseViewModel(
             kanaRepository = get(),
             jlptCurriculumRepository = get(),
+            matomeRepository = get(),
             deckRepository = get(),
             progressRepository = get(),
             timeProvider = get(),
@@ -325,6 +327,17 @@ val viewModelModule = module {
             grammarRepository = get(),
             matomeRepository = get(),
             progressRepository = get(),
+            deckRepository = get(),
+            studyPreferencesStore = get(),
+        )
+    }
+    viewModel {
+        N5MockTestViewModel(
+            vocabRepository = get(),
+            kanjiRepository = get(),
+            grammarRepository = get(),
+            readingRepository = get(),
+            matomeRepository = get(),
             deckRepository = get(),
             studyPreferencesStore = get(),
         )

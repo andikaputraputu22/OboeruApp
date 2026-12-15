@@ -105,4 +105,7 @@ sealed class Screen {
     data class MatomeCheckpoint(
         val checkpointId: String,
     ) : Screen()
+
+    @Serializable
+    data object N5MockTest : Screen()
 }

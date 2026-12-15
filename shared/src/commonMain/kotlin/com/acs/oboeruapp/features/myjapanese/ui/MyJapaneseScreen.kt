@@ -47,6 +47,7 @@ import com.acs.oboeruapp.features.myjapanese.ui.components.JlptLevelComingSoonCo
 import com.acs.oboeruapp.features.myjapanese.ui.components.JlptModuleCatalogCard
 import com.acs.oboeruapp.features.myjapanese.ui.components.KanaTopicActivitiesBottomSheet
 import com.acs.oboeruapp.features.myjapanese.ui.components.KanaTopicCatalogCard
+import com.acs.oboeruapp.features.myjapanese.ui.components.N5MiniMockTestCard
 import com.acs.oboeruapp.features.myjapanese.ui.components.OverallJlptMasteryBanner
 import com.acs.oboeruapp.features.myjapanese.ui.components.OverallKanaMasteryBanner
 import com.acs.oboeruapp.features.myjapanese.ui.components.StatisticsTabContent
@@ -63,6 +64,7 @@ fun MyJapaneseScreen(
     onOpenReview: (blockId: String?) -> Unit = {},
     onOpenPinBlocks: () -> Unit = {},
     onOpenJlptModule: (level: JlptLevel, moduleType: JlptModuleType) -> Unit = { _, _ -> },
+    onOpenN5MockTest: () -> Unit = {},
     viewModel: MyJapaneseViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -78,6 +80,7 @@ fun MyJapaneseScreen(
         onOpenReview = { onOpenReview(uiState.reviewBlockId) },
         onOpenPinBlocks = onOpenPinBlocks,
         onOpenJlptModule = onOpenJlptModule,
+        onOpenN5MockTest = onOpenN5MockTest,
     )
 
     val activeTopic = activeTopicScript?.let { script ->
@@ -105,6 +108,7 @@ private fun MyJapaneseScreenContent(
     onOpenReview: () -> Unit = {},
     onOpenPinBlocks: () -> Unit = {},
     onOpenJlptModule: (level: JlptLevel, moduleType: JlptModuleType) -> Unit = { _, _ -> },
+    onOpenN5MockTest: () -> Unit = {},
 ) {
     val tabOptions = remember {
         MyJapaneseTab.entries.map { it to it.label }
@@ -259,6 +263,24 @@ private fun MyJapaneseScreenContent(
                                 onClick = {
                                     onOpenJlptModule(moduleSummary.level, moduleSummary.moduleType)
                                 },
+                            )
+                        }
+
+                        item(key = "n5_section_mock_test") {
+                            Text(
+                                text = "EXAM SIMULATION",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                letterSpacing = 1.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp),
+                            )
+                        }
+
+                        item(key = "n5_mini_mock_test_card") {
+                            N5MiniMockTestCard(
+                                result = uiState.n5MockTestResult,
+                                onClick = onOpenN5MockTest,
                             )
                         }
 

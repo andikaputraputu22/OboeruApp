@@ -49,6 +49,42 @@ object GrammarQuizGenerator {
         "まえに" to "mae ni",
         "あとで" to "ato de",
         "ですが" to "desu ga",
+        "〜は〜です" to "~ wa ~ desu",
+        "〜じゃありません" to "~ ja arimasen",
+        "〜の〜" to "~ no ~",
+        "これ・それ・あれ" to "kore · sore · are",
+        "〜へ" to "~ e",
+        "〜があります" to "~ ga arimasu",
+        "〜がいます" to "~ ga imasu",
+        "〜から〜まで" to "~ kara ~ made",
+        "〜や〜など" to "~ ya ~ nado",
+        "〜ね / 〜よ" to "~ ne / ~ yo",
+        "〜ませんでした" to "~ masen deshita",
+        "〜ませんか" to "~ masen ka",
+        "〜てください" to "~ te kudasai",
+        "〜ています" to "~ te imasu",
+        "〜てもいいです" to "~ te mo ii desu",
+        "〜てはいけません" to "~ te wa ikemasen",
+        "〜てから" to "~ te kara",
+        "〜て、〜" to "~ te, ~",
+        "い-Adjective (〜くない)" to "i-Adjective (~ kunai)",
+        "な-Adjective (〜な / じゃありません)" to "na-Adjective (~ na / ja arimasen)",
+        "〜かったです / 〜でした" to "~ katta desu / ~ deshita",
+        "〜より〜のほうが" to "~ yori ~ no hou ga",
+        "〜で〜がいちばん" to "~ de ~ ga ichiban",
+        "〜く / 〜に + Verb" to "~ ku / ~ ni + Verb",
+        "〜たいです" to "~ tai desu",
+        "〜がほしいです" to "~ ga hoshii desu",
+        "〜ことができます" to "~ koto ga dekimasu",
+        "〜たことがあります" to "~ ta koto ga arimasu",
+        "〜のがすき / じょうず" to "~ no ga suki / jouzu",
+        "〜たり〜たりします" to "~ tari ~ tari shimasu",
+        "〜から (Reason)" to "~ kara (Reason)",
+        "〜が / 〜けれど" to "~ ga / ~ keredo",
+        "〜まえに" to "~ mae ni",
+        "〜あとで" to "~ ato de",
+        "〜つもりです" to "~ tsumori desu",
+        "〜とおもいます" to "~ to omoimasu",
     )
 
     fun generateQuestions(
@@ -131,9 +167,21 @@ object GrammarQuizGenerator {
     fun filledSentenceReading(prompt: GrammarQuizPrompt): String =
         prompt.sentenceReading.replace(BLANK_TOKEN, prompt.correctAnswer)
 
+    fun optionRomajiFor(rawOption: String): String {
+        val cleaned = rawOption.trim()
+        if (cleaned.isEmpty()) return ""
+        clozeRomajiOverrides[cleaned]?.let { return it }
+        if (cleaned.any { it in '\u4E00'..'\u9FFF' }) return ""
+        val withTil = cleaned.replace("〜", "~")
+        return KanaRomajiConverter.toRomaji(withTil)
+            .replace("~", "~ ")
+            .replace("  ", " ")
+            .trim()
+    }
+
     fun answerRomajiFor(prompt: GrammarQuizPrompt): String {
         val cleaned = prompt.correctAnswer.trim()
-        val raw = clozeRomajiOverrides[cleaned] ?: KanaRomajiConverter.toRomaji(cleaned)
+        val raw = optionRomajiFor(cleaned)
         if (raw.isEmpty()) return ""
         return if (prompt.sentenceRomaji.trimStart().startsWith(BLANK_TOKEN)) {
             raw.replaceFirstChar { it.uppercaseChar() }

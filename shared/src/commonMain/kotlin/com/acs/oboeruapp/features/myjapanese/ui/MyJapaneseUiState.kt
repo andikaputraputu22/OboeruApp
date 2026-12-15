@@ -3,6 +3,7 @@ package com.acs.oboeruapp.features.myjapanese.ui
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleSummary
+import com.acs.oboeruapp.features.jlpt.matome.domain.model.MatomeResultRecord
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.myjapanese.StudyStatistics
 
@@ -52,6 +53,7 @@ data class MyJapaneseUiState(
     val kanaDueReviewCount: Int = 0,
     val n5ModuleSummaries: List<JlptModuleSummary> = emptyList(),
     val n5DueReviewCount: Int = 0,
+    val n5MockTestResult: MatomeResultRecord? = null,
     val reviewBlockId: String? = null,
     val statistics: StudyStatistics = StudyStatistics(),
 ) {

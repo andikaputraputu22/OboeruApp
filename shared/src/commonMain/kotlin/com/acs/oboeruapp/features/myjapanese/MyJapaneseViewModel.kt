@@ -11,6 +11,9 @@ import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleSummary
 import com.acs.oboeruapp.features.jlpt.domain.repository.JlptCurriculumRepository
+import com.acs.oboeruapp.features.jlpt.matome.domain.model.MatomeResultRecord
+import com.acs.oboeruapp.features.jlpt.matome.domain.repository.MatomeRepository
+import com.acs.oboeruapp.features.jlpt.mocktest.domain.model.N5MockTestSpec
 import com.acs.oboeruapp.features.kana.domain.model.KanaMasterySummary
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.kana.domain.model.PracticeAccuracyTotals
@@ -30,6 +33,7 @@ import kotlinx.coroutines.flow.stateIn
 class MyJapaneseViewModel(
     private val kanaRepository: KanaRepository,
     private val jlptCurriculumRepository: JlptCurriculumRepository,
+    private val matomeRepository: MatomeRepository,
     private val deckRepository: DeckRepository,
     private val progressRepository: ProgressRepository,
     private val timeProvider: TimeProvider,
@@ -53,13 +57,15 @@ class MyJapaneseViewModel(
         jlptCurriculumRepository.observeModuleSummaries(JlptLevel.N5),
         deckRepository.observeActiveBlocks(),
         dueReviewFlow,
-    ) { summaries, n5Summaries, activeBlocks, dueCounts ->
+        matomeRepository.observeResult(N5MockTestSpec.CHECKPOINT_ID),
+    ) { summaries, n5Summaries, activeBlocks, dueCounts, n5MockResult ->
         CurriculumSnapshot(
             summaries = summaries,
             n5Summaries = n5Summaries,
             activeBlocks = activeBlocks,
             kanaDueReviewCount = dueCounts.kanaDueCount,
             n5DueReviewCount = dueCounts.n5DueCount,
+            n5MockTestResult = n5MockResult,
         )
     }
 
@@ -143,6 +149,7 @@ class MyJapaneseViewModel(
             kanaDueReviewCount = curriculum.kanaDueReviewCount,
             n5ModuleSummaries = curriculum.n5Summaries,
             n5DueReviewCount = curriculum.n5DueReviewCount,
+            n5MockTestResult = curriculum.n5MockTestResult,
             reviewBlockId = reviewBlockId,
             statistics = statistics,
         )
@@ -171,6 +178,7 @@ class MyJapaneseViewModel(
         val activeBlocks: List<UserDeckBlock>,
         val kanaDueReviewCount: Int,
         val n5DueReviewCount: Int,
+        val n5MockTestResult: MatomeResultRecord?,
     )
 
     private data class StatsSnapshot(

@@ -51,6 +51,7 @@ import com.acs.oboeruapp.features.jlpt.kanji.flashcard.ui.KanjiFlashcardScreen
 import com.acs.oboeruapp.features.jlpt.kanji.quiz.ui.KanjiQuizScreen
 import com.acs.oboeruapp.features.jlpt.kanji.ui.KanjiUnitDetailScreen
 import com.acs.oboeruapp.features.jlpt.matome.ui.MatomeSessionScreen
+import com.acs.oboeruapp.features.jlpt.mocktest.ui.N5MockTestScreen
 import com.acs.oboeruapp.features.jlpt.reading.ui.ReadingPassageScreen
 import com.acs.oboeruapp.features.jlpt.reading.ui.ReadingUnitsScreen
 import com.acs.oboeruapp.features.jlpt.units.ui.JlptModuleUnitsScreen
@@ -416,7 +417,8 @@ private fun OboeruNavContent(
                         targetState.destination.hasRoute(Screen.KanaQuiz::class) ||
                         targetState.destination.hasRoute(Screen.ReviewSession::class) ||
                         targetState.destination.hasRoute(Screen.JlptModuleUnits::class) ||
-                        targetState.destination.hasRoute(Screen.ReadingUnits::class)
+                        targetState.destination.hasRoute(Screen.ReadingUnits::class) ||
+                        targetState.destination.hasRoute(Screen.N5MockTest::class)
                     if (isPushingDetail) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
@@ -431,7 +433,8 @@ private fun OboeruNavContent(
                         initialState.destination.hasRoute(Screen.KanaQuiz::class) ||
                         initialState.destination.hasRoute(Screen.ReviewSession::class) ||
                         initialState.destination.hasRoute(Screen.JlptModuleUnits::class) ||
-                        initialState.destination.hasRoute(Screen.ReadingUnits::class)
+                        initialState.destination.hasRoute(Screen.ReadingUnits::class) ||
+                        initialState.destination.hasRoute(Screen.N5MockTest::class)
                     if (isPoppingDetail) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
@@ -493,6 +496,11 @@ private fun OboeruNavContent(
                                     launchSingleTop = true
                                 }
                             }
+                        }
+                    },
+                    onOpenN5MockTest = {
+                        navController.navigate(Screen.N5MockTest) {
+                            launchSingleTop = true
                         }
                     },
                 )
@@ -1173,6 +1181,31 @@ private fun OboeruNavContent(
                 val route = backStackEntry.toRoute<Screen.MatomeCheckpoint>()
                 MatomeSessionScreen(
                     checkpointId = route.checkpointId,
+                    topBarPadding = innerPadding.calculateTopPadding(),
+                    bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    onBackClick = {
+                        if (navController.currentBackStackEntry == backStackEntry) {
+                            navController.popBackStack()
+                        }
+                    },
+                )
+            }
+
+            composable<Screen.N5MockTest>(
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(300))
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.End,
+                        animationSpec = tween(350, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(300))
+                }
+            ) { backStackEntry ->
+                N5MockTestScreen(
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
                     onBackClick = {
