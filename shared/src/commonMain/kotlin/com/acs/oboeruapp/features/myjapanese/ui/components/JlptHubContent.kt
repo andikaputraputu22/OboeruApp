@@ -35,11 +35,15 @@ import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleSummary
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
+import com.acs.oboeruapp.features.jlpt.matome.domain.model.MatomeResultRecord
+import com.acs.oboeruapp.features.jlpt.mocktest.domain.model.N5MockTestSpec
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_arrow_right
 import oboeruapp.shared.generated.resources.ic_book
+import oboeruapp.shared.generated.resources.ic_check
 import oboeruapp.shared.generated.resources.ic_grammar
 import oboeruapp.shared.generated.resources.ic_kanji
+import oboeruapp.shared.generated.resources.ic_star
 import oboeruapp.shared.generated.resources.ic_vocabulary
 import oboeruapp.shared.generated.resources.ic_volume
 import org.jetbrains.compose.resources.DrawableResource
@@ -319,6 +323,112 @@ fun JlptModuleCatalogCard(
                         .fillMaxHeight()
                         .clip(CircleShape)
                         .background(if (summary.masteryPercent == 100) colors.emerald else accentColor),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun N5MiniMockTestCard(
+    result: MatomeResultRecord?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = OboeruTheme.colors
+    val hasPassed = result?.passed == true
+    val accent = if (hasPassed) colors.emerald else MaterialTheme.colorScheme.primary
+    val gradientStart = if (hasPassed) colors.bannerSuccessStart else colors.bannerPrimaryStart
+    val cardShape = RoundedCornerShape(22.dp)
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(cardShape)
+            .background(Brush.horizontalGradient(listOf(gradientStart, colors.bannerEnd)))
+            .border(1.dp, accent.copy(alpha = 0.28f), cardShape)
+            .clickable(onClick = onClick)
+            .padding(16.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(accent.copy(alpha = 0.15f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = vectorResource(if (hasPassed) Res.drawable.ic_check else Res.drawable.ic_star),
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(21.dp),
+                )
+            }
+
+            Spacer(Modifier.width(12.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "N5 Mini Mock Test",
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = "Vocab · Kanji · Grammar · Reading",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+
+            Spacer(Modifier.width(8.dp))
+
+            Icon(
+                imageVector = vectorResource(Res.drawable.ic_arrow_right),
+                contentDescription = null,
+                tint = accent.copy(alpha = 0.85f),
+                modifier = Modifier.size(16.dp),
+            )
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "${N5MockTestSpec.TARGET_TOTAL_QUESTIONS} questions · Pass ≥ ${N5MockTestSpec.PASS_THRESHOLD_PERCENT}%",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(accent.copy(alpha = 0.14f))
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    text = when {
+                        result == null -> "Start Exam"
+                        hasPassed -> "Passed · Best ${result.bestPercent}%"
+                        else -> "Best ${result.bestPercent}%"
+                    },
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = accent,
                 )
             }
         }
