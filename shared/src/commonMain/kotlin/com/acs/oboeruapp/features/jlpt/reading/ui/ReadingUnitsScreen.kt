@@ -42,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -52,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
+import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
@@ -256,7 +256,6 @@ private fun ReadingProgressBanner(
     val colors = OboeruTheme.colors
     val allCompleted = totalCount > 0 && completedCount >= totalCount
     val accent = if (allCompleted) colors.emerald else colors.amber
-    val gradientStart = if (allCompleted) colors.bannerSuccessStart else colors.bannerWarningStart
     val shape = RoundedCornerShape(22.dp)
     val animatedProgress by animateFloatAsState(
         targetValue = progressFraction.coerceIn(0f, 1f),
@@ -267,8 +266,8 @@ private fun ReadingProgressBanner(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.horizontalGradient(listOf(gradientStart, colors.bannerEnd)))
-            .border(1.dp, accent.copy(alpha = 0.24f), shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, colors.cardBorder, shape)
             .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
         Row(
@@ -278,11 +277,10 @@ private fun ReadingProgressBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (allCompleted) "${level.displayLabel} DOKKAI COMPLETE" else "${level.displayLabel} READING · DOKKAI",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 1.sp,
-                    color = accent.copy(alpha = 0.92f),
+                    text = if (allCompleted) "${level.displayLabel} reading complete" else "${level.displayLabel} reading",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = if (allCompleted) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
                 Spacer(Modifier.height(4.dp))
@@ -317,22 +315,14 @@ private fun ReadingProgressBanner(
             Spacer(Modifier.width(12.dp))
 
             Column(horizontalAlignment = Alignment.End) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(accent.copy(alpha = 0.15f))
-                        .border(1.dp, accent.copy(alpha = 0.30f), CircleShape)
-                        .padding(horizontal = 12.dp, vertical = 5.dp),
-                ) {
-                    Text(
-                        text = "$percent%",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = accent,
-                    )
-                }
+                Text(
+                    text = "$percent%",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (allCompleted) colors.emerald else MaterialTheme.colorScheme.onSurface,
+                )
                 if (totalQuestions > 0) {
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(2.dp))
                     Text(
                         text = "$totalQuestions questions",
                         fontSize = 11.sp,
@@ -342,12 +332,12 @@ private fun ReadingProgressBanner(
             }
         }
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(5.dp)
+                .height(4.dp)
                 .clip(CircleShape)
                 .background(colors.progressTrack),
         ) {
@@ -373,48 +363,21 @@ private fun ReadingFilterRow(
     onFilterSelected: (ReadingListFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = OboeruTheme.colors
-    val accent = colors.amber
-    val chips = listOf(
-        ReadingListFilter.ALL to "${ReadingListFilter.ALL.label} · $totalCount",
-        ReadingListFilter.UNREAD to "${ReadingListFilter.UNREAD.label} · $unreadCount",
-        ReadingListFilter.COMPLETED to "${ReadingListFilter.COMPLETED.label} · $completedCount",
-    )
-
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        chips.forEach { (filter, label) ->
-            val selected = filter == selectedFilter
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(36.dp)
-                    .clip(CircleShape)
-                    .background(
-                        if (selected) accent.copy(alpha = 0.16f) else colors.subtleFill,
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = if (selected) accent.copy(alpha = 0.45f) else colors.cardBorderSubtle,
-                        shape = CircleShape,
-                    )
-                    .clickable { onFilterSelected(filter) }
-                    .padding(horizontal = 6.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = label,
-                    fontSize = 11.5.sp,
-                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (selected) accent else MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
+    val options = remember(totalCount, unreadCount, completedCount) {
+        listOf(
+            ReadingListFilter.ALL to "${ReadingListFilter.ALL.label} ($totalCount)",
+            ReadingListFilter.UNREAD to "${ReadingListFilter.UNREAD.label} ($unreadCount)",
+            ReadingListFilter.COMPLETED to "${ReadingListFilter.COMPLETED.label} ($completedCount)",
+        )
     }
+
+    OboeruSegmentedSwitcher(
+        options = options,
+        selectedOption = selectedFilter,
+        onOptionSelected = onFilterSelected,
+        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = modifier,
+    )
 }
 
 @Composable
@@ -435,25 +398,22 @@ private fun ReadingUnitHeader(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(accent.copy(alpha = 0.14f))
-                        .padding(horizontal = 8.dp, vertical = 3.dp),
-                ) {
-                    Text(
-                        text = "Unit ${unit.unitNumber}",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = accent,
-                    )
-                }
+                Text(
+                    text = "Unit ${unit.unitNumber}",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = accent,
+                )
 
-                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = " · ",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
 
                 Text(
                     text = unit.title,
-                    fontSize = 16.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 1,
@@ -462,7 +422,7 @@ private fun ReadingUnitHeader(
             }
 
             if (unit.subtitle.isNotBlank()) {
-                Spacer(Modifier.height(3.dp))
+                Spacer(Modifier.height(2.dp))
                 Text(
                     text = unit.subtitle,
                     fontSize = 12.sp,
@@ -480,7 +440,6 @@ private fun ReadingUnitHeader(
                 modifier = Modifier
                     .clip(CircleShape)
                     .background(colors.subtleFill)
-                    .border(1.dp, colors.cardBorderSubtle, CircleShape)
                     .padding(horizontal = 8.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -502,7 +461,7 @@ private fun ReadingUnitHeader(
             Text(
                 text = "${unitWithProgress.masteredCount}/${unitWithProgress.totalCount}",
                 fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = if (unitWithProgress.masteredCount > 0) accent else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -530,7 +489,7 @@ private fun ReadingPassageRowCard(
             .background(MaterialTheme.colorScheme.surface)
             .border(
                 width = 1.dp,
-                color = if (item.isCompleted) colors.emerald.copy(alpha = 0.34f) else colors.cardBorder,
+                color = colors.cardBorder,
                 shape = cardShape,
             )
             .clickable(enabled = isUnlocked, onClick = onClick)
@@ -561,45 +520,6 @@ private fun ReadingPassageRowCard(
         Spacer(Modifier.width(12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(accent.copy(alpha = 0.13f))
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
-                ) {
-                    Text(
-                        text = passage.category,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = accent,
-                        maxLines = 1,
-                    )
-                }
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = vectorResource(Res.drawable.ic_timer),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(11.dp),
-                    )
-                    Spacer(Modifier.width(3.dp))
-                    Text(
-                        text = "${passage.readingTimeLabel} · ${passage.questionCountLabel}",
-                        fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(6.dp))
-
             FuriganaWordText(
                 word = passage.title,
                 reading = passage.titleReading,
@@ -614,8 +534,18 @@ private fun ReadingPassageRowCard(
 
             Text(
                 text = passage.titleEn,
-                fontSize = 12.5.sp,
+                fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+
+            Spacer(Modifier.height(4.dp))
+
+            Text(
+                text = "${passage.category} · ${passage.readingTimeLabel} · ${passage.questionCountLabel}",
+                fontSize = 11.5.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

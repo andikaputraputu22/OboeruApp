@@ -159,6 +159,7 @@ val viewModelModule = module {
             authRepository = get(),
             deckRepository = get(),
             jlptCurriculumRepository = get(),
+            timeProvider = get(),
         )
     }
     viewModel {

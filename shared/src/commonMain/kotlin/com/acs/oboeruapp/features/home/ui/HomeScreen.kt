@@ -94,7 +94,7 @@ private fun HomeScreenContent(
                 photoUrl = uiState.photoUrl,
                 displayName = uiState.displayName,
                 onProfileClick = onProfileClick,
-                onNotificationClick = {},
+                greeting = uiState.greeting,
                 modifier = Modifier.padding(bottom = 12.dp),
             )
         }

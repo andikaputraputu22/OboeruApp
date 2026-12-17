@@ -571,7 +571,7 @@ private fun VocabQuizPromptCard(
                     "${item.word} (${item.romaji})"
                 }
                 val primaryFeedback = when {
-                    isCorrect == true -> "✓ Correct! · $readingSummary"
+                    isCorrect == true -> "Correct · $readingSummary"
                     question.direction == VocabQuizDirection.MEANING_TO_JP -> "Correct: $readingSummary"
                     else -> "Correct: $correctAnswer · $readingSummary"
                 }

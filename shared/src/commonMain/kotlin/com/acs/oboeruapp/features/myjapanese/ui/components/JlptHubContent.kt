@@ -25,7 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -64,8 +63,6 @@ fun OverallJlptMasteryBanner(
     val colors = OboeruTheme.colors
     val allMastered = totalCount > 0 && masteredCount >= totalCount
     val accentColor = if (allMastered) colors.emerald else MaterialTheme.colorScheme.primary
-    val gradientStart = if (allMastered) colors.bannerSuccessStart else colors.bannerPrimaryStart
-    val gradientEnd = colors.bannerEnd
     val shape = RoundedCornerShape(22.dp)
     val animatedProgress by animateFloatAsState(
         targetValue = progressFraction.coerceIn(0f, 1f),
@@ -76,8 +73,8 @@ fun OverallJlptMasteryBanner(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.horizontalGradient(colors = listOf(gradientStart, gradientEnd)))
-            .border(1.dp, accentColor.copy(alpha = 0.22f), shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, colors.cardBorder, shape)
             .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
         Row(
@@ -87,11 +84,10 @@ fun OverallJlptMasteryBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (allMastered) "${level.displayLabel} COMPLETE" else "${level.displayLabel} MASTERY",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 1.sp,
-                    color = accentColor.copy(alpha = 0.90f),
+                    text = if (allMastered) "${level.displayLabel} complete" else "${level.displayLabel} mastery",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = if (allMastered) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
                 Spacer(Modifier.height(4.dp))
@@ -126,47 +122,30 @@ fun OverallJlptMasteryBanner(
             Spacer(Modifier.width(12.dp))
 
             Column(horizontalAlignment = Alignment.End) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(accentColor.copy(alpha = 0.14f))
-                        .border(1.dp, accentColor.copy(alpha = 0.28f), CircleShape)
-                        .padding(horizontal = 12.dp, vertical = 5.dp),
-                ) {
-                    Text(
-                        text = "$percent%",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = accentColor,
-                    )
-                }
+                Text(
+                    text = "$percent%",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (allMastered) colors.emerald else MaterialTheme.colorScheme.onSurface,
+                )
 
                 if (learningCount > 0) {
-                    Spacer(Modifier.height(6.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(6.dp)
-                                .clip(CircleShape)
-                                .background(colors.amber),
-                        )
-                        Spacer(Modifier.width(5.dp))
-                        Text(
-                            text = "$learningCount learning",
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = "$learningCount learning",
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(5.dp)
+                .height(4.dp)
                 .clip(CircleShape)
                 .background(colors.progressTrack),
         ) {
@@ -182,36 +161,61 @@ fun OverallJlptMasteryBanner(
         }
 
         if (dueReviewCount > 0) {
+            Spacer(Modifier.height(14.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(colors.divider),
+            )
             Spacer(Modifier.height(12.dp))
-            val reviewOrange = colors.orange
+
             val unit = if (dueReviewCount == 1) "item" else "items"
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(reviewOrange.copy(alpha = 0.12f))
-                    .border(1.dp, reviewOrange.copy(alpha = 0.28f), RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .clickable(onClick = onReviewClick)
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                    .padding(vertical = 2.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = "Today's Review · $dueReviewCount $unit due",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = reviewOrange,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f),
-                )
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(7.dp)
+                            .clip(CircleShape)
+                            .background(colors.orange),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = "Today's review · $dueReviewCount $unit due",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Spacer(Modifier.width(8.dp))
-                Text(
-                    text = "Start →",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = reviewOrange,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = "Review",
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.orange,
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Icon(
+                        imageVector = vectorResource(Res.drawable.ic_arrow_right),
+                        contentDescription = null,
+                        tint = colors.orange,
+                        modifier = Modifier.size(13.dp),
+                    )
+                }
             }
         }
     }
@@ -338,15 +342,14 @@ fun N5MiniMockTestCard(
     val colors = OboeruTheme.colors
     val hasPassed = result?.passed == true
     val accent = if (hasPassed) colors.emerald else MaterialTheme.colorScheme.primary
-    val gradientStart = if (hasPassed) colors.bannerSuccessStart else colors.bannerPrimaryStart
     val cardShape = RoundedCornerShape(22.dp)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(cardShape)
-            .background(Brush.horizontalGradient(listOf(gradientStart, colors.bannerEnd)))
-            .border(1.dp, accent.copy(alpha = 0.28f), cardShape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, colors.cardBorder, cardShape)
             .clickable(onClick = onClick)
             .padding(16.dp),
     ) {
@@ -358,7 +361,7 @@ fun N5MiniMockTestCard(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(accent.copy(alpha = 0.15f)),
+                    .background(accent.copy(alpha = 0.14f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -382,9 +385,13 @@ fun N5MiniMockTestCard(
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    text = "Vocab · Kanji · Grammar · Reading",
+                    text = when {
+                        result == null -> "${N5MockTestSpec.TARGET_TOTAL_QUESTIONS} questions · Vocab, Kanji, Grammar, Reading"
+                        hasPassed -> "Passed · Best ${result.bestPercent}% (${result.bestScore}/${result.totalQuestions})"
+                        else -> "Best ${result.bestPercent}% · Pass ≥ ${N5MockTestSpec.PASS_THRESHOLD_PERCENT}%"
+                    },
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (hasPassed) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -395,42 +402,9 @@ fun N5MiniMockTestCard(
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_arrow_right),
                 contentDescription = null,
-                tint = accent.copy(alpha = 0.85f),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.60f),
                 modifier = Modifier.size(16.dp),
             )
-        }
-
-        Spacer(Modifier.height(12.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = "${N5MockTestSpec.TARGET_TOTAL_QUESTIONS} questions · Pass ≥ ${N5MockTestSpec.PASS_THRESHOLD_PERCENT}%",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(accent.copy(alpha = 0.14f))
-                    .padding(horizontal = 10.dp, vertical = 4.dp),
-            ) {
-                Text(
-                    text = when {
-                        result == null -> "Start Exam"
-                        hasPassed -> "Passed · Best ${result.bestPercent}%"
-                        else -> "Best ${result.bestPercent}%"
-                    },
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = accent,
-                )
-            }
         }
     }
 }

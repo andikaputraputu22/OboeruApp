@@ -9,6 +9,16 @@ interface TimeProvider {
     fun nowEpochMillis(): Long
     fun todayIsoDate(): String
     fun epochMillisToIsoDate(epochMillis: Long): String
+    fun currentLocalHour(): Int =
+        Instant.fromEpochMilliseconds(nowEpochMillis())
+            .toLocalDateTime(TimeZone.currentSystemDefault())
+            .hour
+}
+
+fun japaneseGreetingForHour(hour: Int): String = when (hour) {
+    in 5..10 -> "Ohayou,"
+    in 11..17 -> "Konnichiwa,"
+    else -> "Konbanwa,"
 }
 
 class SystemTimeProvider : TimeProvider {

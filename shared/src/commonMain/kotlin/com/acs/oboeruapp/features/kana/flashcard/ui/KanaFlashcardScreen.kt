@@ -163,7 +163,7 @@ private fun KanaFlashcardScreenContent(
         }
         val counterText = when {
             uiState.isLoading -> null
-            isFreePractice -> "✓ ${uiState.completedCards} today"
+            isFreePractice -> "${uiState.completedCards} today"
             uiState.totalCards > 0 -> "${uiState.completedCards} / ${uiState.totalCards}"
             else -> null
         }
@@ -233,8 +233,8 @@ private fun KanaFlashcardScreenContent(
 
             FlashcardFilterRow(
                 selectedFilter = uiState.selectedFilter,
-                accentColor = scriptAccent,
                 onSelectFilter = onFilterSelected,
+                modifier = Modifier.padding(horizontal = 16.dp),
             )
         }
 
@@ -339,36 +339,36 @@ private fun KanaFlashcardScreenContent(
 @Composable
 private fun FlashcardFilterRow(
     selectedFilter: FlashcardFilter,
-    accentColor: Color,
     onSelectFilter: (FlashcardFilter) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = OboeruTheme.colors
     val filters = remember { FlashcardFilter.entries }
+    val containerColor = if (colors.isDark) {
+        MaterialTheme.colorScheme.surface
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant
+    }
 
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .height(40.dp)
+            .clip(CircleShape)
+            .background(containerColor)
+            .border(1.dp, colors.cardBorder, CircleShape)
+            .padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         filters.forEach { filter ->
             val isSelected = filter == selectedFilter
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .height(36.dp)
+                    .fillMaxHeight()
                     .clip(CircleShape)
                     .background(
-                        if (isSelected) {
-                            accentColor.copy(alpha = 0.16f)
-                        } else {
-                            colors.subtleFill
-                        }
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = if (isSelected) accentColor.copy(alpha = 0.45f) else colors.cardBorderSubtle,
-                        shape = CircleShape,
+                        if (isSelected) colors.switcherActivePill else Color.Transparent,
                     )
                     .clickable { onSelectFilter(filter) }
                     .padding(horizontal = 6.dp),
@@ -378,7 +378,11 @@ private fun FlashcardFilterRow(
                     text = filter.label,
                     fontSize = 12.sp,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (isSelected) accentColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (isSelected) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

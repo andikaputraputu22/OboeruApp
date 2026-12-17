@@ -538,10 +538,10 @@ private fun KanjiQuizPromptCard(
 
                 val primaryFeedback = when {
                     isCorrect == true && question.direction == KanjiQuizDirection.KANJI_TO_MEANING ->
-                        "✓ Correct! · ${item.meaning}$readingSuffix"
+                        "Correct · ${item.meaning}$readingSuffix"
 
                     isCorrect == true ->
-                        "✓ Correct! · ${item.primaryReading}$romajiSuffix · ${item.meaning}"
+                        "Correct · ${item.primaryReading}$romajiSuffix · ${item.meaning}"
 
                     question.direction == KanjiQuizDirection.KANJI_TO_MEANING ->
                         "Correct: $correctAnswer$readingSuffix"

@@ -177,7 +177,7 @@ private fun KanaQuizScreenContent(
     }
     val counterText = when {
         uiState.isLoading -> null
-        isFreePractice -> "✓ ${uiState.completedCount} today"
+        isFreePractice -> "${uiState.completedCount} today"
         uiState.totalCount > 0 -> "${uiState.completedCount} / ${uiState.totalCount}"
         else -> null
     }
@@ -307,8 +307,8 @@ private fun KanaQuizScreenContent(
 
             QuizFilterRow(
                 selectedFilter = uiState.selectedFilter,
-                accentColor = scriptAccent,
                 onSelectFilter = onFilterSelected,
+                modifier = Modifier.padding(horizontal = 16.dp),
             )
 
             Spacer(Modifier.height(14.dp))
@@ -609,9 +609,9 @@ private fun QuizPromptCard(
                 val feedbackColor = if (isCorrect == true) emerald else softRed
                 val correctAnswer = KanaQuizGenerator.optionLabelFor(question.target, question.direction)
                 val primaryFeedback = when {
-                    isListeningMode && isCorrect == true -> "✓ Correct! · ${item.character} (${item.romaji})"
+                    isListeningMode && isCorrect == true -> "Correct · ${item.character} (${item.romaji})"
                     isListeningMode -> "Correct answer: ${item.character} (${item.romaji})"
-                    isCorrect == true -> "✓ Correct!"
+                    isCorrect == true -> "Correct!"
                     else -> "Correct answer: $correctAnswer"
                 }
                 val exampleSnippet = if (!item.exampleWord.isNullOrBlank()) {
@@ -660,36 +660,36 @@ private fun QuizPromptCard(
 @Composable
 private fun QuizFilterRow(
     selectedFilter: QuizFilter,
-    accentColor: Color,
     onSelectFilter: (QuizFilter) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = OboeruTheme.colors
     val filters = remember { QuizFilter.entries }
+    val containerColor = if (colors.isDark) {
+        MaterialTheme.colorScheme.surface
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant
+    }
 
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .height(40.dp)
+            .clip(CircleShape)
+            .background(containerColor)
+            .border(1.dp, colors.cardBorder, CircleShape)
+            .padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         filters.forEach { filter ->
             val isSelected = filter == selectedFilter
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .height(36.dp)
+                    .fillMaxHeight()
                     .clip(CircleShape)
                     .background(
-                        if (isSelected) {
-                            accentColor.copy(alpha = 0.16f)
-                        } else {
-                            colors.subtleFill
-                        }
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = if (isSelected) accentColor.copy(alpha = 0.45f) else colors.cardBorderSubtle,
-                        shape = CircleShape,
+                        if (isSelected) colors.switcherActivePill else Color.Transparent,
                     )
                     .clickable { onSelectFilter(filter) }
                     .padding(horizontal = 6.dp),
@@ -699,7 +699,11 @@ private fun QuizFilterRow(
                     text = filter.label,
                     fontSize = 12.sp,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (isSelected) accentColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (isSelected) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

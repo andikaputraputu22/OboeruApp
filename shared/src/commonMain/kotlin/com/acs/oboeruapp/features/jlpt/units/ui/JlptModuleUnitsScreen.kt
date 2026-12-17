@@ -34,7 +34,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -270,7 +269,7 @@ private fun JlptUnitCard(
             .background(MaterialTheme.colorScheme.surface)
             .border(
                 width = 1.dp,
-                color = if (item.isCompleted) colors.emerald.copy(alpha = 0.35f) else colors.cardBorder,
+                color = colors.cardBorder,
                 shape = cardShape,
             )
             .clickable(onClick = onClick)
@@ -281,26 +280,18 @@ private fun JlptUnitCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(effectiveAccent.copy(alpha = 0.14f))
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-            ) {
-                Text(
-                    text = "Unit ${item.unit.unitNumber}",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = effectiveAccent,
-                )
-            }
+            Text(
+                text = "Unit ${item.unit.unitNumber}",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = effectiveAccent,
+            )
 
             if (!item.isUnlocked) {
                 Row(
                     modifier = Modifier
                         .clip(CircleShape)
                         .background(colors.subtleFill)
-                        .border(1.dp, colors.cardBorderSubtle, CircleShape)
                         .padding(horizontal = 7.dp, vertical = 3.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -321,34 +312,27 @@ private fun JlptUnitCard(
             } else if (item.isCompleted) {
                 Box(
                     modifier = Modifier
-                        .size(22.dp)
+                        .size(20.dp)
                         .clip(CircleShape)
-                        .background(colors.emerald.copy(alpha = 0.16f)),
+                        .background(colors.emerald.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = vectorResource(Res.drawable.ic_check),
                         contentDescription = "Completed",
                         tint = colors.emerald,
-                        modifier = Modifier.size(13.dp),
+                        modifier = Modifier.size(12.dp),
                     )
                 }
-            } else {
-                Text(
-                    text = "${item.totalCount} items",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
         }
 
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(8.dp))
 
         Text(
             text = item.unit.title,
             fontSize = 15.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 2,
             minLines = 2,
@@ -364,17 +348,15 @@ private fun JlptUnitCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "MASTERED",
-                fontSize = 9.5.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.8.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
+                text = "${item.masteredCount} / ${item.totalCount}",
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Medium,
+                color = if (item.masteredCount > 0) effectiveAccent else MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "${item.masteredCount}/${item.totalCount}",
+                text = "${item.masteryPercent}%",
                 fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = if (item.masteredCount > 0) effectiveAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
             )
         }
 
@@ -412,22 +394,12 @@ private fun MatomeCheckpointCard(
     val result = checkpoint.result
     val effectiveAccent = if (checkpoint.isPassed) colors.emerald else moduleAccent
     val cardShape = RoundedCornerShape(20.dp)
-    val gradientStart = if (checkpoint.isPassed) {
-        colors.bannerSuccessStart
-    } else {
-        effectiveAccent.copy(alpha = if (colors.isDark) 0.12f else 0.08f)
-    }
-
-    val badgeLabel = when {
-        !checkpoint.isUnlocked -> "CHECKPOINT ${spec.checkpointNumber}"
-        checkpoint.isPassed && result != null -> "PASSED · BEST ${result.bestPercent}%"
-        result != null -> "BEST ${result.bestPercent}% · PASS ≥ ${spec.passThresholdPercent}%"
-        else -> "MATOME · CHECKPOINT ${spec.checkpointNumber}"
-    }
 
     val subtitleText = when {
-        result != null -> "${spec.questionCount} mixed questions · Best ${result.bestScore}/${result.totalQuestions}"
-        else -> "${spec.questionCount} mixed questions across ${spec.unitRangeLabel}"
+        !checkpoint.isUnlocked -> "Checkpoint ${spec.checkpointNumber} · ${spec.questionCount} mixed questions"
+        checkpoint.isPassed && result != null -> "Passed · Best ${result.bestPercent}% (${result.bestScore}/${result.totalQuestions})"
+        result != null -> "Best ${result.bestPercent}% · Pass ≥ ${spec.passThresholdPercent}%"
+        else -> "${spec.questionCount} mixed questions · Pass ≥ ${spec.passThresholdPercent}%"
     }
 
     Row(
@@ -435,14 +407,10 @@ private fun MatomeCheckpointCard(
             .fillMaxWidth()
             .alpha(if (checkpoint.isUnlocked) 1f else 0.65f)
             .clip(cardShape)
-            .background(
-                Brush.horizontalGradient(
-                    colors = listOf(gradientStart, MaterialTheme.colorScheme.surface),
-                ),
-            )
+            .background(MaterialTheme.colorScheme.surface)
             .border(
                 width = 1.dp,
-                color = effectiveAccent.copy(alpha = if (checkpoint.isPassed) 0.36f else 0.26f),
+                color = colors.cardBorder,
                 shape = cardShape,
             )
             .clickable(enabled = checkpoint.isUnlocked, onClick = onClick)
@@ -453,7 +421,7 @@ private fun MatomeCheckpointCard(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(effectiveAccent.copy(alpha = 0.15f)),
+                .background(effectiveAccent.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -474,19 +442,9 @@ private fun MatomeCheckpointCard(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = badgeLabel,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.8.sp,
-                color = if (checkpoint.isUnlocked) effectiveAccent else MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.height(2.dp))
-            Text(
                 text = "Matome · ${spec.unitRangeLabel}",
                 fontSize = 15.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -495,7 +453,7 @@ private fun MatomeCheckpointCard(
             Text(
                 text = subtitleText,
                 fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (checkpoint.isPassed) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -508,7 +466,6 @@ private fun MatomeCheckpointCard(
                 modifier = Modifier
                     .clip(CircleShape)
                     .background(colors.subtleFill)
-                    .border(1.dp, colors.cardBorderSubtle, CircleShape)
                     .padding(horizontal = 9.dp, vertical = 4.dp),
             ) {
                 Text(
@@ -522,7 +479,7 @@ private fun MatomeCheckpointCard(
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_arrow_right),
                 contentDescription = null,
-                tint = effectiveAccent.copy(alpha = 0.80f),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.60f),
                 modifier = Modifier.size(16.dp),
             )
         }

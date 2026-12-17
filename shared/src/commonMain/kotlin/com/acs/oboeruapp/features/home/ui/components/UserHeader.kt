@@ -30,8 +30,9 @@ fun UserHeader(
     photoUrl: String?,
     displayName: String?,
     onProfileClick: () -> Unit,
-    onNotificationClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    greeting: String = if (isAuthenticated) "Konnichiwa," else "Welcome to",
+    onNotificationClick: (() -> Unit)? = null,
 ) {
     Row(
         modifier = modifier
@@ -49,13 +50,13 @@ fun UserHeader(
                 photoUrl = photoUrl,
                 onClick = onProfileClick
             )
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(14.dp))
             Column(
                 modifier = Modifier.height(42.dp),
                 verticalArrangement = Arrangement.SpaceEvenly
             ) {
                 Text(
-                    text = if (isAuthenticated) "Konbanwa," else "Welcome to,",
+                    text = greeting,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -68,14 +69,16 @@ fun UserHeader(
                 )
             }
         }
-        IconButton(
-            onClick = onNotificationClick
-        ) {
-            Icon(
-                imageVector = vectorResource(Res.drawable.ic_notification),
-                contentDescription = "Notifications",
-                modifier = Modifier.size(28.dp)
-            )
+        if (onNotificationClick != null) {
+            IconButton(
+                onClick = onNotificationClick
+            ) {
+                Icon(
+                    imageVector = vectorResource(Res.drawable.ic_notification),
+                    contentDescription = "Notifications",
+                    modifier = Modifier.size(24.dp)
+                )
+            }
         }
     }
 }

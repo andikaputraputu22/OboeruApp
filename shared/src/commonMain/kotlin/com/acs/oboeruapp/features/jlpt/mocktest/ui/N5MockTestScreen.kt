@@ -46,7 +46,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -600,15 +599,14 @@ private fun MockTestSetupHeroCard(
     val best = uiState.savedBestResult
     val hasPassed = best?.passed == true
     val accent = if (hasPassed) colors.emerald else MaterialTheme.colorScheme.primary
-    val gradientStart = if (hasPassed) colors.bannerSuccessStart else colors.bannerPrimaryStart
     val shape = RoundedCornerShape(24.dp)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.horizontalGradient(listOf(gradientStart, colors.bannerEnd)))
-            .border(1.dp, accent.copy(alpha = 0.24f), shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, colors.cardBorder, shape)
             .padding(20.dp),
     ) {
         Row(
@@ -620,7 +618,7 @@ private fun MockTestSetupHeroCard(
                 modifier = Modifier
                     .size(46.dp)
                     .clip(CircleShape)
-                    .background(accent.copy(alpha = 0.15f)),
+                    .background(accent.copy(alpha = 0.14f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -632,35 +630,25 @@ private fun MockTestSetupHeroCard(
             }
 
             if (best != null) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(accent.copy(alpha = 0.15f))
-                        .border(1.dp, accent.copy(alpha = 0.30f), CircleShape)
-                        .padding(horizontal = 12.dp, vertical = 5.dp),
-                ) {
-                    Text(
-                        text = if (hasPassed) {
-                            "PASSED · BEST ${best.bestPercent}%"
-                        } else {
-                            "BEST ${best.bestPercent}%"
-                        },
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.5.sp,
-                        color = accent,
-                    )
-                }
+                Text(
+                    text = if (hasPassed) {
+                        "Passed · Best ${best.bestPercent}%"
+                    } else {
+                        "Best ${best.bestPercent}%"
+                    },
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = accent,
+                )
             }
         }
 
         Spacer(Modifier.height(14.dp))
 
         Text(
-            text = "JLPT N5 · まとめ模擬試験",
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.9.sp,
+            text = "JLPT N5",
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium,
             color = accent,
         )
 
@@ -894,12 +882,8 @@ private fun MockTestSectionIntroCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(colors.elevatedCardTop, colors.elevatedCardBottom),
-                ),
-            )
-            .border(1.dp, accent.copy(alpha = 0.28f), shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, colors.cardBorder, shape)
             .padding(horizontal = 24.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -1262,11 +1246,7 @@ private fun MockTestQuestionPromptCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(colors.elevatedCardTop, colors.elevatedCardBottom),
-                ),
-            )
+            .background(MaterialTheme.colorScheme.surface)
             .border(1.dp, colors.cardBorder, shape)
             .padding(horizontal = 20.dp, vertical = 22.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1581,15 +1561,14 @@ private fun MockTestReportHeroCard(
 ) {
     val colors = OboeruTheme.colors
     val accent = if (report.passed) colors.emerald else colors.amber
-    val gradientStart = if (report.passed) colors.bannerSuccessStart else colors.bannerWarningStart
     val shape = RoundedCornerShape(24.dp)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.verticalGradient(listOf(gradientStart, colors.bannerEnd)))
-            .border(1.dp, accent.copy(alpha = 0.30f), shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, colors.cardBorder, shape)
             .padding(horizontal = 20.dp, vertical = 22.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -1597,7 +1576,7 @@ private fun MockTestReportHeroCard(
             modifier = Modifier
                 .size(54.dp)
                 .clip(CircleShape)
-                .background(accent.copy(alpha = 0.16f)),
+                .background(accent.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -1614,36 +1593,20 @@ private fun MockTestReportHeroCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(accent.copy(alpha = 0.16f))
-                    .padding(horizontal = 12.dp, vertical = 4.dp),
-            ) {
-                Text(
-                    text = if (report.passed) "PASSED · N5 MOCK" else "KEEP PRACTICING",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.8.sp,
-                    color = accent,
-                )
-            }
+            Text(
+                text = if (report.passed) "Passed" else "Keep practicing",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = accent,
+            )
 
             if (report.isNewBest) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f))
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                ) {
-                    Text(
-                        text = "NEW BEST",
-                        fontSize = 10.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.6.sp,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
+                Text(
+                    text = "· New best",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
         }
 
@@ -1916,55 +1879,18 @@ private fun MockTestReviewToggleCard(
         }
 
         AnimatedVisibility(visible = isExpanded) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                val filterItems = listOf(
-                    MockTestReviewFilter.ALL to "All · ${report.totalQuestions}",
-                    MockTestReviewFilter.MISSED to "Missed · ${report.missedCount}",
+            val filterItems = remember(report.totalQuestions, report.missedCount) {
+                listOf(
+                    MockTestReviewFilter.ALL to "All (${report.totalQuestions})",
+                    MockTestReviewFilter.MISSED to "Missed (${report.missedCount})",
                 )
-                filterItems.forEach { (filter, label) ->
-                    val active = selectedFilter == filter
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(36.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (active) {
-                                    MaterialTheme.colorScheme.primary.copy(alpha = if (colors.isDark) 0.22f else 0.14f)
-                                } else {
-                                    colors.subtleFill
-                                },
-                            )
-                            .border(
-                                width = 1.dp,
-                                color = if (active) {
-                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
-                                } else {
-                                    colors.cardBorderSubtle
-                                },
-                                shape = CircleShape,
-                            )
-                            .clickable { onSelectFilter(filter) },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = label,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = if (active) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            },
-                        )
-                    }
-                }
             }
+            OboeruSegmentedSwitcher(
+                options = filterItems,
+                selectedOption = selectedFilter,
+                onOptionSelected = onSelectFilter,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
+            )
         }
     }
 }

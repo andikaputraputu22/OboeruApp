@@ -41,7 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -79,7 +78,6 @@ import oboeruapp.shared.generated.resources.ic_close
 import oboeruapp.shared.generated.resources.ic_language
 import oboeruapp.shared.generated.resources.ic_play
 import oboeruapp.shared.generated.resources.ic_question
-import oboeruapp.shared.generated.resources.ic_timer
 import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -567,15 +565,14 @@ private fun ReadingPassageHeroCard(
 ) {
     val colors = OboeruTheme.colors
     val accent = if (isCompleted) colors.emerald else colors.amber
-    val gradientStart = if (isCompleted) colors.bannerSuccessStart else colors.bannerWarningStart
     val shape = RoundedCornerShape(22.dp)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.horizontalGradient(listOf(gradientStart, colors.bannerEnd)))
-            .border(1.dp, accent.copy(alpha = 0.25f), shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, colors.cardBorder, shape)
             .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
         Row(
@@ -583,59 +580,32 @@ private fun ReadingPassageHeroCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(accent.copy(alpha = 0.16f))
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                ) {
-                    Text(
-                        text = passage.category,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = accent,
-                    )
-                }
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = vectorResource(Res.drawable.ic_timer),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(12.dp),
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    Text(
-                        text = "${passage.readingTimeLabel} · ${passage.questionCountLabel}",
-                        fontSize = 11.5.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            Text(
+                text = "${passage.category} · ${passage.readingTimeLabel} · ${passage.questionCountLabel}",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
 
             if (isCompleted) {
+                Spacer(Modifier.width(8.dp))
                 Row(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(colors.emerald.copy(alpha = 0.16f))
-                        .padding(horizontal = 9.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
                         imageVector = vectorResource(Res.drawable.ic_check),
                         contentDescription = null,
                         tint = colors.emerald,
-                        modifier = Modifier.size(12.dp),
+                        modifier = Modifier.size(13.dp),
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
                         text = "Read",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
                         color = colors.emerald,
                     )
                 }
@@ -1376,15 +1346,14 @@ private fun ReadingQuizSummaryCard(
 ) {
     val colors = OboeruTheme.colors
     val accent = if (summary.passed || isPassageCompleted) colors.emerald else colors.amber
-    val gradientStart = if (summary.passed || isPassageCompleted) colors.bannerSuccessStart else colors.bannerWarningStart
     val shape = RoundedCornerShape(24.dp)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.horizontalGradient(listOf(gradientStart, colors.bannerEnd)))
-            .border(1.dp, accent.copy(alpha = 0.28f), shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, colors.cardBorder, shape)
             .padding(horizontal = 20.dp, vertical = 22.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

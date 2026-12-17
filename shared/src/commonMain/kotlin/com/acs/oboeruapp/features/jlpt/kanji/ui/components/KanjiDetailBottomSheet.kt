@@ -7,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,7 +49,7 @@ import com.acs.oboeruapp.features.jlpt.kanji.domain.model.KanjiItemWithProgress
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_close
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KanjiDetailBottomSheet(
     unitNumber: Int?,
@@ -362,7 +361,7 @@ fun KanjiDetailBottomSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (isMastered) "Mark as Needs Practice" else "✓ Mark as Mastered",
+                        text = if (isMastered) "Mark as Needs Practice" else "Mark as Mastered",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (isMastered) MaterialTheme.colorScheme.onSurface else colors.ctaContent,
@@ -373,7 +372,6 @@ fun KanjiDetailBottomSheet(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReadingGroupRow(
     title: String,
