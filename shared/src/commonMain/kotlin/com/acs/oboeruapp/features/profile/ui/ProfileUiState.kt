@@ -2,6 +2,8 @@ package com.acs.oboeruapp.features.profile.ui
 
 import com.acs.oboeruapp.core.data.sync.SyncStatus
 import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
+import com.acs.oboeruapp.core.notification.NotificationPermissionState
+import com.acs.oboeruapp.core.notification.StudyReminderConfig
 
 data class ProfileUiState(
     val userName: String = "",
@@ -16,7 +18,15 @@ data class ProfileUiState(
     val syncRowTrailingText: String = "Sync",
     val pendingSyncCount: Int = 0,
     val syncErrorMessage: String? = null,
+    val reminderConfig: StudyReminderConfig = StudyReminderConfig(),
+    val reminderPermissionState: NotificationPermissionState = NotificationPermissionState.NOT_DETERMINED,
+    val isUpdatingReminder: Boolean = false,
+    val reminderErrorMessage: String? = null,
+    val reminderDeniedAttentionTick: Int = 0,
 ) {
     val isSyncing: Boolean
         get() = syncStatus == SyncStatus.SYNCING
+
+    val reminderRowTrailingText: String
+        get() = reminderConfig.summaryLabel
 }

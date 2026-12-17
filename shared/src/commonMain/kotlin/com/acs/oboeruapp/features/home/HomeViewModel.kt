@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.acs.oboeruapp.core.domain.time.TimeProvider
 import com.acs.oboeruapp.core.domain.time.japaneseGreetingForHour
+import com.acs.oboeruapp.core.notification.StudyReminderController
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
 import com.acs.oboeruapp.features.deck.domain.model.DailySummary
@@ -24,6 +25,7 @@ class HomeViewModel(
     authRepository: AuthRepository,
     private val deckRepository: DeckRepository,
     jlptCurriculumRepository: JlptCurriculumRepository,
+    private val studyReminderController: StudyReminderController,
     private val timeProvider: TimeProvider,
 ) : ViewModel() {
 
@@ -32,7 +34,8 @@ class HomeViewModel(
         deckRepository.observeActiveBlocks(),
         deckRepository.observeDailyStreak(),
         jlptCurriculumRepository.observeActiveModuleUnits(JlptLevel.N5).onStart { emit(emptyMap()) },
-    ) { authState, blocks, streakDays, activeN5Units ->
+        studyReminderController.state,
+    ) { authState, blocks, streakDays, activeN5Units, reminderState ->
         val authenticatedUser = (authState as? AuthState.Authenticated)?.user
         val resolvedName = authenticatedUser?.displayName
             ?: authenticatedUser?.email?.substringBefore("@")
@@ -75,6 +78,7 @@ class HomeViewModel(
                 totalGoals = goalBlocks.size,
                 streakDays = streakDays,
             ),
+            reminder = reminderState,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -95,5 +99,33 @@ class HomeViewModel(
         viewModelScope.launch {
             deckRepository.removeBlock(blockId = blockId)
         }
+    }
+
+    fun refreshReminderPermission() {
+        viewModelScope.launch {
+            studyReminderController.refreshPermission()
+        }
+    }
+
+    fun onToggleReminder(enabled: Boolean) {
+        viewModelScope.launch {
+            studyReminderController.setEnabled(enabled)
+        }
+    }
+
+    fun onSelectReminderTime(hour: Int, minute: Int) {
+        viewModelScope.launch {
+            studyReminderController.selectTime(hour, minute)
+        }
+    }
+
+    fun onDismissReminderPrompt() {
+        viewModelScope.launch {
+            studyReminderController.dismissHomePrompt()
+        }
+    }
+
+    fun onOpenNotificationSettings() {
+        studyReminderController.openNotificationSettings()
     }
 }

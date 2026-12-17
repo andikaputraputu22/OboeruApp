@@ -8,6 +8,7 @@ import com.acs.oboeruapp.core.data.sync.SyncStatus
 import com.acs.oboeruapp.core.data.sync.SyncTimestampFormatter
 import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
 import com.acs.oboeruapp.core.domain.time.TimeProvider
+import com.acs.oboeruapp.core.notification.StudyReminderController
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
 import com.acs.oboeruapp.features.profile.ui.ProfileUiState
@@ -22,6 +23,7 @@ class ProfileViewModel(
     private val authRepository: AuthRepository,
     private val syncManager: SyncManager,
     private val themePreferencesStore: ThemePreferencesStore,
+    private val studyReminderController: StudyReminderController,
     private val timeProvider: TimeProvider,
 ) : ViewModel() {
 
@@ -47,7 +49,8 @@ class ProfileViewModel(
         authRepository.authState,
         syncManager.syncState,
         localControlsFlow,
-    ) { authState, syncState, controls ->
+        studyReminderController.state,
+    ) { authState, syncState, controls, reminder ->
         val user = (authState as? AuthState.Authenticated)?.user
         val resolvedName = user?.displayName
             ?: user?.email?.substringBefore("@")
@@ -82,6 +85,11 @@ class ProfileViewModel(
             syncRowTrailingText = rowTrailing,
             pendingSyncCount = syncState.pendingCount,
             syncErrorMessage = syncState.lastErrorMessage,
+            reminderConfig = reminder.config,
+            reminderPermissionState = reminder.permissionState,
+            isUpdatingReminder = reminder.isUpdating,
+            reminderErrorMessage = reminder.errorMessage,
+            reminderDeniedAttentionTick = reminder.deniedAttentionTick,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -105,6 +113,28 @@ class ProfileViewModel(
             syncManager.syncNow()
             clockRefreshTick.value = timeProvider.nowEpochMillis()
         }
+    }
+
+    fun refreshReminderPermission() {
+        viewModelScope.launch {
+            studyReminderController.refreshPermission()
+        }
+    }
+
+    fun onToggleReminder(enabled: Boolean) {
+        viewModelScope.launch {
+            studyReminderController.setEnabled(enabled)
+        }
+    }
+
+    fun onSelectReminderTime(hour: Int, minute: Int) {
+        viewModelScope.launch {
+            studyReminderController.selectTime(hour, minute)
+        }
+    }
+
+    fun onOpenNotificationSettings() {
+        studyReminderController.openNotificationSettings()
     }
 
     fun signOut() {

@@ -8,6 +8,8 @@ import com.acs.oboeruapp.core.data.local.DATA_STORE_FILE_NAME
 import com.acs.oboeruapp.core.data.local.DatabaseDriverFactory
 import com.acs.oboeruapp.core.data.local.IosDatabaseDriverFactory
 import com.acs.oboeruapp.core.data.local.createAppDataStore
+import com.acs.oboeruapp.core.notification.IosStudyReminderScheduler
+import com.acs.oboeruapp.core.notification.StudyReminderScheduler
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.module.Module
 import org.koin.dsl.module
@@ -36,5 +38,9 @@ actual val platformModule: Module = module {
 
     single<JapaneseSpeechPlayer> {
         IosJapaneseSpeechPlayer()
+    }
+
+    single<StudyReminderScheduler> {
+        IosStudyReminderScheduler()
     }
 }

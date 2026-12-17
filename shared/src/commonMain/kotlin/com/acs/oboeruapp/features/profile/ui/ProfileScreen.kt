@@ -34,6 +34,7 @@ import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
 import com.acs.oboeruapp.features.profile.ProfileViewModel
 import com.acs.oboeruapp.features.profile.ui.components.AppearanceBottomSheet
+import com.acs.oboeruapp.features.profile.ui.components.DailyReminderBottomSheet
 import com.acs.oboeruapp.features.profile.ui.components.DataSyncBottomSheet
 import com.acs.oboeruapp.features.profile.ui.components.ProfileItemDivider
 import com.acs.oboeruapp.features.profile.ui.components.ProfileItemRow
@@ -75,6 +76,7 @@ fun ProfileScreen(
     var showLogoutDialog by remember { mutableStateOf(false) }
     var showDataSyncSheet by remember { mutableStateOf(false) }
     var showAppearanceSheet by remember { mutableStateOf(false) }
+    var showNotificationsSheet by remember { mutableStateOf(false) }
 
     ProfileScreenContent(
         modifier = modifier,
@@ -84,6 +86,7 @@ fun ProfileScreen(
         isSigningOut = uiState.isSigningOut,
         errorMessage = uiState.errorMessage,
         themeModeLabel = uiState.themeMode.label,
+        reminderRowTrailingText = uiState.reminderRowTrailingText,
         syncRowTrailingText = uiState.syncRowTrailingText,
         title = title,
         topBarPadding = topBarPadding,
@@ -94,7 +97,11 @@ fun ProfileScreen(
             onAppearanceClick()
         },
         onLanguageClick = onLanguageClick,
-        onNotificationsClick = onNotificationsClick,
+        onNotificationsClick = {
+            viewModel.refreshReminderPermission()
+            showNotificationsSheet = true
+            onNotificationsClick()
+        },
         onAccountInfoClick = onAccountInfoClick,
         onDataSyncClick = {
             viewModel.refreshSyncDisplay()
@@ -112,6 +119,21 @@ fun ProfileScreen(
             selectedMode = uiState.themeMode,
             onSelectMode = viewModel::onThemeModeSelected,
             onDismiss = { showAppearanceSheet = false },
+        )
+    }
+
+    if (showNotificationsSheet) {
+        DailyReminderBottomSheet(
+            config = uiState.reminderConfig,
+            permissionState = uiState.reminderPermissionState,
+            isUpdating = uiState.isUpdatingReminder,
+            errorMessage = uiState.reminderErrorMessage,
+            deniedAttentionTick = uiState.reminderDeniedAttentionTick,
+            onToggleEnabled = viewModel::onToggleReminder,
+            onSelectTime = viewModel::onSelectReminderTime,
+            onOpenSettings = viewModel::onOpenNotificationSettings,
+            onRefreshPermission = viewModel::refreshReminderPermission,
+            onDismiss = { showNotificationsSheet = false },
         )
     }
 
@@ -178,6 +200,7 @@ private fun ProfileScreenContent(
     isSigningOut: Boolean = false,
     errorMessage: String? = null,
     themeModeLabel: String = ThemeMode.SYSTEM.label,
+    reminderRowTrailingText: String = "Off",
     syncRowTrailingText: String = "Sync",
     title: String = "Profile",
     topBarPadding: Dp = 0.dp,
@@ -257,9 +280,10 @@ private fun ProfileScreenContent(
                 )
                 ProfileItemDivider()
                 ProfileItemRow(
-                    title = "Notifications",
+                    title = "Daily reminder",
                     icon = Res.drawable.ic_notification,
                     onClick = onNotificationsClick,
+                    trailingText = reminderRowTrailingText,
                     trailingIcon = Res.drawable.ic_arrow_right,
                 )
             }

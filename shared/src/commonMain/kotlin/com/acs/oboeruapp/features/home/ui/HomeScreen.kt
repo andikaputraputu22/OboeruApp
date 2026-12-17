@@ -35,8 +35,10 @@ import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
 import com.acs.oboeruapp.features.deck.ui.components.DeckCard
 import com.acs.oboeruapp.features.deck.ui.components.ManageBlockBottomSheet
 import com.acs.oboeruapp.features.home.HomeViewModel
+import com.acs.oboeruapp.features.home.ui.components.DailyReminderPromptCard
 import com.acs.oboeruapp.features.home.ui.components.DailySummaryBanner
 import com.acs.oboeruapp.features.home.ui.components.UserHeader
+import com.acs.oboeruapp.features.profile.ui.components.DailyReminderBottomSheet
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -49,6 +51,7 @@ fun HomeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var managingBlockId by remember { mutableStateOf<String?>(null) }
+    var showReminderSheet by remember { mutableStateOf(false) }
     val managingBlock = uiState.deckBlocks.firstOrNull { it.id == managingBlockId }
 
     HomeScreenContent(
@@ -56,6 +59,11 @@ fun HomeScreen(
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
         onProfileClick = onProfileClick,
+        onReminderClick = {
+            viewModel.refreshReminderPermission()
+            showReminderSheet = true
+        },
+        onDismissReminderPrompt = viewModel::onDismissReminderPrompt,
         onBlockClick = onBlockClick,
         onBlockLongClick = { block -> managingBlockId = block.id },
     )
@@ -68,6 +76,21 @@ fun HomeScreen(
             onRemoveBlock = viewModel::removeBlock,
         )
     }
+
+    if (showReminderSheet) {
+        DailyReminderBottomSheet(
+            config = uiState.reminder.config,
+            permissionState = uiState.reminder.permissionState,
+            isUpdating = uiState.reminder.isUpdating,
+            errorMessage = uiState.reminder.errorMessage,
+            deniedAttentionTick = uiState.reminder.deniedAttentionTick,
+            onToggleEnabled = viewModel::onToggleReminder,
+            onSelectTime = viewModel::onSelectReminderTime,
+            onOpenSettings = viewModel::onOpenNotificationSettings,
+            onRefreshPermission = viewModel::refreshReminderPermission,
+            onDismiss = { showReminderSheet = false },
+        )
+    }
 }
 
 @Composable
@@ -76,6 +99,8 @@ private fun HomeScreenContent(
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onProfileClick: () -> Unit = {},
+    onReminderClick: () -> Unit = {},
+    onDismissReminderPrompt: () -> Unit = {},
     onBlockClick: (UserDeckBlock) -> Unit = {},
     onBlockLongClick: (UserDeckBlock) -> Unit = {},
 ) {
@@ -95,6 +120,8 @@ private fun HomeScreenContent(
                 displayName = uiState.displayName,
                 onProfileClick = onProfileClick,
                 greeting = uiState.greeting,
+                isReminderEnabled = uiState.reminder.config.enabled,
+                onNotificationClick = onReminderClick,
                 modifier = Modifier.padding(bottom = 12.dp),
             )
         }
@@ -103,6 +130,16 @@ private fun HomeScreenContent(
             item(key = "daily_summary") {
                 DailySummaryBanner(
                     summary = uiState.dailySummary,
+                    modifier = Modifier.padding(bottom = if (uiState.reminder.showHomePrompt) 12.dp else 22.dp),
+                )
+            }
+        }
+
+        if (!uiState.isLoading && uiState.reminder.showHomePrompt) {
+            item(key = "daily_reminder_prompt") {
+                DailyReminderPromptCard(
+                    onSetUpClick = onReminderClick,
+                    onDismissClick = onDismissReminderPrompt,
                     modifier = Modifier.padding(bottom = 22.dp),
                 )
             }
