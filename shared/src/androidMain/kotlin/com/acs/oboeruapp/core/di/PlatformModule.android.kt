@@ -9,6 +9,8 @@ import com.acs.oboeruapp.core.data.local.AndroidDatabaseDriverFactory
 import com.acs.oboeruapp.core.data.local.DATA_STORE_FILE_NAME
 import com.acs.oboeruapp.core.data.local.DatabaseDriverFactory
 import com.acs.oboeruapp.core.data.local.createAppDataStore
+import com.acs.oboeruapp.core.notification.AndroidStudyReminderScheduler
+import com.acs.oboeruapp.core.notification.StudyReminderScheduler
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -26,5 +28,12 @@ actual val platformModule: Module = module {
 
     single<JapaneseSpeechPlayer> {
         AndroidJapaneseSpeechPlayer(context = get())
+    }
+
+    single<StudyReminderScheduler> {
+        AndroidStudyReminderScheduler(
+            context = get(),
+            timeProvider = get(),
+        )
     }
 }

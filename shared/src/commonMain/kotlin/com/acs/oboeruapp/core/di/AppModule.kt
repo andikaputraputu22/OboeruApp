@@ -6,6 +6,7 @@ import com.acs.oboeruapp.core.data.local.N5GrammarSeeder
 import com.acs.oboeruapp.core.data.local.N5KanjiSeeder
 import com.acs.oboeruapp.core.data.local.N5ReadingSeeder
 import com.acs.oboeruapp.core.data.local.N5VocabSeeder
+import com.acs.oboeruapp.core.data.local.ReminderPreferencesStore
 import com.acs.oboeruapp.core.data.local.StarterBlockSeedState
 import com.acs.oboeruapp.core.data.local.StudyPreferencesStore
 import com.acs.oboeruapp.core.data.local.ThemePreferencesStore
@@ -19,6 +20,7 @@ import com.acs.oboeruapp.core.domain.entitlement.EntitlementProvider
 import com.acs.oboeruapp.core.domain.entitlement.OpenBetaEntitlementProvider
 import com.acs.oboeruapp.core.domain.time.SystemTimeProvider
 import com.acs.oboeruapp.core.domain.time.TimeProvider
+import com.acs.oboeruapp.core.notification.StudyReminderController
 import com.acs.oboeruapp.features.auth.AuthViewModel
 import com.acs.oboeruapp.features.auth.data.repository.AuthRepositoryImpl
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
@@ -159,6 +161,7 @@ val viewModelModule = module {
             authRepository = get(),
             deckRepository = get(),
             jlptCurriculumRepository = get(),
+            studyReminderController = get(),
             timeProvider = get(),
         )
     }
@@ -348,6 +351,7 @@ val viewModelModule = module {
             authRepository = get(),
             syncManager = get(),
             themePreferencesStore = get(),
+            studyReminderController = get(),
             timeProvider = get(),
         )
     }
@@ -365,6 +369,13 @@ val databaseModule = module {
     single { SyncPreferencesStore(dataStore = get()) }
     single { ThemePreferencesStore(dataStore = get()) }
     single { StudyPreferencesStore(dataStore = get()) }
+    single { ReminderPreferencesStore(dataStore = get()) }
+    single {
+        StudyReminderController(
+            preferencesStore = get(),
+            scheduler = get(),
+        )
+    }
     single<EntitlementProvider> { OpenBetaEntitlementProvider() }
     single<SyncManager> {
         SupabaseSyncManager(
