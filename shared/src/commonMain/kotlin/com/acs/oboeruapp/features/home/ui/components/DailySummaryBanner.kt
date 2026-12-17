@@ -10,22 +10,26 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.domain.model.DailySummary
+import oboeruapp.shared.generated.resources.Res
+import oboeruapp.shared.generated.resources.ic_star
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun DailySummaryBanner(
@@ -35,38 +39,31 @@ fun DailySummaryBanner(
     val colors = OboeruTheme.colors
     val allDone = summary.totalGoals > 0 && summary.completedGoals >= summary.totalGoals
     val accentColor = if (allDone) colors.emerald else MaterialTheme.colorScheme.primary
-    val gradientStart = if (allDone) colors.bannerSuccessStart else colors.bannerPrimaryStart
-    val gradientEnd = colors.bannerEnd
     val shape = RoundedCornerShape(22.dp)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(
-                Brush.horizontalGradient(
-                    colors = listOf(gradientStart, gradientEnd),
-                )
-            )
+            .background(MaterialTheme.colorScheme.surface)
             .border(
                 width = 1.dp,
-                color = accentColor.copy(alpha = 0.22f),
+                color = colors.cardBorder,
                 shape = shape,
             )
-            .padding(horizontal = 18.dp, vertical = 15.dp),
+            .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (allDone) "ALL GOALS DONE" else "TODAY'S PROGRESS",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 1.sp,
-                    color = accentColor.copy(alpha = 0.9f),
+                    text = if (allDone) "All daily goals done" else "Today's progress",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = if (allDone) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
                 Spacer(Modifier.height(4.dp))
@@ -89,7 +86,7 @@ fun DailySummaryBanner(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            text = if (summary.totalGoals == 1) "goal completed" else "goals completed",
+                            text = if (summary.totalGoals == 1) "goal" else "goals",
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(bottom = 2.dp),
@@ -105,29 +102,34 @@ fun DailySummaryBanner(
                 }
             }
 
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(colors.orange.copy(alpha = 0.14f))
-                    .border(
-                        width = 1.dp,
-                        color = colors.orange.copy(alpha = 0.28f),
-                        shape = CircleShape,
+            if (summary.streakDays > 0) {
+                Spacer(Modifier.width(12.dp))
+                Row(
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(colors.orange.copy(alpha = 0.12f))
+                        .padding(horizontal = 11.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = vectorResource(Res.drawable.ic_star),
+                        contentDescription = null,
+                        tint = colors.orange,
+                        modifier = Modifier.size(13.dp),
                     )
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = "🔥 ${summary.streakDays}d",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.orange,
-                )
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        text = "${summary.streakDays}d streak",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.orange,
+                    )
+                }
             }
         }
 
         if (summary.totalGoals > 0) {
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(14.dp))
 
             val segmentCount = summary.totalGoals.coerceAtMost(8)
             val filledSegments = if (summary.totalGoals <= segmentCount) {
@@ -144,7 +146,7 @@ fun DailySummaryBanner(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .height(5.dp)
+                            .height(4.dp)
                             .clip(CircleShape)
                             .background(
                                 if (isFilled) accentColor else colors.progressTrack

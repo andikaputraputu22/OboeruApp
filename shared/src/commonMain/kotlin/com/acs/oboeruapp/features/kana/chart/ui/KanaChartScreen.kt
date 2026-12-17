@@ -34,7 +34,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -183,7 +182,6 @@ private fun KanaChartScreenContent(
         item(key = "category_tabs") {
             CategoryChipRow(
                 selectedCategory = uiState.selectedCategory,
-                accentColor = scriptAccent,
                 onSelectCategory = onCategorySelected,
                 modifier = Modifier.padding(top = 8.dp, bottom = 2.dp),
             )
@@ -238,12 +236,6 @@ private fun KanaMasteryBanner(
     val percent = (progressFraction * 100f).toInt()
     val allMastered = totalCount > 0 && masteredCount >= totalCount
     val activeColor = if (allMastered) colors.emerald else accentColor
-    val gradientStart = when {
-        allMastered -> colors.bannerSuccessStart
-        script == KanaScript.HIRAGANA -> colors.bannerHiraganaStart
-        else -> colors.bannerKatakanaStart
-    }
-    val gradientEnd = colors.bannerEnd
     val shape = RoundedCornerShape(22.dp)
     val animatedProgress by animateFloatAsState(
         targetValue = progressFraction.coerceIn(0f, 1f),
@@ -254,17 +246,13 @@ private fun KanaMasteryBanner(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(
-                Brush.horizontalGradient(
-                    colors = listOf(gradientStart, gradientEnd),
-                )
-            )
+            .background(MaterialTheme.colorScheme.surface)
             .border(
                 width = 1.dp,
-                color = activeColor.copy(alpha = 0.22f),
+                color = colors.cardBorder,
                 shape = shape,
             )
-            .padding(horizontal = 18.dp, vertical = 15.dp),
+            .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -273,11 +261,10 @@ private fun KanaMasteryBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (script == KanaScript.HIRAGANA) "HIRAGANA MASTERY" else "KATAKANA MASTERY",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 1.sp,
-                    color = activeColor.copy(alpha = 0.9f),
+                    text = if (script == KanaScript.HIRAGANA) "Hiragana mastery" else "Katakana mastery",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = if (allMastered) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
                 Spacer(Modifier.height(4.dp))
@@ -312,39 +299,30 @@ private fun KanaMasteryBanner(
             Spacer(Modifier.width(12.dp))
 
             Column(horizontalAlignment = Alignment.End) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(activeColor.copy(alpha = 0.14f))
-                        .border(
-                            width = 1.dp,
-                            color = activeColor.copy(alpha = 0.28f),
-                            shape = CircleShape,
-                        )
-                        .padding(horizontal = 12.dp, vertical = 5.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = "$percent%",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = activeColor,
-                    )
-                }
+                Text(
+                    text = "$percent%",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (allMastered) colors.emerald else MaterialTheme.colorScheme.onSurface,
+                )
 
                 if (learningCount > 0) {
-                    Spacer(Modifier.height(6.dp))
-                    LegendDot(color = colors.amber, label = "$learningCount learning")
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = "$learningCount learning",
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(5.dp)
+                .height(4.dp)
                 .clip(CircleShape)
                 .background(colors.progressTrack),
         ) {
@@ -362,78 +340,26 @@ private fun KanaMasteryBanner(
 }
 
 @Composable
-private fun LegendDot(color: Color, label: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            modifier = Modifier
-                .size(6.dp)
-                .clip(CircleShape)
-                .background(color)
-        )
-        Spacer(Modifier.width(5.dp))
-        Text(
-            text = label,
-            fontSize = 11.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
-@Composable
 private fun CategoryChipRow(
     selectedCategory: KanaCategory,
-    accentColor: Color,
     onSelectCategory: (KanaCategory) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = OboeruTheme.colors
-    val categories = listOf(
-        KanaCategory.BASIC to "Basic · 46",
-        KanaCategory.DAKUTEN to "Dakuten · 25",
-        KanaCategory.YOON to "Yoon · 33",
-    )
-
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        categories.forEach { (category, label) ->
-            val isSelected = category == selectedCategory
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(36.dp)
-                    .clip(CircleShape)
-                    .background(
-                        if (isSelected) {
-                            accentColor.copy(alpha = 0.16f)
-                        } else {
-                            colors.subtleFill
-                        }
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = if (isSelected) {
-                            accentColor.copy(alpha = 0.45f)
-                        } else {
-                            colors.cardBorderSubtle
-                        },
-                        shape = CircleShape,
-                    )
-                    .clickable { onSelectCategory(category) },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = label,
-                    fontSize = 12.sp,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (isSelected) accentColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
+    val options = remember {
+        listOf(
+            KanaCategory.BASIC to "Basic (46)",
+            KanaCategory.DAKUTEN to "Dakuten (25)",
+            KanaCategory.YOON to "Yoon (33)",
+        )
     }
+
+    OboeruSegmentedSwitcher(
+        options = options,
+        selectedOption = selectedCategory,
+        onOptionSelected = onSelectCategory,
+        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = modifier,
+    )
 }
 
 @Composable

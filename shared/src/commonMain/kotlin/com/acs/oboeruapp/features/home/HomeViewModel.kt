@@ -2,6 +2,8 @@ package com.acs.oboeruapp.features.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.acs.oboeruapp.core.domain.time.TimeProvider
+import com.acs.oboeruapp.core.domain.time.japaneseGreetingForHour
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
 import com.acs.oboeruapp.features.deck.domain.model.DailySummary
@@ -22,6 +24,7 @@ class HomeViewModel(
     authRepository: AuthRepository,
     private val deckRepository: DeckRepository,
     jlptCurriculumRepository: JlptCurriculumRepository,
+    private val timeProvider: TimeProvider,
 ) : ViewModel() {
 
     val uiState: StateFlow<HomeUiState> = combine(
@@ -61,6 +64,11 @@ class HomeViewModel(
             isAuthenticated = authenticatedUser != null,
             photoUrl = authenticatedUser?.photoUrl,
             displayName = resolvedName,
+            greeting = if (authenticatedUser != null) {
+                japaneseGreetingForHour(timeProvider.currentLocalHour())
+            } else {
+                "Welcome to"
+            },
             deckBlocks = enrichedBlocks,
             dailySummary = DailySummary(
                 completedGoals = completedGoals,

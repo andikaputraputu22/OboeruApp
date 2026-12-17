@@ -34,7 +34,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -45,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
+import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
@@ -198,7 +198,6 @@ private fun KanjiUnitDetailScreenContent(
                     totalCount = uiState.totalCount,
                     unmasteredCount = uiState.unmasteredCount,
                     masteredCount = uiState.masteredCount,
-                    accentColor = accentColor,
                     onSelectFilter = onFilterSelected,
                     modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
                 )
@@ -270,7 +269,6 @@ private fun KanjiUnitBanner(
     val colors = OboeruTheme.colors
     val allMastered = totalCount > 0 && masteredCount >= totalCount
     val activeColor = if (allMastered) colors.emerald else accentColor
-    val gradientStart = if (allMastered) colors.bannerSuccessStart else colors.bannerKatakanaStart
     val shape = RoundedCornerShape(22.dp)
     val animatedProgress by animateFloatAsState(
         targetValue = progressFraction.coerceIn(0f, 1f),
@@ -281,8 +279,8 @@ private fun KanjiUnitBanner(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.horizontalGradient(listOf(gradientStart, colors.bannerEnd)))
-            .border(1.dp, activeColor.copy(alpha = 0.22f), shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, colors.cardBorder, shape)
             .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
         Row(
@@ -292,11 +290,10 @@ private fun KanjiUnitBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${unit.level.displayLabel} · KANJI",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 1.sp,
-                    color = activeColor.copy(alpha = 0.90f),
+                    text = "${unit.level.displayLabel} · Kanji",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = activeColor,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
@@ -320,56 +317,39 @@ private fun KanjiUnitBanner(
             Spacer(Modifier.width(12.dp))
 
             Column(horizontalAlignment = Alignment.End) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(activeColor.copy(alpha = 0.14f))
-                        .border(1.dp, activeColor.copy(alpha = 0.28f), CircleShape)
-                        .padding(horizontal = 12.dp, vertical = 5.dp),
-                ) {
-                    Text(
-                        text = "$percent%",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = activeColor,
-                    )
-                }
+                Text(
+                    text = "$percent%",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (allMastered) colors.emerald else MaterialTheme.colorScheme.onSurface,
+                )
 
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(2.dp))
 
                 Text(
                     text = "$masteredCount / $totalCount",
                     fontSize = 11.5.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
                 if (learningCount > 0) {
-                    Spacer(Modifier.height(3.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(6.dp)
-                                .clip(CircleShape)
-                                .background(colors.amber),
-                        )
-                        Spacer(Modifier.width(4.dp))
-                        Text(
-                            text = "$learningCount learning",
-                            fontSize = 10.5.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = "$learningCount learning",
+                        fontSize = 10.5.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(5.dp)
+                .height(4.dp)
                 .clip(CircleShape)
                 .background(colors.progressTrack),
         ) {
@@ -392,51 +372,24 @@ private fun KanjiFilterChipRow(
     totalCount: Int,
     unmasteredCount: Int,
     masteredCount: Int,
-    accentColor: Color,
     onSelectFilter: (KanjiListFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = OboeruTheme.colors
-    val chips = listOf(
-        KanjiListFilter.ALL to "All · $totalCount",
-        KanjiListFilter.UNMASTERED to "To Learn · $unmasteredCount",
-        KanjiListFilter.MASTERED to "Mastered · $masteredCount",
-    )
-
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        chips.forEach { (filter, label) ->
-            val isSelected = filter == selectedFilter
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(36.dp)
-                    .clip(CircleShape)
-                    .background(
-                        if (isSelected) accentColor.copy(alpha = 0.16f) else colors.subtleFill
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = if (isSelected) accentColor.copy(alpha = 0.45f) else colors.cardBorderSubtle,
-                        shape = CircleShape,
-                    )
-                    .clickable { onSelectFilter(filter) }
-                    .padding(horizontal = 6.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = label,
-                    fontSize = 11.5.sp,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (isSelected) accentColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
+    val options = remember(totalCount, unmasteredCount, masteredCount) {
+        listOf(
+            KanjiListFilter.ALL to "All ($totalCount)",
+            KanjiListFilter.UNMASTERED to "To Learn ($unmasteredCount)",
+            KanjiListFilter.MASTERED to "Mastered ($masteredCount)",
+        )
     }
+
+    OboeruSegmentedSwitcher(
+        options = options,
+        selectedOption = selectedFilter,
+        onOptionSelected = onSelectFilter,
+        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = modifier,
+    )
 }
 
 @Composable

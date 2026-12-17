@@ -629,7 +629,7 @@ private fun GrammarQuizPromptCard(
 
                 val primaryFeedback = when {
                     isCorrect == true ->
-                        "✓ Correct! · ${item.pattern}"
+                        "Correct · ${item.pattern}"
 
                     question.mode == GrammarQuizMode.FILL_BLANK ->
                         "Correct: $correctAnswer · ${item.pattern}"

@@ -11,10 +11,8 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -40,16 +38,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
+import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsRating
@@ -184,8 +181,8 @@ private fun GrammarFlashcardScreenContent(
             GrammarFlashcardFilterRow(
                 selectedFilter = uiState.selectedFilter,
                 counts = uiState.filterCounts,
-                accentColor = accentColor,
                 onSelectFilter = onFilterSelected,
+                modifier = Modifier.padding(horizontal = 16.dp),
             )
         }
 
@@ -290,52 +287,24 @@ private fun GrammarFlashcardScreenContent(
 private fun GrammarFlashcardFilterRow(
     selectedFilter: GrammarFlashcardFilter,
     counts: GrammarFlashcardFilterCounts,
-    accentColor: Color,
     onSelectFilter: (GrammarFlashcardFilter) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val colors = OboeruTheme.colors
-    val chips = listOf(
-        GrammarFlashcardFilter.ALL to "All · ${counts.allCount}",
-        GrammarFlashcardFilter.UNMASTERED to "To Learn · ${counts.unmasteredCount}",
-        GrammarFlashcardFilter.DUE to "Due · ${counts.dueCount}",
-    )
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        chips.forEach { (filter, label) ->
-            val isSelected = filter == selectedFilter
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(36.dp)
-                    .clip(CircleShape)
-                    .background(
-                        if (isSelected) accentColor.copy(alpha = 0.16f) else colors.subtleFill
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = if (isSelected) accentColor.copy(alpha = 0.45f) else colors.cardBorderSubtle,
-                        shape = CircleShape,
-                    )
-                    .clickable { onSelectFilter(filter) }
-                    .padding(horizontal = 6.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = label,
-                    fontSize = 11.5.sp,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (isSelected) accentColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
+    val options = remember(counts) {
+        listOf(
+            GrammarFlashcardFilter.ALL to "All (${counts.allCount})",
+            GrammarFlashcardFilter.UNMASTERED to "To Learn (${counts.unmasteredCount})",
+            GrammarFlashcardFilter.DUE to "Due (${counts.dueCount})",
+        )
     }
+
+    OboeruSegmentedSwitcher(
+        options = options,
+        selectedOption = selectedFilter,
+        onOptionSelected = onSelectFilter,
+        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = modifier,
+    )
 }
 
 @Composable

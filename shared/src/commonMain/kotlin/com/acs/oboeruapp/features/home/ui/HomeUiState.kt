@@ -8,6 +8,7 @@ data class HomeUiState(
     val isAuthenticated: Boolean = false,
     val photoUrl: String? = null,
     val displayName: String? = null,
+    val greeting: String = "Konnichiwa,",
     val deckBlocks: List<UserDeckBlock> = emptyList(),
     val dailySummary: DailySummary = DailySummary(),
 )

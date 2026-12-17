@@ -675,7 +675,7 @@ private fun QuickReviewRow(
                 .padding(horizontal = 12.dp, vertical = 5.dp),
         ) {
             Text(
-                text = if (isAdded) "✓ Added" else "+ Add",
+                text = if (isAdded) "Added" else "+ Add",
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = if (isAdded) colors.emerald else accent,

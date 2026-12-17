@@ -36,7 +36,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -388,11 +387,7 @@ private fun MatomeQuestionPromptCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(colors.elevatedCardTop, colors.elevatedCardBottom),
-                ),
-            )
+            .background(MaterialTheme.colorScheme.surface)
             .border(1.dp, colors.cardBorder, shape)
             .padding(horizontal = 20.dp, vertical = 22.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -809,7 +804,6 @@ private fun MatomeSummaryHeroCard(
     val colors = OboeruTheme.colors
     val passed = uiState.passed
     val heroAccent = if (passed) colors.emerald else colors.amber
-    val heroStart = if (passed) colors.bannerSuccessStart else colors.bannerWarningStart
     val shape = RoundedCornerShape(24.dp)
     val spec = uiState.checkpointSpec
 
@@ -817,12 +811,8 @@ private fun MatomeSummaryHeroCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(heroStart, colors.bannerEnd),
-                ),
-            )
-            .border(1.dp, heroAccent.copy(alpha = 0.28f), shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, colors.cardBorder, shape)
             .padding(horizontal = 20.dp, vertical = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -830,7 +820,7 @@ private fun MatomeSummaryHeroCard(
             modifier = Modifier
                 .size(54.dp)
                 .clip(CircleShape)
-                .background(heroAccent.copy(alpha = 0.15f)),
+                .background(heroAccent.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -844,21 +834,13 @@ private fun MatomeSummaryHeroCard(
         Spacer(Modifier.height(14.dp))
 
         if (uiState.isNewBest && !uiState.isPracticeMissedSession) {
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(colors.amber.copy(alpha = 0.16f))
-                    .padding(horizontal = 10.dp, vertical = 3.dp),
-            ) {
-                Text(
-                    text = "NEW BEST SCORE",
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.8.sp,
-                    color = colors.amber,
-                )
-            }
-            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "New best score",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.amber,
+            )
+            Spacer(Modifier.height(4.dp))
         }
 
         Text(

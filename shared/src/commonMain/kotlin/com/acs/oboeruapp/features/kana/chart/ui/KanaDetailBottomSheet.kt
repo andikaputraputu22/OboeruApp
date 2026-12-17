@@ -270,7 +270,7 @@ fun KanaDetailBottomSheet(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = if (isMastered) "Mark as Needs Practice" else "✓ Mark as Mastered",
+                    text = if (isMastered) "Mark as Needs Practice" else "Mark as Mastered",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = if (isMastered) MaterialTheme.colorScheme.onSurface else colors.ctaContent,
