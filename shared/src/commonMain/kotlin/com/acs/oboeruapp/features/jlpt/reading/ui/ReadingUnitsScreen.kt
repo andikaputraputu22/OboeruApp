@@ -53,6 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
@@ -119,6 +120,7 @@ fun ReadingUnitsScreen(
             ?.unit
             ?.unitNumber
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, viewModel::onDismissPreview)
         ModalBottomSheet(
             onDismissRequest = viewModel::onDismissPreview,
             sheetState = sheetState,
@@ -129,7 +131,7 @@ fun ReadingUnitsScreen(
                 unitNumber = previewUnitNumber,
                 item = previewPassage,
                 showFurigana = uiState.showFurigana,
-                onDismiss = viewModel::onDismissPreview,
+                onDismiss = dismissAnimated,
             )
         }
     }

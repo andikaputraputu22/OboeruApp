@@ -193,7 +193,7 @@ fun DeckCard(
                     isDragging = isDragging,
                     dragHandleModifier = dragHandleModifier,
                     modifier = Modifier
-                        .zIndex(if (isDragging) 1f else 0f)
+                        .then(if (isDragging) Modifier.zIndex(1f) else Modifier)
                         .onGloballyPositioned { coordinates ->
                             val measured = coordinates.size.height
                             if (measured > 0 && itemHeights[block.id] != measured) {

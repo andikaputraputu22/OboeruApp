@@ -3,22 +3,17 @@ package com.acs.oboeruapp.features.deck.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -26,7 +21,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -36,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -54,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismissWithAction
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.domain.model.BLOCK_CUSTOM_TITLE_MAX_LENGTH
 import com.acs.oboeruapp.features.deck.domain.model.BlockIconCatalog
@@ -61,8 +58,10 @@ import com.acs.oboeruapp.features.deck.domain.model.BlockIconSpec
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
 import com.acs.oboeruapp.features.deck.domain.model.normalizeCustomBlockTitle
+import kotlin.math.roundToInt
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_close
+import oboeruapp.shared.generated.resources.ic_delete
 import org.jetbrains.compose.resources.vectorResource
 
 private enum class BlockIconTab {
@@ -72,6 +71,8 @@ private enum class BlockIconTab {
 
 private const val IconGridColumns = 6
 private const val EmojiGridRows = 3
+private val IconCircleSize = 44.dp
+private val IconGridSpacing = 8.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -82,13 +83,22 @@ fun ManageBlockBottomSheet(
     onRemoveBlock: (blockId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val colors = OboeruTheme.colors
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val dismissWithAction = rememberAnimatedSheetDismissWithAction(sheetState, onDismiss)
+    val scrollState = rememberScrollState()
+    val canScroll by remember {
+        derivedStateOf { scrollState.maxValue in 1 until Int.MAX_VALUE }
+    }
     val focusManager = LocalFocusManager.current
     val accentColor = getBlockAccentColor(block.topic, block.activityType)
     val cardBg = MaterialTheme.colorScheme.surfaceVariant.copy(
         alpha = if (colors.isDark) 0.42f else 0.50f,
     )
+
+    LaunchedEffect(block.id) {
+        scrollState.scrollTo(0)
+    }
 
     var editedTitle by remember(block.id, block.customTitle) {
         mutableStateOf(block.customTitle.orEmpty())
@@ -137,18 +147,12 @@ fun ManageBlockBottomSheet(
         containerColor = MaterialTheme.colorScheme.surface,
         modifier = modifier,
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .imePadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 28.dp),
-        ) {
-            // Centered Header
+        Column(modifier = Modifier.fillMaxWidth()) {
+            // Fixed Header (matches GrammarLessonBottomSheet)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
                     .height(40.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -162,374 +166,402 @@ fun ManageBlockBottomSheet(
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
                     contentDescription = "Close",
-                    onClick = onDismiss,
+                    onClick = { dismissWithAction(null) },
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }
 
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(10.dp))
 
-            // Live Block Preview Card
-            val previewShape = RoundedCornerShape(18.dp)
-            Row(
+            // Scrollable Form Content (only enables scrolling when content overflows viewport)
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(previewShape)
-                    .background(cardBg)
-                    .border(width = 1.dp, color = colors.cardBorder, shape = previewShape)
-                    .padding(horizontal = 14.dp, vertical = 13.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                    .weight(1f, fill = false)
+                    .verticalScroll(state = scrollState, enabled = canScroll)
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 4.dp, bottom = 20.dp),
             ) {
-                BlockIconBadge(
-                    activityType = block.activityType,
-                    customIcon = normalizedIcon,
-                    accentColor = accentColor,
-                    containerSize = 42.dp,
-                    iconSize = 20.dp,
-                    emojiFontSize = 19.sp,
-                )
-
-                Spacer(Modifier.width(12.dp))
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = previewTitle,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                // Live Block Preview Card
+                val previewShape = RoundedCornerShape(18.dp)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(previewShape)
+                        .background(cardBg)
+                        .border(width = 1.dp, color = colors.cardBorder, shape = previewShape)
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    BlockIconBadge(
+                        activityType = block.activityType,
+                        customIcon = normalizedIcon,
+                        accentColor = accentColor,
+                        containerSize = 42.dp,
+                        iconSize = 20.dp,
+                        emojiFontSize = 19.sp,
                     )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = statusSubtitle,
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
 
-            Spacer(Modifier.height(20.dp))
+                    Spacer(Modifier.width(12.dp))
 
-            // Title Input
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 2.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "Title",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                if (editedTitle.isNotEmpty()) {
-                    Text(
-                        text = "${editedTitle.length}/$BLOCK_CUSTOM_TITLE_MAX_LENGTH",
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                    )
-                }
-            }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = previewTitle,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = statusSubtitle,
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
 
-            Spacer(Modifier.height(8.dp))
-
-            OutlinedTextField(
-                value = editedTitle,
-                onValueChange = { incoming ->
-                    val singleLine = incoming.replace("\r", "").replace("\n", " ")
-                    editedTitle = singleLine.take(BLOCK_CUSTOM_TITLE_MAX_LENGTH)
-                },
-                placeholder = {
-                    Text(
-                        text = block.defaultDisplayTitle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                trailingIcon = if (editedTitle.isNotEmpty()) {
-                    {
-                        Box(
+                    if (hasDraftCustomization) {
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = "Reset",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier
-                                .size(24.dp)
                                 .clip(CircleShape)
                                 .background(colors.subtleFill)
-                                .clickable { editedTitle = "" },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                imageVector = vectorResource(Res.drawable.ic_close),
-                                contentDescription = "Clear title",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(13.dp),
-                            )
-                        }
+                                .clickable {
+                                    editedTitle = ""
+                                    selectedIcon = null
+                                }
+                                .padding(horizontal = 10.dp, vertical = 5.dp),
+                        )
                     }
-                } else {
-                    null
-                },
-                singleLine = true,
-                shape = RoundedCornerShape(16.dp),
-                keyboardOptions = KeyboardOptions(
-                    capitalization = KeyboardCapitalization.Sentences,
-                    imeAction = ImeAction.Done,
-                ),
-                keyboardActions = KeyboardActions(
-                    onDone = { focusManager.clearFocus() },
-                ),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = cardBg,
-                    unfocusedContainerColor = cardBg,
-                    focusedBorderColor = colors.cardBorderStrong,
-                    unfocusedBorderColor = colors.cardBorder,
-                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    cursorColor = MaterialTheme.colorScheme.onSurface,
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            )
+                }
 
-            Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(16.dp))
 
-            // Icon Picker
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 2.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "Icon",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                if (normalizedIcon != null) {
+                // Title Input
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 2.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Text(
-                        text = "Use default",
-                        fontSize = 12.sp,
+                        text = "Title",
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
-                        color = accentColor,
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .clickable { selectedIcon = null }
-                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                }
-            }
-
-            Spacer(Modifier.height(8.dp))
-
-            OboeruSegmentedSwitcher(
-                options = listOf(
-                    BlockIconTab.ICONS to "Icons",
-                    BlockIconTab.EMOJI to "Emoji",
-                ),
-                selectedOption = iconTab,
-                onOptionSelected = { iconTab = it },
-                containerColor = MaterialTheme.colorScheme.surface,
-            )
-
-            Spacer(Modifier.height(12.dp))
-
-            when (iconTab) {
-                BlockIconTab.ICONS -> {
-                    BlockIconGrid(
-                        items = BlockIconCatalog.vectorIcons,
-                        columns = IconGridColumns,
-                    ) { vectorIcon ->
-                        val encoded = BlockIconSpec.Vector(vectorIcon).encode()
-                        val isSelected = normalizedIcon == encoded
-                        IconPickerCircle(
-                            isSelected = isSelected,
-                            accentColor = accentColor,
-                            onClick = { selectedIcon = if (isSelected) null else encoded },
-                        ) {
-                            Icon(
-                                imageVector = vectorResource(vectorIcon.toDrawableResource()),
-                                contentDescription = vectorIcon.contentDescription,
-                                tint = if (isSelected) {
-                                    accentColor
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                                modifier = Modifier.size(20.dp),
-                            )
-                        }
+                    if (editedTitle.isNotEmpty()) {
+                        Text(
+                            text = "${editedTitle.length}/$BLOCK_CUSTOM_TITLE_MAX_LENGTH",
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        )
                     }
                 }
 
-                BlockIconTab.EMOJI -> {
-                    val emojiGridState = rememberLazyGridState()
-                    val selectedEmoji = (BlockIconCatalog.parse(normalizedIcon) as? BlockIconSpec.Emoji)?.glyph
-                    LaunchedEffect(block.id) {
-                        val initialIndex = selectedEmoji?.let { BlockIconCatalog.emojis.indexOf(it) } ?: -1
-                        if (initialIndex > 0) {
-                            emojiGridState.scrollToItem(initialIndex)
-                        }
-                    }
+                Spacer(Modifier.height(8.dp))
 
-                    LazyHorizontalGrid(
-                        rows = GridCells.Fixed(EmojiGridRows),
-                        state = emojiGridState,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                        contentPadding = PaddingValues(end = 8.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(44.dp * EmojiGridRows + 10.dp * (EmojiGridRows - 1)),
-                    ) {
-                        items(
-                            items = BlockIconCatalog.emojis,
-                            key = { it },
-                        ) { glyph ->
-                            val encoded = BlockIconSpec.Emoji(glyph).encode()
+                OutlinedTextField(
+                    value = editedTitle,
+                    onValueChange = { incoming ->
+                        val singleLine = incoming.replace("\r", "").replace("\n", " ")
+                        editedTitle = singleLine.take(BLOCK_CUSTOM_TITLE_MAX_LENGTH)
+                    },
+                    placeholder = {
+                        Text(
+                            text = block.defaultDisplayTitle,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    trailingIcon = if (editedTitle.isNotEmpty()) {
+                        {
+                            Box(
+                                modifier = Modifier
+                                    .size(24.dp)
+                                    .clip(CircleShape)
+                                    .background(colors.subtleFill)
+                                    .clickable { editedTitle = "" },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    imageVector = vectorResource(Res.drawable.ic_close),
+                                    contentDescription = "Clear title",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(13.dp),
+                                )
+                            }
+                        }
+                    } else {
+                        null
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.Sentences,
+                        imeAction = ImeAction.Done,
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onDone = { focusManager.clearFocus() },
+                    ),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = cardBg,
+                        unfocusedContainerColor = cardBg,
+                        focusedBorderColor = colors.cardBorderStrong,
+                        unfocusedBorderColor = colors.cardBorder,
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        cursorColor = MaterialTheme.colorScheme.onSurface,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+
+                Spacer(Modifier.height(16.dp))
+
+                // Icon Picker
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 2.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "Icon",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (normalizedIcon != null) {
+                        Text(
+                            text = "Use default",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = accentColor,
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .clickable { selectedIcon = null }
+                                .padding(horizontal = 6.dp, vertical = 2.dp),
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(8.dp))
+
+                OboeruSegmentedSwitcher(
+                    options = listOf(
+                        BlockIconTab.ICONS to "Icons",
+                        BlockIconTab.EMOJI to "Emoji",
+                    ),
+                    selectedOption = iconTab,
+                    onOptionSelected = { iconTab = it },
+                    containerColor = MaterialTheme.colorScheme.surface,
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                when (iconTab) {
+                    BlockIconTab.ICONS -> {
+                        BlockIconGrid(
+                            items = BlockIconCatalog.vectorIcons,
+                            columns = IconGridColumns,
+                        ) { vectorIcon ->
+                            val encoded = BlockIconSpec.Vector(vectorIcon).encode()
                             val isSelected = normalizedIcon == encoded
                             IconPickerCircle(
                                 isSelected = isSelected,
                                 accentColor = accentColor,
                                 onClick = { selectedIcon = if (isSelected) null else encoded },
                             ) {
-                                Text(
-                                    text = glyph,
-                                    fontSize = 20.sp,
-                                    lineHeight = 20.sp,
+                                Icon(
+                                    imageVector = vectorResource(vectorIcon.toDrawableResource()),
+                                    contentDescription = vectorIcon.contentDescription,
+                                    tint = if (isSelected) {
+                                        accentColor
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
+                                    modifier = Modifier.size(20.dp),
                                 )
                             }
                         }
                     }
-                }
-            }
 
-            if (block.isGoalBased) {
-                Spacer(Modifier.height(20.dp))
-
-                Text(
-                    text = "Daily goal (items per day)",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 2.dp),
-                )
-
-                Spacer(Modifier.height(10.dp))
-
-                DailyGoalPresetRow(
-                    selectedTarget = editedTarget,
-                    accentColor = accentColor,
-                    onSelectTarget = { editedTarget = it },
-                )
-            }
-
-            Spacer(Modifier.height(22.dp))
-
-            // Primary Save Action Pill
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-                    .clip(CircleShape)
-                    .background(
-                        if (hasChanges) {
-                            colors.ctaBackground
-                        } else {
-                            MaterialTheme.colorScheme.surfaceVariant
-                        }
-                    )
-                    .clickable(enabled = hasChanges) {
-                        focusManager.clearFocus()
-                        onSaveBlock(
-                            block.id,
-                            if (block.isGoalBased) editedTarget else 0,
-                            normalizedTitle,
-                            normalizedIcon,
+                    BlockIconTab.EMOJI -> {
+                        EmojiHorizontalStrip(
+                            blockId = block.id,
+                            normalizedIcon = normalizedIcon,
+                            accentColor = accentColor,
+                            onSelectIcon = { selectedIcon = it },
                         )
-                        onDismiss()
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = "Save changes",
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = if (hasChanges) {
-                        colors.ctaContent
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                )
-            }
+                    }
+                }
 
-            if (hasDraftCustomization) {
-                Spacer(Modifier.height(10.dp))
-                Box(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.Center,
-                ) {
+                if (block.isGoalBased) {
+                    Spacer(Modifier.height(14.dp))
+
                     Text(
-                        text = "Reset title & icon",
+                        text = "Daily goal (items per day)",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .clickable {
-                                editedTitle = ""
-                                selectedIcon = null
-                            }
-                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        modifier = Modifier.padding(start = 2.dp),
+                    )
+
+                    Spacer(Modifier.height(8.dp))
+
+                    DailyGoalPresetRow(
+                        selectedTarget = editedTarget,
+                        accentColor = accentColor,
+                        onSelectTarget = { editedTarget = it },
                     )
                 }
-            }
 
-            Spacer(Modifier.height(16.dp))
-            HorizontalDivider(
-                color = colors.divider,
-                thickness = 1.dp,
-            )
-            Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(18.dp))
 
-            // Remove Action Pill
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.error.copy(alpha = 0.12f))
-                    .border(
-                        width = 1.dp,
-                        color = MaterialTheme.colorScheme.error.copy(alpha = 0.28f),
-                        shape = CircleShape,
-                    )
-                    .clickable {
-                        onRemoveBlock(block.id)
-                        onDismiss()
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
+                // Inline Action Row: Save changes + Remove icon button
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(50.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (hasChanges) {
+                                    colors.ctaBackground
+                                } else {
+                                    MaterialTheme.colorScheme.surfaceVariant
+                                }
+                            )
+                            .clickable(enabled = hasChanges) {
+                                focusManager.clearFocus()
+                                val targetToSave = if (block.isGoalBased) editedTarget else 0
+                                dismissWithAction {
+                                    onSaveBlock(
+                                        block.id,
+                                        targetToSave,
+                                        normalizedTitle,
+                                        normalizedIcon,
+                                    )
+                                }
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = "Save changes",
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (hasChanges) {
+                                colors.ctaContent
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .size(50.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.error.copy(alpha = 0.12f))
+                            .border(
+                                width = 1.dp,
+                                color = MaterialTheme.colorScheme.error.copy(alpha = 0.28f),
+                                shape = CircleShape,
+                            )
+                            .clickable {
+                                focusManager.clearFocus()
+                                dismissWithAction {
+                                    onRemoveBlock(block.id)
+                                }
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = vectorResource(Res.drawable.ic_delete),
+                            contentDescription = "Remove from Home",
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(8.dp))
+
                 Text(
-                    text = "Remove from Home",
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.error,
+                    text = "Your learning progress stays safe in My Japanese.",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
+        }
+    }
+}
 
-            Spacer(Modifier.height(10.dp))
+@Composable
+private fun EmojiHorizontalStrip(
+    blockId: String,
+    normalizedIcon: String?,
+    accentColor: Color,
+    onSelectIcon: (String?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val columns = remember { BlockIconCatalog.emojis.chunked(EmojiGridRows) }
+    val horizontalScrollState = rememberScrollState()
+    val density = LocalDensity.current
+    val columnStepPx = remember(density) {
+        with(density) { (IconCircleSize + IconGridSpacing).toPx() }
+    }
 
-            Text(
-                text = "Your learning progress stays safe in My Japanese.",
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
+    LaunchedEffect(blockId) {
+        val selectedGlyph = (BlockIconCatalog.parse(normalizedIcon) as? BlockIconSpec.Emoji)?.glyph
+        val initialIndex = selectedGlyph?.let { BlockIconCatalog.emojis.indexOf(it) } ?: -1
+        val columnIndex = if (initialIndex >= 0) initialIndex / EmojiGridRows else -1
+        if (columnIndex > 0) {
+            horizontalScrollState.scrollTo((columnIndex * columnStepPx).roundToInt())
+        }
+    }
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .horizontalScroll(horizontalScrollState)
+            .padding(end = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(IconGridSpacing),
+    ) {
+        columns.forEach { columnEmojis ->
+            Column(verticalArrangement = Arrangement.spacedBy(IconGridSpacing)) {
+                columnEmojis.forEach { glyph ->
+                    val encoded = BlockIconSpec.Emoji(glyph).encode()
+                    val isSelected = normalizedIcon == encoded
+                    IconPickerCircle(
+                        isSelected = isSelected,
+                        accentColor = accentColor,
+                        onClick = { onSelectIcon(if (isSelected) null else encoded) },
+                    ) {
+                        Text(
+                            text = glyph,
+                            fontSize = 20.sp,
+                            lineHeight = 20.sp,
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -548,7 +580,7 @@ private fun <T> BlockIconGrid(
         items.chunked(columns).forEach { rowItems ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(IconGridSpacing),
             ) {
                 rowItems.forEach { item ->
                     Box(
@@ -582,7 +614,7 @@ private fun IconPickerCircle(
     }
     Box(
         modifier = modifier
-            .size(44.dp)
+            .size(IconCircleSize)
             .clip(CircleShape)
             .background(if (isSelected) accentColor.copy(alpha = 0.18f) else colors.subtleFill)
             .then(selectionBorder)

@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
@@ -55,6 +56,7 @@ fun VocabDetailBottomSheet(
 ) {
     val colors = OboeruTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, onDismiss)
     val item = itemWithProgress.item
     val isMastered = itemWithProgress.status == ProgressStatus.MASTERED
     val accentColor = colors.sky
@@ -96,7 +98,7 @@ fun VocabDetailBottomSheet(
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
                     contentDescription = "Close",
-                    onClick = onDismiss,
+                    onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }

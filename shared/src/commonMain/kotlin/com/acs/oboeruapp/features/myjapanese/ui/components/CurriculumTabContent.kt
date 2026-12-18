@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
@@ -390,6 +391,7 @@ fun KanaTopicActivitiesBottomSheet(
 ) {
     val colors = OboeruTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, onDismiss)
     val accentColor = if (item.script == KanaScript.HIRAGANA) colors.sky else colors.violet
 
     ModalBottomSheet(
@@ -421,7 +423,7 @@ fun KanaTopicActivitiesBottomSheet(
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
                     contentDescription = "Close",
-                    onClick = onDismiss,
+                    onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }

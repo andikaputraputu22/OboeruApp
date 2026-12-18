@@ -7,7 +7,6 @@ import com.acs.oboeruapp.core.domain.time.japaneseGreetingForHour
 import com.acs.oboeruapp.core.notification.StudyReminderController
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
-import com.acs.oboeruapp.features.deck.domain.model.DailySummary
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
 import com.acs.oboeruapp.features.home.ui.HomeUiState
@@ -29,13 +28,20 @@ class HomeViewModel(
     private val timeProvider: TimeProvider,
 ) : ViewModel() {
 
-    val uiState: StateFlow<HomeUiState> = combine(
-        authRepository.authState,
+    private val deckSnapshotFlow = combine(
         deckRepository.observeActiveBlocks(),
         deckRepository.observeDailyStreak(),
+        deckRepository.observeDailyActivity().onStart { emit(emptyList()) },
+        ::Triple,
+    )
+
+    val uiState: StateFlow<HomeUiState> = combine(
+        authRepository.authState,
+        deckSnapshotFlow,
         jlptCurriculumRepository.observeActiveModuleUnits(JlptLevel.N5).onStart { emit(emptyMap()) },
         studyReminderController.state,
-    ) { authState, blocks, streakDays, activeN5Units, reminderState ->
+    ) { authState, deckSnapshot, activeN5Units, reminderState ->
+        val (blocks, streakDays, dailyActivity) = deckSnapshot
         val authenticatedUser = (authState as? AuthState.Authenticated)?.user
         val resolvedName = authenticatedUser?.displayName
             ?: authenticatedUser?.email?.substringBefore("@")
@@ -59,8 +65,12 @@ class HomeViewModel(
             }
         }
 
-        val goalBlocks = enrichedBlocks.filter { it.isGoalBased }
-        val completedGoals = goalBlocks.count { it.isCompletedToday }
+        val dailySummary = DailySummaryCalculator.calculate(
+            blocks = enrichedBlocks,
+            streakDays = streakDays,
+            dailyActivity = dailyActivity,
+            todayIsoDate = timeProvider.todayIsoDate(),
+        )
 
         HomeUiState(
             isLoading = false,
@@ -73,11 +83,7 @@ class HomeViewModel(
                 "Welcome to"
             },
             deckBlocks = enrichedBlocks,
-            dailySummary = DailySummary(
-                completedGoals = completedGoals,
-                totalGoals = goalBlocks.size,
-                streakDays = streakDays,
-            ),
+            dailySummary = dailySummary,
             reminder = reminderState,
         )
     }.stateIn(

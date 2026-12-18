@@ -63,6 +63,7 @@ import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import com.acs.oboeruapp.features.kana.flashcard.ui.KanaFlashcardScreen
 import com.acs.oboeruapp.features.kana.quiz.ui.KanaQuizScreen
 import com.acs.oboeruapp.features.myjapanese.ui.MyJapaneseScreen
+import com.acs.oboeruapp.features.myjapanese.ui.MyJapaneseTab
 import com.acs.oboeruapp.features.onboarding.ui.LandingScreen
 import com.acs.oboeruapp.features.onboarding.ui.OnboardingScreen
 import com.acs.oboeruapp.features.profile.ui.ProfileScreen
@@ -130,6 +131,7 @@ private fun OboeruNavContent(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination
     var showAddBlockSheet by remember { mutableStateOf(false) }
+    var pendingMyJapaneseTab by remember { mutableStateOf<MyJapaneseTab?>(null) }
     val jlptCurriculumRepository: JlptCurriculumRepository = koinInject()
     val navScope = rememberCoroutineScope()
     var pendingBlockNavJob by remember { mutableStateOf<Job?>(null) }
@@ -149,6 +151,7 @@ private fun OboeruNavContent(
         if (authState is AuthState.Unauthenticated) {
             pendingBlockNavJob?.cancel()
             showAddBlockSheet = false
+            pendingMyJapaneseTab = null
             val destination = navController.currentDestination ?: return@LaunchedEffect
             val isOnAuthRoute = destination.hierarchy.any {
                 it.hasRoute(Screen.Onboarding::class) || it.hasRoute(Screen.Landing::class)
@@ -283,6 +286,16 @@ private fun OboeruNavContent(
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
                     onProfileClick = {
                         navController.navigate(Screen.Profile)
+                    },
+                    onOpenStatistics = {
+                        pendingMyJapaneseTab = MyJapaneseTab.STATISTICS
+                        navController.navigate(Screen.MyJapanese) {
+                            popUpTo(Screen.Home) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     },
                     onBlockClick = { block ->
                         if (block.activityType == DeckActivityType.REVIEW || block.topic == DeckTopic.ALL_REVIEW) {
@@ -447,6 +460,8 @@ private fun OboeruNavContent(
                 MyJapaneseScreen(
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    requestedTab = pendingMyJapaneseTab,
+                    onRequestedTabConsumed = { pendingMyJapaneseTab = null },
                     onOpenChart = { script ->
                         navController.navigate(Screen.KanaChart(script = script.name)) {
                             launchSingleTop = true
@@ -1230,14 +1245,10 @@ private fun OboeruNavContent(
                     topic = topic,
                     activityType = activityType,
                     dailyTarget = dailyTarget,
-                    onComplete = { showAddBlockSheet = false },
                 )
             },
             onAddStarterPack = { pack ->
-                deckManagerViewModel.addStarterPack(
-                    pack = pack,
-                    onComplete = { showAddBlockSheet = false },
-                )
+                deckManagerViewModel.addStarterPack(pack = pack)
             },
         )
     }
