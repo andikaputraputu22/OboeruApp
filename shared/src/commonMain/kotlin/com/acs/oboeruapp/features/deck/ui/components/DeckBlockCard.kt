@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,19 +33,33 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.features.deck.domain.model.BlockIconCatalog
+import com.acs.oboeruapp.features.deck.domain.model.BlockIconSpec
+import com.acs.oboeruapp.features.deck.domain.model.BlockVectorIcon
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_arrow_right
 import oboeruapp.shared.generated.resources.ic_book
+import oboeruapp.shared.generated.resources.ic_chart
 import oboeruapp.shared.generated.resources.ic_check
+import oboeruapp.shared.generated.resources.ic_drag
 import oboeruapp.shared.generated.resources.ic_grammar
+import oboeruapp.shared.generated.resources.ic_kanji
+import oboeruapp.shared.generated.resources.ic_language
+import oboeruapp.shared.generated.resources.ic_palette
+import oboeruapp.shared.generated.resources.ic_play
+import oboeruapp.shared.generated.resources.ic_question
+import oboeruapp.shared.generated.resources.ic_star
 import oboeruapp.shared.generated.resources.ic_timer
 import oboeruapp.shared.generated.resources.ic_vocabulary
+import oboeruapp.shared.generated.resources.ic_volume
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.vectorResource
 
@@ -79,6 +94,68 @@ fun getBlockIcon(activityType: DeckActivityType): DrawableResource =
         DeckActivityType.REVIEW -> Res.drawable.ic_timer
     }
 
+internal fun BlockVectorIcon.toDrawableResource(): DrawableResource =
+    when (this) {
+        BlockVectorIcon.BOOK -> Res.drawable.ic_book
+        BlockVectorIcon.VOCABULARY -> Res.drawable.ic_vocabulary
+        BlockVectorIcon.KANJI -> Res.drawable.ic_kanji
+        BlockVectorIcon.GRAMMAR -> Res.drawable.ic_grammar
+        BlockVectorIcon.TIMER -> Res.drawable.ic_timer
+        BlockVectorIcon.STAR -> Res.drawable.ic_star
+        BlockVectorIcon.CHART -> Res.drawable.ic_chart
+        BlockVectorIcon.LANGUAGE -> Res.drawable.ic_language
+        BlockVectorIcon.QUESTION -> Res.drawable.ic_question
+        BlockVectorIcon.VOLUME -> Res.drawable.ic_volume
+        BlockVectorIcon.PALETTE -> Res.drawable.ic_palette
+        BlockVectorIcon.PLAY -> Res.drawable.ic_play
+    }
+
+@Composable
+internal fun BlockIconBadge(
+    activityType: DeckActivityType,
+    customIcon: String?,
+    accentColor: Color,
+    modifier: Modifier = Modifier,
+    containerSize: Dp = 44.dp,
+    iconSize: Dp = 21.dp,
+    emojiFontSize: TextUnit = 20.sp,
+) {
+    val parsedIcon = remember(customIcon) { BlockIconCatalog.parse(customIcon) }
+    Box(
+        modifier = modifier
+            .size(containerSize)
+            .clip(CircleShape)
+            .background(accentColor.copy(alpha = 0.15f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        when (parsedIcon) {
+            is BlockIconSpec.Emoji -> {
+                Text(
+                    text = parsedIcon.glyph,
+                    fontSize = emojiFontSize,
+                    lineHeight = emojiFontSize,
+                )
+            }
+            is BlockIconSpec.Vector -> {
+                Icon(
+                    imageVector = vectorResource(parsedIcon.icon.toDrawableResource()),
+                    contentDescription = null,
+                    tint = accentColor,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+            null -> {
+                Icon(
+                    imageVector = vectorResource(getBlockIcon(activityType)),
+                    contentDescription = null,
+                    tint = accentColor,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun DeckBlockCard(
@@ -86,15 +163,18 @@ fun DeckBlockCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
+    isReorderMode: Boolean = false,
+    isDragging: Boolean = false,
+    dragHandleModifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
     val colors = OboeruTheme.colors
     val accentColor = getBlockAccentColor(block.topic, block.activityType)
-    val icon = getBlockIcon(block.activityType)
     val cardShape = RoundedCornerShape(22.dp)
 
     val hasDueReviews = block.activityType == DeckActivityType.REVIEW && block.dueCount > 0
     val borderColor = when {
+        isDragging -> colors.cardBorderStrong
         block.isCompletedToday -> colors.emerald.copy(alpha = 0.28f)
         hasDueReviews -> colors.orange.copy(alpha = 0.30f)
         else -> colors.cardBorder
@@ -137,21 +217,27 @@ fun DeckBlockCard(
         label = "deck_block_progress_${block.id}",
     )
 
+    val interactionModifier = if (isReorderMode) {
+        Modifier
+    } else {
+        Modifier.combinedClickable(
+            onClick = onClick,
+            onLongClick = onLongClick?.let { handler ->
+                {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    handler()
+                }
+            },
+        )
+    }
+
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(cardShape)
             .background(MaterialTheme.colorScheme.surface)
             .border(width = 1.dp, color = borderColor, shape = cardShape)
-            .combinedClickable(
-                onClick = onClick,
-                onLongClick = onLongClick?.let { handler ->
-                    {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        handler()
-                    }
-                },
-            )
+            .then(interactionModifier)
             .padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
         Row(
@@ -159,20 +245,11 @@ fun DeckBlockCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Left tinted circular icon badge
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(accentColor.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = vectorResource(icon),
-                    contentDescription = null,
-                    tint = accentColor,
-                    modifier = Modifier.size(21.dp),
-                )
-            }
+            BlockIconBadge(
+                activityType = block.activityType,
+                customIcon = block.customIcon,
+                accentColor = accentColor,
+            )
 
             Spacer(Modifier.width(14.dp))
 
@@ -200,58 +277,79 @@ fun DeckBlockCard(
 
             Spacer(Modifier.width(10.dp))
 
-            // Right compact status pill (for goal & review blocks)
-            when (block.activityType) {
-                DeckActivityType.FLASHCARD,
-                DeckActivityType.QUIZ -> {
-                    if (block.isGoalBased) {
-                        if (block.isCompletedToday) {
+            if (isReorderMode) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .then(dragHandleModifier),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = vectorResource(Res.drawable.ic_drag),
+                        contentDescription = "Drag to reorder",
+                        tint = if (isDragging) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+                        },
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            } else {
+                // Right compact status pill (for goal & review blocks)
+                when (block.activityType) {
+                    DeckActivityType.FLASHCARD,
+                    DeckActivityType.QUIZ -> {
+                        if (block.isGoalBased) {
+                            if (block.isCompletedToday) {
+                                BlockStatusPill(
+                                    text = "Done",
+                                    tint = colors.emerald,
+                                    showCheckIcon = true,
+                                )
+                            } else {
+                                val pillTint = if (block.completedToday > 0) {
+                                    accentColor
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                }
+                                BlockStatusPill(
+                                    text = "${block.completedToday}/${block.dailyTarget}",
+                                    tint = pillTint,
+                                    useNeutralContainer = block.completedToday == 0,
+                                )
+                            }
+                            Spacer(Modifier.width(8.dp))
+                        }
+                    }
+
+                    DeckActivityType.REVIEW -> {
+                        if (block.dueCount > 0) {
                             BlockStatusPill(
-                                text = "Done",
-                                tint = colors.emerald,
-                                showCheckIcon = true,
+                                text = "${block.dueCount} due",
+                                tint = colors.orange,
                             )
                         } else {
-                            val pillTint = if (block.completedToday > 0) {
-                                accentColor
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
                             BlockStatusPill(
-                                text = "${block.completedToday}/${block.dailyTarget}",
-                                tint = pillTint,
-                                useNeutralContainer = block.completedToday == 0,
+                                text = "Clear",
+                                tint = colors.emerald,
                             )
                         }
                         Spacer(Modifier.width(8.dp))
                     }
+
+                    DeckActivityType.CHART,
+                    DeckActivityType.UNITS -> Unit
                 }
 
-                DeckActivityType.REVIEW -> {
-                    if (block.dueCount > 0) {
-                        BlockStatusPill(
-                            text = "${block.dueCount} due",
-                            tint = colors.orange,
-                        )
-                    } else {
-                        BlockStatusPill(
-                            text = "Clear",
-                            tint = colors.emerald,
-                        )
-                    }
-                    Spacer(Modifier.width(8.dp))
-                }
-
-                DeckActivityType.CHART,
-                DeckActivityType.UNITS -> Unit
+                Icon(
+                    imageVector = vectorResource(Res.drawable.ic_arrow_right),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+                    modifier = Modifier.size(15.dp),
+                )
             }
-
-            Icon(
-                imageVector = vectorResource(Res.drawable.ic_arrow_right),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
-                modifier = Modifier.size(15.dp),
-            )
         }
 
         // Bottom slim animated progress bar for daily-goal blocks

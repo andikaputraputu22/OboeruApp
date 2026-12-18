@@ -31,6 +31,8 @@ class SyncMergeEngineTest {
             createdAt = 10_000L,
             updatedAt = 15_000L,
             deletedAt = 15_000L,
+            customTitle = null,
+            customIcon = null,
         )
 
         assertEquals(
@@ -62,6 +64,8 @@ class SyncMergeEngineTest {
             createdAt = 10_000L,
             updatedAt = 20_000L,
             deletedAt = null,
+            customTitle = null,
+            customIcon = null,
         )
 
         assertEquals(
