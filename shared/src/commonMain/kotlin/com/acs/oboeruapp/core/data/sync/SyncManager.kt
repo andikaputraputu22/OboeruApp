@@ -341,6 +341,8 @@ class SupabaseSyncManager(
                         updatedAt = remote.updatedAt,
                         deletedAt = remote.deletedAt,
                         isSynced = 1L,
+                        customTitle = remote.customTitle,
+                        customIcon = remote.customIcon,
                     )
                 }
             }
@@ -415,6 +417,8 @@ class SupabaseSyncManager(
                     createdAt = row.created_at,
                     updatedAt = row.updated_at,
                     deletedAt = row.deleted_at,
+                    customTitle = row.custom_title,
+                    customIcon = row.custom_icon,
                 )
             }
             supabase.from(TABLE_DECK_BLOCKS).upsert(dtos) {
@@ -508,11 +512,26 @@ class SupabaseSyncManager(
             database.userDailyLogQueries.selectUnsynced().executeAsList().size
 
     private fun formatSyncError(error: Exception): String {
-        val raw = error.message.orEmpty()
+        val raw = buildString {
+            append(error::class.simpleName.orEmpty())
+            append(' ')
+            append(error.message.orEmpty())
+        }
         return when {
             raw.contains("42P01", ignoreCase = true) ||
                 raw.contains("Could not find the table", ignoreCase = true) ->
                 "Cloud sync tables are not set up yet."
+            raw.contains("42703", ignoreCase = true) ||
+                raw.contains("PGRST204", ignoreCase = true) ||
+                raw.contains("MissingField", ignoreCase = true) ||
+                raw.contains("is required for type", ignoreCase = true) ||
+                (raw.contains("column", ignoreCase = true) && raw.contains("does not exist", ignoreCase = true)) ||
+                (raw.contains("column", ignoreCase = true) && raw.contains("Could not find", ignoreCase = true)) ->
+                "Cloud sync schema is out of date. Please apply the latest migration."
+            raw.contains("JWT", ignoreCase = true) ||
+                raw.contains("401", ignoreCase = true) ||
+                raw.contains("Unauthorized", ignoreCase = true) ->
+                "Session expired. Please sign in again to sync."
             raw.contains("Unable to resolve host", ignoreCase = true) ||
                 raw.contains("ConnectException", ignoreCase = true) ||
                 raw.contains("timeout", ignoreCase = true) ||

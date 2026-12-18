@@ -8,17 +8,20 @@ import com.acs.oboeruapp.core.data.sync.SyncScheduler
 import com.acs.oboeruapp.core.domain.streak.StreakCalculator
 import com.acs.oboeruapp.core.domain.time.TimeProvider
 import com.acs.oboeruapp.db.OboeruDatabase
+import com.acs.oboeruapp.features.deck.domain.model.BlockIconCatalog
 import com.acs.oboeruapp.features.deck.domain.model.BlockOptionSpec
 import com.acs.oboeruapp.features.deck.domain.model.DailyActivityRecord
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
+import com.acs.oboeruapp.features.deck.domain.model.normalizeCustomBlockTitle
 import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
 import com.acs.oboeruapp.features.kana.domain.repository.ProgressRepository
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -39,6 +42,7 @@ class DeckRepositoryImpl(
 ) : DeckRepository {
 
     private val seedMutex = Mutex()
+    private val writeMutex = Mutex()
 
     override suspend fun ensureStarterBlocks() {
         if (starterBlockSeedState.isChecked) return
@@ -96,6 +100,8 @@ class DeckRepositoryImpl(
                             updatedAt = SyncMergeEngine.STARTER_DEFAULT_UPDATED_AT,
                             deletedAt = null,
                             isSynced = 0L,
+                            customTitle = null,
+                            customIcon = null,
                         )
                     }
                 }
@@ -142,6 +148,8 @@ class DeckRepositoryImpl(
                     sortOrder = row.sort_order.toInt(),
                     completedToday = completedByBlockId[row.id] ?: 0,
                     dueCount = if (activityType == DeckActivityType.REVIEW) dueCount else 0,
+                    customTitle = row.custom_title,
+                    customIcon = row.custom_icon,
                 )
             }
         }
@@ -230,6 +238,8 @@ class DeckRepositoryImpl(
                         updatedAt = now,
                         deletedAt = null,
                         isSynced = 0L,
+                        customTitle = null,
+                        customIcon = null,
                     )
                     nextSortOrder++
                     addedCount++
@@ -244,16 +254,99 @@ class DeckRepositoryImpl(
         }
     }
 
-    override suspend fun updateDailyTarget(blockId: String, dailyTarget: Int) {
-        withContext(Dispatchers.IO) {
-            val now = timeProvider.nowEpochMillis()
-            database.userDeckBlockQueries.updateDailyTarget(
-                dailyTarget = dailyTarget.coerceAtLeast(1).toLong(),
-                updatedAt = now,
-                id = blockId,
-            )
+    override suspend fun updateBlock(
+        blockId: String,
+        dailyTarget: Int,
+        customTitle: String?,
+        customIcon: String?,
+    ) {
+        val updated = writeMutex.withLock {
+            withContext(NonCancellable + Dispatchers.IO) {
+                database.transactionWithResult {
+                    val existing = database.userDeckBlockQueries
+                        .selectById(id = blockId)
+                        .executeAsOneOrNull()
+                    if (existing == null || existing.deleted_at != null) {
+                        return@transactionWithResult false
+                    }
+
+                    val activityType = DeckActivityType.fromString(existing.activity_type)
+                    val sanitizedTarget = if (activityType.supportsDailyGoal && existing.daily_target > 0L) {
+                        dailyTarget.coerceAtLeast(1).toLong()
+                    } else {
+                        0L
+                    }
+                    val sanitizedTitle = normalizeCustomBlockTitle(customTitle)
+                    val sanitizedIcon = BlockIconCatalog.normalize(customIcon)
+
+                    if (
+                        existing.daily_target == sanitizedTarget &&
+                        existing.custom_title == sanitizedTitle &&
+                        existing.custom_icon == sanitizedIcon
+                    ) {
+                        return@transactionWithResult false
+                    }
+
+                    database.userDeckBlockQueries.updateBlock(
+                        dailyTarget = sanitizedTarget,
+                        customTitle = sanitizedTitle,
+                        customIcon = sanitizedIcon,
+                        updatedAt = timeProvider.nowEpochMillis(),
+                        id = blockId,
+                    )
+                    true
+                }
+            }
         }
-        syncScheduler.scheduleSync()
+        if (updated) {
+            syncScheduler.scheduleSync()
+        }
+    }
+
+    override suspend fun reorderBlocks(orderedBlockIds: List<String>) {
+        if (orderedBlockIds.size <= 1) return
+        val changed = writeMutex.withLock {
+            withContext(NonCancellable + Dispatchers.IO) {
+                val now = timeProvider.nowEpochMillis()
+                database.transactionWithResult {
+                    val activeById = database.userDeckBlockQueries
+                        .selectActiveBlocks()
+                        .executeAsList()
+                        .associateBy { it.id }
+
+                    val seen = HashSet<String>(orderedBlockIds.size)
+                    val normalizedOrder = ArrayList<String>(activeById.size)
+                    orderedBlockIds.forEach { id ->
+                        if (id in activeById && seen.add(id)) {
+                            normalizedOrder.add(id)
+                        }
+                    }
+                    activeById.keys.forEach { id ->
+                        if (seen.add(id)) {
+                            normalizedOrder.add(id)
+                        }
+                    }
+
+                    var updatedAny = false
+                    normalizedOrder.forEachIndexed { index, id ->
+                        val targetOrder = index.toLong()
+                        val existing = activeById[id]
+                        if (existing != null && existing.sort_order != targetOrder) {
+                            database.userDeckBlockQueries.updateSortOrder(
+                                sortOrder = targetOrder,
+                                updatedAt = now,
+                                id = id,
+                            )
+                            updatedAny = true
+                        }
+                    }
+                    updatedAny
+                }
+            }
+        }
+        if (changed) {
+            syncScheduler.scheduleSync()
+        }
     }
 
     override suspend fun removeBlock(blockId: String) {

@@ -18,7 +18,13 @@ interface DeckRepository {
         dailyTarget: Int = activityType.defaultDailyTarget,
     ): Boolean
     suspend fun addBlocks(blocks: List<BlockOptionSpec>): Int
-    suspend fun updateDailyTarget(blockId: String, dailyTarget: Int)
+    suspend fun updateBlock(
+        blockId: String,
+        dailyTarget: Int,
+        customTitle: String?,
+        customIcon: String?,
+    )
+    suspend fun reorderBlocks(orderedBlockIds: List<String>)
     suspend fun removeBlock(blockId: String)
     suspend fun incrementDailyLog(blockId: String, delta: Int = 1)
     suspend fun incrementDailyActivity(

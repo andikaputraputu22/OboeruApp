@@ -7,7 +7,9 @@ CREATE TABLE user_deck_block (
     created_at INTEGER NOT NULL,
     updated_at INTEGER NOT NULL,
     deleted_at INTEGER,
-    is_synced INTEGER NOT NULL DEFAULT 0
+    is_synced INTEGER NOT NULL DEFAULT 0,
+    custom_title TEXT,
+    custom_icon TEXT
 );
 
 CREATE INDEX idx_deck_block_active ON user_deck_block(deleted_at, sort_order);
@@ -40,7 +42,9 @@ INSERT OR REPLACE INTO user_deck_block(
     created_at,
     updated_at,
     deleted_at,
-    is_synced
+    is_synced,
+    custom_title,
+    custom_icon
 ) VALUES (
     :id,
     :topic,
@@ -50,12 +54,23 @@ INSERT OR REPLACE INTO user_deck_block(
     :createdAt,
     :updatedAt,
     :deletedAt,
-    :isSynced
+    :isSynced,
+    :customTitle,
+    :customIcon
 );
 
-updateDailyTarget:
+updateBlock:
 UPDATE user_deck_block
 SET daily_target = :dailyTarget,
+    custom_title = :customTitle,
+    custom_icon = :customIcon,
+    updated_at = :updatedAt,
+    is_synced = 0
+WHERE id = :id;
+
+updateSortOrder:
+UPDATE user_deck_block
+SET sort_order = :sortOrder,
     updated_at = :updatedAt,
     is_synced = 0
 WHERE id = :id;

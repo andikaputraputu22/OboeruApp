@@ -86,12 +86,25 @@ class HomeViewModel(
         initialValue = HomeUiState(),
     )
 
-    fun updateDailyTarget(blockId: String, dailyTarget: Int) {
+    fun updateBlock(
+        blockId: String,
+        dailyTarget: Int,
+        customTitle: String?,
+        customIcon: String?,
+    ) {
         viewModelScope.launch {
-            deckRepository.updateDailyTarget(
+            deckRepository.updateBlock(
                 blockId = blockId,
                 dailyTarget = dailyTarget,
+                customTitle = customTitle,
+                customIcon = customIcon,
             )
+        }
+    }
+
+    fun reorderBlocks(orderedBlockIds: List<String>) {
+        viewModelScope.launch {
+            deckRepository.reorderBlocks(orderedBlockIds = orderedBlockIds)
         }
     }
 

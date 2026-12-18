@@ -1,5 +1,7 @@
 package com.acs.oboeruapp.features.home.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,16 +12,21 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -39,6 +46,9 @@ import com.acs.oboeruapp.features.home.ui.components.DailyReminderPromptCard
 import com.acs.oboeruapp.features.home.ui.components.DailySummaryBanner
 import com.acs.oboeruapp.features.home.ui.components.UserHeader
 import com.acs.oboeruapp.features.profile.ui.components.DailyReminderBottomSheet
+import oboeruapp.shared.generated.resources.Res
+import oboeruapp.shared.generated.resources.ic_reorder
+import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -52,12 +62,34 @@ fun HomeScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var managingBlockId by remember { mutableStateOf<String?>(null) }
     var showReminderSheet by remember { mutableStateOf(false) }
+    var isReorderMode by remember { mutableStateOf(false) }
+    var isDraggingBlock by remember { mutableStateOf(false) }
     val managingBlock = uiState.deckBlocks.firstOrNull { it.id == managingBlockId }
+
+    LaunchedEffect(uiState.deckBlocks.size) {
+        if (uiState.deckBlocks.size <= 1) {
+            isReorderMode = false
+            isDraggingBlock = false
+        }
+    }
 
     HomeScreenContent(
         uiState = uiState,
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
+        isReorderMode = isReorderMode,
+        isDraggingBlock = isDraggingBlock,
+        onToggleReorderMode = {
+            val next = !isReorderMode
+            isReorderMode = next
+            if (next) {
+                managingBlockId = null
+            } else {
+                isDraggingBlock = false
+            }
+        },
+        onReorderBlocks = viewModel::reorderBlocks,
+        onDragStateChange = { dragging -> isDraggingBlock = dragging },
         onProfileClick = onProfileClick,
         onReminderClick = {
             viewModel.refreshReminderPermission()
@@ -72,7 +104,7 @@ fun HomeScreen(
         ManageBlockBottomSheet(
             block = block,
             onDismiss = { managingBlockId = null },
-            onSaveDailyTarget = viewModel::updateDailyTarget,
+            onSaveBlock = viewModel::updateBlock,
             onRemoveBlock = viewModel::removeBlock,
         )
     }
@@ -98,14 +130,21 @@ private fun HomeScreenContent(
     uiState: HomeUiState,
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
+    isReorderMode: Boolean = false,
+    isDraggingBlock: Boolean = false,
+    onToggleReorderMode: () -> Unit = {},
+    onReorderBlocks: (List<String>) -> Unit = {},
+    onDragStateChange: (Boolean) -> Unit = {},
     onProfileClick: () -> Unit = {},
     onReminderClick: () -> Unit = {},
     onDismissReminderPrompt: () -> Unit = {},
     onBlockClick: (UserDeckBlock) -> Unit = {},
     onBlockLongClick: (UserDeckBlock) -> Unit = {},
 ) {
+    val colors = OboeruTheme.colors
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
+        userScrollEnabled = !isDraggingBlock,
         contentPadding = PaddingValues(
             start = 16.dp,
             top = topBarPadding + 16.dp,
@@ -186,11 +225,61 @@ private fun HomeScreenContent(
                         letterSpacing = 1.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Text(
-                        text = "Hold to edit",
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
-                    )
+                    if (isReorderMode) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                text = "Drag to reorder",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .background(colors.ctaBackground)
+                                    .clickable(onClick = onToggleReorderMode)
+                                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = "Done",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.ctaContent,
+                                )
+                            }
+                        }
+                    } else {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                text = "Hold to edit",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+                            )
+                            if (uiState.deckBlocks.size > 1) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(30.dp)
+                                        .clip(CircleShape)
+                                        .background(colors.subtleFill)
+                                        .clickable(onClick = onToggleReorderMode),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = vectorResource(Res.drawable.ic_reorder),
+                                        contentDescription = "Reorder blocks",
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -199,6 +288,9 @@ private fun HomeScreenContent(
                     blocks = uiState.deckBlocks,
                     onBlockClick = onBlockClick,
                     onBlockLongClick = onBlockLongClick,
+                    isReorderMode = isReorderMode,
+                    onReorderBlocks = onReorderBlocks,
+                    onDragStateChange = onDragStateChange,
                 )
             }
         }

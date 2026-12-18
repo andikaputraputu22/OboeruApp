@@ -31,6 +31,9 @@ enum class DeckActivityType(
     QUIZ(label = "Quiz", defaultDailyTarget = 10),
     REVIEW(label = "Review", defaultDailyTarget = 0);
 
+    val supportsDailyGoal: Boolean
+        get() = this == FLASHCARD || this == QUIZ
+
     companion object {
         fun fromString(value: String): DeckActivityType =
             entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: CHART
@@ -47,6 +50,8 @@ data class UserDeckBlock(
     val dueCount: Int = 0,
     val activeUnitHint: String? = null,
     val activeUnitShortTag: String? = null,
+    val customTitle: String? = null,
+    val customIcon: String? = null,
 ) {
     val isGoalBased: Boolean
         get() = dailyTarget > 0
@@ -61,12 +66,18 @@ data class UserDeckBlock(
             (completedToday.toFloat() / dailyTarget.toFloat()).coerceIn(0f, 1f)
         }
 
-    val displayTitle: String
+    val defaultDisplayTitle: String
         get() = if (activityType == DeckActivityType.REVIEW) {
             topic.title
         } else {
             "${topic.title} · ${activityType.label}"
         }
+
+    val displayTitle: String
+        get() = normalizeCustomBlockTitle(customTitle) ?: defaultDisplayTitle
+
+    val hasCustomAppearance: Boolean
+        get() = normalizeCustomBlockTitle(customTitle) != null || BlockIconCatalog.parse(customIcon) != null
 }
 
 data class DailySummary(

@@ -19,6 +19,8 @@ data class UserDeckBlockDto(
     @SerialName("created_at") val createdAt: Long,
     @SerialName("updated_at") val updatedAt: Long,
     @SerialName("deleted_at") val deletedAt: Long?,
+    @SerialName("custom_title") val customTitle: String?,
+    @SerialName("custom_icon") val customIcon: String?,
 )
 
 @Serializable
