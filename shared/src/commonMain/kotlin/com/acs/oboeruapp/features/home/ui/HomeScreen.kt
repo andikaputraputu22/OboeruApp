@@ -41,6 +41,7 @@ import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
 import com.acs.oboeruapp.features.deck.ui.components.DeckCard
 import com.acs.oboeruapp.features.deck.ui.components.ManageBlockBottomSheet
+import com.acs.oboeruapp.features.home.DailySummaryCalculator
 import com.acs.oboeruapp.features.home.HomeViewModel
 import com.acs.oboeruapp.features.home.ui.components.DailyReminderPromptCard
 import com.acs.oboeruapp.features.home.ui.components.DailySummaryBanner
@@ -57,6 +58,7 @@ fun HomeScreen(
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onProfileClick: () -> Unit = {},
+    onOpenStatistics: () -> Unit = {},
     onBlockClick: (UserDeckBlock) -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -91,6 +93,7 @@ fun HomeScreen(
         onReorderBlocks = viewModel::reorderBlocks,
         onDragStateChange = { dragging -> isDraggingBlock = dragging },
         onProfileClick = onProfileClick,
+        onOpenStatistics = onOpenStatistics,
         onReminderClick = {
             viewModel.refreshReminderPermission()
             showReminderSheet = true
@@ -136,6 +139,7 @@ private fun HomeScreenContent(
     onReorderBlocks: (List<String>) -> Unit = {},
     onDragStateChange: (Boolean) -> Unit = {},
     onProfileClick: () -> Unit = {},
+    onOpenStatistics: () -> Unit = {},
     onReminderClick: () -> Unit = {},
     onDismissReminderPrompt: () -> Unit = {},
     onBlockClick: (UserDeckBlock) -> Unit = {},
@@ -167,8 +171,14 @@ private fun HomeScreenContent(
 
         if (uiState.dailySummary.totalGoals > 0 || uiState.dailySummary.streakDays > 0) {
             item(key = "daily_summary") {
+                val pendingGoalBlocks = remember(uiState.deckBlocks) {
+                    DailySummaryCalculator.selectPendingGoalBlocks(uiState.deckBlocks)
+                }
                 DailySummaryBanner(
                     summary = uiState.dailySummary,
+                    pendingGoalBlocks = pendingGoalBlocks,
+                    onOpenStatistics = onOpenStatistics,
+                    onContinueClick = onBlockClick,
                     modifier = Modifier.padding(bottom = if (uiState.reminder.showHomePrompt) 12.dp else 22.dp),
                 )
             }

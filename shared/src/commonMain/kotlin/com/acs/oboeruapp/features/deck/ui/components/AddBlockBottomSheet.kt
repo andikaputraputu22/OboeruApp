@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismissWithAction
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.ActiveBlockKey
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
@@ -74,6 +75,7 @@ fun AddBlockBottomSheet(
     onAddStarterPack: (StarterPack) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val dismissWithAction = rememberAnimatedSheetDismissWithAction(sheetState, onDismiss)
 
     var selectedTab by remember { mutableStateOf(AddBlockTab.TOPICS) }
     var selectedTopic by remember { mutableStateOf<DeckTopic?>(null) }
@@ -94,7 +96,7 @@ fun AddBlockBottomSheet(
             SheetHeader(
                 selectedTopic = selectedTopic,
                 onBackClick = { selectedTopic = null },
-                onCloseClick = onDismiss,
+                onCloseClick = { dismissWithAction(null) },
             )
 
             Spacer(Modifier.height(18.dp))
@@ -119,16 +121,24 @@ fun AddBlockBottomSheet(
                         onSelectTab = { selectedTab = it },
                         onTopicSelected = { selectedTopic = it },
                         onQuickAddReview = {
-                            onAddBlock(DeckTopic.ALL_REVIEW, DeckActivityType.REVIEW, 0)
+                            dismissWithAction {
+                                onAddBlock(DeckTopic.ALL_REVIEW, DeckActivityType.REVIEW, 0)
+                            }
                         },
-                        onAddStarterPack = onAddStarterPack,
+                        onAddStarterPack = { pack ->
+                            dismissWithAction {
+                                onAddStarterPack(pack)
+                            }
+                        },
                     )
                 } else {
                     StepConfigureBlock(
                         topic = topic,
                         activeBlockKeys = activeBlockKeys,
                         onAddBlock = { activity, target ->
-                            onAddBlock(topic, activity, target)
+                            dismissWithAction {
+                                onAddBlock(topic, activity, target)
+                            }
                         },
                     )
                 }

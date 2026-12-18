@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_close
@@ -43,6 +44,7 @@ fun SrsInfoBottomSheet(
 ) {
     val colors = OboeruTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, onDismiss)
     val intervalSteps = remember(colors) {
         listOf(
             "10m" to colors.orange,
@@ -81,7 +83,7 @@ fun SrsInfoBottomSheet(
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
                     contentDescription = "Close",
-                    onClick = onDismiss,
+                    onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }

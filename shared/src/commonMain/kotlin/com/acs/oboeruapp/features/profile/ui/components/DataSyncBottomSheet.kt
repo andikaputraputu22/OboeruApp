@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.data.sync.SyncStatus
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import oboeruapp.shared.generated.resources.Res
@@ -51,6 +52,7 @@ fun DataSyncBottomSheet(
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, onDismiss)
     val colors = OboeruTheme.colors
     val isSyncing = syncStatus == SyncStatus.SYNCING
 
@@ -92,7 +94,7 @@ fun DataSyncBottomSheet(
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
                     contentDescription = "Close",
-                    onClick = onDismiss,
+                    onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }

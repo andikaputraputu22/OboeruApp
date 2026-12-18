@@ -80,11 +80,40 @@ data class UserDeckBlock(
         get() = normalizeCustomBlockTitle(customTitle) != null || BlockIconCatalog.parse(customIcon) != null
 }
 
+data class RecentActivityDay(
+    val isoDate: String,
+    val shortLabel: String,
+    val dayName: String,
+    val completedCount: Int,
+    val isToday: Boolean,
+) {
+    val isActive: Boolean
+        get() = completedCount > 0
+}
+
 data class DailySummary(
     val completedGoals: Int = 0,
     val totalGoals: Int = 0,
+    val completedItemsToday: Int = 0,
+    val cappedItemsToday: Int = 0,
+    val targetItemsToday: Int = 0,
     val streakDays: Int = 0,
-)
+    val recentDays: List<RecentActivityDay> = emptyList(),
+) {
+    val allGoalsDone: Boolean
+        get() = totalGoals > 0 && completedGoals >= totalGoals
+
+    val progressFraction: Float
+        get() = when {
+            allGoalsDone -> 1f
+            targetItemsToday > 0 -> (cappedItemsToday.toFloat() / targetItemsToday.toFloat()).coerceIn(0f, 1f)
+            totalGoals > 0 -> (completedGoals.toFloat() / totalGoals.toFloat()).coerceIn(0f, 1f)
+            else -> 0f
+        }
+
+    val activeDaysLast7: Int
+        get() = recentDays.count { it.isActive }
+}
 
 data class DailyActivityRecord(
     val isoDate: String,

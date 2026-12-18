@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruDarkBackground
 import com.acs.oboeruapp.core.designsystem.theme.OboeruDarkPrimary
 import com.acs.oboeruapp.core.designsystem.theme.OboeruLightBackground
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
@@ -52,6 +53,7 @@ fun AppearanceBottomSheet(
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, onDismiss)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -81,7 +83,7 @@ fun AppearanceBottomSheet(
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
                     contentDescription = "Close",
-                    onClick = onDismiss,
+                    onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }

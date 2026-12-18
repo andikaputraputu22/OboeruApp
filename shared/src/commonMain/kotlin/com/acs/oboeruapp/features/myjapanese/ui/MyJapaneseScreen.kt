@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,10 +66,19 @@ fun MyJapaneseScreen(
     onOpenPinBlocks: () -> Unit = {},
     onOpenJlptModule: (level: JlptLevel, moduleType: JlptModuleType) -> Unit = { _, _ -> },
     onOpenN5MockTest: () -> Unit = {},
+    requestedTab: MyJapaneseTab? = null,
+    onRequestedTabConsumed: () -> Unit = {},
     viewModel: MyJapaneseViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var activeTopicScript by remember { mutableStateOf<KanaScript?>(null) }
+
+    LaunchedEffect(requestedTab) {
+        if (requestedTab != null) {
+            viewModel.onTabSelected(requestedTab)
+            onRequestedTabConsumed()
+        }
+    }
 
     MyJapaneseScreenContent(
         uiState = uiState,

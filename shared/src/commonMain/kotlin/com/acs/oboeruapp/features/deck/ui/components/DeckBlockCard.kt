@@ -1,10 +1,16 @@
 package com.acs.oboeruapp.features.deck.ui.components
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,12 +28,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
@@ -37,6 +47,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import kotlinx.coroutines.delay
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.domain.model.BlockIconCatalog
 import com.acs.oboeruapp.features.deck.domain.model.BlockIconSpec
@@ -172,9 +184,35 @@ fun DeckBlockCard(
     val accentColor = getBlockAccentColor(block.topic, block.activityType)
     val cardShape = RoundedCornerShape(22.dp)
 
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    var isHolding by remember { mutableStateOf(false) }
+
+    LaunchedEffect(isPressed, isReorderMode, onLongClick != null) {
+        if (isPressed && !isReorderMode && onLongClick != null) {
+            delay(90L)
+            isHolding = true
+        } else {
+            isHolding = false
+        }
+    }
+
+    val holdScale by animateFloatAsState(
+        targetValue = if (isHolding) 1.03f else 1f,
+        animationSpec = spring(
+            dampingRatio = 0.68f,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "deck_block_hold_scale_${block.id}",
+    )
+    val holdElevation by animateDpAsState(
+        targetValue = if (isHolding) 8.dp else 0.dp,
+        label = "deck_block_hold_elevation_${block.id}",
+    )
+
     val hasDueReviews = block.activityType == DeckActivityType.REVIEW && block.dueCount > 0
     val borderColor = when {
-        isDragging -> colors.cardBorderStrong
+        isDragging || isHolding -> colors.cardBorderStrong
         block.isCompletedToday -> colors.emerald.copy(alpha = 0.28f)
         hasDueReviews -> colors.orange.copy(alpha = 0.30f)
         else -> colors.cardBorder
@@ -221,6 +259,8 @@ fun DeckBlockCard(
         Modifier
     } else {
         Modifier.combinedClickable(
+            interactionSource = interactionSource,
+            indication = LocalIndication.current,
             onClick = onClick,
             onLongClick = onLongClick?.let { handler ->
                 {
@@ -233,6 +273,14 @@ fun DeckBlockCard(
 
     Column(
         modifier = modifier
+            .then(if (isHolding) Modifier.zIndex(1f) else Modifier)
+            .graphicsLayer {
+                scaleX = holdScale
+                scaleY = holdScale
+                shadowElevation = holdElevation.toPx()
+                shape = cardShape
+                clip = false
+            }
             .fillMaxWidth()
             .clip(cardShape)
             .background(MaterialTheme.colorScheme.surface)
