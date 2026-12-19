@@ -53,6 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
+import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
@@ -764,22 +765,15 @@ private fun ReadingPassageBodyCard(
                 verticalAlignment = Alignment.Top,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    if (shouldDisplayFurigana(paragraph.jp, paragraph.reading, showFurigana)) {
-                        Text(
-                            text = paragraph.reading,
-                            fontSize = 12.sp,
-                            lineHeight = 18.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Spacer(Modifier.height(4.dp))
-                    }
-
-                    Text(
+                    FuriganaSentenceText(
                         text = paragraph.jp,
+                        reading = paragraph.reading,
+                        showFurigana = showFurigana,
                         fontSize = 18.sp,
-                        lineHeight = 30.sp,
+                        lineHeight = 26.sp,
                         fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        furiganaFontSize = 10.sp,
+                        verticalSpacing = 6.dp,
                     )
                 }
 
@@ -876,7 +870,6 @@ private fun ReadingKeyWordsSection(
                         wordFontSize = 15.sp,
                         readingFontSize = 10.5.sp,
                         wordColor = MaterialTheme.colorScheme.onSurface,
-                        readingColor = colors.amber,
                     )
                     Spacer(Modifier.height(3.dp))
                     Text(
@@ -1047,20 +1040,14 @@ private fun CollapsiblePassageReferenceCard(
                         verticalAlignment = Alignment.Top,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            if (shouldDisplayFurigana(para.jp, para.reading, showFurigana)) {
-                                Text(
-                                    text = para.reading,
-                                    fontSize = 11.sp,
-                                    lineHeight = 16.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                Spacer(Modifier.height(2.dp))
-                            }
-                            Text(
+                            FuriganaSentenceText(
                                 text = para.jp,
+                                reading = para.reading,
+                                showFurigana = showFurigana,
                                 fontSize = 14.5.sp,
-                                lineHeight = 23.sp,
-                                color = MaterialTheme.colorScheme.onSurface,
+                                lineHeight = 21.sp,
+                                furiganaFontSize = 9.5.sp,
+                                verticalSpacing = 4.dp,
                             )
                         }
                         Spacer(Modifier.width(8.dp))
@@ -1139,22 +1126,15 @@ private fun ReadingQuestionPromptCard(
 
         Spacer(Modifier.height(14.dp))
 
-        if (shouldDisplayFurigana(question.promptJp, question.promptReading, showFurigana)) {
-            Text(
-                text = question.promptReading,
-                fontSize = 12.sp,
-                lineHeight = 18.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(4.dp))
-        }
-
-        Text(
+        FuriganaSentenceText(
             text = question.promptJp,
+            reading = question.promptReading,
+            showFurigana = showFurigana,
             fontSize = 18.sp,
-            lineHeight = 27.sp,
+            lineHeight = 25.sp,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
+            furiganaFontSize = 10.sp,
+            verticalSpacing = 5.dp,
         )
 
         if (showRomaji) {
@@ -1269,18 +1249,15 @@ private fun ReadingQuizOptionCard(
         Spacer(Modifier.width(12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
-            if (shouldDisplayFurigana(option.jp, option.reading, showFurigana)) {
-                Text(
-                    text = option.reading,
-                    fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Text(
+            FuriganaSentenceText(
                 text = option.jp,
+                reading = option.reading,
+                showFurigana = showFurigana,
                 fontSize = 15.5.sp,
+                lineHeight = 21.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                furiganaFontSize = 9.5.sp,
+                verticalSpacing = 3.dp,
             )
             if (isAnswered) {
                 val romaji = option.resolvedRomaji

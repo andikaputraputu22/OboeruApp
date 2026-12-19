@@ -50,6 +50,7 @@ Use accent colors **sparingly** — primarily for circular icon containers (`acc
 - **Reading · Dokkai / Caution**: `colors.amber`
 - **Today's Review / Streak**: `colors.orange`
 - **Error / Low Timer**: `colors.softRed` / `MaterialTheme.colorScheme.error`
+- **Furigana Reading**: `colors.furigana` (Warm Orange: `#FB923C` dark / `#EA580C` light) — rendered as true inline interlinear ruby directly above Kanji runs via `FuriganaWordText`, `FuriganaSentenceText`, and `FuriganaClozeSentenceText` (`FuriganaReadingAligner` + bottom-aligned `FlowRow`).
 
 ### Primary & Secondary CTAs
 - **Primary Pill CTA**: `CircleShape`, `height(52.dp)`, `colors.ctaBackground` fill, `colors.ctaContent` text (high-contrast monochrome black/white depending on theme).
@@ -93,7 +94,7 @@ Use accent colors **sparingly** — primarily for circular icon containers (`acc
 - **Pure KMP `commonMain`**: Never import `android.*`, `java.*`, `javax.*`, or `platform.*` inside `commonMain`. Use `TimeProvider` (`kotlinx.datetime`), `OboeruTheme.colors`, and Compose Multiplatform `Res.drawable.*`.
 - **Null Safety**: Avoid `!!` in UI and ViewModel code.
 - **Stable APIs**: `FlowRow` is stable in Compose `1.12.0` — do not add redundant `@OptIn(ExperimentalLayoutApi::class)`.
-- **Furigana Helper**: Always pass all 3 parameters to `shouldDisplayFurigana(word, reading, showFurigana)`.
+- **Furigana Helper**: Always pass all 3 parameters to `shouldDisplayFurigana(word, reading, showFurigana)`. For **JLPT N4–N1** content packs (v1.1+), use pre-annotated per-word ruby markup (e.g., `毎日[まいにち]六時[ろくじ]半[はん]`) parsed into `List<RubySegment>` by `FuriganaReadingAligner` so multi-Kanji compounds display per-word furigana without on-device morphological dictionaries or UI changes.
 
 ---
 

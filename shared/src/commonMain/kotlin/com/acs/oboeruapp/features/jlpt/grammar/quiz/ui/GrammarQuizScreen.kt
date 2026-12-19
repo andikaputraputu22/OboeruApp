@@ -59,8 +59,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
+import com.acs.oboeruapp.core.designsystem.components.FuriganaClozeSentenceText
+import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
-import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
@@ -484,13 +485,6 @@ private fun GrammarQuizPromptCard(
         if (question.mode == GrammarQuizMode.FILL_BLANK && cloze != null) {
             val blankHighlightColor = if (hasAnswered) emerald else accentColor
             val blankDisplayToken = if (hasAnswered) cloze.correctAnswer else " ＿＿＿ "
-            val jpAnnotated = remember(cloze.sentenceJp, blankDisplayToken, blankHighlightColor) {
-                buildHighlightedBlankSentence(
-                    template = cloze.sentenceJp,
-                    replacement = blankDisplayToken,
-                    highlightColor = blankHighlightColor,
-                )
-            }
             val romajiDisplay = remember(cloze.sentenceRomaji, cloze.correctAnswer, hasAnswered, blankHighlightColor) {
                 if (hasAnswered) {
                     buildHighlightedBlankSentence(
@@ -502,16 +496,6 @@ private fun GrammarQuizPromptCard(
                     AnnotatedString(cloze.sentenceRomaji)
                 }
             }
-            val readingDisplay = if (hasAnswered) {
-                GrammarQuizGenerator.filledSentenceReading(cloze)
-            } else {
-                cloze.sentenceReading
-            }
-            val showReading = shouldDisplayFurigana(
-                word = cloze.sentenceJp,
-                reading = cloze.sentenceReading,
-                showFurigana = showFurigana,
-            )
 
             Column(
                 modifier = Modifier
@@ -519,26 +503,18 @@ private fun GrammarQuizPromptCard(
                     .padding(vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                if (showReading) {
-                    Text(
-                        text = readingDisplay,
-                        fontSize = 12.sp,
-                        lineHeight = 16.sp,
-                        color = accentColor.copy(alpha = 0.85f),
-                        textAlign = TextAlign.Center,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                }
-
-                Text(
-                    text = jpAnnotated,
+                FuriganaClozeSentenceText(
+                    templateJp = cloze.sentenceJp,
+                    templateReading = cloze.sentenceReading,
+                    replacementDisplay = blankDisplayToken,
+                    showFurigana = showFurigana,
+                    highlightColor = blankHighlightColor,
                     fontSize = if (cloze.sentenceJp.length > 18) 19.sp else 22.sp,
-                    lineHeight = 28.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center,
+                    lineHeight = 26.sp,
+                    furiganaFontSize = 10.sp,
+                    horizontalArrangement = Arrangement.Center,
+                    verticalSpacing = 5.dp,
+                    modifier = Modifier.fillMaxWidth(),
                 )
 
                 if (cloze.sentenceRomaji.isNotBlank()) {
@@ -684,24 +660,16 @@ private fun GrammarQuizPromptCard(
                             )
                             if (question.mode == GrammarQuizMode.MEANING_TO_PATTERN && firstExample != null) {
                                 Spacer(Modifier.height(3.dp))
-                                if (shouldDisplayFurigana(firstExample.jp, firstExample.reading, showFurigana)) {
-                                    Text(
-                                        text = firstExample.reading,
-                                        fontSize = 9.5.sp,
-                                        lineHeight = 13.sp,
-                                        color = accentColor.copy(alpha = 0.85f),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
-                                Text(
+                                FuriganaSentenceText(
                                     text = firstExample.jp,
+                                    reading = firstExample.reading,
+                                    showFurigana = showFurigana,
                                     fontSize = 12.sp,
                                     lineHeight = 16.sp,
                                     fontWeight = FontWeight.Medium,
-                                    color = MaterialTheme.colorScheme.onSurface,
+                                    furiganaFontSize = 9.sp,
+                                    verticalSpacing = 2.dp,
                                     maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
                                 )
                                 if (firstExample.romaji.isNotBlank()) {
                                     Text(

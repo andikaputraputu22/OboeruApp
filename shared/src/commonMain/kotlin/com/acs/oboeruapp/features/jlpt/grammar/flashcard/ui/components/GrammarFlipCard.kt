@@ -40,7 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
-import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
+import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.jlpt.grammar.domain.model.GrammarExample
@@ -402,35 +402,21 @@ private fun GrammarFlashcardExampleRow(
     accentColor: Color,
     onPlayAudio: () -> Unit,
 ) {
-    val showReading = shouldDisplayFurigana(
-        word = example.jp,
-        reading = example.reading,
-        showFurigana = showFurigana,
-    )
-
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            if (showReading) {
-                Text(
-                    text = example.reading,
-                    fontSize = 10.sp,
-                    lineHeight = 13.sp,
-                    color = accentColor.copy(alpha = 0.85f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            Text(
+            FuriganaSentenceText(
                 text = example.jp,
+                reading = example.reading,
+                showFurigana = showFurigana,
                 fontSize = 13.5.sp,
                 lineHeight = 18.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                furiganaFontSize = 9.sp,
+                verticalSpacing = 3.dp,
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
             )
             if (example.romaji.isNotBlank()) {
                 Text(

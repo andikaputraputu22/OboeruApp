@@ -58,9 +58,9 @@ import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.AudioHeroButton
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
+import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
-import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.jlpt.grammar.quiz.GrammarQuizMode
 import com.acs.oboeruapp.features.jlpt.kanji.quiz.KanjiQuizDirection
@@ -1198,21 +1198,15 @@ private fun MockTestPassageReferenceCard(
                         verticalAlignment = Alignment.Top,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            if (shouldDisplayFurigana(paragraph.jp, paragraph.reading, showFurigana)) {
-                                Text(
-                                    text = paragraph.reading,
-                                    fontSize = 11.5.sp,
-                                    lineHeight = 16.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                Spacer(Modifier.height(2.dp))
-                            }
-                            Text(
+                            FuriganaSentenceText(
                                 text = paragraph.jp,
+                                reading = paragraph.reading,
+                                showFurigana = showFurigana,
                                 fontSize = 16.sp,
-                                lineHeight = 26.sp,
+                                lineHeight = 23.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onSurface,
+                                furiganaFontSize = 9.5.sp,
+                                verticalSpacing = 5.dp,
                             )
                         }
                         Spacer(Modifier.width(8.dp))
@@ -1337,23 +1331,17 @@ private fun MockTestQuestionPromptCard(
                     GrammarQuizMode.FILL_BLANK -> {
                         val prompt = gq.clozePrompt
                         if (prompt != null) {
-                            if (shouldDisplayFurigana(prompt.sentenceJp, prompt.sentenceReading, showFurigana)) {
-                                Text(
-                                    text = prompt.sentenceReading,
-                                    fontSize = 12.sp,
-                                    lineHeight = 18.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    textAlign = TextAlign.Center,
-                                )
-                                Spacer(Modifier.height(4.dp))
-                            }
-                            Text(
+                            FuriganaSentenceText(
                                 text = prompt.sentenceJp,
+                                reading = prompt.sentenceReading,
+                                showFurigana = showFurigana,
                                 fontSize = 19.sp,
-                                lineHeight = 28.sp,
+                                lineHeight = 25.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                textAlign = TextAlign.Center,
+                                furiganaFontSize = 10.sp,
+                                horizontalArrangement = Arrangement.Center,
+                                verticalSpacing = 4.dp,
+                                modifier = Modifier.fillMaxWidth(),
                             )
                             Spacer(Modifier.height(6.dp))
                             Text(
@@ -1404,23 +1392,17 @@ private fun MockTestQuestionPromptCard(
                     color = accent,
                 )
                 Spacer(Modifier.height(8.dp))
-                if (shouldDisplayFurigana(rq.promptJp, rq.promptReading, showFurigana)) {
-                    Text(
-                        text = rq.promptReading,
-                        fontSize = 12.sp,
-                        lineHeight = 17.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                }
-                Text(
+                FuriganaSentenceText(
                     text = rq.promptJp,
+                    reading = rq.promptReading,
+                    showFurigana = showFurigana,
                     fontSize = 18.sp,
-                    lineHeight = 27.sp,
+                    lineHeight = 24.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center,
+                    furiganaFontSize = 10.sp,
+                    horizontalArrangement = Arrangement.Center,
+                    verticalSpacing = 4.dp,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }
@@ -1526,21 +1508,15 @@ private fun MockTestOptionRowCard(
         Spacer(Modifier.width(12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
-            if (option.reading != null && shouldDisplayFurigana(option.primaryLabel, option.reading, showFurigana)) {
-                Text(
-                    text = option.reading,
-                    fontSize = 11.sp,
-                    lineHeight = 14.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(Modifier.height(1.dp))
-            }
-            Text(
+            FuriganaSentenceText(
                 text = option.primaryLabel,
+                reading = option.reading.orEmpty(),
+                showFurigana = showFurigana,
                 fontSize = 16.sp,
-                lineHeight = 22.sp,
+                lineHeight = 21.sp,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
+                furiganaFontSize = 9.5.sp,
+                verticalSpacing = 3.dp,
             )
             if (!option.secondaryLabel.isNullOrBlank()) {
                 Text(

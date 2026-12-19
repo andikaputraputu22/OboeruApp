@@ -34,8 +34,8 @@ import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
+import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
-import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
@@ -225,25 +225,16 @@ fun VocabDetailBottomSheet(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.80f),
                             )
                             Spacer(Modifier.height(6.dp))
-                            Text(
+                            FuriganaSentenceText(
                                 text = item.exampleJp,
+                                reading = item.exampleReading.orEmpty(),
+                                showFurigana = showFurigana,
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.SemiBold,
                                 lineHeight = 22.sp,
-                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.SemiBold,
+                                furiganaFontSize = 9.5.sp,
+                                verticalSpacing = 4.dp,
                             )
-                            if (
-                                !item.exampleReading.isNullOrBlank() &&
-                                shouldDisplayFurigana(item.exampleJp, item.exampleReading, showFurigana)
-                            ) {
-                                Spacer(Modifier.height(3.dp))
-                                Text(
-                                    text = item.exampleReading,
-                                    fontSize = 12.sp,
-                                    lineHeight = 17.sp,
-                                    color = accentColor.copy(alpha = 0.90f),
-                                )
-                            }
                             if (!item.exampleRomaji.isNullOrBlank()) {
                                 Spacer(Modifier.height(3.dp))
                                 Text(

@@ -1,11 +1,11 @@
 package com.acs.oboeruapp.features.deck.ui.components
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -32,6 +32,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.features.deck.domain.model.BlockIconCatalog
 import com.acs.oboeruapp.features.deck.domain.model.BlockIconSpec
@@ -184,31 +187,50 @@ fun DeckBlockCard(
     val accentColor = getBlockAccentColor(block.topic, block.activityType)
     val cardShape = RoundedCornerShape(22.dp)
 
+    val scope = rememberCoroutineScope()
+    val currentOnClick by rememberUpdatedState(onClick)
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     var isHolding by remember { mutableStateOf(false) }
+    var isTapAnimating by remember { mutableStateOf(false) }
+    val cardScale = remember { Animatable(1f) }
 
     LaunchedEffect(isPressed, isReorderMode, onLongClick != null) {
         if (isPressed && !isReorderMode && onLongClick != null) {
-            delay(90L)
+            delay(160L)
             isHolding = true
         } else {
             isHolding = false
         }
     }
 
-    val holdScale by animateFloatAsState(
-        targetValue = if (isHolding) 1.03f else 1f,
-        animationSpec = spring(
-            dampingRatio = 0.68f,
-            stiffness = Spring.StiffnessMediumLow,
-        ),
-        label = "deck_block_hold_scale_${block.id}",
-    )
-    val holdElevation by animateDpAsState(
-        targetValue = if (isHolding) 8.dp else 0.dp,
-        label = "deck_block_hold_elevation_${block.id}",
-    )
+    LaunchedEffect(isPressed, isHolding, isReorderMode, isTapAnimating) {
+        if (isTapAnimating) return@LaunchedEffect
+        when {
+            isReorderMode -> cardScale.animateTo(
+                targetValue = 1f,
+                animationSpec = spring(stiffness = Spring.StiffnessMedium),
+            )
+            isHolding -> cardScale.animateTo(
+                targetValue = 1.035f,
+                animationSpec = spring(
+                    dampingRatio = 0.65f,
+                    stiffness = Spring.StiffnessMediumLow,
+                ),
+            )
+            isPressed -> cardScale.animateTo(
+                targetValue = 0.96f,
+                animationSpec = tween(durationMillis = 70),
+            )
+            else -> cardScale.animateTo(
+                targetValue = 1f,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                    stiffness = Spring.StiffnessMedium,
+                ),
+            )
+        }
+    }
 
     val hasDueReviews = block.activityType == DeckActivityType.REVIEW && block.dueCount > 0
     val borderColor = when {
@@ -260,8 +282,30 @@ fun DeckBlockCard(
     } else {
         Modifier.combinedClickable(
             interactionSource = interactionSource,
-            indication = LocalIndication.current,
-            onClick = onClick,
+            indication = null,
+            onClick = {
+                if (!isTapAnimating) {
+                    isTapAnimating = true
+                    scope.launch {
+                        try {
+                            cardScale.animateTo(
+                                targetValue = 0.955f,
+                                animationSpec = tween(durationMillis = 65),
+                            )
+                            currentOnClick()
+                            cardScale.animateTo(
+                                targetValue = 1f,
+                                animationSpec = spring(
+                                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                                    stiffness = Spring.StiffnessMedium,
+                                ),
+                            )
+                        } finally {
+                            isTapAnimating = false
+                        }
+                    }
+                }
+            },
             onLongClick = onLongClick?.let { handler ->
                 {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -275,11 +319,8 @@ fun DeckBlockCard(
         modifier = modifier
             .then(if (isHolding) Modifier.zIndex(1f) else Modifier)
             .graphicsLayer {
-                scaleX = holdScale
-                scaleY = holdScale
-                shadowElevation = holdElevation.toPx()
-                shape = cardShape
-                clip = false
+                scaleX = cardScale.value
+                scaleY = cardScale.value
             }
             .fillMaxWidth()
             .clip(cardShape)
