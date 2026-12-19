@@ -48,6 +48,7 @@ import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.AudioHeroButton
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
+import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
@@ -549,23 +550,17 @@ private fun MatomeQuestionPromptCard(
                             } else {
                                 prompt.sentenceReading
                             }
-                            if (shouldDisplayFurigana(displayJp, displayReading, showFurigana)) {
-                                Text(
-                                    text = displayReading,
-                                    fontSize = 12.sp,
-                                    lineHeight = 18.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    textAlign = TextAlign.Center,
-                                )
-                                Spacer(Modifier.height(4.dp))
-                            }
-                            Text(
+                            FuriganaSentenceText(
                                 text = displayJp,
+                                reading = displayReading,
+                                showFurigana = showFurigana,
                                 fontSize = 19.sp,
-                                lineHeight = 28.sp,
+                                lineHeight = 25.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                textAlign = TextAlign.Center,
+                                furiganaFontSize = 10.sp,
+                                horizontalArrangement = Arrangement.Center,
+                                verticalSpacing = 4.dp,
+                                modifier = Modifier.fillMaxWidth(),
                             )
                             Spacer(Modifier.height(6.dp))
                             Text(
@@ -770,19 +765,15 @@ private fun MatomeOptionRowCard(
         Spacer(Modifier.width(12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
-            val reading = option.reading
-            if (reading != null && shouldDisplayFurigana(option.primaryLabel, reading, showFurigana)) {
-                Text(
-                    text = reading,
-                    fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Text(
+            FuriganaSentenceText(
                 text = option.primaryLabel,
+                reading = option.reading.orEmpty(),
+                showFurigana = showFurigana,
                 fontSize = 15.5.sp,
+                lineHeight = 21.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                furiganaFontSize = 9.5.sp,
+                verticalSpacing = 3.dp,
             )
             val secondary = option.secondaryLabel
             if (!secondary.isNullOrBlank()) {

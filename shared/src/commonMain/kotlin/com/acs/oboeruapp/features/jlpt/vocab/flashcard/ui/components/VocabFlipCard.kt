@@ -41,8 +41,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
+import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
-import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.jlpt.vocab.domain.model.VocabItemWithProgress
@@ -363,25 +363,16 @@ private fun VocabCardBackFace(
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
                         )
                         Spacer(Modifier.height(5.dp))
-                        Text(
+                        FuriganaSentenceText(
                             text = item.exampleJp,
+                            reading = item.exampleReading.orEmpty(),
+                            showFurigana = showFurigana,
                             fontSize = 15.sp,
                             lineHeight = 21.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            furiganaFontSize = 9.5.sp,
+                            verticalSpacing = 3.dp,
                         )
-                        if (
-                            !item.exampleReading.isNullOrBlank() &&
-                            shouldDisplayFurigana(item.exampleJp, item.exampleReading, showFurigana)
-                        ) {
-                            Spacer(Modifier.height(2.dp))
-                            Text(
-                                text = item.exampleReading,
-                                fontSize = 11.5.sp,
-                                lineHeight = 16.sp,
-                                color = accentColor.copy(alpha = 0.90f),
-                            )
-                        }
                         if (!item.exampleRomaji.isNullOrBlank()) {
                             Spacer(Modifier.height(2.dp))
                             Text(

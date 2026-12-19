@@ -34,8 +34,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
+import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
-import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
@@ -384,22 +384,16 @@ private fun GrammarExampleSentenceRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(
+            FuriganaSentenceText(
                 text = example.jp,
+                reading = example.reading,
+                showFurigana = showFurigana,
                 fontSize = 15.5.sp,
+                lineHeight = 21.sp,
                 fontWeight = FontWeight.SemiBold,
-                lineHeight = 22.sp,
-                color = MaterialTheme.colorScheme.onSurface,
+                furiganaFontSize = 9.5.sp,
+                verticalSpacing = 4.dp,
             )
-            if (shouldDisplayFurigana(example.jp, example.reading, showFurigana)) {
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = example.reading,
-                    fontSize = 12.sp,
-                    lineHeight = 17.sp,
-                    color = accentColor.copy(alpha = 0.90f),
-                )
-            }
             if (example.romaji.isNotBlank()) {
                 Spacer(Modifier.height(2.dp))
                 Text(

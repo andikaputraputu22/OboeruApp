@@ -50,9 +50,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
-import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
@@ -529,7 +529,6 @@ private fun ReadingPassageRowCard(
                 wordFontSize = 16.sp,
                 readingFontSize = 10.5.sp,
                 wordColor = MaterialTheme.colorScheme.onSurface,
-                readingColor = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             Spacer(Modifier.height(2.dp))
@@ -719,21 +718,15 @@ private fun ReadingPassagePreviewSheetContent(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
-                    if (shouldDisplayFurigana(openingParagraph.jp, openingParagraph.reading, showFurigana)) {
-                        Text(
-                            text = openingParagraph.reading,
-                            fontSize = 11.5.sp,
-                            lineHeight = 17.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Spacer(Modifier.height(4.dp))
-                    }
-                    Text(
+                    FuriganaSentenceText(
                         text = openingParagraph.jp,
+                        reading = openingParagraph.reading,
+                        showFurigana = showFurigana,
                         fontSize = 15.5.sp,
-                        lineHeight = 24.sp,
+                        lineHeight = 22.sp,
                         fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        furiganaFontSize = 9.5.sp,
+                        verticalSpacing = 4.dp,
                     )
                 }
             }
@@ -761,16 +754,13 @@ private fun ReadingPassagePreviewSheetContent(
                                 .border(1.dp, colors.cardBorder, RoundedCornerShape(14.dp))
                                 .padding(horizontal = 12.dp, vertical = 8.dp),
                         ) {
-                            val readingLabel = if (shouldDisplayFurigana(keyword.word, keyword.reading, showFurigana)) {
-                                " (${keyword.reading})"
-                            } else {
-                                ""
-                            }
-                            Text(
-                                text = "${keyword.word}$readingLabel",
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
+                            FuriganaWordText(
+                                word = keyword.word,
+                                reading = keyword.reading,
+                                showFurigana = showFurigana,
+                                wordFontSize = 13.sp,
+                                readingFontSize = 10.sp,
+                                wordColor = MaterialTheme.colorScheme.onSurface,
                             )
                             Spacer(Modifier.height(1.dp))
                             Text(

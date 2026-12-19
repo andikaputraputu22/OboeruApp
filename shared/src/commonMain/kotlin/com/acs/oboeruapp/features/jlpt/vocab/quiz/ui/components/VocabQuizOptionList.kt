@@ -157,7 +157,7 @@ private fun VocabQuizOptionRow(
                     wordFontSize = 18.sp,
                     readingFontSize = 10.5.sp,
                     wordColor = style.textColor,
-                    readingColor = style.textColor.copy(alpha = 0.78f),
+                    readingColor = if (hasAnswered) style.textColor.copy(alpha = 0.85f) else colors.furigana,
                     maxLines = 1,
                 )
             } else {

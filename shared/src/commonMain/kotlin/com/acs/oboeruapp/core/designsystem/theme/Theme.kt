@@ -32,6 +32,7 @@ data class OboeruExtendedColors(
     val cyan: Color,
     val teal: Color,
     val softRed: Color,
+    val furigana: Color,
     // Banner & elevated card gradients
     val bannerPrimaryStart: Color,
     val bannerSuccessStart: Color,
@@ -70,6 +71,7 @@ val DarkOboeruExtendedColors = OboeruExtendedColors(
     cyan = Color(0xFF22D3EE),
     teal = Color(0xFF2DD4BF),
     softRed = Color(0xFFF87171),
+    furigana = Color(0xFFFB923C),
     bannerPrimaryStart = Color(0xFF192233),
     bannerSuccessStart = Color(0xFF162922),
     bannerWarningStart = Color(0xFF282317),
@@ -106,6 +108,7 @@ val LightOboeruExtendedColors = OboeruExtendedColors(
     cyan = Color(0xFF0891B2),
     teal = Color(0xFF0D9488),
     softRed = Color(0xFFDC2626),
+    furigana = Color(0xFFEA580C),
     bannerPrimaryStart = Color(0xFFEFF4FF),
     bannerSuccessStart = Color(0xFFECFDF3),
     bannerWarningStart = Color(0xFFFFFBEB),
