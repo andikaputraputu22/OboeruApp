@@ -1,5 +1,6 @@
 package com.acs.oboeruapp.features.jlpt.matome.domain.model
 
+import com.acs.oboeruapp.core.i18n.AppLanguage
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
 import com.acs.oboeruapp.features.jlpt.grammar.quiz.GrammarQuizMode
@@ -27,7 +28,13 @@ data class MatomeCheckpointSpec(
         get() = "Matome $checkpointNumber"
 
     val unitRangeLabel: String
-        get() = "Units ${unitNumbers.first}–${unitNumbers.last}"
+        get() = localizedUnitRangeLabel(AppLanguage.DEFAULT)
+
+    fun localizedUnitRangeLabel(language: AppLanguage): String =
+        language.tr(
+            "Units ${unitNumbers.first}–${unitNumbers.last}",
+            "Unit ${unitNumbers.first}–${unitNumbers.last}",
+        )
 
     val afterUnitNumber: Int
         get() = unitNumbers.last
@@ -70,16 +77,20 @@ sealed interface MatomeQuestion {
     val studyItemId: String
     val modeBadge: String
 
+    fun localizedModeBadge(language: AppLanguage): String
+
     data class Vocab(
         val question: VocabQuizQuestion,
     ) : MatomeQuestion {
         override val id: String = "v_${question.target.item.id}_${question.direction.name}"
         override val studyItemType: StudyItemType = StudyItemType.VOCAB
         override val studyItemId: String = question.target.item.id
-        override val modeBadge: String = when (question.direction) {
-            VocabQuizDirection.JP_TO_MEANING -> "VOCAB · JP → EN"
-            VocabQuizDirection.MEANING_TO_JP -> "VOCAB · EN → JP"
-            VocabQuizDirection.AUDIO_TO_MEANING -> "VOCAB · LISTEN"
+        override val modeBadge: String = localizedModeBadge(AppLanguage.DEFAULT)
+
+        override fun localizedModeBadge(language: AppLanguage): String = when (question.direction) {
+            VocabQuizDirection.JP_TO_MEANING -> language.tr("VOCAB · JP → EN", "KOSAKATA · JP → ARTI")
+            VocabQuizDirection.MEANING_TO_JP -> language.tr("VOCAB · EN → JP", "KOSAKATA · ARTI → JP")
+            VocabQuizDirection.AUDIO_TO_MEANING -> language.tr("VOCAB · LISTEN", "KOSAKATA · DENGARKAN")
         }
     }
 
@@ -89,9 +100,11 @@ sealed interface MatomeQuestion {
         override val id: String = "k_${question.target.item.id}_${question.direction.name}"
         override val studyItemType: StudyItemType = StudyItemType.KANJI
         override val studyItemId: String = question.target.item.id
-        override val modeBadge: String = when (question.direction) {
-            KanjiQuizDirection.KANJI_TO_MEANING -> "KANJI · MEANING"
-            KanjiQuizDirection.KANJI_TO_READING -> "KANJI · READING"
+        override val modeBadge: String = localizedModeBadge(AppLanguage.DEFAULT)
+
+        override fun localizedModeBadge(language: AppLanguage): String = when (question.direction) {
+            KanjiQuizDirection.KANJI_TO_MEANING -> language.tr("KANJI · MEANING", "KANJI · ARTI")
+            KanjiQuizDirection.KANJI_TO_READING -> language.tr("KANJI · READING", "KANJI · BACAAN")
         }
     }
 
@@ -101,9 +114,11 @@ sealed interface MatomeQuestion {
         override val id: String = "g_${question.target.item.id}_${question.mode.name}"
         override val studyItemType: StudyItemType = StudyItemType.GRAMMAR
         override val studyItemId: String = question.target.item.id
-        override val modeBadge: String = when (question.mode) {
-            GrammarQuizMode.FILL_BLANK -> "GRAMMAR · FILL BLANK"
-            GrammarQuizMode.MEANING_TO_PATTERN -> "GRAMMAR · PATTERN"
+        override val modeBadge: String = localizedModeBadge(AppLanguage.DEFAULT)
+
+        override fun localizedModeBadge(language: AppLanguage): String = when (question.mode) {
+            GrammarQuizMode.FILL_BLANK -> language.tr("GRAMMAR · FILL BLANK", "TATA BAHASA · ISI KOSONG")
+            GrammarQuizMode.MEANING_TO_PATTERN -> language.tr("GRAMMAR · PATTERN", "TATA BAHASA · POLA")
         }
     }
 }

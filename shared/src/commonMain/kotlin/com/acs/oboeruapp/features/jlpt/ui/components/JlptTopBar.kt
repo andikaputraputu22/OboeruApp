@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.FuriganaTogglePill
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_back
 import oboeruapp.shared.generated.resources.ic_play
@@ -65,7 +66,7 @@ fun JlptTopBar(
         ) {
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_back),
-                contentDescription = "Back",
+                contentDescription = tr("Back", "Kembali"),
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(20.dp),
             )
@@ -161,7 +162,7 @@ fun JlptPracticeActionRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         JlptPracticeActionCard(
-            title = "Flashcards",
+            title = tr("Flashcards", "Kartu Belajar"),
             subtitle = flashcardsSubtitle,
             icon = Res.drawable.ic_play,
             accentColor = flashcardsAccent,
@@ -169,7 +170,7 @@ fun JlptPracticeActionRow(
             modifier = Modifier.weight(1f),
         )
         JlptPracticeActionCard(
-            title = "Quiz",
+            title = tr("Quiz", "Kuis"),
             subtitle = quizSubtitle,
             icon = Res.drawable.ic_question,
             accentColor = quizAccent,

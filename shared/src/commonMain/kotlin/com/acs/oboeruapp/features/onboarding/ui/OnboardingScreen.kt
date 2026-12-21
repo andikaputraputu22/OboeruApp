@@ -20,7 +20,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,7 +34,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.components.LanguageBottomSheet
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.AppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.onboarding.ui.components.JourneyIllustration
 import com.acs.oboeruapp.features.onboarding.ui.components.LearningSpaceIllustration
 import com.acs.oboeruapp.features.onboarding.ui.components.OnboardingTopBar
@@ -42,11 +49,14 @@ fun OnboardingScreen(
     modifier: Modifier = Modifier,
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
+    currentLanguage: AppLanguage = AppLanguage.DEFAULT,
+    onSelectLanguage: (AppLanguage) -> Unit = {},
     onFinishOnboarding: () -> Unit = {},
 ) {
     val coroutineScope = rememberCoroutineScope()
     val pageCount = 3
     val pagerState = rememberPagerState(initialPage = 0) { pageCount }
+    var showLanguageSheet by remember { mutableStateOf(false) }
 
     val effectiveTopPadding = if (topBarPadding > 0.dp) {
         topBarPadding
@@ -70,10 +80,12 @@ fun OnboardingScreen(
             ),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        // 1. Top Bar: Dots indicator + Skip/Get Started button
+        // 1. Top Bar: Skip + Dots indicator + Language pill selector
         OnboardingTopBar(
             currentPage = pagerState.currentPage,
             pageCount = pageCount,
+            currentLanguage = currentLanguage,
+            onLanguageClick = { showLanguageSheet = true },
             onSkipClick = onFinishOnboarding,
         )
 
@@ -95,7 +107,11 @@ fun OnboardingScreen(
         // 3. Bottom Action Pill Button ("Continue →" / "Get Started")
         val colors = OboeruTheme.colors
         val isLastPage = pagerState.currentPage == pageCount - 1
-        val buttonText = if (isLastPage) "Get Started" else "Continue →"
+        val buttonText = if (isLastPage) {
+            tr("Get Started", "Mulai Sekarang")
+        } else {
+            tr("Continue →", "Lanjut →")
+        }
 
         Box(
             modifier = Modifier
@@ -128,6 +144,14 @@ fun OnboardingScreen(
             }
         }
     }
+
+    if (showLanguageSheet) {
+        LanguageBottomSheet(
+            selectedLanguage = currentLanguage,
+            onSelectLanguage = onSelectLanguage,
+            onDismiss = { showLanguageSheet = false },
+        )
+    }
 }
 
 @Composable
@@ -136,9 +160,27 @@ private fun OnboardingPageItem(
     modifier: Modifier = Modifier,
 ) {
     val (title, subtitle) = when (pageIndex) {
-        0 -> "Your Japanese Journey\nStarts Here" to "Make learning Japanese\npart of your everyday life."
-        1 -> "Build Your Own\nLearning Space" to "Choose what you want to learn,\nand organize your materials."
-        else -> "Make Every Learning\nSession Count" to "Track your progress and\nbuild consistent habits."
+        0 -> tr(
+            en = "Your Japanese Journey\nStarts Here",
+            id = "Perjalanan Bahasa Jepangmu\nDimulai di Sini",
+        ) to tr(
+            en = "Make learning Japanese\npart of your everyday life.",
+            id = "Jadikan belajar bahasa Jepang\nbagian dari keseharianmu.",
+        )
+        1 -> tr(
+            en = "Build Your Own\nLearning Space",
+            id = "Atur Ruang Belajarmu\nSendiri",
+        ) to tr(
+            en = "Choose what you want to learn,\nand organize your materials.",
+            id = "Pilih materi yang ingin dipelajari,\ndan susun sesuai targetmu.",
+        )
+        else -> tr(
+            en = "Make Every Learning\nSession Count",
+            id = "Buat Setiap Sesi Belajar\nLebih Bermakna",
+        ) to tr(
+            en = "Track your progress and\nbuild consistent habits.",
+            id = "Pantau perkembanganmu dan\nbangun kebiasaan belajar yang konsisten.",
+        )
     }
 
     Column(

@@ -48,9 +48,12 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.core.notification.NotificationPermissionState
 import com.acs.oboeruapp.core.notification.ReminderTimeFormatter
 import com.acs.oboeruapp.core.notification.StudyReminderConfig
+import com.acs.oboeruapp.core.notification.StudyReminderError
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -65,7 +68,7 @@ fun DailyReminderBottomSheet(
     config: StudyReminderConfig,
     permissionState: NotificationPermissionState,
     isUpdating: Boolean,
-    errorMessage: String?,
+    error: StudyReminderError?,
     deniedAttentionTick: Int,
     onToggleEnabled: (Boolean) -> Unit,
     onSelectTime: (hour: Int, minute: Int) -> Unit,
@@ -76,7 +79,9 @@ fun DailyReminderBottomSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, onDismiss)
     val colors = OboeruTheme.colors
+    val language = LocalAppLanguage.current
     val primary = MaterialTheme.colorScheme.primary
+    val errorMessage = error?.localizedMessage(language)
 
     LifecycleResumeEffect(Unit) {
         onRefreshPermission()
@@ -103,7 +108,7 @@ fun DailyReminderBottomSheet(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Daily reminder",
+                    text = tr("Daily reminder", "Pengingat harian"),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -111,14 +116,17 @@ fun DailyReminderBottomSheet(
 
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
-                    contentDescription = "Close",
+                    contentDescription = tr("Close", "Tutup"),
                     onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }
 
             Text(
-                text = "Choose when Oboeru reminds you to practice",
+                text = tr(
+                    "Choose when Oboeru reminds you to practice",
+                    "Pilih waktu Oboeru mengingatkanmu untuk latihan",
+                ),
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -162,14 +170,21 @@ fun DailyReminderBottomSheet(
 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Daily study reminder",
+                        text = tr("Daily study reminder", "Pengingat belajar harian"),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = if (config.enabled) "Every day at ${config.formattedTime}" else "Off",
+                        text = if (config.enabled) {
+                            tr(
+                                "Every day at ${config.formattedTime}",
+                                "Setiap hari pukul ${config.formattedTime}",
+                            )
+                        } else {
+                            tr("Off", "Nonaktif")
+                        },
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -195,9 +210,12 @@ fun DailyReminderBottomSheet(
                 Spacer(Modifier.height(12.dp))
 
                 ReminderNoticeCard(
-                    title = "Notifications are turned off",
-                    body = "Allow notifications for Oboeru in device settings to receive your daily reminder.",
-                    buttonLabel = "Open Settings",
+                    title = tr("Notifications are turned off", "Notifikasi sedang nonaktif"),
+                    body = tr(
+                        "Allow notifications for Oboeru in device settings to receive your daily reminder.",
+                        "Izinkan notifikasi untuk Oboeru di pengaturan perangkat agar menerima pengingat harian.",
+                    ),
+                    buttonLabel = tr("Open Settings", "Buka Pengaturan"),
                     attentionTick = deniedAttentionTick,
                     onButtonClick = onOpenSettings,
                 )
@@ -216,7 +234,7 @@ fun DailyReminderBottomSheet(
                     .padding(horizontal = 16.dp, vertical = 18.dp),
             ) {
                 Text(
-                    text = "Reminder time",
+                    text = tr("Reminder time", "Waktu pengingat"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -308,7 +326,7 @@ fun DailyReminderBottomSheet(
                 Spacer(Modifier.height(14.dp))
 
                 Text(
-                    text = "Quick presets",
+                    text = tr("Quick presets", "Pilihan cepat"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -347,7 +365,7 @@ fun DailyReminderBottomSheet(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(
-                                text = preset.title,
+                                text = preset.localizedTitle(language),
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = if (isSelected) {

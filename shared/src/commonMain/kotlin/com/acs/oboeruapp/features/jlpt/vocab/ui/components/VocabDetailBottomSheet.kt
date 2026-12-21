@@ -38,6 +38,7 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import com.acs.oboeruapp.features.jlpt.vocab.domain.model.VocabItemWithProgress
 import oboeruapp.shared.generated.resources.Res
@@ -62,9 +63,9 @@ fun VocabDetailBottomSheet(
     val accentColor = colors.sky
 
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> "Mastered" to colors.emerald
-        ProgressStatus.LEARNING -> "Learning" to colors.amber
-        ProgressStatus.NEW -> "New" to MaterialTheme.colorScheme.onSurfaceVariant
+        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     val headerLabel = if (unitNumber != null) {
@@ -97,7 +98,7 @@ fun VocabDetailBottomSheet(
 
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
-                    contentDescription = "Close",
+                    contentDescription = tr("Close", "Tutup"),
                     onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
@@ -197,7 +198,7 @@ fun VocabDetailBottomSheet(
                         Spacer(Modifier.height(14.dp))
 
                         AudioPillButton(
-                            label = "Listen",
+                            label = tr("Listen", "Dengarkan"),
                             onClick = onPlayWord,
                             accentColor = accentColor,
                         )
@@ -218,7 +219,7 @@ fun VocabDetailBottomSheet(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "EXAMPLE SENTENCE",
+                                text = tr("EXAMPLE SENTENCE", "CONTOH KALIMAT"),
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 letterSpacing = 1.sp,
@@ -263,7 +264,7 @@ fun VocabDetailBottomSheet(
                             accentColor = accentColor,
                             size = 40.dp,
                             iconSize = 19.dp,
-                            contentDescription = "Play example sentence",
+                            contentDescription = tr("Play example sentence", "Putar contoh kalimat"),
                         )
                     }
                 }
@@ -272,7 +273,10 @@ fun VocabDetailBottomSheet(
                     Spacer(Modifier.height(12.dp))
 
                     Text(
-                        text = "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                        text = tr(
+                            "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                            "Riwayat latihan · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
+                        ),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -314,7 +318,11 @@ fun VocabDetailBottomSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (isMastered) "Mark as Needs Practice" else "Mark as Mastered",
+                        text = if (isMastered) {
+                            tr("Mark as Needs Practice", "Tandai Perlu Latihan")
+                        } else {
+                            tr("Mark as Mastered", "Tandai Dikuasai")
+                        },
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (isMastered) MaterialTheme.colorScheme.onSurface else colors.ctaContent,

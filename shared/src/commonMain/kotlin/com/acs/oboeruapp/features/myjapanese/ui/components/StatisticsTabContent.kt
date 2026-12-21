@@ -39,10 +39,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.AppLanguage
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.localizeDayShortLabel
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.myjapanese.HeatmapCell
 import com.acs.oboeruapp.features.myjapanese.ReviewForecastStats
 import com.acs.oboeruapp.features.myjapanese.StudyMilestones
 import com.acs.oboeruapp.features.myjapanese.StudyStatistics
+import com.acs.oboeruapp.features.myjapanese.StudyStatisticsCalculator
 import com.acs.oboeruapp.features.myjapanese.WeeklyRhythmStats
 
 @Composable
@@ -51,9 +56,15 @@ fun StatisticsTabContent(
     modifier: Modifier = Modifier,
 ) {
     val activeDayText = if (statistics.activeDaysLast7 == 1) {
-        "Activity recorded on 1 of the past 7 days."
+        tr(
+            "Activity recorded on 1 of the past 7 days.",
+            "Aktivitas tercatat pada 1 dari 7 hari terakhir.",
+        )
     } else {
-        "Activity recorded on ${statistics.activeDaysLast7} of the past 7 days."
+        tr(
+            "Activity recorded on ${statistics.activeDaysLast7} of the past 7 days.",
+            "Aktivitas tercatat pada ${statistics.activeDaysLast7} dari 7 hari terakhir.",
+        )
     }
 
     Column(
@@ -85,8 +96,13 @@ private fun ActivityHeatmapCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = OboeruTheme.colors
+    val language = LocalAppLanguage.current
     val cardShape = RoundedCornerShape(22.dp)
-    val dayLabels = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    val dayLabels = if (language == AppLanguage.INDONESIAN) {
+        listOf("Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min")
+    } else {
+        listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    }
     val skyBlue = colors.sky
     val emptyCellColor = colors.subtleFill
     val selectedBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
@@ -180,12 +196,15 @@ private fun ActivityHeatmapCard(
             ) {
                 if (selectedCell != null) {
                     val activityText = if (selectedCell.count == 0) {
-                        "No activity"
+                        tr("No activity", "Belum ada aktivitas")
                     } else {
-                        formatReviews(selectedCell.count)
+                        formatReviews(selectedCell.count, language)
                     }
+                    val formattedCellDate = StudyStatisticsCalculator
+                        .formatIsoShortHeaderDate(selectedCell.isoDate, language)
+                        .ifBlank { selectedCell.formattedDate }
                     Text(
-                        text = "${selectedCell.formattedDate} · $activityText",
+                        text = "$formattedCellDate · $activityText",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -195,7 +214,7 @@ private fun ActivityHeatmapCard(
                     )
                 } else {
                     Text(
-                        text = "Tap a day for details",
+                        text = tr("Tap a day for details", "Ketuk hari untuk detail"),
                         fontSize = 10.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                         maxLines = 1,
@@ -208,7 +227,7 @@ private fun ActivityHeatmapCard(
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Less",
+                        text = tr("Less", "Sedikit"),
                         fontSize = 10.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                     )
@@ -229,7 +248,7 @@ private fun ActivityHeatmapCard(
                     }
                     Spacer(Modifier.width(3.dp))
                     Text(
-                        text = "More",
+                        text = tr("More", "Banyak"),
                         fontSize = 10.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                     )
@@ -245,13 +264,22 @@ private fun WeeklyRhythmSection(
     modifier: Modifier = Modifier,
 ) {
     val colors = OboeruTheme.colors
+    val language = LocalAppLanguage.current
     val cardShape = RoundedCornerShape(22.dp)
     val workdayColor = MaterialTheme.colorScheme.primary
     val weekendColor = colors.emerald
     val peakBarColor = colors.sky
     val barBase = MaterialTheme.colorScheme.onSurface
-    val weekdayLetters = listOf("M", "T", "W", "T", "F", "S", "S")
-    val weekdayShortNames = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    val weekdayLetters = if (language == AppLanguage.INDONESIAN) {
+        listOf("Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg")
+    } else {
+        listOf("M", "T", "W", "T", "F", "S", "S")
+    }
+    val weekdayShortNames = if (language == AppLanguage.INDONESIAN) {
+        listOf("Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min")
+    } else {
+        listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    }
 
     var selectedDayIndex by remember { mutableStateOf<Int?>(null) }
 
@@ -264,7 +292,7 @@ private fun WeeklyRhythmSection(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Weekly Rhythm",
+                text = tr("Weekly Rhythm", "Ritme Mingguan"),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -274,7 +302,7 @@ private fun WeeklyRhythmSection(
                 val count = rhythm.weekdayTotals.getOrElse(idx) { 0 }
                 Spacer(Modifier.width(8.dp))
                 SelectionDetailPill(
-                    text = "${weekdayShortNames[idx]} · ${formatReviews(count)}",
+                    text = "${weekdayShortNames[idx]} · ${formatReviews(count, language)}",
                     accentColor = peakBarColor,
                 )
             }
@@ -283,7 +311,7 @@ private fun WeeklyRhythmSection(
         Spacer(Modifier.height(2.dp))
 
         Text(
-            text = "Practice pattern · Last 13 weeks",
+            text = tr("Practice pattern · Last 13 weeks", "Pola latihan · 13 minggu terakhir"),
             fontSize = 13.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -319,12 +347,12 @@ private fun WeeklyRhythmSection(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     RhythmLegendRow(
                         color = workdayColor,
-                        label = "Workdays",
+                        label = tr("Workdays", "Hari kerja"),
                         value = "${rhythm.workdaysPercent}%",
                     )
                     RhythmLegendRow(
                         color = weekendColor,
-                        label = "Weekends",
+                        label = tr("Weekends", "Akhir pekan"),
                         value = "${rhythm.weekendsPercent}%",
                     )
                 }
@@ -426,6 +454,7 @@ private fun ReviewForecastSection(
     modifier: Modifier = Modifier,
 ) {
     val colors = OboeruTheme.colors
+    val language = LocalAppLanguage.current
     val cardShape = RoundedCornerShape(22.dp)
     val skyBlue = colors.sky
     val upcomingBarColor = MaterialTheme.colorScheme.primary.copy(alpha = if (colors.isDark) 0.72f else 0.55f)
@@ -437,9 +466,12 @@ private fun ReviewForecastSection(
     }
 
     val subtitle = if (forecast.hasUpcoming) {
-        "${formatReviews(forecast.totalUpcoming7Days)} due over the next 7 days"
+        tr(
+            "${formatReviews(forecast.totalUpcoming7Days, language)} due over the next 7 days",
+            "${formatReviews(forecast.totalUpcoming7Days, language)} jatuh tempo dalam 7 hari ke depan",
+        )
     } else {
-        "No reviews scheduled yet"
+        tr("No reviews scheduled yet", "Belum ada jadwal ulasan")
     }
 
     Column(modifier = modifier.fillMaxWidth()) {
@@ -451,7 +483,7 @@ private fun ReviewForecastSection(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Review Forecast",
+                text = tr("Review Forecast", "Perkiraan Ulasan"),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -459,9 +491,15 @@ private fun ReviewForecastSection(
 
             selectedDay?.let { day ->
                 Spacer(Modifier.width(8.dp))
-                val dayTitle = if (day.isToday) "Today" else day.formattedDate
+                val dayTitle = if (day.isToday) {
+                    tr("Today", "Hari ini")
+                } else {
+                    StudyStatisticsCalculator
+                        .formatIsoShortHeaderDate(day.isoDate, language)
+                        .ifBlank { day.formattedDate }
+                }
                 SelectionDetailPill(
-                    text = "$dayTitle · ${day.count} due",
+                    text = tr("$dayTitle · ${day.count} due", "$dayTitle · ${day.count} jatuh tempo"),
                     accentColor = skyBlue,
                 )
             }
@@ -553,7 +591,11 @@ private fun ReviewForecastSection(
                         Spacer(Modifier.height(8.dp))
 
                         Text(
-                            text = day.shortLabel,
+                            text = if (day.isToday) {
+                                tr("Today", "Hr ini")
+                            } else {
+                                localizeDayShortLabel(day.shortLabel, language)
+                            },
                             fontSize = 11.sp,
                             fontWeight = if (highlightText) FontWeight.Bold else FontWeight.Medium,
                             color = if (highlightText) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -568,7 +610,10 @@ private fun ReviewForecastSection(
             if (!forecast.hasUpcoming) {
                 Spacer(Modifier.height(14.dp))
                 Text(
-                    text = "Complete Flashcards or Quiz to build your review schedule.",
+                    text = tr(
+                        "Complete Flashcards or Quiz to build your review schedule.",
+                        "Selesaikan Kartu Belajar atau Kuis untuk membangun jadwal ulasanmu.",
+                    ),
                     fontSize = 11.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                     textAlign = TextAlign.Center,
@@ -744,20 +789,21 @@ private fun MilestonesSection(
     modifier: Modifier = Modifier,
 ) {
     val colors = OboeruTheme.colors
+    val language = LocalAppLanguage.current
     val cardShape = RoundedCornerShape(22.dp)
     val rows = listOf(
-        "Current Streak" to formatDays(milestones.currentStreakDays),
-        "Longest Streak" to formatDays(milestones.longestStreakDays),
-        "Active Days" to formatDays(milestones.totalActiveDays),
-        "Total Reviews" to formatNumber(milestones.totalItemsPracticed),
-        "Best Day" to formatReviews(milestones.peakInOneDay),
-        "Overall Accuracy" to (milestones.overallAccuracyPercent?.let { "$it%" } ?: "—"),
-        "Mastered" to formatNumber(milestones.masteredItems),
+        tr("Current Streak", "Streak Saat Ini") to formatDays(milestones.currentStreakDays, language),
+        tr("Longest Streak", "Streak Terpanjang") to formatDays(milestones.longestStreakDays, language),
+        tr("Active Days", "Hari Aktif") to formatDays(milestones.totalActiveDays, language),
+        tr("Total Reviews", "Total Ulasan") to formatNumber(milestones.totalItemsPracticed),
+        tr("Best Day", "Hari Terbaik") to formatReviews(milestones.peakInOneDay, language),
+        tr("Overall Accuracy", "Akurasi Keseluruhan") to (milestones.overallAccuracyPercent?.let { "$it%" } ?: "—"),
+        tr("Mastered", "Dikuasai") to formatNumber(milestones.masteredItems),
     )
 
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = "Milestones",
+            text = tr("Milestones", "Pencapaian"),
             fontSize = 17.sp,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onBackground,
@@ -807,9 +853,15 @@ private fun MilestonesSection(
     }
 }
 
-private fun formatDays(days: Int): String = if (days == 1) "1 day" else "${formatNumber(days)} days"
+private fun formatDays(days: Int, language: AppLanguage): String = when (language) {
+    AppLanguage.ENGLISH -> if (days == 1) "1 day" else "${formatNumber(days)} days"
+    AppLanguage.INDONESIAN -> "${formatNumber(days)} hari"
+}
 
-private fun formatReviews(count: Int): String = if (count == 1) "1 review" else "${formatNumber(count)} reviews"
+private fun formatReviews(count: Int, language: AppLanguage): String = when (language) {
+    AppLanguage.ENGLISH -> if (count == 1) "1 review" else "${formatNumber(count)} reviews"
+    AppLanguage.INDONESIAN -> "${formatNumber(count)} ulasan"
+}
 
 private fun formatNumber(value: Int): String {
     val raw = value.coerceAtLeast(0).toString()

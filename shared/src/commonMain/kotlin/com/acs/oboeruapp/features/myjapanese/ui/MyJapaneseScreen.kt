@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.domain.model.DailyActivityRecord
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
@@ -120,9 +122,10 @@ private fun MyJapaneseScreenContent(
     onOpenJlptModule: (level: JlptLevel, moduleType: JlptModuleType) -> Unit = { _, _ -> },
     onOpenN5MockTest: () -> Unit = {},
 ) {
-    val tabOptions = remember {
-        MyJapaneseTab.entries.map { it to it.label }
-    }
+    val tabOptions = listOf(
+        MyJapaneseTab.CURRICULUM to tr("Curriculum", "Kurikulum"),
+        MyJapaneseTab.STATISTICS to tr("Statistics", "Statistik"),
+    )
 
     LazyColumn(
         modifier = Modifier
@@ -142,9 +145,13 @@ private fun MyJapaneseScreenContent(
                     .fillMaxWidth()
                     .padding(bottom = 8.dp),
             ) {
-                if (uiState.statistics.formattedTodayDate.isNotBlank()) {
+                val language = LocalAppLanguage.current
+                val formattedToday = StudyStatisticsCalculator
+                    .formatIsoShortHeaderDate(uiState.statistics.todayIsoDate, language)
+                    .ifBlank { uiState.statistics.formattedTodayDate }
+                if (formattedToday.isNotBlank()) {
                     Text(
-                        text = uiState.statistics.formattedTodayDate,
+                        text = formattedToday,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -153,9 +160,9 @@ private fun MyJapaneseScreenContent(
                 }
                 Text(
                     text = if (uiState.selectedTab == MyJapaneseTab.CURRICULUM) {
-                        "My Japanese"
+                        tr("My Japanese", "Bahasa Jepang")
                     } else {
-                        "Statistics"
+                        tr("Statistics", "Statistik")
                     },
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
@@ -207,7 +214,7 @@ private fun MyJapaneseScreenContent(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    text = "MODULES",
+                                    text = tr("MODULES", "MODUL"),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     letterSpacing = 1.sp,
@@ -215,7 +222,7 @@ private fun MyJapaneseScreenContent(
                                 )
 
                                 Text(
-                                    text = "+ Pin to Home",
+                                    text = tr("+ Pin to Home", "+ Sematkan ke Beranda"),
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.primary,
@@ -252,7 +259,7 @@ private fun MyJapaneseScreenContent(
 
                         item(key = "n5_section_core") {
                             Text(
-                                text = "STUDY MODULES",
+                                text = tr("STUDY MODULES", "MODUL BELAJAR"),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 letterSpacing = 1.sp,
@@ -278,7 +285,7 @@ private fun MyJapaneseScreenContent(
 
                         item(key = "n5_section_mock_test") {
                             Text(
-                                text = "EXAM SIMULATION",
+                                text = tr("EXAM SIMULATION", "SIMULASI UJIAN"),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 letterSpacing = 1.sp,
@@ -297,7 +304,7 @@ private fun MyJapaneseScreenContent(
                         if (JlptModuleType.upcomingModules.isNotEmpty()) {
                             item(key = "n5_section_upcoming") {
                                 Text(
-                                    text = "COMING NEXT",
+                                    text = tr("COMING NEXT", "SEGERA HADIR"),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     letterSpacing = 1.sp,

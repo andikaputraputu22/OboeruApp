@@ -56,6 +56,8 @@ import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnitWithProgress
@@ -177,7 +179,7 @@ private fun ReadingUnitsScreenContent(
     ) {
         item(key = "top_bar") {
             JlptTopBar(
-                title = "${uiState.level.code} Reading",
+                title = tr("${uiState.level.code} Reading", "Membaca ${uiState.level.code}"),
                 showFurigana = uiState.showFurigana,
                 onBackClick = onBackClick,
                 onToggleFurigana = onToggleFurigana,
@@ -279,7 +281,11 @@ private fun ReadingProgressBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (allCompleted) "${level.displayLabel} reading complete" else "${level.displayLabel} reading",
+                    text = if (allCompleted) {
+                        tr("${level.displayLabel} reading complete", "Membaca ${level.displayLabel} tuntas")
+                    } else {
+                        tr("${level.displayLabel} reading", "Membaca ${level.displayLabel}")
+                    },
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = if (allCompleted) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -304,7 +310,7 @@ private fun ReadingProgressBanner(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "passages read",
+                        text = tr("passages read", "bacaan dibaca"),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -326,7 +332,7 @@ private fun ReadingProgressBanner(
                 if (totalQuestions > 0) {
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "$totalQuestions questions",
+                        text = tr("$totalQuestions questions", "$totalQuestions soal"),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -365,13 +371,11 @@ private fun ReadingFilterRow(
     onFilterSelected: (ReadingListFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val options = remember(totalCount, unreadCount, completedCount) {
-        listOf(
-            ReadingListFilter.ALL to "${ReadingListFilter.ALL.label} ($totalCount)",
-            ReadingListFilter.UNREAD to "${ReadingListFilter.UNREAD.label} ($unreadCount)",
-            ReadingListFilter.COMPLETED to "${ReadingListFilter.COMPLETED.label} ($completedCount)",
-        )
-    }
+    val options = listOf(
+        ReadingListFilter.ALL to tr("All ($totalCount)", "Semua ($totalCount)"),
+        ReadingListFilter.UNREAD to tr("Unread ($unreadCount)", "Belum Dibaca ($unreadCount)"),
+        ReadingListFilter.COMPLETED to tr("Completed ($completedCount)", "Selesai ($completedCount)"),
+    )
 
     OboeruSegmentedSwitcher(
         options = options,
@@ -447,7 +451,7 @@ private fun ReadingUnitHeader(
             ) {
                 Icon(
                     imageVector = vectorResource(Res.drawable.ic_lock),
-                    contentDescription = "Pro locked",
+                    contentDescription = tr("Pro locked", "Terkunci Pro"),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(11.dp),
                 )
@@ -543,8 +547,9 @@ private fun ReadingPassageRowCard(
 
             Spacer(Modifier.height(4.dp))
 
+            val language = LocalAppLanguage.current
             Text(
-                text = "${passage.category} · ${passage.readingTimeLabel} · ${passage.questionCountLabel}",
+                text = "${passage.category} · ${passage.localizedReadingTimeLabel(language)} · ${passage.localizedQuestionCountLabel(language)}",
                 fontSize = 11.5.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
                 maxLines = 1,
@@ -577,7 +582,7 @@ private fun ReadingPassagePreviewSheetContent(
     val headerLabel = if (unitNumber != null) {
         "Unit $unitNumber · ${passage.category}"
     } else {
-        "${passage.level.displayLabel} Reading"
+        tr("${passage.level.displayLabel} Reading", "Membaca ${passage.level.displayLabel}")
     }
 
     LaunchedEffect(passage.id) {
@@ -606,7 +611,7 @@ private fun ReadingPassagePreviewSheetContent(
 
             SheetIconCircleButton(
                 icon = Res.drawable.ic_close,
-                contentDescription = "Close",
+                contentDescription = tr("Close", "Tutup"),
                 onClick = onDismiss,
                 modifier = Modifier.align(Alignment.CenterEnd),
             )
@@ -647,7 +652,7 @@ private fun ReadingPassagePreviewSheetContent(
                             .padding(horizontal = 10.dp, vertical = 4.dp),
                     ) {
                         Text(
-                            text = if (item.isCompleted) "Completed" else passage.category,
+                            text = if (item.isCompleted) tr("Completed", "Selesai") else passage.category,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = accent,
@@ -668,8 +673,9 @@ private fun ReadingPassagePreviewSheetContent(
                             modifier = Modifier.size(11.dp),
                         )
                         Spacer(Modifier.width(4.dp))
+                        val language = LocalAppLanguage.current
                         Text(
-                            text = "${passage.readingTimeLabel} · ${passage.questionCountLabel}",
+                            text = "${passage.localizedReadingTimeLabel(language)} · ${passage.localizedQuestionCountLabel(language)}",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -711,7 +717,7 @@ private fun ReadingPassagePreviewSheetContent(
                         .padding(16.dp),
                 ) {
                     Text(
-                        text = "OPENING PREVIEW",
+                        text = tr("OPENING PREVIEW", "CUPLIKAN PEMBUKA"),
                         fontSize = 10.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 0.8.sp,
@@ -734,7 +740,7 @@ private fun ReadingPassagePreviewSheetContent(
             if (passage.keyVocabulary.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    text = "KEY WORDS",
+                    text = tr("KEY WORDS", "KOSAKATA KUNCI"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 0.8.sp,
@@ -799,8 +805,13 @@ private fun ReadingPassagePreviewSheetContent(
                     )
                 }
                 Spacer(Modifier.width(12.dp))
+                val language = LocalAppLanguage.current
+                val questionCountText = passage.localizedQuestionCountLabel(language)
                 Text(
-                    text = "Full interactive reader, audio narration & ${passage.questionCountLabel} quiz coming next.",
+                    text = tr(
+                        "Full interactive reader, audio narration & $questionCountText quiz coming next.",
+                        "Pembaca interaktif lengkap, narasi audio & kuis $questionCountText segera hadir.",
+                    ),
                     fontSize = 12.5.sp,
                     lineHeight = 18.sp,
                     fontWeight = FontWeight.Medium,
@@ -822,14 +833,23 @@ private fun ReadingEmptyStateCard(
     val colors = OboeruTheme.colors
     val cardShape = RoundedCornerShape(22.dp)
     val title = when {
-        !hasAnyPassages -> "${level.displayLabel} Reading Pack"
-        filter == ReadingListFilter.UNREAD -> "All passages read!"
-        else -> "No completed passages yet"
+        !hasAnyPassages -> tr("${level.displayLabel} Reading Pack", "Paket Membaca ${level.displayLabel}")
+        filter == ReadingListFilter.UNREAD -> tr("All passages read!", "Semua bacaan sudah dibaca!")
+        else -> tr("No completed passages yet", "Belum ada bacaan yang selesai")
     }
     val subtitle = when {
-        !hasAnyPassages -> "Curated short Japanese passages and comprehension questions will appear here once installed."
-        filter == ReadingListFilter.UNREAD -> "Great work! You have finished every reading passage in ${level.displayLabel}."
-        else -> "Open any passage and finish its comprehension quiz to track your reading progress here."
+        !hasAnyPassages -> tr(
+            "Curated short Japanese passages and comprehension questions will appear here once installed.",
+            "Bacaan pendek bahasa Jepang dan soal pemahaman akan muncul di sini setelah terpasang.",
+        )
+        filter == ReadingListFilter.UNREAD -> tr(
+            "Great work! You have finished every reading passage in ${level.displayLabel}.",
+            "Kerja bagus! Kamu sudah menyelesaikan semua bacaan di ${level.displayLabel}.",
+        )
+        else -> tr(
+            "Open any passage and finish its comprehension quiz to track your reading progress here.",
+            "Buka bacaan mana saja dan selesaikan kuis pemahamannya untuk melacak progresmu di sini.",
+        )
     }
 
     Column(

@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.domain.model.DailySummary
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
@@ -117,7 +118,7 @@ fun HomeScreen(
             config = uiState.reminder.config,
             permissionState = uiState.reminder.permissionState,
             isUpdating = uiState.reminder.isUpdating,
-            errorMessage = uiState.reminder.errorMessage,
+            error = uiState.reminder.error,
             deniedAttentionTick = uiState.reminder.deniedAttentionTick,
             onToggleEnabled = viewModel::onToggleReminder,
             onSelectTime = viewModel::onSelectReminderTime,
@@ -204,14 +205,17 @@ private fun HomeScreenContent(
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = "No learning blocks yet",
+                            text = tr("No learning blocks yet", "Belum ada blok belajar"),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            text = "Tap the + button below to add your first Japanese study block.",
+                            text = tr(
+                                "Tap the + button below to add your first Japanese study block.",
+                                "Ketuk tombol + di bawah untuk menambah blok belajar pertamamu.",
+                            ),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -229,7 +233,7 @@ private fun HomeScreenContent(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "STUDY BLOCKS",
+                        text = tr("STUDY BLOCKS", "BLOK BELAJAR"),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 1.sp,
@@ -241,7 +245,7 @@ private fun HomeScreenContent(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text(
-                                text = "Drag to reorder",
+                                text = tr("Drag to reorder", "Geser untuk urutkan"),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                             )
@@ -254,7 +258,7 @@ private fun HomeScreenContent(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    text = "Done",
+                                    text = tr("Done", "Selesai"),
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.ctaContent,
@@ -267,7 +271,7 @@ private fun HomeScreenContent(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text(
-                                text = "Hold to edit",
+                                text = tr("Hold to edit", "Tahan untuk edit"),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                             )
@@ -282,7 +286,7 @@ private fun HomeScreenContent(
                                 ) {
                                     Icon(
                                         imageVector = vectorResource(Res.drawable.ic_reorder),
-                                        contentDescription = "Reorder blocks",
+                                        contentDescription = tr("Reorder blocks", "Urutkan blok"),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(16.dp),
                                     )

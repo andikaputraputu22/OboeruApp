@@ -41,6 +41,8 @@ actual val platformModule: Module = module {
     }
 
     single<StudyReminderScheduler> {
-        IosStudyReminderScheduler()
+        IosStudyReminderScheduler(
+            languagePreferencesStore = get(),
+        )
     }
 }

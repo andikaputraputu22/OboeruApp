@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.acs.oboeruapp.core.designsystem.components.ProfileAvatar
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_notification
 import org.jetbrains.compose.resources.vectorResource
@@ -62,7 +63,11 @@ fun UserHeader(
                 verticalArrangement = Arrangement.SpaceEvenly
             ) {
                 Text(
-                    text = greeting,
+                    text = if (!isAuthenticated && greeting == "Welcome to") {
+                        tr("Welcome to", "Selamat datang di")
+                    } else {
+                        greeting
+                    },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -85,7 +90,7 @@ fun UserHeader(
                 ) {
                     Icon(
                         imageVector = vectorResource(Res.drawable.ic_notification),
-                        contentDescription = "Daily reminder",
+                        contentDescription = tr("Daily reminder", "Pengingat harian"),
                         tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.size(23.dp),
                     )

@@ -50,6 +50,7 @@ import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsRating
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
@@ -132,10 +133,10 @@ private fun GrammarFlashcardScreenContent(
 
     val colors = OboeruTheme.colors
     val accentColor = colors.emerald
-    val topBarTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: "Grammar Flashcards"
+    val topBarTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: tr("Grammar Flashcards", "Kartu Tata Bahasa")
     val unitHeaderLabel = uiState.unit?.let {
         "${it.level.displayLabel} · ${it.title.uppercase()}"
-    } ?: "GRAMMAR FLASHCARDS"
+    } ?: tr("GRAMMAR FLASHCARDS", "KARTU TATA BAHASA")
 
     val counterText = when {
         uiState.isLoading -> null
@@ -198,14 +199,17 @@ private fun GrammarFlashcardScreenContent(
                 val unitTitle = uiState.unit?.title ?: "unit"
                 val patternWord = if (reviewed == 1) "pattern" else "patterns"
                 FlashcardSessionComplete(
-                    title = "Session Complete!",
-                    subtitle = "You reviewed $reviewed $unitTitle $patternWord",
+                    title = tr("Session Complete!", "Sesi Selesai!"),
+                    subtitle = tr(
+                        "You reviewed $reviewed $unitTitle $patternWord",
+                        "Kamu mengulas $reviewed pola $unitTitle",
+                    ),
                     goodCount = uiState.goodCount,
                     easyCount = uiState.easyCount,
                     againCount = uiState.againCount,
                     accuracyPercent = uiState.accuracyPercent,
-                    primaryButtonText = "Practice Again",
-                    doneButtonText = "Back to Unit",
+                    primaryButtonText = tr("Practice Again", "Latihan Lagi"),
+                    doneButtonText = tr("Back to Unit", "Kembali ke Unit"),
                     onPrimaryClick = onRestartSession,
                     onDoneClick = onBackClick,
                     modifier = Modifier
@@ -290,13 +294,11 @@ private fun GrammarFlashcardFilterRow(
     onSelectFilter: (GrammarFlashcardFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val options = remember(counts) {
-        listOf(
-            GrammarFlashcardFilter.ALL to "All (${counts.allCount})",
-            GrammarFlashcardFilter.UNMASTERED to "To Learn (${counts.unmasteredCount})",
-            GrammarFlashcardFilter.DUE to "Due (${counts.dueCount})",
-        )
-    }
+    val options = listOf(
+        GrammarFlashcardFilter.ALL to tr("All (${counts.allCount})", "Semua (${counts.allCount})"),
+        GrammarFlashcardFilter.UNMASTERED to tr("To Learn (${counts.unmasteredCount})", "Dipelajari (${counts.unmasteredCount})"),
+        GrammarFlashcardFilter.DUE to tr("Due (${counts.dueCount})", "Jatuh Tempo (${counts.dueCount})"),
+    )
 
     OboeruSegmentedSwitcher(
         options = options,
@@ -317,15 +319,24 @@ private fun GrammarFlashcardEmptyState(
     val colors = OboeruTheme.colors
     val (title, subtitle) = when (filter) {
         GrammarFlashcardFilter.DUE -> {
-            "All caught up!" to "No grammar cards are due for review in this unit right now."
+            tr("All caught up!", "Semua selesai!") to tr(
+                "No grammar cards are due for review in this unit right now.",
+                "Belum ada kartu tata bahasa yang jatuh tempo di unit ini saat ini.",
+            )
         }
 
         GrammarFlashcardFilter.UNMASTERED -> {
-            "Unit mastered!" to "Every grammar pattern in this unit is already marked as mastered."
+            tr("Unit mastered!", "Unit dikuasai!") to tr(
+                "Every grammar pattern in this unit is already marked as mastered.",
+                "Semua pola tata bahasa di unit ini sudah ditandai dikuasai.",
+            )
         }
 
         GrammarFlashcardFilter.ALL -> {
-            "No patterns found" to "This unit does not have any grammar cards yet."
+            tr("No patterns found", "Pola tidak ditemukan") to tr(
+                "This unit does not have any grammar cards yet.",
+                "Unit ini belum memiliki kartu tata bahasa.",
+            )
         }
     }
 
@@ -370,7 +381,7 @@ private fun GrammarFlashcardEmptyState(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "Study All Patterns",
+                        text = tr("Study All Patterns", "Pelajari Semua Pola"),
                         fontSize = 14.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.ctaContent,

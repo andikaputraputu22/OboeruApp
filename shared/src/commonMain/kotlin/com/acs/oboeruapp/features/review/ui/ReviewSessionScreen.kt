@@ -56,6 +56,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.FuriganaTogglePill
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsRating
 import com.acs.oboeruapp.features.jlpt.grammar.flashcard.ui.components.GrammarFlipCard
@@ -169,7 +171,7 @@ private fun ReviewSessionScreenContent(
             ),
     ) {
         ReviewTopBar(
-            title = "Today's Review",
+            title = tr("Today's Review", "Ulasan Hari Ini"),
             onBackClick = onBackClick,
             onInfoClick = onInfoClick,
             modifier = Modifier.padding(horizontal = 16.dp),
@@ -188,9 +190,11 @@ private fun ReviewSessionScreenContent(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    val language = LocalAppLanguage.current
                     val queueLabel = uiState.currentCard?.let {
-                        "SRS QUEUE · ${it.moduleLabel}"
-                    } ?: "SRS QUEUE"
+                        val moduleLabel = it.localizedModuleLabel(language)
+                        tr("SRS QUEUE · $moduleLabel", "ANTREAN SRS · $moduleLabel")
+                    } ?: tr("SRS QUEUE", "ANTREAN SRS")
 
                     Text(
                         text = queueLabel,
@@ -269,8 +273,11 @@ private fun ReviewSessionScreenContent(
             uiState.isSessionComplete -> {
                 val unit = if (uiState.completedCards == 1) "item" else "items"
                 FlashcardSessionComplete(
-                    title = "Review Complete!",
-                    subtitle = "You cleared ${uiState.completedCards} due SRS $unit",
+                    title = tr("Review Complete!", "Ulasan Selesai!"),
+                    subtitle = tr(
+                        "You cleared ${uiState.completedCards} due SRS $unit",
+                        "Kamu menyelesaikan ${uiState.completedCards} item SRS yang jatuh tempo",
+                    ),
                     goodCount = uiState.goodCount,
                     easyCount = uiState.easyCount,
                     againCount = uiState.againCount,
@@ -432,7 +439,7 @@ private fun ReviewTopBar(
         ) {
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_back),
-                contentDescription = "Back",
+                contentDescription = tr("Back", "Kembali"),
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(20.dp),
             )
@@ -459,7 +466,7 @@ private fun ReviewTopBar(
         ) {
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_question),
-                contentDescription = "How SRS works",
+                contentDescription = tr("How SRS works", "Cara kerja SRS"),
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(20.dp),
             )
@@ -523,7 +530,7 @@ private fun ReviewAllCaughtUpView(
             Spacer(Modifier.height(24.dp))
 
             Text(
-                text = "All Caught Up!",
+                text = tr("All Caught Up!", "Semua Selesai!"),
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-0.3).sp,
@@ -535,7 +542,10 @@ private fun ReviewAllCaughtUpView(
             Spacer(Modifier.height(10.dp))
 
             Text(
-                text = "No reviews are due right now.\nPractice Kana or JLPT N5 Flashcards & Quizzes to build your queue.",
+                text = tr(
+                    "No reviews are due right now.\nPractice Kana or JLPT N5 Flashcards & Quizzes to build your queue.",
+                    "Belum ada ulasan yang jatuh tempo saat ini.\nLatihan Kartu Belajar atau Kuis Kana & JLPT N5 untuk mengisi antreanmu.",
+                ),
                 fontSize = 14.sp,
                 lineHeight = 22.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -553,7 +563,7 @@ private fun ReviewAllCaughtUpView(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = "Back to Home",
+                text = tr("Back to Home", "Kembali ke Beranda"),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.ctaContent,
@@ -573,7 +583,7 @@ private fun ReviewAllCaughtUpView(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = "Check Again",
+                text = tr("Check Again", "Periksa Lagi"),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,

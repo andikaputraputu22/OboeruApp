@@ -58,6 +58,8 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.reading.ReadingPassageViewModel
 import com.acs.oboeruapp.features.jlpt.reading.domain.ReadingQuestionOutcome
@@ -226,9 +228,11 @@ private fun ReadingPassageScreenContent(
     }
 
     val topTitle = when (uiState.phase) {
-        ReadingPhase.READ -> uiState.unitNumber?.let { "Unit $it · Reading" } ?: "Reading"
-        ReadingPhase.QUIZ -> "Quiz"
-        ReadingPhase.SUMMARY -> "Quiz Results"
+        ReadingPhase.READ -> uiState.unitNumber?.let {
+            tr("Unit $it · Reading", "Unit $it · Membaca")
+        } ?: tr("Reading", "Membaca")
+        ReadingPhase.QUIZ -> tr("Quiz", "Kuis")
+        ReadingPhase.SUMMARY -> tr("Quiz Results", "Hasil Kuis")
     }
 
     val passageWithProgress = uiState.passageWithProgress
@@ -330,7 +334,7 @@ private fun ReadingPassageScreenContent(
                                 label = "reading_quiz_progress",
                             )
                             JlptSessionProgressHeader(
-                                modeLabel = "QUIZ · ${passage.category.uppercase()}",
+                                modeLabel = tr("QUIZ · ${passage.category.uppercase()}", "KUIS · ${passage.category.uppercase()}"),
                                 counterText = "${uiState.currentQuestionIndex + 1} / ${uiState.questions.size}",
                                 badgeAccent = colors.amber,
                                 animatedProgress = animatedProgress,
@@ -404,7 +408,7 @@ private fun ReadingPassageScreenContent(
 
                             item(key = "summary_breakdown_header") {
                                 Text(
-                                    text = "ANSWER BREAKDOWN",
+                                    text = tr("ANSWER BREAKDOWN", "RINCIAN JAWABAN"),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     letterSpacing = 1.sp,
@@ -472,7 +476,11 @@ private fun ReadingPassageScreenContent(
                     ),
             ) {
                 ReadingPrimaryActionButton(
-                    label = if (uiState.isLastQuestion) "View Summary" else "Continue",
+                    label = if (uiState.isLastQuestion) {
+                        tr("View Summary", "Lihat Ringkasan")
+                    } else {
+                        tr("Continue", "Lanjut")
+                    },
                     onClick = onNextQuestion,
                 )
             }
@@ -581,8 +589,9 @@ private fun ReadingPassageHeroCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            val language = LocalAppLanguage.current
             Text(
-                text = "${passage.category} · ${passage.readingTimeLabel} · ${passage.questionCountLabel}",
+                text = "${passage.category} · ${passage.localizedReadingTimeLabel(language)} · ${passage.localizedQuestionCountLabel(language)}",
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -604,7 +613,7 @@ private fun ReadingPassageHeroCard(
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
-                        text = "Read",
+                        text = tr("Read", "Dibaca"),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.emerald,
@@ -643,12 +652,12 @@ private fun ReadingPassageHeroCard(
 
             if (isPlayingAll) {
                 ReadingAudioStopPillButton(
-                    label = "Stop",
+                    label = tr("Stop", "Hentikan"),
                     onClick = onListenAll,
                 )
             } else {
                 AudioPillButton(
-                    label = "Listen All",
+                    label = tr("Listen All", "Dengarkan Semua"),
                     onClick = onListenAll,
                     accentColor = accent,
                 )
@@ -656,12 +665,12 @@ private fun ReadingPassageHeroCard(
 
             if (isPlayingSlow) {
                 ReadingAudioStopPillButton(
-                    label = "Stop",
+                    label = tr("Stop", "Hentikan"),
                     onClick = onListenSlow,
                 )
             } else {
                 AudioPillButton(
-                    label = "Slow",
+                    label = tr("Slow", "Pelan"),
                     onClick = onListenSlow,
                     accentColor = accent,
                     neutralStyle = true,
@@ -688,7 +697,7 @@ private fun PassageSectionHeaderRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "PASSAGE",
+            text = tr("PASSAGE", "BACAAN"),
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 1.sp,
@@ -722,7 +731,11 @@ private fun PassageSectionHeaderRow(
                 modifier = Modifier.size(13.dp),
             )
             Text(
-                text = if (showTranslation) "Romaji & EN · ON" else "Romaji & EN",
+                text = if (showTranslation) {
+                    tr("Romaji & EN · ON", "Romaji & Arti · AKTIF")
+                } else {
+                    tr("Romaji & EN", "Romaji & Arti")
+                },
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = if (showTranslation) accent else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -785,7 +798,7 @@ private fun ReadingPassageBodyCard(
                     onClick = { onToggleParagraphAudio(index, paragraph.jp) },
                     size = 34.dp,
                     iconSize = 16.dp,
-                    playContentDescription = "Listen to paragraph ${index + 1}",
+                    playContentDescription = tr("Listen to paragraph ${index + 1}", "Dengarkan paragraf ${index + 1}"),
                 )
             }
 
@@ -835,14 +848,14 @@ private fun ReadingKeyWordsSection(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "KEY WORDS",
+                text = tr("KEY WORDS", "KOSAKATA KUNCI"),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "Tap any word to listen",
+                text = tr("Tap any word to listen", "Ketuk kata untuk mendengarkan"),
                 fontSize = 11.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -898,9 +911,9 @@ private fun ReaderBottomActions(
     ) {
         if (questionCount > 0) {
             val quizLabel = if (questionCount == 1) {
-                "Take Comprehension Quiz (1 question)"
+                tr("Take Comprehension Quiz (1 question)", "Mulai Kuis Pemahaman (1 soal)")
             } else {
-                "Take Comprehension Quiz ($questionCount questions)"
+                tr("Take Comprehension Quiz ($questionCount questions)", "Mulai Kuis Pemahaman ($questionCount soal)")
             }
             ReadingPrimaryActionButton(
                 label = quizLabel,
@@ -936,7 +949,11 @@ private fun ReaderBottomActions(
             )
             Spacer(Modifier.width(8.dp))
             Text(
-                text = if (isCompleted) "Marked as Read · Tap to Undo" else "Mark as Read Without Quiz",
+                text = if (isCompleted) {
+                    tr("Marked as Read · Tap to Undo", "Ditandai Sudah Dibaca · Ketuk untuk Batal")
+                } else {
+                    tr("Mark as Read Without Quiz", "Tandai Sudah Dibaca Tanpa Kuis")
+                },
                 fontSize = 13.5.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = toggleAccent,
@@ -1002,7 +1019,7 @@ private fun CollapsiblePassageReferenceCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "Re-read passage reference",
+                        text = tr("Re-read passage reference", "Baca ulang referensi teks"),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -1018,7 +1035,7 @@ private fun CollapsiblePassageReferenceCard(
                     .padding(horizontal = 10.dp, vertical = 5.dp),
             ) {
                 Text(
-                    text = if (expanded) "Hide" else "Show",
+                    text = if (expanded) tr("Hide", "Sembunyikan") else tr("Show", "Tampilkan"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.amber,
@@ -1057,7 +1074,7 @@ private fun CollapsiblePassageReferenceCard(
                             onClick = { onToggleParagraphAudio(idx, para.jp) },
                             size = 30.dp,
                             iconSize = 14.dp,
-                            playContentDescription = "Listen to paragraph ${idx + 1}",
+                            playContentDescription = tr("Listen to paragraph ${idx + 1}", "Dengarkan paragraf ${idx + 1}"),
                         )
                     }
                 }
@@ -1107,7 +1124,7 @@ private fun ReadingQuestionPromptCard(
                 )
                 Spacer(Modifier.width(5.dp))
                 Text(
-                    text = "Question $questionNumber",
+                    text = tr("Question $questionNumber", "Pertanyaan $questionNumber"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = colors.amber,
@@ -1120,7 +1137,7 @@ private fun ReadingQuestionPromptCard(
                 onClick = onToggleQuestionAudio,
                 size = 34.dp,
                 iconSize = 16.dp,
-                playContentDescription = "Listen to question",
+                playContentDescription = tr("Listen to question", "Dengarkan pertanyaan"),
             )
         }
 
@@ -1300,7 +1317,11 @@ private fun ReadingQuestionFeedbackCard(
             .padding(16.dp),
     ) {
         Text(
-            text = if (isCorrect) "Correct!" else "Not quite — check the passage",
+            text = if (isCorrect) {
+                tr("Correct!", "Benar!")
+            } else {
+                tr("Not quite — check the passage", "Kurang tepat — cek kembali bacaannya")
+            },
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = accent,
@@ -1361,7 +1382,11 @@ private fun ReadingQuizSummaryCard(
         Spacer(Modifier.height(4.dp))
 
         Text(
-            text = if (summary.passed) "Passage Completed!" else "Good Effort!",
+            text = if (summary.passed) {
+                tr("Passage Completed!", "Bacaan Selesai!")
+            } else {
+                tr("Good Effort!", "Usaha yang Bagus!")
+            },
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = accent,
@@ -1371,9 +1396,15 @@ private fun ReadingQuizSummaryCard(
 
         Text(
             text = if (summary.passed) {
-                "You answered ${summary.correctCount} of ${summary.totalQuestions} questions correctly."
+                tr(
+                    "You answered ${summary.correctCount} of ${summary.totalQuestions} questions correctly.",
+                    "Kamu menjawab ${summary.correctCount} dari ${summary.totalQuestions} soal dengan benar.",
+                )
             } else {
-                "You got ${summary.correctCount} of ${summary.totalQuestions} right. Score ${ReadingQuizEvaluator.PASS_THRESHOLD_PERCENT}%+ to master this passage, or re-read and try again."
+                tr(
+                    "You got ${summary.correctCount} of ${summary.totalQuestions} right. Score ${ReadingQuizEvaluator.PASS_THRESHOLD_PERCENT}%+ to master this passage, or re-read and try again.",
+                    "Kamu benar ${summary.correctCount} dari ${summary.totalQuestions}. Raih ${ReadingQuizEvaluator.PASS_THRESHOLD_PERCENT}%+ untuk menuntaskan bacaan ini, atau baca ulang dan coba lagi.",
+                )
             },
             fontSize = 13.sp,
             lineHeight = 19.sp,
@@ -1438,7 +1469,7 @@ private fun ReadingOutcomeBreakdownCard(
                 ""
             }
             Text(
-                text = "Answer: ${correctOption.jp}$readingPart",
+                text = tr("Answer: ${correctOption.jp}$readingPart", "Jawaban: ${correctOption.jp}$readingPart"),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.emerald,
@@ -1503,7 +1534,7 @@ private fun ReadingSummaryActions(
     ) {
         if (nextPassageId != null) {
             ReadingPrimaryActionButton(
-                label = "Next Passage →",
+                label = tr("Next Passage →", "Bacaan Berikutnya →"),
                 onClick = { onOpenNextPassage(nextPassageId) },
             )
         }
@@ -1513,12 +1544,12 @@ private fun ReadingSummaryActions(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             ReadingSecondaryButton(
-                label = "Try Again",
+                label = tr("Try Again", "Coba Lagi"),
                 onClick = onRetryQuiz,
                 modifier = Modifier.weight(1f),
             )
             ReadingSecondaryButton(
-                label = "Re-read Passage",
+                label = tr("Re-read Passage", "Baca Ulang"),
                 onClick = onBackToReader,
                 modifier = Modifier.weight(1f),
             )
@@ -1526,14 +1557,14 @@ private fun ReadingSummaryActions(
 
         if (!isCompleted) {
             ReadingSecondaryButton(
-                label = "Mark as Read Anyway",
+                label = tr("Mark as Read Anyway", "Tetap Tandai Sudah Dibaca"),
                 onClick = onToggleManualCompleted,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
 
         ReadingSecondaryButton(
-            label = "Back to Reading Units",
+            label = tr("Back to Reading Units", "Kembali ke Unit Membaca"),
             onClick = onExitToList,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -1624,21 +1655,24 @@ private fun MissingPassageCard(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Passage not found",
+            text = tr("Passage not found", "Bacaan tidak ditemukan"),
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Spacer(Modifier.height(6.dp))
         Text(
-            text = "This reading passage could not be loaded. Please return to the units list.",
+            text = tr(
+                "This reading passage could not be loaded. Please return to the units list.",
+                "Bacaan ini tidak dapat dimuat. Silakan kembali ke daftar unit.",
+            ),
             fontSize = 13.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(16.dp))
         ReadingSecondaryButton(
-            label = "Back to Reading Units",
+            label = tr("Back to Reading Units", "Kembali ke Unit Membaca"),
             onClick = onBackClick,
         )
     }

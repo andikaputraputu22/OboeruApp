@@ -5,6 +5,7 @@ import com.acs.oboeruapp.core.data.sync.dto.UserDailyLogDto
 import com.acs.oboeruapp.core.data.sync.dto.UserDeckBlockDto
 import com.acs.oboeruapp.core.data.sync.dto.UserItemProgressDto
 import com.acs.oboeruapp.core.domain.time.TimeProvider
+import com.acs.oboeruapp.core.i18n.AppLanguage
 import com.acs.oboeruapp.db.OboeruDatabase
 import com.acs.oboeruapp.db.User_daily_log
 import com.acs.oboeruapp.db.User_deck_block
@@ -39,11 +40,43 @@ enum class SyncStatus {
     ERROR,
 }
 
+enum class SyncErrorKind {
+    TABLES_NOT_SETUP,
+    SCHEMA_OUT_OF_DATE,
+    SESSION_EXPIRED,
+    NETWORK_UNREACHABLE,
+    GENERIC;
+
+    fun localizedMessage(language: AppLanguage): String = when (this) {
+        TABLES_NOT_SETUP -> language.tr(
+            "Cloud sync tables are not set up yet.",
+            "Tabel sinkronisasi cloud belum disiapkan.",
+        )
+        SCHEMA_OUT_OF_DATE -> language.tr(
+            "Cloud sync schema is out of date. Please apply the latest migration.",
+            "Skema sinkronisasi cloud sudah usang. Terapkan migrasi terbaru.",
+        )
+        SESSION_EXPIRED -> language.tr(
+            "Session expired. Please sign in again to sync.",
+            "Sesi berakhir. Silakan masuk lagi untuk sinkronisasi.",
+        )
+        NETWORK_UNREACHABLE -> language.tr(
+            "Unable to reach server. Your progress is safely stored on this device.",
+            "Tidak dapat terhubung ke server. Progres belajarmu aman tersimpan di perangkat ini.",
+        )
+        GENERIC -> language.tr(
+            "Sync failed. Your progress is saved locally — try again later.",
+            "Sinkronisasi gagal. Progres belajarmu tersimpan secara lokal — coba lagi nanti.",
+        )
+    }
+}
+
 data class SyncState(
     val status: SyncStatus = SyncStatus.IDLE,
     val lastSyncedAtMillis: Long? = null,
     val pendingCount: Int = 0,
     val lastErrorMessage: String? = null,
+    val lastErrorKind: SyncErrorKind? = null,
 )
 
 /**
@@ -171,7 +204,13 @@ class SupabaseSyncManager(
             val userId = supabase.auth.currentUserOrNull()?.id
                 ?: return@withLock Result.success(Unit)
 
-            _syncState.update { it.copy(status = SyncStatus.SYNCING, lastErrorMessage = null) }
+            _syncState.update {
+                it.copy(
+                    status = SyncStatus.SYNCING,
+                    lastErrorMessage = null,
+                    lastErrorKind = null,
+                )
+            }
 
             return@withLock try {
                 val remainingPending = executeSyncCycle(userId)
@@ -194,7 +233,8 @@ class SupabaseSyncManager(
                 throw e
             } catch (e: Exception) {
                 val pending = countUnsyncedRows()
-                val friendlyMessage = formatSyncError(e)
+                val errorKind = classifySyncError(e)
+                val friendlyMessage = errorKind.localizedMessage(AppLanguage.DEFAULT)
                 _syncState.update { current ->
                     current.copy(
                         status = if (showErrorState) SyncStatus.ERROR else {
@@ -202,6 +242,7 @@ class SupabaseSyncManager(
                         },
                         pendingCount = pending,
                         lastErrorMessage = if (showErrorState) friendlyMessage else current.lastErrorMessage,
+                        lastErrorKind = if (showErrorState) errorKind else current.lastErrorKind,
                     )
                 }
                 Result.failure(e)
@@ -276,6 +317,7 @@ class SupabaseSyncManager(
             lastSyncedAtMillis = syncedAtMillis,
             pendingCount = remainingPending,
             lastErrorMessage = null,
+            lastErrorKind = null,
         )
         return remainingPending
     }
@@ -511,7 +553,7 @@ class SupabaseSyncManager(
             database.userItemProgressQueries.selectUnsynced().executeAsList().size +
             database.userDailyLogQueries.selectUnsynced().executeAsList().size
 
-    private fun formatSyncError(error: Exception): String {
+    private fun classifySyncError(error: Exception): SyncErrorKind {
         val raw = buildString {
             append(error::class.simpleName.orEmpty())
             append(' ')
@@ -520,25 +562,25 @@ class SupabaseSyncManager(
         return when {
             raw.contains("42P01", ignoreCase = true) ||
                 raw.contains("Could not find the table", ignoreCase = true) ->
-                "Cloud sync tables are not set up yet."
+                SyncErrorKind.TABLES_NOT_SETUP
             raw.contains("42703", ignoreCase = true) ||
                 raw.contains("PGRST204", ignoreCase = true) ||
                 raw.contains("MissingField", ignoreCase = true) ||
                 raw.contains("is required for type", ignoreCase = true) ||
                 (raw.contains("column", ignoreCase = true) && raw.contains("does not exist", ignoreCase = true)) ||
                 (raw.contains("column", ignoreCase = true) && raw.contains("Could not find", ignoreCase = true)) ->
-                "Cloud sync schema is out of date. Please apply the latest migration."
+                SyncErrorKind.SCHEMA_OUT_OF_DATE
             raw.contains("JWT", ignoreCase = true) ||
                 raw.contains("401", ignoreCase = true) ||
                 raw.contains("Unauthorized", ignoreCase = true) ->
-                "Session expired. Please sign in again to sync."
+                SyncErrorKind.SESSION_EXPIRED
             raw.contains("Unable to resolve host", ignoreCase = true) ||
                 raw.contains("ConnectException", ignoreCase = true) ||
                 raw.contains("timeout", ignoreCase = true) ||
                 raw.contains("offline", ignoreCase = true) ||
                 raw.contains("network", ignoreCase = true) ->
-                "Unable to reach server. Your progress is safely stored on this device."
-            else -> "Sync failed. Your progress is saved locally — try again later."
+                SyncErrorKind.NETWORK_UNREACHABLE
+            else -> SyncErrorKind.GENERIC
         }
     }
 

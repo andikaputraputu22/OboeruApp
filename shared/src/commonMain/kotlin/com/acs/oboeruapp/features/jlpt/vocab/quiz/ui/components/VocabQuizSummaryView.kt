@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.vocab.quiz.VocabQuizMissedItem
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_check
@@ -126,7 +127,7 @@ fun VocabQuizSummaryView(
                     .padding(horizontal = 14.dp, vertical = 5.dp),
             ) {
                 Text(
-                    text = "$accuracyPercent% accuracy",
+                    text = tr("$accuracyPercent% accuracy", "$accuracyPercent% akurasi"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = heroAccent,
@@ -140,13 +141,13 @@ fun VocabQuizSummaryView(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 VocabQuizStatTile(
-                    label = "Correct",
+                    label = tr("Correct", "Benar"),
                     value = correctCount.toString(),
                     accentColor = emerald,
                     modifier = Modifier.weight(1f),
                 )
                 VocabQuizStatTile(
-                    label = "Missed",
+                    label = tr("Missed", "Salah"),
                     value = wrongCount.toString(),
                     accentColor = softRed,
                     modifier = Modifier.weight(1f),
@@ -158,7 +159,7 @@ fun VocabQuizSummaryView(
             Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "MISSED WORDS (${missedItems.size})",
+                text = tr("MISSED WORDS (${missedItems.size})", "KATA SALAH (${missedItems.size})"),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.sp,
@@ -201,7 +202,7 @@ fun VocabQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Practice Missed (${missedItems.size})",
+                    text = tr("Practice Missed (${missedItems.size})", "Latih yang Salah (${missedItems.size})"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,
@@ -221,7 +222,7 @@ fun VocabQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Play Again",
+                    text = tr("Play Again", "Main Lagi"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -239,7 +240,7 @@ fun VocabQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Unit",
+                    text = tr("Back to Unit", "Kembali ke Unit"),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -256,7 +257,7 @@ fun VocabQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Play Again",
+                    text = tr("Play Again", "Main Lagi"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,
@@ -276,7 +277,7 @@ fun VocabQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Unit",
+                    text = tr("Back to Unit", "Kembali ke Unit"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -365,7 +366,7 @@ private fun MissedVocabRow(
             Spacer(Modifier.height(2.dp))
 
             Text(
-                text = "You picked: ${missed.chosenLabel}",
+                text = tr("You picked: ${missed.chosenLabel}", "Pilihanmu: ${missed.chosenLabel}"),
                 fontSize = 11.5.sp,
                 color = colors.softRed.copy(alpha = 0.90f),
                 maxLines = 1,
@@ -380,7 +381,7 @@ private fun MissedVocabRow(
             accentColor = accentColor,
             size = 36.dp,
             iconSize = 17.dp,
-            contentDescription = "Listen to ${item.word}",
+            contentDescription = tr("Listen to ${item.word}", "Dengarkan ${item.word}"),
         )
     }
 }

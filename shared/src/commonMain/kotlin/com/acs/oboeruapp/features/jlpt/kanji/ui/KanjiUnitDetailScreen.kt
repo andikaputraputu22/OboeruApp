@@ -47,6 +47,7 @@ import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
@@ -181,8 +182,8 @@ private fun KanjiUnitDetailScreenContent(
             if (uiState.totalCount > 0) {
                 item(key = "study_actions") {
                     JlptPracticeActionRow(
-                        flashcardsSubtitle = "SRS cards",
-                        quizSubtitle = "2 modes",
+                        flashcardsSubtitle = tr("SRS cards", "Kartu SRS"),
+                        quizSubtitle = tr("2 modes", "2 mode"),
                         flashcardsAccent = colors.violet,
                         quizAccent = colors.sky,
                         onFlashcardsClick = onStartFlashcards,
@@ -206,9 +207,18 @@ private fun KanjiUnitDetailScreenContent(
             if (kanjiRows.isEmpty()) {
                 item(key = "empty_filter_${uiState.selectedFilter.name}") {
                     val emptyText = when (uiState.selectedFilter) {
-                        KanjiListFilter.UNMASTERED -> "You've mastered every Kanji in this unit!"
-                        KanjiListFilter.MASTERED -> "No Kanji marked as mastered yet.\nTap any Kanji card to study readings and mark it mastered."
-                        KanjiListFilter.ALL -> "No Kanji found in this unit."
+                        KanjiListFilter.UNMASTERED -> tr(
+                            "You've mastered every Kanji in this unit!",
+                            "Kamu sudah menguasai semua Kanji di unit ini!",
+                        )
+                        KanjiListFilter.MASTERED -> tr(
+                            "No Kanji marked as mastered yet.\nTap any Kanji card to study readings and mark it mastered.",
+                            "Belum ada Kanji yang ditandai dikuasai.\nKetuk kartu Kanji untuk belajar cara bacanya dan menandainya.",
+                        )
+                        KanjiListFilter.ALL -> tr(
+                            "No Kanji found in this unit.",
+                            "Tidak ada Kanji ditemukan di unit ini.",
+                        )
                     }
                     Box(
                         modifier = Modifier
@@ -336,7 +346,7 @@ private fun KanjiUnitBanner(
                 if (learningCount > 0) {
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "$learningCount learning",
+                        text = tr("$learningCount learning", "$learningCount dipelajari"),
                         fontSize = 10.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -375,13 +385,11 @@ private fun KanjiFilterChipRow(
     onSelectFilter: (KanjiListFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val options = remember(totalCount, unmasteredCount, masteredCount) {
-        listOf(
-            KanjiListFilter.ALL to "All ($totalCount)",
-            KanjiListFilter.UNMASTERED to "To Learn ($unmasteredCount)",
-            KanjiListFilter.MASTERED to "Mastered ($masteredCount)",
-        )
-    }
+    val options = listOf(
+        KanjiListFilter.ALL to tr("All ($totalCount)", "Semua ($totalCount)"),
+        KanjiListFilter.UNMASTERED to tr("To Learn ($unmasteredCount)", "Dipelajari ($unmasteredCount)"),
+        KanjiListFilter.MASTERED to tr("Mastered ($masteredCount)", "Dikuasai ($masteredCount)"),
+    )
 
     OboeruSegmentedSwitcher(
         options = options,
@@ -414,7 +422,11 @@ private fun KanjiGridCard(
         item.onyomi.firstOrNull()?.let { add(it) }
     }.joinToString(" · ")
 
-    val strokeBadge = if (item.strokeCount == 1) "1 stroke" else "${item.strokeCount} strokes"
+    val strokeBadge = if (item.strokeCount == 1) {
+        tr("1 stroke", "1 goresan")
+    } else {
+        tr("${item.strokeCount} strokes", "${item.strokeCount} goresan")
+    }
 
     Column(
         modifier = modifier

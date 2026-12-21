@@ -45,6 +45,7 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.vocab.domain.model.VocabItemWithProgress
 
 @Composable
@@ -143,9 +144,9 @@ private fun VocabCardFrontFace(
         item.partOfSpeech
     }
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> "Mastered" to colors.emerald
-        ProgressStatus.LEARNING -> "Learning" to colors.amber
-        ProgressStatus.NEW -> "New" to MaterialTheme.colorScheme.onSurfaceVariant
+        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     val wordFontSize = when {
@@ -196,14 +197,14 @@ private fun VocabCardFrontFace(
             Spacer(Modifier.height(18.dp))
 
             AudioPillButton(
-                label = "Listen",
+                label = tr("Listen", "Dengarkan"),
                 onClick = onPlayWord,
                 accentColor = accentColor,
             )
         }
 
         Text(
-            text = "Tap card to reveal",
+            text = tr("Tap card to reveal", "Ketuk kartu untuk melihat jawaban"),
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
@@ -272,7 +273,7 @@ private fun VocabCardBackFace(
                     accentColor = accentColor,
                     size = 32.dp,
                     iconSize = 16.dp,
-                    contentDescription = "Play word pronunciation",
+                    contentDescription = tr("Play word pronunciation", "Putar pelafalan kata"),
                 )
             }
         }
@@ -356,7 +357,7 @@ private fun VocabCardBackFace(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "EXAMPLE SENTENCE",
+                            text = tr("EXAMPLE SENTENCE", "CONTOH KALIMAT"),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,
                             letterSpacing = 1.sp,
@@ -401,16 +402,19 @@ private fun VocabCardBackFace(
                         accentColor = accentColor,
                         size = 36.dp,
                         iconSize = 17.dp,
-                        contentDescription = "Play example sentence",
+                        contentDescription = tr("Play example sentence", "Putar contoh kalimat"),
                     )
                 }
             }
         }
 
         val footerText = if (itemWithProgress.correctCount > 0 || itemWithProgress.wrongCount > 0) {
-            "History · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed"
+            tr(
+                "History · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                "Riwayat · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
+            )
         } else {
-            "How well did you remember?"
+            tr("How well did you remember?", "Seberapa baik kamu mengingatnya?")
         }
 
         Text(

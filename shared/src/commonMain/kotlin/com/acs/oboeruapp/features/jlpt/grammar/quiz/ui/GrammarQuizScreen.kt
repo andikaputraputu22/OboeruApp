@@ -64,6 +64,7 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
@@ -149,11 +150,13 @@ private fun GrammarQuizScreenContent(
 
     val colors = OboeruTheme.colors
     val accentColor = colors.emerald
-    val topBarTitle = uiState.unit?.let { "Unit ${it.unitNumber} Quiz" } ?: "Grammar Quiz"
+    val topBarTitle = uiState.unit?.let {
+        tr("Unit ${it.unitNumber} Quiz", "Kuis Unit ${it.unitNumber}")
+    } ?: tr("Grammar Quiz", "Kuis Tata Bahasa")
     val modeLabel = when {
-        uiState.isMissedReviewMode -> "MISSED REVIEW"
+        uiState.isMissedReviewMode -> tr("MISSED REVIEW", "ULAS YANG SALAH")
         uiState.unit != null -> "${uiState.unit.level.displayLabel} · ${uiState.unit.title.uppercase()}"
-        else -> "GRAMMAR QUIZ"
+        else -> tr("GRAMMAR QUIZ", "KUIS TATA BAHASA")
     }
     val counterText = when {
         uiState.isLoading -> null
@@ -168,12 +171,15 @@ private fun GrammarQuizScreenContent(
 
     if (uiState.isSessionComplete) {
         val completionTitle = if (uiState.isMissedReviewMode) {
-            "Review Complete!"
+            tr("Review Complete!", "Ulasan Selesai!")
         } else {
-            "Quiz Complete!"
+            tr("Quiz Complete!", "Kuis Selesai!")
         }
-        val unitName = uiState.unit?.title ?: "Grammar"
-        val completionSubtitle = "You answered ${uiState.correctCount} of ${uiState.completedCount} $unitName questions correctly"
+        val unitName = uiState.unit?.title ?: tr("Grammar", "Tata Bahasa")
+        val completionSubtitle = tr(
+            "You answered ${uiState.correctCount} of ${uiState.completedCount} $unitName questions correctly",
+            "Kamu menjawab ${uiState.correctCount} dari ${uiState.completedCount} soal $unitName dengan benar",
+        )
 
         Column(
             modifier = Modifier
@@ -266,9 +272,10 @@ private fun GrammarQuizScreenContent(
 
             Spacer(Modifier.height(12.dp))
 
-            val modeOptions = remember {
-                GrammarQuizMode.entries.map { it to it.label }
-            }
+            val modeOptions = listOf(
+                GrammarQuizMode.FILL_BLANK to tr("Fill the Blank", "Isi Bagian Kosong"),
+                GrammarQuizMode.MEANING_TO_PATTERN to tr("Meaning → Pattern", "Arti → Pola"),
+            )
             OboeruSegmentedSwitcher(
                 options = modeOptions,
                 selectedOption = uiState.mode,
@@ -298,7 +305,10 @@ private fun GrammarQuizScreenContent(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "No grammar questions available in this unit yet.",
+                            text = tr(
+                                "No grammar questions available in this unit yet.",
+                                "Belum ada soal tata bahasa di unit ini.",
+                            ),
                             fontSize = 13.5.sp,
                             lineHeight = 20.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -390,7 +400,11 @@ private fun GrammarQuizScreenContent(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    text = if (uiState.isLastQuestion) "View Summary" else "Continue",
+                                    text = if (uiState.isLastQuestion) {
+                                        tr("View Summary", "Lihat Ringkasan")
+                                    } else {
+                                        tr("Continue", "Lanjut")
+                                    },
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.ctaContent,
@@ -398,7 +412,7 @@ private fun GrammarQuizScreenContent(
                             }
                         } else {
                             Text(
-                                text = "Select the matching answer above",
+                                text = tr("Select the matching answer above", "Pilih jawaban yang tepat di atas"),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
@@ -437,12 +451,12 @@ private fun GrammarQuizPromptCard(
     }
 
     val leftHeader = when (question.mode) {
-        GrammarQuizMode.FILL_BLANK -> "Sentence Cloze"
-        GrammarQuizMode.MEANING_TO_PATTERN -> "Grammar Meaning"
+        GrammarQuizMode.FILL_BLANK -> tr("Sentence Cloze", "Lengkapi Kalimat")
+        GrammarQuizMode.MEANING_TO_PATTERN -> tr("Grammar Meaning", "Arti Tata Bahasa")
     }
     val rightHeader = when (question.mode) {
-        GrammarQuizMode.FILL_BLANK -> "Fill the blank"
-        GrammarQuizMode.MEANING_TO_PATTERN -> "Pick the pattern"
+        GrammarQuizMode.FILL_BLANK -> tr("Fill the blank", "Isi bagian kosong")
+        GrammarQuizMode.MEANING_TO_PATTERN -> tr("Pick the pattern", "Pilih polanya")
     }
 
     Column(
@@ -605,13 +619,13 @@ private fun GrammarQuizPromptCard(
 
                 val primaryFeedback = when {
                     isCorrect == true ->
-                        "Correct · ${item.pattern}"
+                        tr("Correct · ${item.pattern}", "Benar · ${item.pattern}")
 
                     question.mode == GrammarQuizMode.FILL_BLANK ->
-                        "Correct: $correctAnswer · ${item.pattern}"
+                        tr("Correct: $correctAnswer · ${item.pattern}", "Benar: $correctAnswer · ${item.pattern}")
 
                     else ->
-                        "Correct: $correctAnswer"
+                        tr("Correct: $correctAnswer", "Benar: $correctAnswer")
                 }
 
                 val audioSentence = if (question.mode == GrammarQuizMode.FILL_BLANK && cloze != null) {
@@ -708,7 +722,7 @@ private fun GrammarQuizPromptCard(
                                 accentColor = accentColor,
                                 size = 30.dp,
                                 iconSize = 15.dp,
-                                contentDescription = "Listen to complete sentence",
+                                contentDescription = tr("Listen to complete sentence", "Dengarkan kalimat lengkap"),
                             )
                         }
                     }

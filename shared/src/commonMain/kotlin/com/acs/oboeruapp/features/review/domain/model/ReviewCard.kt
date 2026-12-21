@@ -1,6 +1,7 @@
 package com.acs.oboeruapp.features.review.domain.model
 
 import com.acs.oboeruapp.core.domain.srs.SrsState
+import com.acs.oboeruapp.core.i18n.AppLanguage
 import com.acs.oboeruapp.features.jlpt.grammar.domain.model.GrammarItemWithProgress
 import com.acs.oboeruapp.features.jlpt.kanji.domain.model.KanjiItemWithProgress
 import com.acs.oboeruapp.features.jlpt.vocab.domain.model.VocabItemWithProgress
@@ -19,6 +20,8 @@ sealed interface ReviewCard {
     val nextReviewAt: Long?
     val moduleLabel: String
     val supportsFurigana: Boolean
+
+    fun localizedModuleLabel(language: AppLanguage): String = moduleLabel
 
     fun withUpdatedSrs(next: SrsState): ReviewCard
 
@@ -69,8 +72,11 @@ sealed interface ReviewCard {
             )
         override val nextReviewAt: Long? = data.nextReviewAt
         override val moduleLabel: String
-            get() = "${data.item.level.displayLabel} VOCAB"
+            get() = localizedModuleLabel(AppLanguage.DEFAULT)
         override val supportsFurigana: Boolean = true
+
+        override fun localizedModuleLabel(language: AppLanguage): String =
+            language.tr("${data.item.level.displayLabel} VOCAB", "KOSAKATA ${data.item.level.displayLabel}")
 
         override fun withUpdatedSrs(next: SrsState): ReviewCard = copy(
             data = data.copy(
@@ -98,8 +104,11 @@ sealed interface ReviewCard {
             )
         override val nextReviewAt: Long? = data.nextReviewAt
         override val moduleLabel: String
-            get() = "${data.item.level.displayLabel} KANJI"
+            get() = localizedModuleLabel(AppLanguage.DEFAULT)
         override val supportsFurigana: Boolean = true
+
+        override fun localizedModuleLabel(language: AppLanguage): String =
+            language.tr("${data.item.level.displayLabel} KANJI", "KANJI ${data.item.level.displayLabel}")
 
         override fun withUpdatedSrs(next: SrsState): ReviewCard = copy(
             data = data.copy(
@@ -127,8 +136,11 @@ sealed interface ReviewCard {
             )
         override val nextReviewAt: Long? = data.nextReviewAt
         override val moduleLabel: String
-            get() = "${data.item.level.displayLabel} GRAMMAR"
+            get() = localizedModuleLabel(AppLanguage.DEFAULT)
         override val supportsFurigana: Boolean = true
+
+        override fun localizedModuleLabel(language: AppLanguage): String =
+            language.tr("${data.item.level.displayLabel} GRAMMAR", "TATA BAHASA ${data.item.level.displayLabel}")
 
         override fun withUpdatedSrs(next: SrsState): ReviewCard = copy(
             data = data.copy(

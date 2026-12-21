@@ -52,6 +52,7 @@ import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsRating
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItem
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
@@ -157,20 +158,20 @@ private fun KanaFlashcardScreenContent(
             scriptAccent
         }
         val modeLabel = when (uiState.sessionMode) {
-            FlashcardSessionMode.DAILY_GOAL -> "DAILY GOAL"
-            FlashcardSessionMode.FREE_PRACTICE -> "FREE PRACTICE"
-            FlashcardSessionMode.STANDALONE -> "PRACTICE SESSION"
+            FlashcardSessionMode.DAILY_GOAL -> tr("DAILY GOAL", "TARGET HARIAN")
+            FlashcardSessionMode.FREE_PRACTICE -> tr("FREE PRACTICE", "LATIHAN BEBAS")
+            FlashcardSessionMode.STANDALONE -> tr("PRACTICE SESSION", "SESI LATIHAN")
         }
         val counterText = when {
             uiState.isLoading -> null
-            isFreePractice -> "${uiState.completedCards} today"
+            isFreePractice -> tr("${uiState.completedCards} today", "${uiState.completedCards} hari ini")
             uiState.totalCards > 0 -> "${uiState.completedCards} / ${uiState.totalCards}"
             else -> null
         }
 
         // Top Bar (centered title, consistent with ProfileScreen & KanaChartScreen)
         ProfileTopBar(
-            title = "$scriptName Flashcards",
+            title = tr("$scriptName Flashcards", "Kartu Belajar $scriptName"),
             onBackClick = onBackClick,
             modifier = Modifier.padding(horizontal = 16.dp),
         )
@@ -249,19 +250,25 @@ private fun KanaFlashcardScreenContent(
                 val reviewedCount = uiState.sessionReviewedCards
                 val unit = if (reviewedCount == 1) "card" else "cards"
                 val completionTitle = if (uiState.tracksFullDailyGoal) {
-                    "Daily Goal Complete!"
+                    tr("Daily Goal Complete!", "Target Harian Tercapai!")
                 } else {
-                    "Session Complete!"
+                    tr("Session Complete!", "Sesi Selesai!")
                 }
                 val completionSubtitle = if (uiState.tracksFullDailyGoal) {
-                    "You reached your daily goal of ${uiState.totalCards} $scriptName cards"
+                    tr(
+                        "You reached your daily goal of ${uiState.totalCards} $scriptName cards",
+                        "Kamu mencapai target harian ${uiState.totalCards} kartu $scriptName",
+                    )
                 } else {
-                    "You reviewed $reviewedCount $scriptName $unit"
+                    tr(
+                        "You reviewed $reviewedCount $scriptName $unit",
+                        "Kamu mengulas $reviewedCount kartu $scriptName",
+                    )
                 }
                 val primaryButtonText = if (uiState.tracksFullDailyGoal) {
-                    "Free Practice"
+                    tr("Free Practice", "Latihan Bebas")
                 } else {
-                    "Practice Again"
+                    tr("Practice Again", "Latihan Lagi")
                 }
                 FlashcardSessionComplete(
                     title = completionTitle,
@@ -374,8 +381,14 @@ private fun FlashcardFilterRow(
                     .padding(horizontal = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
+                val filterLabel = when (filter) {
+                    FlashcardFilter.SMART -> tr("All Mix", "Campur")
+                    FlashcardFilter.BASIC -> tr("Basic", "Dasar")
+                    FlashcardFilter.DAKUTEN -> "Dakuten"
+                    FlashcardFilter.YOON -> "Yoon"
+                }
                 Text(
-                    text = filter.label,
+                    text = filterLabel,
                     fontSize = 12.sp,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                     color = if (isSelected) {

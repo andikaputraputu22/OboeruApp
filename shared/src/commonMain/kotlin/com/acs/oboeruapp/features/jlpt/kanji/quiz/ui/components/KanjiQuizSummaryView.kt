@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.kanji.quiz.KanjiQuizMissedItem
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_check
@@ -124,7 +125,7 @@ fun KanjiQuizSummaryView(
                     .padding(horizontal = 14.dp, vertical = 5.dp),
             ) {
                 Text(
-                    text = "$accuracyPercent% accuracy",
+                    text = tr("$accuracyPercent% accuracy", "$accuracyPercent% akurasi"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = heroAccent,
@@ -138,13 +139,13 @@ fun KanjiQuizSummaryView(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 KanjiQuizStatTile(
-                    label = "Correct",
+                    label = tr("Correct", "Benar"),
                     value = correctCount.toString(),
                     accentColor = emerald,
                     modifier = Modifier.weight(1f),
                 )
                 KanjiQuizStatTile(
-                    label = "Missed",
+                    label = tr("Missed", "Salah"),
                     value = wrongCount.toString(),
                     accentColor = softRed,
                     modifier = Modifier.weight(1f),
@@ -156,7 +157,7 @@ fun KanjiQuizSummaryView(
             Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "MISSED KANJI (${missedItems.size})",
+                text = tr("MISSED KANJI (${missedItems.size})", "KANJI SALAH (${missedItems.size})"),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.sp,
@@ -195,7 +196,7 @@ fun KanjiQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Practice Missed (${missedItems.size})",
+                    text = tr("Practice Missed (${missedItems.size})", "Latih yang Salah (${missedItems.size})"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,
@@ -215,7 +216,7 @@ fun KanjiQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Play Again",
+                    text = tr("Play Again", "Main Lagi"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -233,7 +234,7 @@ fun KanjiQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Unit",
+                    text = tr("Back to Unit", "Kembali ke Unit"),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -250,7 +251,7 @@ fun KanjiQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Play Again",
+                    text = tr("Play Again", "Main Lagi"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,
@@ -270,7 +271,7 @@ fun KanjiQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Unit",
+                    text = tr("Back to Unit", "Kembali ke Unit"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -383,7 +384,7 @@ private fun MissedKanjiRow(
             Spacer(Modifier.height(2.dp))
 
             Text(
-                text = "You picked: ${missed.chosenLabel}",
+                text = tr("You picked: ${missed.chosenLabel}", "Pilihanmu: ${missed.chosenLabel}"),
                 fontSize = 11.5.sp,
                 color = colors.softRed.copy(alpha = 0.90f),
                 maxLines = 1,
@@ -398,7 +399,10 @@ private fun MissedKanjiRow(
                 accentColor = accentColor,
                 size = 36.dp,
                 iconSize = 17.dp,
-                contentDescription = "Listen to example ${firstExample.word}",
+                contentDescription = tr(
+                    "Listen to example ${firstExample.word}",
+                    "Dengarkan contoh ${firstExample.word}",
+                ),
             )
         }
     }

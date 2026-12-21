@@ -59,6 +59,7 @@ import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItem
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
@@ -170,14 +171,14 @@ private fun KanaQuizScreenContent(
         scriptAccent
     }
     val modeLabel = when (uiState.sessionMode) {
-        QuizSessionMode.DAILY_GOAL -> "DAILY GOAL"
-        QuizSessionMode.FREE_PRACTICE -> "FREE PRACTICE"
-        QuizSessionMode.MISSED_REVIEW -> "MISSED REVIEW"
-        QuizSessionMode.STANDALONE -> "QUIZ SESSION"
+        QuizSessionMode.DAILY_GOAL -> tr("DAILY GOAL", "TARGET HARIAN")
+        QuizSessionMode.FREE_PRACTICE -> tr("FREE PRACTICE", "LATIHAN BEBAS")
+        QuizSessionMode.MISSED_REVIEW -> tr("MISSED REVIEW", "ULAS YANG SALAH")
+        QuizSessionMode.STANDALONE -> tr("QUIZ SESSION", "SESI KUIS")
     }
     val counterText = when {
         uiState.isLoading -> null
-        isFreePractice -> "${uiState.completedCount} today"
+        isFreePractice -> tr("${uiState.completedCount} today", "${uiState.completedCount} hari ini")
         uiState.totalCount > 0 -> "${uiState.completedCount} / ${uiState.totalCount}"
         else -> null
     }
@@ -190,19 +191,25 @@ private fun KanaQuizScreenContent(
     if (uiState.isSessionComplete) {
         val answered = uiState.sessionAnsweredCount
         val completionTitle = when {
-            uiState.tracksFullDailyGoal -> "Daily Goal Complete!"
-            uiState.sessionMode == QuizSessionMode.MISSED_REVIEW -> "Review Complete!"
-            else -> "Quiz Complete!"
+            uiState.tracksFullDailyGoal -> tr("Daily Goal Complete!", "Target Harian Tercapai!")
+            uiState.sessionMode == QuizSessionMode.MISSED_REVIEW -> tr("Review Complete!", "Ulasan Selesai!")
+            else -> tr("Quiz Complete!", "Kuis Selesai!")
         }
         val completionSubtitle = if (uiState.tracksFullDailyGoal) {
-            "You reached your daily goal with ${uiState.correctCount} / $answered correct"
+            tr(
+                "You reached your daily goal with ${uiState.correctCount} / $answered correct",
+                "Kamu mencapai target harian dengan ${uiState.correctCount} / $answered benar",
+            )
         } else {
-            "You answered ${uiState.correctCount} of $answered $scriptName questions correctly"
+            tr(
+                "You answered ${uiState.correctCount} of $answered $scriptName questions correctly",
+                "Kamu menjawab ${uiState.correctCount} dari $answered soal $scriptName dengan benar",
+            )
         }
         val restartButtonText = if (uiState.tracksFullDailyGoal || isFreePractice) {
-            "Free Practice"
+            tr("Free Practice", "Latihan Bebas")
         } else {
-            "Play Again"
+            tr("Play Again", "Main Lagi")
         }
 
         Column(
@@ -218,7 +225,7 @@ private fun KanaQuizScreenContent(
                 ),
         ) {
             ProfileTopBar(
-                title = "$scriptName Quiz",
+                title = tr("$scriptName Quiz", "Kuis $scriptName"),
                 onBackClick = onBackClick,
             )
 
@@ -275,7 +282,7 @@ private fun KanaQuizScreenContent(
 
         Column(modifier = containerModifier) {
             ProfileTopBar(
-                title = "$scriptName Quiz",
+                title = tr("$scriptName Quiz", "Kuis $scriptName"),
                 onBackClick = onBackClick,
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
@@ -292,9 +299,11 @@ private fun KanaQuizScreenContent(
 
             Spacer(Modifier.height(14.dp))
 
-            val directionOptions = remember {
-                QuizDirection.entries.map { it to it.label }
-            }
+            val directionOptions = listOf(
+                QuizDirection.KANA_TO_ROMAJI to tr("To Romaji", "Ke Romaji"),
+                QuizDirection.ROMAJI_TO_KANA to tr("To Kana", "Ke Kana"),
+                QuizDirection.AUDIO_TO_KANA to tr("Listen", "Dengarkan"),
+            )
             OboeruSegmentedSwitcher(
                 options = directionOptions,
                 selectedOption = uiState.direction,
@@ -405,7 +414,11 @@ private fun KanaQuizScreenContent(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    text = if (uiState.isLastQuestion) "View Summary" else "Continue",
+                                    text = if (uiState.isLastQuestion) {
+                                        tr("View Summary", "Lihat Ringkasan")
+                                    } else {
+                                        tr("Continue", "Lanjut")
+                                    },
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.ctaContent,
@@ -413,7 +426,7 @@ private fun KanaQuizScreenContent(
                             }
                         } else {
                             Text(
-                                text = "Select the matching answer above",
+                                text = tr("Select the matching answer above", "Pilih jawaban yang tepat di atas"),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
@@ -494,7 +507,7 @@ private fun QuizPromptCard(
     val item = question.target.item
     val scriptLabel = if (item.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
     val categoryLabel = when (item.category) {
-        KanaCategory.BASIC -> "Basic"
+        KanaCategory.BASIC -> tr("Basic", "Dasar")
         KanaCategory.DAKUTEN -> "Dakuten"
         KanaCategory.YOON -> "Yoon"
     }
@@ -514,9 +527,9 @@ private fun QuizPromptCard(
     }
 
     val promptInstruction = when (question.direction) {
-        QuizDirection.KANA_TO_ROMAJI -> "Pick the romaji"
-        QuizDirection.ROMAJI_TO_KANA -> "Pick the kana"
-        QuizDirection.AUDIO_TO_KANA -> "Listen & pick kana"
+        QuizDirection.KANA_TO_ROMAJI -> tr("Pick the romaji", "Pilih romaji")
+        QuizDirection.ROMAJI_TO_KANA -> tr("Pick the kana", "Pilih kana")
+        QuizDirection.AUDIO_TO_KANA -> tr("Listen & pick kana", "Dengarkan & pilih kana")
     }
 
     val promptFontSize = when {
@@ -558,7 +571,7 @@ private fun QuizPromptCard(
                     accentColor = accentColor,
                     size = 32.dp,
                     iconSize = 16.dp,
-                    contentDescription = "Play pronunciation",
+                    contentDescription = tr("Play pronunciation", "Putar pelafalan"),
                 )
             } else {
                 Text(
@@ -609,10 +622,16 @@ private fun QuizPromptCard(
                 val feedbackColor = if (isCorrect == true) emerald else softRed
                 val correctAnswer = KanaQuizGenerator.optionLabelFor(question.target, question.direction)
                 val primaryFeedback = when {
-                    isListeningMode && isCorrect == true -> "Correct · ${item.character} (${item.romaji})"
-                    isListeningMode -> "Correct answer: ${item.character} (${item.romaji})"
-                    isCorrect == true -> "Correct!"
-                    else -> "Correct answer: $correctAnswer"
+                    isListeningMode && isCorrect == true -> tr(
+                        "Correct · ${item.character} (${item.romaji})",
+                        "Benar · ${item.character} (${item.romaji})",
+                    )
+                    isListeningMode -> tr(
+                        "Correct answer: ${item.character} (${item.romaji})",
+                        "Jawaban benar: ${item.character} (${item.romaji})",
+                    )
+                    isCorrect == true -> tr("Correct!", "Benar!")
+                    else -> tr("Correct answer: $correctAnswer", "Jawaban benar: $correctAnswer")
                 }
                 val exampleSnippet = if (!item.exampleWord.isNullOrBlank()) {
                     if (!item.exampleMeaning.isNullOrBlank()) {
@@ -648,7 +667,7 @@ private fun QuizPromptCard(
                 }
             } else if (isListeningMode) {
                 Text(
-                    text = "Tap the speaker to replay",
+                    text = tr("Tap the speaker to replay", "Ketuk speaker untuk mengulang"),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                 )
@@ -695,8 +714,14 @@ private fun QuizFilterRow(
                     .padding(horizontal = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
+                val filterLabel = when (filter) {
+                    QuizFilter.ALL_MIX -> tr("All Mix", "Campur")
+                    QuizFilter.BASIC -> tr("Basic", "Dasar")
+                    QuizFilter.DAKUTEN -> "Dakuten"
+                    QuizFilter.YOON -> "Yoon"
+                }
                 Text(
-                    text = filter.label,
+                    text = filterLabel,
                     fontSize = 12.sp,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                     color = if (isSelected) {

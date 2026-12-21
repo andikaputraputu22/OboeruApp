@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_volume
 import org.jetbrains.compose.resources.vectorResource
@@ -44,8 +45,9 @@ fun AudioIconButton(
     modifier: Modifier = Modifier,
     size: Dp = 36.dp,
     iconSize: Dp = 18.dp,
-    contentDescription: String = "Play pronunciation",
+    contentDescription: String? = null,
 ) {
+    val resolvedDescription = contentDescription ?: tr("Play pronunciation", "Putar pelafalan")
     Box(
         modifier = modifier
             .size(size)
@@ -57,7 +59,7 @@ fun AudioIconButton(
     ) {
         Icon(
             imageVector = vectorResource(Res.drawable.ic_volume),
-            contentDescription = contentDescription,
+            contentDescription = resolvedDescription,
             tint = accentColor,
             modifier = Modifier.size(iconSize),
         )
@@ -169,7 +171,7 @@ fun AudioHeroButton(
         ) {
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_volume),
-                contentDescription = "Play pronunciation",
+                contentDescription = tr("Play pronunciation", "Putar pelafalan"),
                 tint = accentColor,
                 modifier = Modifier.size(30.dp),
             )

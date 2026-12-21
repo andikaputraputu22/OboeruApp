@@ -50,6 +50,7 @@ import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsRating
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
@@ -133,10 +134,10 @@ private fun KanjiFlashcardScreenContent(
     val colors = OboeruTheme.colors
     val accentColor = colors.violet
     val progressAccent = if (uiState.isSessionComplete) colors.emerald else accentColor
-    val topBarTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: "Kanji Flashcards"
+    val topBarTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: tr("Kanji Flashcards", "Kartu Kanji")
     val unitHeaderLabel = uiState.unit?.let {
         "${it.level.displayLabel} · ${it.title.uppercase()}"
-    } ?: "KANJI FLASHCARDS"
+    } ?: tr("KANJI FLASHCARDS", "KARTU KANJI")
 
     val counterText = when {
         uiState.isLoading -> null
@@ -198,14 +199,17 @@ private fun KanjiFlashcardScreenContent(
                 val reviewed = uiState.completedCards
                 val unitTitle = uiState.unit?.title ?: "unit"
                 FlashcardSessionComplete(
-                    title = "Session Complete!",
-                    subtitle = "You reviewed $reviewed $unitTitle Kanji",
+                    title = tr("Session Complete!", "Sesi Selesai!"),
+                    subtitle = tr(
+                        "You reviewed $reviewed $unitTitle Kanji",
+                        "Kamu mengulas $reviewed Kanji $unitTitle",
+                    ),
                     goodCount = uiState.goodCount,
                     easyCount = uiState.easyCount,
                     againCount = uiState.againCount,
                     accuracyPercent = uiState.accuracyPercent,
-                    primaryButtonText = "Practice Again",
-                    doneButtonText = "Back to Unit",
+                    primaryButtonText = tr("Practice Again", "Latihan Lagi"),
+                    doneButtonText = tr("Back to Unit", "Kembali ke Unit"),
                     onPrimaryClick = onRestartSession,
                     onDoneClick = onBackClick,
                     modifier = Modifier
@@ -290,13 +294,11 @@ private fun KanjiFlashcardFilterRow(
     onSelectFilter: (KanjiFlashcardFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val options = remember(counts) {
-        listOf(
-            KanjiFlashcardFilter.ALL to "All (${counts.allCount})",
-            KanjiFlashcardFilter.UNMASTERED to "To Learn (${counts.unmasteredCount})",
-            KanjiFlashcardFilter.DUE to "Due (${counts.dueCount})",
-        )
-    }
+    val options = listOf(
+        KanjiFlashcardFilter.ALL to tr("All (${counts.allCount})", "Semua (${counts.allCount})"),
+        KanjiFlashcardFilter.UNMASTERED to tr("To Learn (${counts.unmasteredCount})", "Dipelajari (${counts.unmasteredCount})"),
+        KanjiFlashcardFilter.DUE to tr("Due (${counts.dueCount})", "Jatuh Tempo (${counts.dueCount})"),
+    )
 
     OboeruSegmentedSwitcher(
         options = options,
@@ -317,15 +319,24 @@ private fun KanjiFlashcardEmptyState(
     val colors = OboeruTheme.colors
     val (title, subtitle) = when (filter) {
         KanjiFlashcardFilter.DUE -> {
-            "All caught up!" to "No Kanji cards are due for review in this unit right now."
+            tr("All caught up!", "Semua selesai!") to tr(
+                "No Kanji cards are due for review in this unit right now.",
+                "Belum ada kartu Kanji yang jatuh tempo di unit ini saat ini.",
+            )
         }
 
         KanjiFlashcardFilter.UNMASTERED -> {
-            "Unit mastered!" to "Every Kanji in this unit is already marked as mastered."
+            tr("Unit mastered!", "Unit dikuasai!") to tr(
+                "Every Kanji in this unit is already marked as mastered.",
+                "Semua Kanji di unit ini sudah ditandai dikuasai.",
+            )
         }
 
         KanjiFlashcardFilter.ALL -> {
-            "No Kanji found" to "This unit does not have any Kanji cards yet."
+            tr("No Kanji found", "Kanji tidak ditemukan") to tr(
+                "This unit does not have any Kanji cards yet.",
+                "Unit ini belum memiliki kartu Kanji.",
+            )
         }
     }
 
@@ -370,7 +381,7 @@ private fun KanjiFlashcardEmptyState(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "Study All Kanji",
+                        text = tr("Study All Kanji", "Pelajari Semua Kanji"),
                         fontSize = 14.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.ctaContent,

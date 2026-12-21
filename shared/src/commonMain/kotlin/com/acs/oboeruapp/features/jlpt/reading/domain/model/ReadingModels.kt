@@ -2,6 +2,7 @@ package com.acs.oboeruapp.features.jlpt.reading.domain.model
 
 import com.acs.oboeruapp.core.domain.japanese.KanaRomajiConverter
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.AppLanguage
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnitWithProgress
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import kotlinx.serialization.Serializable
@@ -66,10 +67,20 @@ data class ReadingPassage(
         get() = ((readingTimeSec + 59) / 60).coerceAtLeast(1)
 
     val readingTimeLabel: String
-        get() = "~$estimatedMinutes min"
+        get() = localizedReadingTimeLabel(AppLanguage.DEFAULT)
 
     val questionCountLabel: String
-        get() = if (questions.size == 1) "1 question" else "${questions.size} questions"
+        get() = localizedQuestionCountLabel(AppLanguage.DEFAULT)
+
+    fun localizedReadingTimeLabel(language: AppLanguage): String =
+        language.tr("~$estimatedMinutes min", "~$estimatedMinutes mnt")
+
+    fun localizedQuestionCountLabel(language: AppLanguage): String =
+        if (questions.size == 1) {
+            language.tr("1 question", "1 soal")
+        } else {
+            language.tr("${questions.size} questions", "${questions.size} soal")
+        }
 }
 
 data class ReadingPassageWithProgress(

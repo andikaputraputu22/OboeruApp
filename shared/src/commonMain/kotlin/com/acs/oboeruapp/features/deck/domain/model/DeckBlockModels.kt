@@ -50,6 +50,9 @@ data class UserDeckBlock(
     val dueCount: Int = 0,
     val activeUnitHint: String? = null,
     val activeUnitShortTag: String? = null,
+    val activeUnitNumber: Int? = null,
+    val activeUnitTitle: String? = null,
+    val allUnitsCompleted: Boolean = false,
     val customTitle: String? = null,
     val customIcon: String? = null,
 ) {

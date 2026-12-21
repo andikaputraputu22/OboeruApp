@@ -48,6 +48,11 @@ import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismissWithAction
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.localizedLabel
+import com.acs.oboeruapp.core.i18n.localizedSubtitle
+import com.acs.oboeruapp.core.i18n.localizedTitle
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ActiveBlockKey
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckCatalog
@@ -153,6 +158,7 @@ private fun SheetHeader(
     onBackClick: () -> Unit,
     onCloseClick: () -> Unit,
 ) {
+    val language = LocalAppLanguage.current
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -162,14 +168,14 @@ private fun SheetHeader(
         if (selectedTopic != null) {
             SheetIconCircleButton(
                 icon = Res.drawable.ic_back,
-                contentDescription = "Back",
+                contentDescription = tr("Back", "Kembali"),
                 onClick = onBackClick,
                 modifier = Modifier.align(Alignment.CenterStart),
             )
         }
 
         Text(
-            text = selectedTopic?.title ?: "Add Study Block",
+            text = selectedTopic?.localizedTitle(language) ?: tr("Add Study Block", "Tambah Blok Belajar"),
             fontSize = 18.sp,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
@@ -180,7 +186,7 @@ private fun SheetHeader(
 
         SheetIconCircleButton(
             icon = Res.drawable.ic_close,
-            contentDescription = "Close",
+            contentDescription = tr("Close", "Tutup"),
             onClick = onCloseClick,
             modifier = Modifier.align(Alignment.CenterEnd),
         )
@@ -225,9 +231,13 @@ private fun StepChooseTopicOrPack(
     onQuickAddReview: () -> Unit,
     onAddStarterPack: (StarterPack) -> Unit,
 ) {
+    val language = LocalAppLanguage.current
     Column(modifier = Modifier.fillMaxWidth()) {
         // Segmented Pill Switcher ("Topics" | "Quick Packs")
-        val tabOptions = remember { AddBlockTab.entries.map { it to it.label } }
+        val tabOptions = listOf(
+            AddBlockTab.TOPICS to tr("Topics", "Topik"),
+            AddBlockTab.PACKS to tr("Quick Packs", "Paket Cepat"),
+        )
         OboeruSegmentedSwitcher(
             options = tabOptions,
             selectedOption = selectedTab,
@@ -245,7 +255,7 @@ private fun StepChooseTopicOrPack(
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     TopicEntryRow(
                         glyph = "あ",
-                        title = DeckTopic.HIRAGANA.title,
+                        title = DeckTopic.HIRAGANA.localizedTitle(language),
                         accentColor = colors.sky,
                         addedCount = DeckCatalog.activitiesForTopic(DeckTopic.HIRAGANA).count {
                             ActiveBlockKey(DeckTopic.HIRAGANA, it) in activeBlockKeys
@@ -256,7 +266,7 @@ private fun StepChooseTopicOrPack(
 
                     TopicEntryRow(
                         glyph = "ア",
-                        title = DeckTopic.KATAKANA.title,
+                        title = DeckTopic.KATAKANA.localizedTitle(language),
                         accentColor = colors.violet,
                         addedCount = DeckCatalog.activitiesForTopic(DeckTopic.KATAKANA).count {
                             ActiveBlockKey(DeckTopic.KATAKANA, it) in activeBlockKeys
@@ -267,7 +277,7 @@ private fun StepChooseTopicOrPack(
                 }
 
                 Spacer(Modifier.height(20.dp))
-                SectionLabel("SPACED REPETITION")
+                SectionLabel(tr("SPACED REPETITION", "PENGULANGAN BERJARAK (SRS)"))
                 Spacer(Modifier.height(8.dp))
 
                 val isReviewAdded =
@@ -284,7 +294,7 @@ private fun StepChooseTopicOrPack(
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     TopicEntryRow(
                         glyph = "語",
-                        title = DeckTopic.N5_VOCAB.title,
+                        title = DeckTopic.N5_VOCAB.localizedTitle(language),
                         accentColor = colors.sky,
                         addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_VOCAB).count {
                             ActiveBlockKey(DeckTopic.N5_VOCAB, it) in activeBlockKeys
@@ -295,7 +305,7 @@ private fun StepChooseTopicOrPack(
 
                     TopicEntryRow(
                         glyph = "漢",
-                        title = DeckTopic.N5_KANJI.title,
+                        title = DeckTopic.N5_KANJI.localizedTitle(language),
                         accentColor = colors.violet,
                         addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_KANJI).count {
                             ActiveBlockKey(DeckTopic.N5_KANJI, it) in activeBlockKeys
@@ -306,7 +316,7 @@ private fun StepChooseTopicOrPack(
 
                     TopicEntryRow(
                         glyph = "文",
-                        title = DeckTopic.N5_GRAMMAR.title,
+                        title = DeckTopic.N5_GRAMMAR.localizedTitle(language),
                         accentColor = colors.emerald,
                         addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_GRAMMAR).count {
                             ActiveBlockKey(DeckTopic.N5_GRAMMAR, it) in activeBlockKeys
@@ -317,7 +327,7 @@ private fun StepChooseTopicOrPack(
 
                     TopicEntryRow(
                         glyph = "読",
-                        title = DeckTopic.N5_READING.title,
+                        title = DeckTopic.N5_READING.localizedTitle(language),
                         accentColor = colors.amber,
                         addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_READING).count {
                             ActiveBlockKey(DeckTopic.N5_READING, it) in activeBlockKeys
@@ -350,7 +360,10 @@ private fun StepChooseTopicOrPack(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Text(
-                                text = "More levels arriving in future updates",
+                                text = tr(
+                                    "More levels arriving in future updates",
+                                    "Level lainnya hadir di pembaruan mendatang",
+                                ),
                                 fontSize = 11.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                             )
@@ -362,7 +375,7 @@ private fun StepChooseTopicOrPack(
                                 .padding(horizontal = 10.dp, vertical = 4.dp),
                         ) {
                             Text(
-                                text = "Coming soon",
+                                text = tr("Coming soon", "Segera hadir"),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -391,7 +404,7 @@ private fun StepChooseTopicOrPack(
                     ActiveBlockKey(spec.topic, spec.activityType) in activeBlockKeys
                 }
 
-                SectionLabel("CHOOSE A PACK")
+                SectionLabel(tr("CHOOSE A PACK", "PILIH PAKET"))
                 Spacer(Modifier.height(10.dp))
 
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -436,7 +449,11 @@ private fun StepChooseTopicOrPack(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (isSelectedPackFullyAdded) "Already on Home" else "Add to Home",
+                        text = if (isSelectedPackFullyAdded) {
+                            tr("Already on Home", "Sudah ada di Beranda")
+                        } else {
+                            tr("Add to Home", "Tambahkan ke Beranda")
+                        },
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (isSelectedPackFullyAdded) {
@@ -478,7 +495,7 @@ private fun StepConfigureBlock(
         selectedActivity == DeckActivityType.QUIZ
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        SectionLabel("ACTIVITY MODE")
+        SectionLabel(tr("ACTIVITY MODE", "MODE LATIHAN"))
         Spacer(Modifier.height(10.dp))
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -502,7 +519,7 @@ private fun StepConfigureBlock(
 
         if (showsTargetPicker) {
             Spacer(Modifier.height(22.dp))
-            SectionLabel("DAILY GOAL (ITEMS PER DAY)")
+            SectionLabel(tr("DAILY GOAL (ITEMS PER DAY)", "TARGET HARIAN (ITEM PER HARI)"))
             Spacer(Modifier.height(10.dp))
 
             DailyGoalPresetRow(
@@ -534,7 +551,11 @@ private fun StepConfigureBlock(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = if (isAlreadyAdded) "Already on Home" else "Add to Home",
+                text = if (isAlreadyAdded) {
+                    tr("Already on Home", "Sudah ada di Beranda")
+                } else {
+                    tr("Add to Home", "Tambahkan ke Beranda")
+                },
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = if (isAlreadyAdded) {
@@ -604,7 +625,7 @@ private fun TopicEntryRow(
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = "$addedCount of $totalCount blocks added",
+                text = tr("$addedCount of $totalCount blocks added", "$addedCount dari $totalCount blok ditambahkan"),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -656,13 +677,16 @@ private fun QuickReviewRow(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "Today's Review",
+                text = tr("Today's Review", "Ulasan Hari Ini"),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = "All scheduled SRS items due today",
+                text = tr(
+                    "All scheduled SRS items due today",
+                    "Semua item SRS yang terjadwal hari ini",
+                ),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -685,7 +709,7 @@ private fun QuickReviewRow(
                 .padding(horizontal = 12.dp, vertical = 5.dp),
         ) {
             Text(
-                text = if (isAdded) "Added" else "+ Add",
+                text = if (isAdded) tr("Added", "Ditambahkan") else tr("+ Add", "+ Tambah"),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = if (isAdded) colors.emerald else accent,
@@ -741,9 +765,10 @@ private fun StarterPackRow(
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val language = LocalAppLanguage.current
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = pack.title,
+                text = pack.localizedTitle(language),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -752,7 +777,10 @@ private fun StarterPackRow(
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = "${pack.blocks.size} blocks · ${pack.subtitle}",
+                text = tr(
+                    "${pack.blocks.size} blocks · ${pack.localizedSubtitle(language)}",
+                    "${pack.blocks.size} blok · ${pack.localizedSubtitle(language)}",
+                ),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -769,7 +797,7 @@ private fun StarterPackRow(
                     .padding(horizontal = 8.dp, vertical = 3.dp),
             ) {
                 Text(
-                    text = "Added",
+                    text = tr("Added", "Ditambahkan"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     color = colors.emerald,
@@ -779,7 +807,7 @@ private fun StarterPackRow(
             Spacer(Modifier.width(8.dp))
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_check),
-                contentDescription = "Selected",
+                contentDescription = tr("Selected", "Dipilih"),
                 tint = accentColor,
                 modifier = Modifier.size(18.dp),
             )
@@ -797,12 +825,13 @@ private fun ActivityModeOptionRow(
 ) {
     val colors = OboeruTheme.colors
     val shape = RoundedCornerShape(18.dp)
+    val language = LocalAppLanguage.current
     val description = when (activity) {
-        DeckActivityType.CHART -> "Interactive character reference table"
-        DeckActivityType.UNITS -> "Browse themed units, lessons & progress"
-        DeckActivityType.FLASHCARD -> "Flip cards with spaced repetition"
-        DeckActivityType.QUIZ -> "Multiple-choice recognition practice"
-        DeckActivityType.REVIEW -> "All scheduled SRS items due today"
+        DeckActivityType.CHART -> tr("Interactive character reference table", "Tabel referensi karakter interaktif")
+        DeckActivityType.UNITS -> tr("Browse themed units, lessons & progress", "Jelajahi unit tematik, pelajaran & progres")
+        DeckActivityType.FLASHCARD -> tr("Flip cards with spaced repetition", "Kartu belajar dengan pengulangan berjarak")
+        DeckActivityType.QUIZ -> tr("Multiple-choice recognition practice", "Latihan pilihan ganda")
+        DeckActivityType.REVIEW -> tr("All scheduled SRS items due today", "Semua item SRS yang terjadwal hari ini")
     }
 
     Row(
@@ -848,7 +877,7 @@ private fun ActivityModeOptionRow(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = activity.label,
+                text = activity.localizedLabel(language),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -871,7 +900,7 @@ private fun ActivityModeOptionRow(
                     .padding(horizontal = 8.dp, vertical = 3.dp),
             ) {
                 Text(
-                    text = "Added",
+                    text = tr("Added", "Ditambahkan"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     color = colors.emerald,
@@ -881,7 +910,7 @@ private fun ActivityModeOptionRow(
             Spacer(Modifier.width(8.dp))
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_check),
-                contentDescription = "Selected",
+                contentDescription = tr("Selected", "Dipilih"),
                 tint = accentColor,
                 modifier = Modifier.size(18.dp),
             )

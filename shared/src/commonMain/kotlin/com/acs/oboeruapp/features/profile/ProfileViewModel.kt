@@ -2,27 +2,34 @@ package com.acs.oboeruapp.features.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.acs.oboeruapp.core.data.local.LanguagePreferencesStore
 import com.acs.oboeruapp.core.data.local.ThemePreferencesStore
 import com.acs.oboeruapp.core.data.sync.SyncManager
 import com.acs.oboeruapp.core.data.sync.SyncStatus
 import com.acs.oboeruapp.core.data.sync.SyncTimestampFormatter
 import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
 import com.acs.oboeruapp.core.domain.time.TimeProvider
+import com.acs.oboeruapp.core.i18n.AppLanguage
 import com.acs.oboeruapp.core.notification.StudyReminderController
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
 import com.acs.oboeruapp.features.profile.ui.ProfileUiState
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ProfileViewModel(
     private val authRepository: AuthRepository,
     private val syncManager: SyncManager,
     private val themePreferencesStore: ThemePreferencesStore,
+    private val languagePreferencesStore: LanguagePreferencesStore,
     private val studyReminderController: StudyReminderController,
     private val timeProvider: TimeProvider,
 ) : ViewModel() {
@@ -30,15 +37,18 @@ class ProfileViewModel(
     private val isSigningOut = MutableStateFlow(false)
     private val errorMessage = MutableStateFlow<String?>(null)
     private val clockRefreshTick = MutableStateFlow(0L)
+    private var languageUpdateJob: Job? = null
 
     private val localControlsFlow = combine(
         themePreferencesStore.themeMode,
+        languagePreferencesStore.language,
         isSigningOut,
         errorMessage,
         clockRefreshTick,
-    ) { themeMode, signingOut, error, tick ->
+    ) { themeMode, appLanguage, signingOut, error, tick ->
         LocalControlsState(
             themeMode = themeMode,
+            appLanguage = appLanguage,
             isSigningOut = signingOut,
             errorMessage = error,
             clockTick = tick,
@@ -51,6 +61,7 @@ class ProfileViewModel(
         localControlsFlow,
         studyReminderController.state,
     ) { authState, syncState, controls, reminder ->
+        val language = controls.appLanguage
         val user = (authState as? AuthState.Authenticated)?.user
         val resolvedName = user?.displayName
             ?: user?.email?.substringBefore("@")
@@ -62,14 +73,18 @@ class ProfileViewModel(
             lastSyncedAtMillis = syncState.lastSyncedAtMillis,
             nowEpochMillis = now,
             lastSyncedIsoDate = lastSyncedIso,
+            language = language,
         )
 
         val rowTrailing = when {
-            syncState.status == SyncStatus.SYNCING -> "Syncing..."
-            syncState.status == SyncStatus.ERROR -> "Retry"
-            syncState.pendingCount > 0 -> "${syncState.pendingCount} pending"
+            syncState.status == SyncStatus.SYNCING -> language.tr("Syncing...", "Menyinkronkan...")
+            syncState.status == SyncStatus.ERROR -> language.tr("Retry", "Coba lagi")
+            syncState.pendingCount > 0 -> language.tr(
+                "${syncState.pendingCount} pending",
+                "${syncState.pendingCount} tertunda",
+            )
             syncState.lastSyncedAtMillis != null -> lastSyncedLabel
-            else -> "Sync"
+            else -> language.tr("Sync", "Sinkron")
         }
 
         ProfileUiState(
@@ -80,15 +95,17 @@ class ProfileViewModel(
             isSigningOut = controls.isSigningOut,
             errorMessage = controls.errorMessage,
             themeMode = controls.themeMode,
+            appLanguage = language,
             syncStatus = syncState.status,
             lastSyncedLabel = lastSyncedLabel,
             syncRowTrailingText = rowTrailing,
             pendingSyncCount = syncState.pendingCount,
+            syncErrorKind = syncState.lastErrorKind,
             syncErrorMessage = syncState.lastErrorMessage,
             reminderConfig = reminder.config,
             reminderPermissionState = reminder.permissionState,
             isUpdatingReminder = reminder.isUpdating,
-            reminderErrorMessage = reminder.errorMessage,
+            reminderError = reminder.error,
             reminderDeniedAttentionTick = reminder.deniedAttentionTick,
         )
     }.stateIn(
@@ -100,6 +117,17 @@ class ProfileViewModel(
     fun onThemeModeSelected(mode: ThemeMode) {
         viewModelScope.launch {
             themePreferencesStore.setThemeMode(mode)
+        }
+    }
+
+    fun onLanguageSelected(language: AppLanguage) {
+        val previousJob = languageUpdateJob
+        languageUpdateJob = viewModelScope.launch {
+            previousJob?.cancelAndJoin()
+            withContext(NonCancellable) {
+                languagePreferencesStore.setLanguage(language)
+                studyReminderController.rescheduleForLanguageChange()
+            }
         }
     }
 
@@ -147,7 +175,11 @@ class ProfileViewModel(
             try {
                 authRepository.signOut()
                     .onFailure { throwable ->
-                        errorMessage.value = throwable.message ?: "Failed to log out."
+                        val fallback = languagePreferencesStore.getCurrentLanguage().tr(
+                            "Failed to log out.",
+                            "Gagal keluar dari akun.",
+                        )
+                        errorMessage.value = throwable.message ?: fallback
                     }
             } finally {
                 isSigningOut.value = false
@@ -157,6 +189,7 @@ class ProfileViewModel(
 
     private data class LocalControlsState(
         val themeMode: ThemeMode,
+        val appLanguage: AppLanguage,
         val isSigningOut: Boolean,
         val errorMessage: String?,
         val clockTick: Long,
