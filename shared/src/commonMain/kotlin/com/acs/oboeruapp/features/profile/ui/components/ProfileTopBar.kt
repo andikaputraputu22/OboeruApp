@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_back
 import org.jetbrains.compose.resources.vectorResource
@@ -52,7 +53,7 @@ fun ProfileTopBar(
         ) {
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_back),
-                contentDescription = "Back",
+                contentDescription = tr("Back", "Kembali"),
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(20.dp),
             )

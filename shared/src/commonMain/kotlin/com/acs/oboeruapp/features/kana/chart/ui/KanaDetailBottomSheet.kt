@@ -36,6 +36,7 @@ import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismi
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
@@ -60,13 +61,13 @@ fun KanaDetailBottomSheet(
     val scriptAccent = if (item.script == KanaScript.HIRAGANA) colors.sky else colors.violet
 
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> "Mastered" to colors.emerald
-        ProgressStatus.LEARNING -> "Learning" to colors.amber
-        ProgressStatus.NEW -> "New" to MaterialTheme.colorScheme.onSurfaceVariant
+        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     val categoryLabel = when (item.category) {
-        KanaCategory.BASIC -> "Basic"
+        KanaCategory.BASIC -> tr("Basic", "Dasar")
         KanaCategory.DAKUTEN -> "Dakuten"
         KanaCategory.YOON -> "Yoon"
     }
@@ -102,7 +103,7 @@ fun KanaDetailBottomSheet(
 
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
-                    contentDescription = "Close",
+                    contentDescription = tr("Close", "Tutup"),
                     onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
@@ -181,7 +182,7 @@ fun KanaDetailBottomSheet(
                     Spacer(Modifier.height(14.dp))
 
                     AudioPillButton(
-                        label = "Listen",
+                        label = tr("Listen", "Dengarkan"),
                         onClick = onPlayCharacter,
                         accentColor = scriptAccent,
                     )
@@ -202,7 +203,7 @@ fun KanaDetailBottomSheet(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "EXAMPLE WORD",
+                            text = tr("EXAMPLE WORD", "CONTOH KATA"),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                             letterSpacing = 1.sp,
@@ -232,7 +233,7 @@ fun KanaDetailBottomSheet(
                         accentColor = scriptAccent,
                         size = 40.dp,
                         iconSize = 19.dp,
-                        contentDescription = "Play example word",
+                        contentDescription = tr("Play example word", "Putar contoh kata"),
                     )
                 }
             }
@@ -241,7 +242,10 @@ fun KanaDetailBottomSheet(
                 Spacer(Modifier.height(12.dp))
 
                 Text(
-                    text = "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                    text = tr(
+                        "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                        "Riwayat latihan · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
+                    ),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -272,7 +276,11 @@ fun KanaDetailBottomSheet(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = if (isMastered) "Mark as Needs Practice" else "Mark as Mastered",
+                    text = if (isMastered) {
+                        tr("Mark as Needs Practice", "Tandai Perlu Latihan")
+                    } else {
+                        tr("Mark as Mastered", "Tandai Dikuasai")
+                    },
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = if (isMastered) MaterialTheme.colorScheme.onSurface else colors.ctaContent,

@@ -31,6 +31,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.localizedLabel
+import com.acs.oboeruapp.core.i18n.localizedShortLabel
+import com.acs.oboeruapp.core.i18n.localizedSubtitle
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleSummary
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
@@ -84,7 +89,11 @@ fun OverallJlptMasteryBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (allMastered) "${level.displayLabel} complete" else "${level.displayLabel} mastery",
+                    text = if (allMastered) {
+                        tr("${level.displayLabel} complete", "${level.displayLabel} tuntas")
+                    } else {
+                        tr("${level.displayLabel} mastery", "Penguasaan ${level.displayLabel}")
+                    },
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = if (allMastered) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -109,7 +118,7 @@ fun OverallJlptMasteryBanner(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "mastered",
+                        text = tr("mastered", "dikuasai"),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -132,7 +141,7 @@ fun OverallJlptMasteryBanner(
                 if (learningCount > 0) {
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "$learningCount learning",
+                        text = tr("$learningCount learning", "$learningCount dipelajari"),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -192,7 +201,10 @@ fun OverallJlptMasteryBanner(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "Today's review · $dueReviewCount $unit due",
+                        text = tr(
+                            "Today's review · $dueReviewCount $unit due",
+                            "Ulasan hari ini · $dueReviewCount jatuh tempo",
+                        ),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -203,7 +215,7 @@ fun OverallJlptMasteryBanner(
                 Spacer(Modifier.width(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Review",
+                        text = tr("Review", "Ulas"),
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.orange,
@@ -236,12 +248,21 @@ fun JlptModuleCatalogCard(
         label = "jlpt_module_progress_${summary.moduleType.name}",
     )
 
+    val language = LocalAppLanguage.current
     val subtitleLine = if (summary.totalCount > 0) {
-        val unitLabel = if (summary.unitCount == 1) "1 unit" else "${summary.unitCount} units"
-        val verbLabel = if (summary.moduleType == JlptModuleType.READING) "read" else "mastered"
+        val unitLabel = if (summary.unitCount == 1) {
+            tr("1 unit", "1 unit")
+        } else {
+            tr("${summary.unitCount} units", "${summary.unitCount} unit")
+        }
+        val verbLabel = if (summary.moduleType == JlptModuleType.READING) {
+            tr("read", "dibaca")
+        } else {
+            tr("mastered", "dikuasai")
+        }
         "${summary.masteredCount} / ${summary.totalCount} $verbLabel · $unitLabel"
     } else {
-        summary.moduleType.subtitle
+        summary.moduleType.localizedSubtitle(language)
     }
 
     Column(
@@ -276,7 +297,7 @@ fun JlptModuleCatalogCard(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = summary.moduleType.label,
+                    text = summary.moduleType.localizedLabel(language),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -376,7 +397,7 @@ fun N5MiniMockTestCard(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "N5 Mini Mock Test",
+                    text = tr("N5 Mini Mock Test", "Simulasi Ujian Mini N5"),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -386,9 +407,18 @@ fun N5MiniMockTestCard(
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = when {
-                        result == null -> "${N5MockTestSpec.TARGET_TOTAL_QUESTIONS} questions · Vocab, Kanji, Grammar, Reading"
-                        hasPassed -> "Passed · Best ${result.bestPercent}% (${result.bestScore}/${result.totalQuestions})"
-                        else -> "Best ${result.bestPercent}% · Pass ≥ ${N5MockTestSpec.PASS_THRESHOLD_PERCENT}%"
+                        result == null -> tr(
+                            "${N5MockTestSpec.TARGET_TOTAL_QUESTIONS} questions · Vocab, Kanji, Grammar, Reading",
+                            "${N5MockTestSpec.TARGET_TOTAL_QUESTIONS} soal · Kosakata, Kanji, Tata Bahasa, Membaca",
+                        )
+                        hasPassed -> tr(
+                            "Passed · Best ${result.bestPercent}% (${result.bestScore}/${result.totalQuestions})",
+                            "Lulus · Terbaik ${result.bestPercent}% (${result.bestScore}/${result.totalQuestions})",
+                        )
+                        else -> tr(
+                            "Best ${result.bestPercent}% · Pass ≥ ${N5MockTestSpec.PASS_THRESHOLD_PERCENT}%",
+                            "Terbaik ${result.bestPercent}% · Lulus ≥ ${N5MockTestSpec.PASS_THRESHOLD_PERCENT}%",
+                        )
                     },
                     fontSize = 12.sp,
                     color = if (hasPassed) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -418,6 +448,7 @@ fun UpcomingJlptModulesRow(
     val colors = OboeruTheme.colors
     val cardShape = RoundedCornerShape(20.dp)
 
+    val language = LocalAppLanguage.current
     val singleModule = modules.singleOrNull()
     if (singleModule != null) {
         val icon = jlptModuleIcon(singleModule)
@@ -450,7 +481,7 @@ fun UpcomingJlptModulesRow(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = singleModule.label,
+                    text = singleModule.localizedLabel(language),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -459,7 +490,7 @@ fun UpcomingJlptModulesRow(
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    text = singleModule.subtitle,
+                    text = singleModule.localizedSubtitle(language),
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -477,7 +508,7 @@ fun UpcomingJlptModulesRow(
                     .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
                 Text(
-                    text = "Soon",
+                    text = tr("Soon", "Segera"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -529,7 +560,7 @@ fun UpcomingJlptModulesRow(
                             .padding(horizontal = 8.dp, vertical = 3.dp),
                     ) {
                         Text(
-                            text = "Soon",
+                            text = tr("Soon", "Segera"),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -540,7 +571,7 @@ fun UpcomingJlptModulesRow(
                 Spacer(Modifier.height(10.dp))
 
                 Text(
-                    text = module.shortLabel,
+                    text = module.localizedShortLabel(language),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -549,7 +580,7 @@ fun UpcomingJlptModulesRow(
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    text = module.subtitle,
+                    text = module.localizedSubtitle(language),
                     fontSize = 11.sp,
                     lineHeight = 15.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

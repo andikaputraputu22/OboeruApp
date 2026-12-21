@@ -26,11 +26,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.designsystem.components.LanguagePillButton
+import com.acs.oboeruapp.core.i18n.AppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 
 @Composable
 fun OnboardingTopBar(
     currentPage: Int,
     pageCount: Int,
+    currentLanguage: AppLanguage,
+    onLanguageClick: () -> Unit,
     onSkipClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -40,6 +45,32 @@ fun OnboardingTopBar(
             .height(48.dp)
             .padding(horizontal = 20.dp),
     ) {
+        // Skip action on the top left (fades out on the last page without layout shift)
+        val isLastPage = currentPage == pageCount - 1
+        val skipAlpha by animateFloatAsState(
+            targetValue = if (isLastPage) 0f else 1f,
+            animationSpec = tween(250),
+        )
+
+        Text(
+            text = tr("Skip", "Lewati"),
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Normal,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = skipAlpha),
+            ),
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .clip(CircleShape)
+                .clickable(
+                    enabled = !isLastPage,
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onSkipClick,
+                )
+                .padding(horizontal = 8.dp, vertical = 6.dp),
+        )
+
         // Centered Page Dots Indicator
         Row(
             modifier = Modifier.align(Alignment.Center),
@@ -68,30 +99,11 @@ fun OnboardingTopBar(
             }
         }
 
-        // Action button on the top right (fades out on the last page without layout shift)
-        val isLastPage = currentPage == pageCount - 1
-        val skipAlpha by animateFloatAsState(
-            targetValue = if (isLastPage) 0f else 1f,
-            animationSpec = tween(250),
-        )
-
-        Text(
-            text = "Skip",
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Normal,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = skipAlpha),
-            ),
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .clip(CircleShape)
-                .clickable(
-                    enabled = !isLastPage,
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClick = onSkipClick,
-                )
-                .padding(horizontal = 8.dp, vertical = 6.dp),
+        // Language pill selector in the top right
+        LanguagePillButton(
+            language = currentLanguage,
+            onClick = onLanguageClick,
+            modifier = Modifier.align(Alignment.CenterEnd),
         )
     }
 }

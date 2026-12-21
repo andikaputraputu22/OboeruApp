@@ -44,6 +44,7 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.japanese.KanaRomajiConverter
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import com.acs.oboeruapp.features.jlpt.kanji.domain.model.KanjiExample
 import com.acs.oboeruapp.features.jlpt.kanji.domain.model.KanjiItemWithProgress
@@ -68,9 +69,9 @@ fun KanjiDetailBottomSheet(
     val accentColor = colors.violet
 
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> "Mastered" to colors.emerald
-        ProgressStatus.LEARNING -> "Learning" to colors.amber
-        ProgressStatus.NEW -> "New" to MaterialTheme.colorScheme.onSurfaceVariant
+        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     val headerLabel = if (unitNumber != null) {
@@ -79,7 +80,11 @@ fun KanjiDetailBottomSheet(
         "${item.level.displayLabel} Kanji"
     }
 
-    val strokeText = if (item.strokeCount == 1) "1 stroke" else "${item.strokeCount} strokes"
+    val strokeText = if (item.strokeCount == 1) {
+        tr("1 stroke", "1 goresan")
+    } else {
+        tr("${item.strokeCount} strokes", "${item.strokeCount} goresan")
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -105,7 +110,7 @@ fun KanjiDetailBottomSheet(
 
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
-                    contentDescription = "Close",
+                    contentDescription = tr("Close", "Tutup"),
                     onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
@@ -232,7 +237,7 @@ fun KanjiDetailBottomSheet(
                     if (!item.radicalHint.isNullOrBlank()) {
                         Spacer(Modifier.height(12.dp))
                         Text(
-                            text = "Hint · ${item.radicalHint}",
+                            text = tr("Hint · ${item.radicalHint}", "Petunjuk · ${item.radicalHint}"),
                             fontSize = 12.5.sp,
                             lineHeight = 18.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -255,7 +260,7 @@ fun KanjiDetailBottomSheet(
                 ) {
                     ReadingGroupRow(
                         title = "ON'YOMI",
-                        subtitle = "Compound reading",
+                        subtitle = tr("Compound reading", "Bacaan majemuk"),
                         readings = item.onyomi,
                         accentColor = colors.violet,
                     )
@@ -269,7 +274,7 @@ fun KanjiDetailBottomSheet(
 
                     ReadingGroupRow(
                         title = "KUN'YOMI",
-                        subtitle = "Native reading",
+                        subtitle = tr("Native reading", "Bacaan asli Jepang"),
                         readings = item.kunyomi,
                         accentColor = colors.sky,
                     )
@@ -288,7 +293,7 @@ fun KanjiDetailBottomSheet(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Text(
-                            text = "EXAMPLE WORDS",
+                            text = tr("EXAMPLE WORDS", "CONTOH KATA"),
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.SemiBold,
                             letterSpacing = 1.sp,
@@ -321,7 +326,10 @@ fun KanjiDetailBottomSheet(
                     Spacer(Modifier.height(12.dp))
 
                     Text(
-                        text = "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                        text = tr(
+                            "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                            "Riwayat latihan · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
+                        ),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -363,7 +371,11 @@ fun KanjiDetailBottomSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (isMastered) "Mark as Needs Practice" else "Mark as Mastered",
+                        text = if (isMastered) {
+                            tr("Mark as Needs Practice", "Tandai Perlu Latihan")
+                        } else {
+                            tr("Mark as Mastered", "Tandai Dikuasai")
+                        },
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (isMastered) MaterialTheme.colorScheme.onSurface else colors.ctaContent,
@@ -484,7 +496,7 @@ private fun KanjiExampleWordRow(
             accentColor = accentColor,
             size = 36.dp,
             iconSize = 17.dp,
-            contentDescription = "Listen to ${example.word}",
+            contentDescription = tr("Listen to ${example.word}", "Dengarkan ${example.word}"),
         )
     }
 }

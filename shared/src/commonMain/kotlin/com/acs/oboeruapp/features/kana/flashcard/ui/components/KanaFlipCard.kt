@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
@@ -127,14 +128,14 @@ private fun CardFrontFace(
     val item = itemWithProgress.item
     val scriptLabel = if (item.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
     val categoryLabel = when (item.category) {
-        KanaCategory.BASIC -> "Basic"
+        KanaCategory.BASIC -> tr("Basic", "Dasar")
         KanaCategory.DAKUTEN -> "Dakuten"
         KanaCategory.YOON -> "Yoon"
     }
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> "Mastered" to colors.emerald
-        ProgressStatus.LEARNING -> "Learning" to colors.amber
-        ProgressStatus.NEW -> "New" to MaterialTheme.colorScheme.onSurfaceVariant
+        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     Column(
@@ -167,7 +168,7 @@ private fun CardFrontFace(
         )
 
         Text(
-            text = "Tap card to reveal",
+            text = tr("Tap card to reveal", "Ketuk kartu untuk melihat jawaban"),
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
@@ -187,7 +188,7 @@ private fun CardBackFace(
     val item = itemWithProgress.item
     val scriptLabel = if (item.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
     val categoryLabel = when (item.category) {
-        KanaCategory.BASIC -> "Basic"
+        KanaCategory.BASIC -> tr("Basic", "Dasar")
         KanaCategory.DAKUTEN -> "Dakuten"
         KanaCategory.YOON -> "Yoon"
     }
@@ -234,7 +235,7 @@ private fun CardBackFace(
                         accentColor = accentColor,
                         size = 32.dp,
                         iconSize = 16.dp,
-                        contentDescription = "Play character pronunciation",
+                        contentDescription = tr("Play character pronunciation", "Putar pelafalan karakter"),
                     )
                 }
             }
@@ -272,7 +273,7 @@ private fun CardBackFace(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "EXAMPLE WORD",
+                            text = tr("EXAMPLE WORD", "CONTOH KATA"),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,
                             letterSpacing = 1.sp,
@@ -306,7 +307,7 @@ private fun CardBackFace(
                             accentColor = accentColor,
                             size = 36.dp,
                             iconSize = 17.dp,
-                            contentDescription = "Play example word",
+                            contentDescription = tr("Play example word", "Putar contoh kata"),
                         )
                     }
                 }
@@ -314,9 +315,12 @@ private fun CardBackFace(
         }
 
         val footerText = if (itemWithProgress.correctCount > 0 || itemWithProgress.wrongCount > 0) {
-            "History · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed"
+            tr(
+                "History · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                "Riwayat · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
+            )
         } else {
-            "How well did you remember?"
+            tr("How well did you remember?", "Seberapa baik kamu mengingatnya?")
         }
 
         Text(

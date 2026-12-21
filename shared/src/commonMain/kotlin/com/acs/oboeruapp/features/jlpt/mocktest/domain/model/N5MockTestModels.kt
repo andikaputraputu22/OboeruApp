@@ -1,5 +1,6 @@
 package com.acs.oboeruapp.features.jlpt.mocktest.domain.model
 
+import com.acs.oboeruapp.core.i18n.AppLanguage
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.grammar.quiz.GrammarQuizMode
 import com.acs.oboeruapp.features.jlpt.grammar.quiz.GrammarQuizQuestion
@@ -80,16 +81,20 @@ sealed interface MockTestQuestion {
     val skill: MockTestSkill
     val modeBadge: String
 
+    fun localizedModeBadge(language: AppLanguage): String
+
     data class Vocab(
         val question: VocabQuizQuestion,
     ) : MockTestQuestion {
         override val id: String = "mock_v_${question.target.item.id}_${question.direction.name}"
         override val section: MockTestSection = MockTestSection.LANGUAGE_KNOWLEDGE
         override val skill: MockTestSkill = MockTestSkill.VOCAB
-        override val modeBadge: String = when (question.direction) {
-            VocabQuizDirection.JP_TO_MEANING -> "VOCAB · JP → EN"
-            VocabQuizDirection.MEANING_TO_JP -> "VOCAB · EN → JP"
-            VocabQuizDirection.AUDIO_TO_MEANING -> "VOCAB · LISTEN"
+        override val modeBadge: String = localizedModeBadge(AppLanguage.DEFAULT)
+
+        override fun localizedModeBadge(language: AppLanguage): String = when (question.direction) {
+            VocabQuizDirection.JP_TO_MEANING -> language.tr("VOCAB · JP → EN", "KOSAKATA · JP → ARTI")
+            VocabQuizDirection.MEANING_TO_JP -> language.tr("VOCAB · EN → JP", "KOSAKATA · ARTI → JP")
+            VocabQuizDirection.AUDIO_TO_MEANING -> language.tr("VOCAB · LISTEN", "KOSAKATA · DENGARKAN")
         }
     }
 
@@ -99,9 +104,11 @@ sealed interface MockTestQuestion {
         override val id: String = "mock_k_${question.target.item.id}_${question.direction.name}"
         override val section: MockTestSection = MockTestSection.LANGUAGE_KNOWLEDGE
         override val skill: MockTestSkill = MockTestSkill.KANJI
-        override val modeBadge: String = when (question.direction) {
-            KanjiQuizDirection.KANJI_TO_MEANING -> "KANJI · MEANING"
-            KanjiQuizDirection.KANJI_TO_READING -> "KANJI · READING"
+        override val modeBadge: String = localizedModeBadge(AppLanguage.DEFAULT)
+
+        override fun localizedModeBadge(language: AppLanguage): String = when (question.direction) {
+            KanjiQuizDirection.KANJI_TO_MEANING -> language.tr("KANJI · MEANING", "KANJI · ARTI")
+            KanjiQuizDirection.KANJI_TO_READING -> language.tr("KANJI · READING", "KANJI · BACAAN")
         }
     }
 
@@ -111,9 +118,11 @@ sealed interface MockTestQuestion {
         override val id: String = "mock_g_${question.target.item.id}_${question.mode.name}"
         override val section: MockTestSection = MockTestSection.GRAMMAR
         override val skill: MockTestSkill = MockTestSkill.GRAMMAR
-        override val modeBadge: String = when (question.mode) {
-            GrammarQuizMode.FILL_BLANK -> "GRAMMAR · FILL BLANK"
-            GrammarQuizMode.MEANING_TO_PATTERN -> "GRAMMAR · PATTERN"
+        override val modeBadge: String = localizedModeBadge(AppLanguage.DEFAULT)
+
+        override fun localizedModeBadge(language: AppLanguage): String = when (question.mode) {
+            GrammarQuizMode.FILL_BLANK -> language.tr("GRAMMAR · FILL BLANK", "TATA BAHASA · ISI KOSONG")
+            GrammarQuizMode.MEANING_TO_PATTERN -> language.tr("GRAMMAR · PATTERN", "TATA BAHASA · POLA")
         }
     }
 
@@ -127,8 +136,12 @@ sealed interface MockTestQuestion {
         override val id: String = "mock_r_${passage.id}_${question.id}"
         override val section: MockTestSection = MockTestSection.READING
         override val skill: MockTestSkill = MockTestSkill.READING
-        override val modeBadge: String =
-            "READING · PASSAGE $passageIndex ($questionNumberInPassage/$totalQuestionsInPassage)"
+        override val modeBadge: String = localizedModeBadge(AppLanguage.DEFAULT)
+
+        override fun localizedModeBadge(language: AppLanguage): String = language.tr(
+            "READING · PASSAGE $passageIndex ($questionNumberInPassage/$totalQuestionsInPassage)",
+            "MEMBACA · BACAAN $passageIndex ($questionNumberInPassage/$totalQuestionsInPassage)",
+        )
     }
 }
 

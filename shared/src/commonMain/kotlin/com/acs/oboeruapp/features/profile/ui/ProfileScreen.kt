@@ -30,8 +30,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.designsystem.components.LanguageBottomSheet
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
+import com.acs.oboeruapp.core.i18n.AppLanguage
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.localizedLabel
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.profile.ProfileViewModel
 import com.acs.oboeruapp.features.profile.ui.components.AppearanceBottomSheet
 import com.acs.oboeruapp.features.profile.ui.components.DailyReminderBottomSheet
@@ -59,7 +64,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun ProfileScreen(
     modifier: Modifier = Modifier,
     viewModel: ProfileViewModel = koinViewModel(),
-    title: String = "Profile",
+    title: String? = null,
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     onBackClick: () -> Unit = {},
@@ -73,9 +78,11 @@ fun ProfileScreen(
     onAboutClick: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val language = LocalAppLanguage.current
     var showLogoutDialog by remember { mutableStateOf(false) }
     var showDataSyncSheet by remember { mutableStateOf(false) }
     var showAppearanceSheet by remember { mutableStateOf(false) }
+    var showLanguageSheet by remember { mutableStateOf(false) }
     var showNotificationsSheet by remember { mutableStateOf(false) }
 
     ProfileScreenContent(
@@ -85,10 +92,11 @@ fun ProfileScreen(
         photoUrl = uiState.photoUrl,
         isSigningOut = uiState.isSigningOut,
         errorMessage = uiState.errorMessage,
-        themeModeLabel = uiState.themeMode.label,
-        reminderRowTrailingText = uiState.reminderRowTrailingText,
+        themeModeLabel = uiState.themeMode.localizedLabel(language),
+        languageLabel = uiState.appLanguage.nativeName,
+        reminderRowTrailingText = uiState.reminderConfig.summaryLabel(language),
         syncRowTrailingText = uiState.syncRowTrailingText,
-        title = title,
+        title = title ?: tr("Profile", "Profil"),
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
         onBackClick = onBackClick,
@@ -96,7 +104,10 @@ fun ProfileScreen(
             showAppearanceSheet = true
             onAppearanceClick()
         },
-        onLanguageClick = onLanguageClick,
+        onLanguageClick = {
+            showLanguageSheet = true
+            onLanguageClick()
+        },
         onNotificationsClick = {
             viewModel.refreshReminderPermission()
             showNotificationsSheet = true
@@ -122,12 +133,20 @@ fun ProfileScreen(
         )
     }
 
+    if (showLanguageSheet) {
+        LanguageBottomSheet(
+            selectedLanguage = uiState.appLanguage,
+            onSelectLanguage = viewModel::onLanguageSelected,
+            onDismiss = { showLanguageSheet = false },
+        )
+    }
+
     if (showNotificationsSheet) {
         DailyReminderBottomSheet(
             config = uiState.reminderConfig,
             permissionState = uiState.reminderPermissionState,
             isUpdating = uiState.isUpdatingReminder,
-            errorMessage = uiState.reminderErrorMessage,
+            error = uiState.reminderError,
             deniedAttentionTick = uiState.reminderDeniedAttentionTick,
             onToggleEnabled = viewModel::onToggleReminder,
             onSelectTime = viewModel::onSelectReminderTime,
@@ -144,6 +163,7 @@ fun ProfileScreen(
             syncStatus = uiState.syncStatus,
             lastSyncedLabel = uiState.lastSyncedLabel,
             pendingSyncCount = uiState.pendingSyncCount,
+            syncErrorKind = uiState.syncErrorKind,
             syncErrorMessage = uiState.syncErrorMessage,
             onSyncNow = viewModel::syncNow,
             onDismiss = { showDataSyncSheet = false },
@@ -156,13 +176,16 @@ fun ProfileScreen(
             containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Text(
-                    text = "Log out?",
+                    text = tr("Log out?", "Keluar dari akun?"),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             },
             text = {
                 Text(
-                    text = "You'll need to sign in again to access your account.",
+                    text = tr(
+                        "You'll need to sign in again to access your account.",
+                        "Kamu perlu masuk kembali untuk mengakses akunmu.",
+                    ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
@@ -174,7 +197,7 @@ fun ProfileScreen(
                     }
                 ) {
                     Text(
-                        text = "Log out",
+                        text = tr("Log out", "Keluar"),
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
@@ -182,7 +205,7 @@ fun ProfileScreen(
             dismissButton = {
                 TextButton(onClick = { showLogoutDialog = false }) {
                     Text(
-                        text = "Cancel",
+                        text = tr("Cancel", "Batal"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -200,6 +223,7 @@ private fun ProfileScreenContent(
     isSigningOut: Boolean = false,
     errorMessage: String? = null,
     themeModeLabel: String = ThemeMode.SYSTEM.label,
+    languageLabel: String = AppLanguage.DEFAULT.nativeName,
     reminderRowTrailingText: String = "Off",
     syncRowTrailingText: String = "Sync",
     title: String = "Profile",
@@ -262,9 +286,9 @@ private fun ProfileScreenContent(
 
         // 1. App Section
         item(key = "section_app") {
-            ProfileSection(title = "App") {
+            ProfileSection(title = tr("App", "Aplikasi")) {
                 ProfileItemRow(
-                    title = "Appearance",
+                    title = tr("Appearance", "Tampilan"),
                     icon = Res.drawable.ic_palette,
                     onClick = onAppearanceClick,
                     trailingText = themeModeLabel,
@@ -272,15 +296,15 @@ private fun ProfileScreenContent(
                 )
                 ProfileItemDivider()
                 ProfileItemRow(
-                    title = "Language",
+                    title = tr("Language", "Bahasa"),
                     icon = Res.drawable.ic_language,
                     onClick = onLanguageClick,
-                    trailingText = "English",
+                    trailingText = languageLabel,
                     trailingIcon = Res.drawable.ic_arrow_right,
                 )
                 ProfileItemDivider()
                 ProfileItemRow(
-                    title = "Daily reminder",
+                    title = tr("Daily reminder", "Pengingat harian"),
                     icon = Res.drawable.ic_notification,
                     onClick = onNotificationsClick,
                     trailingText = reminderRowTrailingText,
@@ -291,16 +315,16 @@ private fun ProfileScreenContent(
 
         // 2. Account Section
         item(key = "section_account") {
-            ProfileSection(title = "Account") {
+            ProfileSection(title = tr("Account", "Akun")) {
                 ProfileItemRow(
-                    title = "Account information",
+                    title = tr("Account information", "Informasi akun"),
                     icon = Res.drawable.ic_person,
                     onClick = onAccountInfoClick,
                     trailingIcon = Res.drawable.ic_arrow_right,
                 )
                 ProfileItemDivider()
                 ProfileItemRow(
-                    title = "Data & sync",
+                    title = tr("Data & sync", "Data & sinkronisasi"),
                     icon = Res.drawable.ic_database,
                     onClick = onDataSyncClick,
                     trailingText = syncRowTrailingText,
@@ -311,23 +335,23 @@ private fun ProfileScreenContent(
 
         // 3. About Section
         item(key = "section_about") {
-            ProfileSection(title = "About") {
+            ProfileSection(title = tr("About", "Tentang")) {
                 ProfileItemRow(
-                    title = "Rate Oboeru",
+                    title = tr("Rate Oboeru", "Beri nilai Oboeru"),
                     icon = Res.drawable.ic_star,
                     onClick = onRateClick,
                     trailingIcon = Res.drawable.ic_external_link,
                 )
                 ProfileItemDivider()
                 ProfileItemRow(
-                    title = "Send feedback",
+                    title = tr("Send feedback", "Kirim masukan"),
                     icon = Res.drawable.ic_feedback,
                     onClick = onSendFeedbackClick,
                     trailingIcon = Res.drawable.ic_arrow_right,
                 )
                 ProfileItemDivider()
                 ProfileItemRow(
-                    title = "About Oboeru",
+                    title = tr("About Oboeru", "Tentang Oboeru"),
                     icon = Res.drawable.ic_info,
                     onClick = onAboutClick,
                     trailingText = "v1.0.0",
@@ -357,7 +381,7 @@ private fun ProfileScreenContent(
                 border = BorderStroke(1.dp, OboeruTheme.colors.cardBorder),
             ) {
                 ProfileItemRow(
-                    title = if (isSigningOut) "Logging out..." else "Log out",
+                    title = if (isSigningOut) tr("Logging out...", "Sedang keluar...") else tr("Log out", "Keluar"),
                     icon = Res.drawable.ic_logout,
                     onClick = onLogoutClick,
                     enabled = !isSigningOut,

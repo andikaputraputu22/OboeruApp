@@ -43,6 +43,7 @@ import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.grammar.domain.model.GrammarExample
 import com.acs.oboeruapp.features.jlpt.grammar.domain.model.GrammarItemWithProgress
 
@@ -131,14 +132,17 @@ private fun GrammarCardFrontFace(
     val colors = OboeruTheme.colors
     val item = itemWithProgress.item
     val headerLabel = if (unitNumber != null) {
-        "Unit $unitNumber · ${item.level.displayLabel} Grammar"
+        tr(
+            "Unit $unitNumber · ${item.level.displayLabel} Grammar",
+            "Unit $unitNumber · Tata Bahasa ${item.level.displayLabel}",
+        )
     } else {
-        "${item.level.displayLabel} Grammar"
+        tr("${item.level.displayLabel} Grammar", "Tata Bahasa ${item.level.displayLabel}")
     }
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> "Mastered" to colors.emerald
-        ProgressStatus.LEARNING -> "Learning" to colors.amber
-        ProgressStatus.NEW -> "New" to MaterialTheme.colorScheme.onSurfaceVariant
+        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     val patternFontSize = when {
@@ -197,7 +201,10 @@ private fun GrammarCardFrontFace(
             Spacer(Modifier.height(16.dp))
 
             Text(
-                text = "Recall the meaning & how to form it",
+                text = tr(
+                    "Recall the meaning & how to form it",
+                    "Ingat kembali arti & pola pembentukannya",
+                ),
                 fontSize = 13.5.sp,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -206,7 +213,7 @@ private fun GrammarCardFrontFace(
         }
 
         Text(
-            text = "Tap card to reveal",
+            text = tr("Tap card to reveal", "Ketuk kartu untuk melihat jawaban"),
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
@@ -236,7 +243,7 @@ private fun GrammarCardBackFace(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "${item.level.displayLabel} Grammar",
+                text = tr("${item.level.displayLabel} Grammar", "Tata Bahasa ${item.level.displayLabel}"),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -309,7 +316,7 @@ private fun GrammarCardBackFace(
                     .padding(horizontal = 12.dp, vertical = 9.dp),
             ) {
                 Text(
-                    text = "FORMATION",
+                    text = tr("FORMATION", "POLA PEMBENTUKAN"),
                     fontSize = 9.5.sp,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 1.sp,
@@ -353,7 +360,7 @@ private fun GrammarCardBackFace(
                     verticalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
                     Text(
-                        text = "EXAMPLES",
+                        text = tr("EXAMPLES", "CONTOH"),
                         fontSize = 9.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 1.sp,
@@ -381,9 +388,12 @@ private fun GrammarCardBackFace(
         }
 
         val footerText = if (itemWithProgress.correctCount > 0 || itemWithProgress.wrongCount > 0) {
-            "History · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed"
+            tr(
+                "History · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                "Riwayat · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
+            )
         } else {
-            "How well did you remember?"
+            tr("How well did you remember?", "Seberapa baik kamu mengingatnya?")
         }
 
         Text(
@@ -445,7 +455,7 @@ private fun GrammarFlashcardExampleRow(
             accentColor = accentColor,
             size = 32.dp,
             iconSize = 15.dp,
-            contentDescription = "Play example sentence",
+            contentDescription = tr("Play example sentence", "Putar contoh kalimat"),
         )
     }
 }

@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
@@ -141,7 +142,11 @@ fun OverallKanaMasteryBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (allMastered) "Kana complete" else "Kana mastery",
+                    text = if (allMastered) {
+                        tr("Kana complete", "Kana tuntas")
+                    } else {
+                        tr("Kana mastery", "Penguasaan Kana")
+                    },
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = if (allMastered) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -166,7 +171,7 @@ fun OverallKanaMasteryBanner(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "mastered",
+                        text = tr("mastered", "dikuasai"),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -189,7 +194,7 @@ fun OverallKanaMasteryBanner(
                 if (learningCount > 0) {
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "$learningCount learning",
+                        text = tr("$learningCount learning", "$learningCount dipelajari"),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -249,7 +254,10 @@ fun OverallKanaMasteryBanner(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "Today's review · $dueReviewCount $unit due",
+                        text = tr(
+                            "Today's review · $dueReviewCount $unit due",
+                            "Ulasan hari ini · $dueReviewCount jatuh tempo",
+                        ),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -260,7 +268,7 @@ fun OverallKanaMasteryBanner(
                 Spacer(Modifier.width(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Review",
+                        text = tr("Review", "Ulas"),
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.orange,
@@ -330,8 +338,15 @@ fun KanaTopicCatalogCard(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(Modifier.height(2.dp))
+                val localizedSubtitle = when (item.script) {
+                    KanaScript.HIRAGANA -> tr("Basic, Dakuten & Yoon", "Dasar, Dakuten & Yoon")
+                    KanaScript.KATAKANA -> tr("Loanwords & foreign sounds", "Kata serapan & bunyi asing")
+                }
                 Text(
-                    text = "${item.masteredCount} / ${item.totalCount} mastered · ${item.subtitle}",
+                    text = tr(
+                        "${item.masteredCount} / ${item.totalCount} mastered · $localizedSubtitle",
+                        "${item.masteredCount} / ${item.totalCount} dikuasai · $localizedSubtitle",
+                    ),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -422,14 +437,17 @@ fun KanaTopicActivitiesBottomSheet(
 
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
-                    contentDescription = "Close",
+                    contentDescription = tr("Close", "Tutup"),
                     onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }
 
             Text(
-                text = "${item.masteredCount} / ${item.totalCount} mastered · Choose how to study",
+                text = tr(
+                    "${item.masteredCount} / ${item.totalCount} mastered · Choose how to study",
+                    "${item.masteredCount} / ${item.totalCount} dikuasai · Pilih cara belajar",
+                ),
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -444,8 +462,11 @@ fun KanaTopicActivitiesBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 TopicActivityRow(
-                    title = "Character Table",
-                    description = "Interactive character reference & mastery",
+                    title = tr("Character Table", "Tabel Karakter"),
+                    description = tr(
+                        "Interactive character reference & mastery",
+                        "Referensi karakter interaktif & penguasaan",
+                    ),
                     icon = Res.drawable.ic_chart,
                     accentColor = accentColor,
                     isPinnedOnHome = item.pinnedBlockIdsByActivity.containsKey(DeckActivityType.CHART),
@@ -456,8 +477,11 @@ fun KanaTopicActivitiesBottomSheet(
                 )
 
                 TopicActivityRow(
-                    title = "Flashcards",
-                    description = "3D flip cards with spaced repetition",
+                    title = tr("Flashcards", "Kartu Belajar"),
+                    description = tr(
+                        "3D flip cards with spaced repetition",
+                        "Kartu balik 3D dengan pengulangan berjarak",
+                    ),
                     icon = Res.drawable.ic_book,
                     accentColor = accentColor,
                     isPinnedOnHome = item.pinnedBlockIdsByActivity.containsKey(DeckActivityType.FLASHCARD),
@@ -468,8 +492,11 @@ fun KanaTopicActivitiesBottomSheet(
                 )
 
                 TopicActivityRow(
-                    title = "Quiz",
-                    description = "Multiple-choice recognition practice",
+                    title = tr("Quiz", "Kuis"),
+                    description = tr(
+                        "Multiple-choice recognition practice",
+                        "Latihan pengenalan pilihan ganda",
+                    ),
                     icon = Res.drawable.ic_play,
                     accentColor = accentColor,
                     isPinnedOnHome = item.pinnedBlockIdsByActivity.containsKey(DeckActivityType.QUIZ),
@@ -547,7 +574,7 @@ private fun TopicActivityRow(
                     .padding(horizontal = 8.dp, vertical = 3.dp),
             ) {
                 Text(
-                    text = "Home",
+                    text = tr("Home", "Beranda"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     color = colors.emerald,
@@ -601,7 +628,7 @@ fun JlptLevelComingSoonContent(
         Spacer(Modifier.height(14.dp))
 
         Text(
-            text = "Coming Soon",
+            text = tr("Coming Soon", "Segera Hadir"),
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,

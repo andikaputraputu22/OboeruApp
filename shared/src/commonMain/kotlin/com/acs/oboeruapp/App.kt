@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +36,8 @@ import androidx.navigation.toRoute
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.designsystem.theme.PlatformSystemBarEffect
 import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
+import com.acs.oboeruapp.core.i18n.AppLanguage
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.deck.DeckManagerViewModel
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
@@ -97,25 +100,31 @@ fun App(
     }
 
     OboeruTheme(darkTheme = isDarkTheme) {
-        val startDestination = appUiState.initialDestination
-        val isReady = startDestination != null && appUiState.isThemeLoaded
+        CompositionLocalProvider(LocalAppLanguage provides appUiState.appLanguage) {
+            val startDestination = appUiState.initialDestination
+            val isReady = startDestination != null &&
+                appUiState.isThemeLoaded &&
+                appUiState.isLanguageLoaded
 
-        LaunchedEffect(isReady) {
-            if (isReady) {
-                onAppReady()
+            LaunchedEffect(isReady) {
+                if (isReady) {
+                    onAppReady()
+                }
             }
-        }
 
-        Surface(
-            modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
-        ) {
-            if (startDestination != null && appUiState.isThemeLoaded) {
-                OboeruNavContent(
-                    startDestination = startDestination,
-                    authState = appUiState.authState,
-                    onCompleteOnboarding = appViewModel::completeOnboarding,
-                )
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {
+                if (startDestination != null && appUiState.isThemeLoaded && appUiState.isLanguageLoaded) {
+                    OboeruNavContent(
+                        startDestination = startDestination,
+                        authState = appUiState.authState,
+                        appLanguage = appUiState.appLanguage,
+                        onSelectLanguage = appViewModel::setLanguage,
+                        onCompleteOnboarding = appViewModel::completeOnboarding,
+                    )
+                }
             }
         }
     }
@@ -125,6 +134,8 @@ fun App(
 private fun OboeruNavContent(
     startDestination: Screen,
     authState: AuthState,
+    appLanguage: AppLanguage,
+    onSelectLanguage: (AppLanguage) -> Unit,
     onCompleteOnboarding: () -> Unit,
 ) {
     val navController = rememberNavController()
@@ -199,6 +210,8 @@ private fun OboeruNavContent(
                 OnboardingScreen(
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    currentLanguage = appLanguage,
+                    onSelectLanguage = onSelectLanguage,
                     onFinishOnboarding = {
                         onCompleteOnboarding()
                         navController.navigate(Screen.Landing) {
@@ -230,6 +243,8 @@ private fun OboeruNavContent(
                 LandingScreen(
                     topBarPadding = innerPadding.calculateTopPadding(),
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
+                    currentLanguage = appLanguage,
+                    onSelectLanguage = onSelectLanguage,
                     onAppleSignInClick = navigateToHome,
                     onLoginSuccess = navigateToHome,
                 )

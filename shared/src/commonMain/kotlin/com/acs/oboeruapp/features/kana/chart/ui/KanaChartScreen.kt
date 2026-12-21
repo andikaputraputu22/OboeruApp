@@ -47,6 +47,7 @@ import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.kana.chart.KanaChartGridBuilder
 import com.acs.oboeruapp.features.kana.chart.KanaChartRow
 import com.acs.oboeruapp.features.kana.chart.KanaChartViewModel
@@ -144,7 +145,7 @@ private fun KanaChartScreenContent(
     ) {
         item(key = "top_bar") {
             ProfileTopBar(
-                title = "Character Table",
+                title = tr("Character Table", "Tabel Karakter"),
                 onBackClick = onBackClick,
             )
         }
@@ -261,7 +262,11 @@ private fun KanaMasteryBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (script == KanaScript.HIRAGANA) "Hiragana mastery" else "Katakana mastery",
+                    text = if (script == KanaScript.HIRAGANA) {
+                        tr("Hiragana mastery", "Penguasaan Hiragana")
+                    } else {
+                        tr("Katakana mastery", "Penguasaan Katakana")
+                    },
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = if (allMastered) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -286,7 +291,7 @@ private fun KanaMasteryBanner(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "mastered",
+                        text = tr("mastered", "dikuasai"),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -309,7 +314,7 @@ private fun KanaMasteryBanner(
                 if (learningCount > 0) {
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "$learningCount learning",
+                        text = tr("$learningCount learning", "$learningCount dipelajari"),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -345,13 +350,11 @@ private fun CategoryChipRow(
     onSelectCategory: (KanaCategory) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val options = remember {
-        listOf(
-            KanaCategory.BASIC to "Basic (46)",
-            KanaCategory.DAKUTEN to "Dakuten (25)",
-            KanaCategory.YOON to "Yoon (33)",
-        )
-    }
+    val options = listOf(
+        KanaCategory.BASIC to tr("Basic (46)", "Dasar (46)"),
+        KanaCategory.DAKUTEN to "Dakuten (25)",
+        KanaCategory.YOON to "Yoon (33)",
+    )
 
     OboeruSegmentedSwitcher(
         options = options,

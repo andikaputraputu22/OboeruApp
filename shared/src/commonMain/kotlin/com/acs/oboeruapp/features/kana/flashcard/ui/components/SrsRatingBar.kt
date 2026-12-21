@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.SrsRating
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.kana.flashcard.SrsIntervalHints
 
 @Composable
@@ -55,7 +56,7 @@ fun SrsRatingBar(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Reveal Answer",
+                    text = tr("Reveal Answer", "Lihat Jawaban"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,
@@ -69,7 +70,7 @@ fun SrsRatingBar(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 SrsRatingButton(
-                    title = "Again",
+                    title = tr("Again", "Ulangi"),
                     intervalHint = intervalHints?.againLabel ?: "10m",
                     accentColor = colors.softRed,
                     enabled = !isSubmitting,
@@ -78,7 +79,7 @@ fun SrsRatingBar(
                 )
 
                 SrsRatingButton(
-                    title = "Good",
+                    title = tr("Good", "Baik"),
                     intervalHint = intervalHints?.goodLabel ?: "1d",
                     accentColor = goodAccentColor,
                     enabled = !isSubmitting,
@@ -87,7 +88,7 @@ fun SrsRatingBar(
                 )
 
                 SrsRatingButton(
-                    title = "Easy",
+                    title = tr("Easy", "Mudah"),
                     intervalHint = intervalHints?.easyLabel ?: "7d",
                     accentColor = colors.emerald,
                     enabled = !isSubmitting,

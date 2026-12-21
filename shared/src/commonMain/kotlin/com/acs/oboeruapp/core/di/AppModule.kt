@@ -2,6 +2,7 @@ package com.acs.oboeruapp.core.di
 
 import com.acs.oboeruapp.AppViewModel
 import com.acs.oboeruapp.core.data.local.KanaDatabaseSeeder
+import com.acs.oboeruapp.core.data.local.LanguagePreferencesStore
 import com.acs.oboeruapp.core.data.local.N5GrammarSeeder
 import com.acs.oboeruapp.core.data.local.N5KanjiSeeder
 import com.acs.oboeruapp.core.data.local.N5ReadingSeeder
@@ -149,6 +150,8 @@ val viewModelModule = module {
             onboardingRepository = get(),
             syncManager = get(),
             themePreferencesStore = get(),
+            languagePreferencesStore = get(),
+            studyReminderController = get(),
         )
     }
     viewModel {
@@ -351,6 +354,7 @@ val viewModelModule = module {
             authRepository = get(),
             syncManager = get(),
             themePreferencesStore = get(),
+            languagePreferencesStore = get(),
             studyReminderController = get(),
             timeProvider = get(),
         )
@@ -368,6 +372,7 @@ val databaseModule = module {
     single { StarterBlockSeedState() }
     single { SyncPreferencesStore(dataStore = get()) }
     single { ThemePreferencesStore(dataStore = get()) }
+    single { LanguagePreferencesStore(dataStore = get()) }
     single { StudyPreferencesStore(dataStore = get()) }
     single { ReminderPreferencesStore(dataStore = get()) }
     single {

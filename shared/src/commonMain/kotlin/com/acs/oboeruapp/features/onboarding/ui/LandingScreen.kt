@@ -18,6 +18,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.SpanStyle
@@ -31,7 +34,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.designsystem.components.LanguageBottomSheet
+import com.acs.oboeruapp.core.designsystem.components.LanguagePillButton
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.AppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.auth.AuthViewModel
 import com.acs.oboeruapp.features.onboarding.ui.components.AppleSignInButton
 import com.acs.oboeruapp.features.onboarding.ui.components.GoogleSignInButton
@@ -44,10 +51,13 @@ fun LandingScreen(
     viewModel: AuthViewModel = koinViewModel(),
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
+    currentLanguage: AppLanguage = AppLanguage.DEFAULT,
+    onSelectLanguage: (AppLanguage) -> Unit = {},
     onAppleSignInClick: () -> Unit = {},
     onLoginSuccess: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var showLanguageSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(uiState.isAuthenticated) {
         if (uiState.isAuthenticated) {
@@ -59,11 +69,21 @@ fun LandingScreen(
         modifier = modifier,
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
+        currentLanguage = currentLanguage,
         isSigningIn = uiState.isSigningIn,
         errorMessage = uiState.errorMessage,
+        onLanguageClick = { showLanguageSheet = true },
         onAppleSignInClick = onAppleSignInClick,
         onGoogleSignInClick = viewModel::signInWithGoogle,
     )
+
+    if (showLanguageSheet) {
+        LanguageBottomSheet(
+            selectedLanguage = currentLanguage,
+            onSelectLanguage = onSelectLanguage,
+            onDismiss = { showLanguageSheet = false },
+        )
+    }
 }
 
 @Composable
@@ -71,8 +91,10 @@ private fun LandingScreenContent(
     modifier: Modifier = Modifier,
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
+    currentLanguage: AppLanguage = AppLanguage.DEFAULT,
     isSigningIn: Boolean = false,
     errorMessage: String? = null,
+    onLanguageClick: () -> Unit = {},
     onAppleSignInClick: () -> Unit = {},
     onGoogleSignInClick: () -> Unit = {},
 ) {
@@ -101,6 +123,19 @@ private fun LandingScreenContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
+        // Top-right Language Selector Pill
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp),
+        ) {
+            LanguagePillButton(
+                language = currentLanguage,
+                onClick = onLanguageClick,
+                modifier = Modifier.align(Alignment.CenterEnd),
+            )
+        }
+
         // Upper / Center Area: Prominent Kanji Logo ("覚") + Brand Title
         Box(
             modifier = Modifier
@@ -132,7 +167,10 @@ private fun LandingScreenContent(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = "Your Japanese Learning Journey.",
+                    text = tr(
+                        "Your Japanese Learning Journey.",
+                        "Perjalanan Belajar Bahasa Jepangmu.",
+                    ),
                     fontSize = 15.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -145,8 +183,13 @@ private fun LandingScreenContent(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (!errorMessage.isNullOrBlank()) {
+                val localizedError = if (errorMessage == "Failed to sign in with Google.") {
+                    tr("Failed to sign in with Google.", "Gagal masuk dengan Google.")
+                } else {
+                    errorMessage
+                }
                 Text(
-                    text = errorMessage,
+                    text = localizedError,
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.error,
                     textAlign = TextAlign.Center,
@@ -180,8 +223,13 @@ private fun LandingScreenContent(
 
             // Terms & Privacy Note
             val linkColor = MaterialTheme.colorScheme.onBackground
+            val termsPrefix = tr("By continuing, you agree to the ", "Dengan melanjutkan, kamu menyetujui ")
+            val termsLabel = tr("Terms of Use", "Ketentuan Penggunaan")
+            val termsMiddle = tr(" and acknowledge the ", " dan memahami ")
+            val privacyLabel = tr("Privacy Policy", "Kebijakan Privasi")
+            val termsSuffix = tr(" provided by Oboeru.", " dari Oboeru.")
             val termsText = buildAnnotatedString {
-                append("By continuing, you agree to the ")
+                append(termsPrefix)
                 withStyle(
                     SpanStyle(
                         color = linkColor,
@@ -189,9 +237,9 @@ private fun LandingScreenContent(
                         textDecoration = TextDecoration.Underline,
                     ),
                 ) {
-                    append("Terms of Use")
+                    append(termsLabel)
                 }
-                append(" and acknowledge the ")
+                append(termsMiddle)
                 withStyle(
                     SpanStyle(
                         color = linkColor,
@@ -199,9 +247,9 @@ private fun LandingScreenContent(
                         textDecoration = TextDecoration.Underline,
                     ),
                 ) {
-                    append("Privacy Policy")
+                    append(privacyLabel)
                 }
-                append(" provided by Oboeru.")
+                append(termsSuffix)
             }
 
             Text(

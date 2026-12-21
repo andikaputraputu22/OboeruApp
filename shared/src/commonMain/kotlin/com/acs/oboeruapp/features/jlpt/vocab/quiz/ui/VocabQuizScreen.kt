@@ -60,6 +60,7 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
@@ -159,11 +160,13 @@ private fun VocabQuizScreenContent(
     val colors = OboeruTheme.colors
     val accentColor = colors.sky
     val progressAccent = if (uiState.isSessionComplete) colors.emerald else accentColor
-    val topBarTitle = uiState.unit?.let { "Unit ${it.unitNumber} Quiz" } ?: "Vocab Quiz"
+    val topBarTitle = uiState.unit?.let {
+        tr("Unit ${it.unitNumber} Quiz", "Kuis Unit ${it.unitNumber}")
+    } ?: tr("Vocab Quiz", "Kuis Kosakata")
     val modeLabel = when {
-        uiState.isMissedReviewMode -> "MISSED REVIEW"
+        uiState.isMissedReviewMode -> tr("MISSED REVIEW", "ULAS YANG SALAH")
         uiState.unit != null -> "${uiState.unit.level.displayLabel} · ${uiState.unit.title.uppercase()}"
-        else -> "VOCABULARY QUIZ"
+        else -> tr("VOCABULARY QUIZ", "KUIS KOSAKATA")
     }
     val counterText = when {
         uiState.isLoading -> null
@@ -178,12 +181,15 @@ private fun VocabQuizScreenContent(
 
     if (uiState.isSessionComplete) {
         val completionTitle = if (uiState.isMissedReviewMode) {
-            "Review Complete!"
+            tr("Review Complete!", "Ulasan Selesai!")
         } else {
-            "Quiz Complete!"
+            tr("Quiz Complete!", "Kuis Selesai!")
         }
-        val unitName = uiState.unit?.title ?: "vocabulary"
-        val completionSubtitle = "You answered ${uiState.correctCount} of ${uiState.completedCount} $unitName questions correctly"
+        val unitName = uiState.unit?.title ?: tr("vocabulary", "kosakata")
+        val completionSubtitle = tr(
+            "You answered ${uiState.correctCount} of ${uiState.completedCount} $unitName questions correctly",
+            "Kamu menjawab ${uiState.correctCount} dari ${uiState.completedCount} soal $unitName dengan benar",
+        )
 
         Column(
             modifier = Modifier
@@ -277,9 +283,11 @@ private fun VocabQuizScreenContent(
 
             Spacer(Modifier.height(12.dp))
 
-            val directionOptions = remember {
-                VocabQuizDirection.entries.map { it to it.label }
-            }
+            val directionOptions = listOf(
+                VocabQuizDirection.JP_TO_MEANING to tr("JP → Meaning", "JP → Arti"),
+                VocabQuizDirection.MEANING_TO_JP to tr("Meaning → JP", "Arti → JP"),
+                VocabQuizDirection.AUDIO_TO_MEANING to tr("Listen", "Dengarkan"),
+            )
             OboeruSegmentedSwitcher(
                 options = directionOptions,
                 selectedOption = uiState.direction,
@@ -309,7 +317,10 @@ private fun VocabQuizScreenContent(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "No vocabulary words available in this unit yet.",
+                            text = tr(
+                                "No vocabulary words available in this unit yet.",
+                                "Belum ada kosakata di unit ini.",
+                            ),
                             fontSize = 13.5.sp,
                             lineHeight = 20.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -405,7 +416,11 @@ private fun VocabQuizScreenContent(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    text = if (uiState.isLastQuestion) "View Summary" else "Continue",
+                                    text = if (uiState.isLastQuestion) {
+                                        tr("View Summary", "Lihat Ringkasan")
+                                    } else {
+                                        tr("Continue", "Lanjut")
+                                    },
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.ctaContent,
@@ -413,7 +428,7 @@ private fun VocabQuizScreenContent(
                             }
                         } else {
                             Text(
-                                text = "Select the matching answer above",
+                                text = tr("Select the matching answer above", "Pilih jawaban yang tepat di atas"),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
@@ -455,9 +470,9 @@ private fun VocabQuizPromptCard(
     }
 
     val promptInstruction = when (question.direction) {
-        VocabQuizDirection.JP_TO_MEANING -> "Pick the meaning"
-        VocabQuizDirection.MEANING_TO_JP -> "Pick the Japanese word"
-        VocabQuizDirection.AUDIO_TO_MEANING -> "Listen & pick meaning"
+        VocabQuizDirection.JP_TO_MEANING -> tr("Pick the meaning", "Pilih artinya")
+        VocabQuizDirection.MEANING_TO_JP -> tr("Pick the Japanese word", "Pilih kata Jepangnya")
+        VocabQuizDirection.AUDIO_TO_MEANING -> tr("Listen & pick meaning", "Dengarkan & pilih arti")
     }
 
     val wordFontSize = when {
@@ -501,7 +516,7 @@ private fun VocabQuizPromptCard(
                     accentColor = accentColor,
                     size = 32.dp,
                     iconSize = 16.dp,
-                    contentDescription = "Play word pronunciation",
+                    contentDescription = tr("Play word pronunciation", "Putar pelafalan kata"),
                 )
             } else {
                 Text(
@@ -571,9 +586,9 @@ private fun VocabQuizPromptCard(
                     "${item.word} (${item.romaji})"
                 }
                 val primaryFeedback = when {
-                    isCorrect == true -> "Correct · $readingSummary"
-                    question.direction == VocabQuizDirection.MEANING_TO_JP -> "Correct: $readingSummary"
-                    else -> "Correct: $correctAnswer · $readingSummary"
+                    isCorrect == true -> tr("Correct · $readingSummary", "Benar · $readingSummary")
+                    question.direction == VocabQuizDirection.MEANING_TO_JP -> tr("Correct: $readingSummary", "Benar: $readingSummary")
+                    else -> tr("Correct: $correctAnswer · $readingSummary", "Benar: $correctAnswer · $readingSummary")
                 }
 
                 Column(
@@ -640,14 +655,14 @@ private fun VocabQuizPromptCard(
                                 accentColor = accentColor,
                                 size = 30.dp,
                                 iconSize = 15.dp,
-                                contentDescription = "Play example sentence",
+                                contentDescription = tr("Play example sentence", "Putar contoh kalimat"),
                             )
                         }
                     }
                 }
             } else if (isListeningMode) {
                 Text(
-                    text = "Tap the speaker to replay",
+                    text = tr("Tap the speaker to replay", "Ketuk speaker untuk mengulang"),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                 )

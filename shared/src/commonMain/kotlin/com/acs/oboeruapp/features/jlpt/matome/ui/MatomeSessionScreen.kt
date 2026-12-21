@@ -53,6 +53,8 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.shouldDisplayFurigana
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.japanese.KanaRomajiConverter
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
 import com.acs.oboeruapp.features.jlpt.grammar.quiz.GrammarQuizGenerator
 import com.acs.oboeruapp.features.jlpt.grammar.quiz.GrammarQuizMode
@@ -168,8 +170,8 @@ private fun MatomeSessionScreenContent(
     }
 
     val topTitle = when {
-        uiState.isSessionComplete -> "Matome Results"
-        uiState.isPracticeMissedSession -> "Practice Missed"
+        uiState.isSessionComplete -> tr("Matome Results", "Hasil Matome")
+        uiState.isPracticeMissedSession -> tr("Practice Missed", "Latih yang Salah")
         else -> uiState.checkpointSpec?.shortTitle ?: "Matome"
     }
 
@@ -230,7 +232,7 @@ private fun MatomeSessionScreenContent(
                 if (uiState.missedItems.isNotEmpty()) {
                     item(key = "missed_header") {
                         Text(
-                            text = "REVIEW MISSED (${uiState.missedItems.size})",
+                            text = tr("REVIEW MISSED (${uiState.missedItems.size})", "ULAS YANG SALAH (${uiState.missedItems.size})"),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                             letterSpacing = 1.sp,
@@ -254,11 +256,13 @@ private fun MatomeSessionScreenContent(
                             targetValue = uiState.progressFraction,
                             label = "matome_quiz_progress",
                         )
-                        val rangeTag = uiState.checkpointSpec?.unitRangeLabel?.uppercase()
+                        val language = LocalAppLanguage.current
+                        val rangeTag = uiState.checkpointSpec?.localizedUnitRangeLabel(language)?.uppercase()
+                        val badge = activeQuestion.localizedModeBadge(language)
                         val modeLabel = if (rangeTag != null && !uiState.isPracticeMissedSession) {
-                            "${activeQuestion.modeBadge} · $rangeTag"
+                            "$badge · $rangeTag"
                         } else {
-                            activeQuestion.modeBadge
+                            badge
                         }
                         JlptSessionProgressHeader(
                             modeLabel = modeLabel,
@@ -310,7 +314,11 @@ private fun MatomeSessionScreenContent(
                     ),
             ) {
                 MatomePrimaryPillButton(
-                    label = if (uiState.isLastQuestion) "View Summary" else "Continue",
+                    label = if (uiState.isLastQuestion) {
+                        tr("View Summary", "Lihat Ringkasan")
+                    } else {
+                        tr("Continue", "Lanjut")
+                    },
                     onClick = onNextQuestion,
                 )
             }
@@ -409,7 +417,7 @@ private fun MatomeQuestionPromptCard(
                         )
                         Spacer(Modifier.height(10.dp))
                         AudioPillButton(
-                            label = "Listen",
+                            label = tr("Listen", "Dengarkan"),
                             onClick = { onPlayAudio(item.word, false) },
                             accentColor = accentColor,
                         )
@@ -474,7 +482,7 @@ private fun MatomeQuestionPromptCard(
                         )
                         Spacer(Modifier.height(10.dp))
                         AudioPillButton(
-                            label = "Slow",
+                            label = tr("Slow", "Pelan"),
                             onClick = { onPlayAudio(item.word, true) },
                             accentColor = accentColor,
                             neutralStyle = true,
@@ -499,8 +507,8 @@ private fun MatomeQuestionPromptCard(
             is MatomeQuestion.Kanji -> {
                 val item = question.question.target.item
                 val promptHint = when (question.question.direction) {
-                    KanjiQuizDirection.KANJI_TO_MEANING -> "Choose the English meaning"
-                    KanjiQuizDirection.KANJI_TO_READING -> "Choose the Japanese reading"
+                    KanjiQuizDirection.KANJI_TO_MEANING -> tr("Choose the English meaning", "Pilih artinya")
+                    KanjiQuizDirection.KANJI_TO_READING -> tr("Choose the Japanese reading", "Pilih cara bacanya")
                 }
                 Text(
                     text = promptHint,
@@ -585,7 +593,7 @@ private fun MatomeQuestionPromptCard(
 
                     GrammarQuizMode.MEANING_TO_PATTERN -> {
                         Text(
-                            text = "Pick the matching pattern",
+                            text = tr("Pick the matching pattern", "Pilih pola yang sesuai"),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -826,7 +834,7 @@ private fun MatomeSummaryHeroCard(
 
         if (uiState.isNewBest && !uiState.isPracticeMissedSession) {
             Text(
-                text = "New best score",
+                text = tr("New best score", "Skor terbaik baru"),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.amber,
@@ -836,9 +844,9 @@ private fun MatomeSummaryHeroCard(
 
         Text(
             text = when {
-                uiState.isPracticeMissedSession -> "Practice Complete!"
-                passed -> "Checkpoint Passed!"
-                else -> "Keep Practicing!"
+                uiState.isPracticeMissedSession -> tr("Practice Complete!", "Latihan Selesai!")
+                passed -> tr("Checkpoint Passed!", "Pos Lulus!")
+                else -> tr("Keep Practicing!", "Terus Berlatih!")
             },
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
@@ -850,13 +858,19 @@ private fun MatomeSummaryHeroCard(
 
         val subtitle = when {
             uiState.isPracticeMissedSession ->
-                "Missed items review · ${spec?.unitRangeLabel ?: "Matome"}"
+                tr(
+                    "Missed items review · ${spec?.unitRangeLabel ?: "Matome"}",
+                    "Ulas item salah · ${spec?.unitRangeLabel ?: "Matome"}",
+                )
 
             passed ->
                 "${spec?.shortTitle ?: "Matome"} · ${spec?.unitRangeLabel ?: ""}"
 
             else ->
-                "Score ${uiState.passThresholdPercent}%+ to pass ${spec?.shortTitle ?: "this checkpoint"}"
+                tr(
+                    "Score ${uiState.passThresholdPercent}%+ to pass ${spec?.shortTitle ?: "this checkpoint"}",
+                    "Raih ${uiState.passThresholdPercent}%+ untuk lulus ${spec?.shortTitle ?: "pos ini"}",
+                )
         }
         Text(
             text = subtitle,
@@ -876,7 +890,7 @@ private fun MatomeSummaryHeroCard(
                 .padding(horizontal = 14.dp, vertical = 5.dp),
         ) {
             Text(
-                text = "${uiState.accuracyPercent}% accuracy",
+                text = tr("${uiState.accuracyPercent}% accuracy", "${uiState.accuracyPercent}% akurasi"),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = heroAccent,
@@ -890,13 +904,13 @@ private fun MatomeSummaryHeroCard(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             MatomeStatTile(
-                label = "Correct",
+                label = tr("Correct", "Benar"),
                 value = uiState.correctCount.toString(),
                 accentColor = colors.emerald,
                 modifier = Modifier.weight(1f),
             )
             MatomeStatTile(
-                label = "Missed",
+                label = tr("Missed", "Salah"),
                 value = uiState.wrongCount.toString(),
                 accentColor = colors.softRed,
                 modifier = Modifier.weight(1f),
@@ -907,7 +921,10 @@ private fun MatomeSummaryHeroCard(
         if (savedBest != null && !uiState.isPracticeMissedSession) {
             Spacer(Modifier.height(14.dp))
             Text(
-                text = "All-time best: ${savedBest.bestPercent}% (${savedBest.bestScore}/${savedBest.totalQuestions}) · ${savedBest.attemptCount} ${if (savedBest.attemptCount == 1) "attempt" else "attempts"}",
+                text = tr(
+                    "All-time best: ${savedBest.bestPercent}% (${savedBest.bestScore}/${savedBest.totalQuestions}) · ${savedBest.attemptCount} ${if (savedBest.attemptCount == 1) "attempt" else "attempts"}",
+                    "Rekor terbaik: ${savedBest.bestPercent}% (${savedBest.bestScore}/${savedBest.totalQuestions}) · ${savedBest.attemptCount} percobaan",
+                ),
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -974,7 +991,7 @@ private fun MatomeMissedItemCard(
         )
         Spacer(Modifier.height(5.dp))
         Text(
-            text = "Answer: ${item.correctLabel}",
+            text = tr("Answer: ${item.correctLabel}", "Jawaban: ${item.correctLabel}"),
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             color = colors.emerald,
@@ -989,7 +1006,7 @@ private fun MatomeMissedItemCard(
         }
         Spacer(Modifier.height(3.dp))
         Text(
-            text = "You picked: ${item.chosenLabel}",
+            text = tr("You picked: ${item.chosenLabel}", "Pilihanmu: ${item.chosenLabel}"),
             fontSize = 11.5.sp,
             fontWeight = FontWeight.Medium,
             color = colors.softRed.copy(alpha = 0.90f),
@@ -1011,11 +1028,11 @@ private fun MatomeSummaryActions(
     ) {
         if (missedCount > 0) {
             MatomePrimaryPillButton(
-                label = "Practice Missed ($missedCount)",
+                label = tr("Practice Missed ($missedCount)", "Latih yang Salah ($missedCount)"),
                 onClick = onPracticeMissed,
             )
             MatomeSecondaryPillButton(
-                label = "New Mixed Set",
+                label = tr("New Mixed Set", "Set Campuran Baru"),
                 onClick = onRetryCheckpoint,
             )
             Box(
@@ -1027,7 +1044,7 @@ private fun MatomeSummaryActions(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Units",
+                    text = tr("Back to Units", "Kembali ke Unit"),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1035,11 +1052,11 @@ private fun MatomeSummaryActions(
             }
         } else {
             MatomePrimaryPillButton(
-                label = "New Mixed Set",
+                label = tr("New Mixed Set", "Set Campuran Baru"),
                 onClick = onRetryCheckpoint,
             )
             MatomeSecondaryPillButton(
-                label = "Back to Units",
+                label = tr("Back to Units", "Kembali ke Unit"),
                 onClick = onBackClick,
             )
         }
@@ -1120,21 +1137,24 @@ private fun MatomeEmptyCard(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Checkpoint unavailable",
+            text = tr("Checkpoint unavailable", "Pos tidak tersedia"),
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Spacer(Modifier.height(6.dp))
         Text(
-            text = "Could not load questions for this Matome checkpoint. Please return to Units.",
+            text = tr(
+                "Could not load questions for this Matome checkpoint. Please return to Units.",
+                "Gagal memuat soal untuk pos Matome ini. Silakan kembali ke daftar Unit.",
+            ),
             fontSize = 13.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(16.dp))
         MatomeSecondaryPillButton(
-            label = "Back to Units",
+            label = tr("Back to Units", "Kembali ke Unit"),
             onClick = onBackClick,
         )
     }

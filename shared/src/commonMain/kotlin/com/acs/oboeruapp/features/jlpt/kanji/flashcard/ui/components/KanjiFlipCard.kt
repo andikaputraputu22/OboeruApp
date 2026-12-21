@@ -49,6 +49,7 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.japanese.KanaRomajiConverter
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.kanji.domain.model.KanjiExample
 import com.acs.oboeruapp.features.jlpt.kanji.domain.model.KanjiItemWithProgress
 
@@ -136,16 +137,20 @@ private fun KanjiCardFrontFace(
 ) {
     val colors = OboeruTheme.colors
     val item = itemWithProgress.item
-    val strokeLabel = if (item.strokeCount == 1) "1 stroke" else "${item.strokeCount} strokes"
+    val strokeLabel = if (item.strokeCount == 1) {
+        tr("1 stroke", "1 goresan")
+    } else {
+        tr("${item.strokeCount} strokes", "${item.strokeCount} goresan")
+    }
     val headerLabel = if (unitNumber != null) {
         "Unit $unitNumber · $strokeLabel"
     } else {
         strokeLabel
     }
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> "Mastered" to colors.emerald
-        ProgressStatus.LEARNING -> "Learning" to colors.amber
-        ProgressStatus.NEW -> "New" to MaterialTheme.colorScheme.onSurfaceVariant
+        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     Column(
@@ -213,7 +218,7 @@ private fun KanjiCardFrontFace(
         }
 
         Text(
-            text = "Tap card to reveal",
+            text = tr("Tap card to reveal", "Ketuk kartu untuk melihat jawaban"),
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
@@ -232,7 +237,11 @@ private fun KanjiCardBackFace(
 ) {
     val colors = OboeruTheme.colors
     val item = itemWithProgress.item
-    val strokeLabel = if (item.strokeCount == 1) "1 stroke" else "${item.strokeCount} strokes"
+    val strokeLabel = if (item.strokeCount == 1) {
+        tr("1 stroke", "1 goresan")
+    } else {
+        tr("${item.strokeCount} strokes", "${item.strokeCount} goresan")
+    }
 
     Column(
         modifier = modifier.padding(18.dp),
@@ -339,7 +348,7 @@ private fun KanjiCardBackFace(
                     verticalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
                     Text(
-                        text = "EXAMPLE WORDS",
+                        text = tr("EXAMPLE WORDS", "CONTOH KATA"),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 1.sp,
@@ -370,9 +379,12 @@ private fun KanjiCardBackFace(
         }
 
         val footerText = if (itemWithProgress.correctCount > 0 || itemWithProgress.wrongCount > 0) {
-            "History · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed"
+            tr(
+                "History · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                "Riwayat · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
+            )
         } else {
-            "How well did you remember?"
+            tr("How well did you remember?", "Seberapa baik kamu mengingatnya?")
         }
 
         Text(
@@ -478,7 +490,7 @@ private fun FlashcardExampleRow(
             accentColor = accentColor,
             size = 32.dp,
             iconSize = 15.dp,
-            contentDescription = "Play ${example.word}",
+            contentDescription = tr("Play ${example.word}", "Putar ${example.word}"),
         )
     }
 }

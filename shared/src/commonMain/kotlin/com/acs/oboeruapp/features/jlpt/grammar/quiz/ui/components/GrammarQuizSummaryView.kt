@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.grammar.quiz.GrammarQuizMissedItem
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_check
@@ -124,7 +125,7 @@ fun GrammarQuizSummaryView(
                     .padding(horizontal = 14.dp, vertical = 5.dp),
             ) {
                 Text(
-                    text = "$accuracyPercent% accuracy",
+                    text = tr("$accuracyPercent% accuracy", "$accuracyPercent% akurasi"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = heroAccent,
@@ -138,13 +139,13 @@ fun GrammarQuizSummaryView(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 GrammarQuizStatTile(
-                    label = "Correct",
+                    label = tr("Correct", "Benar"),
                     value = correctCount.toString(),
                     accentColor = emerald,
                     modifier = Modifier.weight(1f),
                 )
                 GrammarQuizStatTile(
-                    label = "Missed",
+                    label = tr("Missed", "Salah"),
                     value = wrongCount.toString(),
                     accentColor = softRed,
                     modifier = Modifier.weight(1f),
@@ -156,7 +157,7 @@ fun GrammarQuizSummaryView(
             Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "MISSED PATTERNS (${missedItems.size})",
+                text = tr("MISSED PATTERNS (${missedItems.size})", "POLA SALAH (${missedItems.size})"),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.sp,
@@ -195,7 +196,7 @@ fun GrammarQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Practice Missed (${missedItems.size})",
+                    text = tr("Practice Missed (${missedItems.size})", "Latih yang Salah (${missedItems.size})"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,
@@ -215,7 +216,7 @@ fun GrammarQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Play Again",
+                    text = tr("Play Again", "Main Lagi"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -233,7 +234,7 @@ fun GrammarQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Unit",
+                    text = tr("Back to Unit", "Kembali ke Unit"),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -250,7 +251,7 @@ fun GrammarQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Play Again",
+                    text = tr("Play Again", "Main Lagi"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,
@@ -270,7 +271,7 @@ fun GrammarQuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Unit",
+                    text = tr("Back to Unit", "Kembali ke Unit"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -377,7 +378,10 @@ private fun MissedGrammarRow(
             Spacer(Modifier.height(4.dp))
 
             Text(
-                text = "You picked: ${missed.chosenLabel}  ·  Answer: ${missed.correctLabel}",
+                text = tr(
+                    "You picked: ${missed.chosenLabel}  ·  Answer: ${missed.correctLabel}",
+                    "Pilihanmu: ${missed.chosenLabel}  ·  Jawaban: ${missed.correctLabel}",
+                ),
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Medium,
                 color = colors.softRed.copy(alpha = 0.90f),
@@ -393,7 +397,7 @@ private fun MissedGrammarRow(
                 accentColor = accentColor,
                 size = 36.dp,
                 iconSize = 17.dp,
-                contentDescription = "Listen to example sentence",
+                contentDescription = tr("Listen to example sentence", "Dengarkan contoh kalimat"),
             )
         }
     }

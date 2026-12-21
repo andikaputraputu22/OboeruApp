@@ -32,9 +32,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.acs.oboeruapp.core.data.sync.SyncErrorKind
 import com.acs.oboeruapp.core.data.sync.SyncStatus
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_close
@@ -47,6 +50,7 @@ fun DataSyncBottomSheet(
     syncStatus: SyncStatus,
     lastSyncedLabel: String,
     pendingSyncCount: Int,
+    syncErrorKind: SyncErrorKind?,
     syncErrorMessage: String?,
     onSyncNow: () -> Unit,
     onDismiss: () -> Unit,
@@ -54,16 +58,19 @@ fun DataSyncBottomSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, onDismiss)
     val colors = OboeruTheme.colors
+    val language = LocalAppLanguage.current
     val isSyncing = syncStatus == SyncStatus.SYNCING
 
     val (statusLabel, statusColor) = when {
-        !isAuthenticated -> "Local only" to MaterialTheme.colorScheme.onSurfaceVariant
-        isSyncing -> "Syncing..." to colors.sky
-        syncStatus == SyncStatus.ERROR -> "Sync paused" to MaterialTheme.colorScheme.error
-        pendingSyncCount > 0 -> "Changes pending" to colors.amber
-        syncStatus == SyncStatus.SYNCED -> "Up to date" to colors.emerald
-        else -> "Ready to sync" to MaterialTheme.colorScheme.primary
+        !isAuthenticated -> tr("Local only", "Hanya lokal") to MaterialTheme.colorScheme.onSurfaceVariant
+        isSyncing -> tr("Syncing...", "Menyinkronkan...") to colors.sky
+        syncStatus == SyncStatus.ERROR -> tr("Sync paused", "Sinkronisasi dijeda") to MaterialTheme.colorScheme.error
+        pendingSyncCount > 0 -> tr("Changes pending", "Menunggu sinkronisasi") to colors.amber
+        syncStatus == SyncStatus.SYNCED -> tr("Up to date", "Sudah terbaru") to colors.emerald
+        else -> tr("Ready to sync", "Siap sinkronisasi") to MaterialTheme.colorScheme.primary
     }
+
+    val resolvedErrorMessage = syncErrorKind?.localizedMessage(language) ?: syncErrorMessage
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -85,7 +92,7 @@ fun DataSyncBottomSheet(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Data & Sync",
+                    text = tr("Data & Sync", "Data & Sinkronisasi"),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -93,14 +100,17 @@ fun DataSyncBottomSheet(
 
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
-                    contentDescription = "Close",
+                    contentDescription = tr("Close", "Tutup"),
                     onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }
 
             Text(
-                text = "Offline-first cloud backup via Supabase",
+                text = tr(
+                    "Offline-first cloud backup via Supabase",
+                    "Cadangan cloud offline-first via Supabase",
+                ),
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -144,7 +154,7 @@ fun DataSyncBottomSheet(
                 SyncRowDivider()
 
                 SyncInfoRow(
-                    label = "Last synced",
+                    label = tr("Last synced", "Terakhir sinkron"),
                     valueContent = {
                         Text(
                             text = lastSyncedLabel,
@@ -158,12 +168,12 @@ fun DataSyncBottomSheet(
                 SyncRowDivider()
 
                 SyncInfoRow(
-                    label = "Pending changes",
+                    label = tr("Pending changes", "Perubahan tertunda"),
                     valueContent = {
                         val pendingText = when {
-                            pendingSyncCount == 0 -> "All saved"
-                            pendingSyncCount == 1 -> "1 item"
-                            else -> "$pendingSyncCount items"
+                            pendingSyncCount == 0 -> tr("All saved", "Semua tersimpan")
+                            pendingSyncCount == 1 -> tr("1 item", "1 item")
+                            else -> tr("$pendingSyncCount items", "$pendingSyncCount item")
                         }
                         val pendingColor = if (pendingSyncCount == 0) {
                             colors.emerald
@@ -183,7 +193,7 @@ fun DataSyncBottomSheet(
                     SyncRowDivider()
 
                     SyncInfoRow(
-                        label = "Account",
+                        label = tr("Account", "Akun"),
                         valueContent = {
                             Text(
                                 text = userEmail,
@@ -198,7 +208,7 @@ fun DataSyncBottomSheet(
                 }
             }
 
-            if (!syncErrorMessage.isNullOrBlank()) {
+            if (!resolvedErrorMessage.isNullOrBlank()) {
                 Spacer(Modifier.height(12.dp))
                 val errorShape = RoundedCornerShape(14.dp)
                 Box(
@@ -210,7 +220,7 @@ fun DataSyncBottomSheet(
                         .padding(horizontal = 14.dp, vertical = 10.dp),
                 ) {
                     Text(
-                        text = syncErrorMessage,
+                        text = resolvedErrorMessage,
                         fontSize = 12.sp,
                         lineHeight = 17.sp,
                         color = MaterialTheme.colorScheme.error,
@@ -221,7 +231,10 @@ fun DataSyncBottomSheet(
             Spacer(Modifier.height(14.dp))
 
             Text(
-                text = "Your deck blocks, SRS mastery, and daily activity sync automatically across devices whenever you're online.",
+                text = tr(
+                    "Your deck blocks, SRS mastery, and daily activity sync automatically across devices whenever you're online.",
+                    "Blok belajar, progres SRS, dan aktivitas harianmu disinkronkan otomatis antar perangkat saat kamu online.",
+                ),
                 fontSize = 12.sp,
                 lineHeight = 17.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -264,9 +277,9 @@ fun DataSyncBottomSheet(
                     }
                     Text(
                         text = when {
-                            !isAuthenticated -> "Sign in to sync"
-                            isSyncing -> "Syncing..."
-                            else -> "Sync Now"
+                            !isAuthenticated -> tr("Sign in to sync", "Masuk untuk sinkronisasi")
+                            isSyncing -> tr("Syncing...", "Menyinkronkan...")
+                            else -> tr("Sync Now", "Sinkronkan Sekarang")
                         },
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,

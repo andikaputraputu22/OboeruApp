@@ -45,6 +45,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.localizedLabel
+import com.acs.oboeruapp.core.i18n.localizedShortLabel
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnitWithProgress
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
@@ -117,10 +121,9 @@ private fun JlptModuleUnitsScreenContent(
         WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     }
 
+    val language = LocalAppLanguage.current
     val moduleAccent = jlptModuleAccent(uiState.selectedModule)
-    val moduleOptions = remember {
-        JlptModuleType.coreModules.map { it to it.shortLabel }
-    }
+    val moduleOptions = JlptModuleType.coreModules.map { it to it.localizedShortLabel(language) }
     val unitRows = remember(uiState.units) { uiState.units.chunked(2) }
 
     LazyColumn(
@@ -137,7 +140,7 @@ private fun JlptModuleUnitsScreenContent(
     ) {
         item(key = "top_bar") {
             val topTitle = if (lockToModule) {
-                "${uiState.level.code} ${uiState.selectedModule.label}"
+                "${uiState.level.code} ${uiState.selectedModule.localizedLabel(language)}"
             } else {
                 uiState.level.displayLabel
             }
@@ -171,14 +174,17 @@ private fun JlptModuleUnitsScreenContent(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "${uiState.selectedModule.label} Units",
+                        text = tr(
+                            "${uiState.selectedModule.localizedLabel(language)} Units",
+                            "Unit ${uiState.selectedModule.localizedLabel(language)}",
+                        ),
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "Choose a unit to start studying",
+                        text = tr("Choose a unit to start studying", "Pilih unit untuk mulai belajar"),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -297,7 +303,7 @@ private fun JlptUnitCard(
                 ) {
                     Icon(
                         imageVector = vectorResource(Res.drawable.ic_lock),
-                        contentDescription = "Pro locked",
+                        contentDescription = tr("Pro locked", "Terkunci Pro"),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(11.dp),
                     )
@@ -319,7 +325,7 @@ private fun JlptUnitCard(
                 ) {
                     Icon(
                         imageVector = vectorResource(Res.drawable.ic_check),
-                        contentDescription = "Completed",
+                        contentDescription = tr("Completed", "Selesai"),
                         tint = colors.emerald,
                         modifier = Modifier.size(12.dp),
                     )
@@ -396,10 +402,22 @@ private fun MatomeCheckpointCard(
     val cardShape = RoundedCornerShape(20.dp)
 
     val subtitleText = when {
-        !checkpoint.isUnlocked -> "Checkpoint ${spec.checkpointNumber} · ${spec.questionCount} mixed questions"
-        checkpoint.isPassed && result != null -> "Passed · Best ${result.bestPercent}% (${result.bestScore}/${result.totalQuestions})"
-        result != null -> "Best ${result.bestPercent}% · Pass ≥ ${spec.passThresholdPercent}%"
-        else -> "${spec.questionCount} mixed questions · Pass ≥ ${spec.passThresholdPercent}%"
+        !checkpoint.isUnlocked -> tr(
+            "Checkpoint ${spec.checkpointNumber} · ${spec.questionCount} mixed questions",
+            "Pos ${spec.checkpointNumber} · ${spec.questionCount} soal campuran",
+        )
+        checkpoint.isPassed && result != null -> tr(
+            "Passed · Best ${result.bestPercent}% (${result.bestScore}/${result.totalQuestions})",
+            "Lulus · Terbaik ${result.bestPercent}% (${result.bestScore}/${result.totalQuestions})",
+        )
+        result != null -> tr(
+            "Best ${result.bestPercent}% · Pass ≥ ${spec.passThresholdPercent}%",
+            "Terbaik ${result.bestPercent}% · Lulus ≥ ${spec.passThresholdPercent}%",
+        )
+        else -> tr(
+            "${spec.questionCount} mixed questions · Pass ≥ ${spec.passThresholdPercent}%",
+            "${spec.questionCount} soal campuran · Lulus ≥ ${spec.passThresholdPercent}%",
+        )
     }
 
     Row(
@@ -441,8 +459,9 @@ private fun MatomeCheckpointCard(
         Spacer(Modifier.width(12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
+            val language = LocalAppLanguage.current
             Text(
-                text = "Matome · ${spec.unitRangeLabel}",
+                text = "Matome · ${spec.localizedUnitRangeLabel(language)}",
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -523,8 +542,12 @@ private fun EmptyModuleUnitsCard(
 
         Spacer(Modifier.height(14.dp))
 
+        val language = LocalAppLanguage.current
         Text(
-            text = "${level.displayLabel} ${moduleType.label} Pack",
+            text = tr(
+                "${level.displayLabel} ${moduleType.localizedLabel(language)} Pack",
+                "Paket ${moduleType.localizedLabel(language)} ${level.displayLabel}",
+            ),
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
@@ -534,7 +557,10 @@ private fun EmptyModuleUnitsCard(
         Spacer(Modifier.height(6.dp))
 
         Text(
-            text = "Curated bite-sized units for ${level.displayLabel} ${moduleType.label} will appear here once the content pack is installed.",
+            text = tr(
+                "Curated bite-sized units for ${level.displayLabel} ${moduleType.localizedLabel(language)} will appear here once the content pack is installed.",
+                "Unit ringkas untuk ${moduleType.localizedLabel(language)} ${level.displayLabel} akan muncul di sini setelah paket materi terpasang.",
+            ),
             fontSize = 13.sp,
             lineHeight = 19.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

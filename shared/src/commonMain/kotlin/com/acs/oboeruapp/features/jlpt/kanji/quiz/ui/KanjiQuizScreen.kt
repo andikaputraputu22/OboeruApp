@@ -64,6 +64,7 @@ import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.japanese.KanaRomajiConverter
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
@@ -149,11 +150,13 @@ private fun KanjiQuizScreenContent(
     val colors = OboeruTheme.colors
     val accentColor = colors.violet
     val progressAccent = if (uiState.isSessionComplete) colors.emerald else accentColor
-    val topBarTitle = uiState.unit?.let { "Unit ${it.unitNumber} Quiz" } ?: "Kanji Quiz"
+    val topBarTitle = uiState.unit?.let {
+        tr("Unit ${it.unitNumber} Quiz", "Kuis Unit ${it.unitNumber}")
+    } ?: tr("Kanji Quiz", "Kuis Kanji")
     val modeLabel = when {
-        uiState.isMissedReviewMode -> "MISSED REVIEW"
+        uiState.isMissedReviewMode -> tr("MISSED REVIEW", "ULAS YANG SALAH")
         uiState.unit != null -> "${uiState.unit.level.displayLabel} · ${uiState.unit.title.uppercase()}"
-        else -> "KANJI QUIZ"
+        else -> tr("KANJI QUIZ", "KUIS KANJI")
     }
     val counterText = when {
         uiState.isLoading -> null
@@ -168,12 +171,15 @@ private fun KanjiQuizScreenContent(
 
     if (uiState.isSessionComplete) {
         val completionTitle = if (uiState.isMissedReviewMode) {
-            "Review Complete!"
+            tr("Review Complete!", "Ulasan Selesai!")
         } else {
-            "Quiz Complete!"
+            tr("Quiz Complete!", "Kuis Selesai!")
         }
         val unitName = uiState.unit?.title ?: "Kanji"
-        val completionSubtitle = "You answered ${uiState.correctCount} of ${uiState.completedCount} $unitName questions correctly"
+        val completionSubtitle = tr(
+            "You answered ${uiState.correctCount} of ${uiState.completedCount} $unitName questions correctly",
+            "Kamu menjawab ${uiState.correctCount} dari ${uiState.completedCount} soal $unitName dengan benar",
+        )
 
         Column(
             modifier = Modifier
@@ -266,9 +272,10 @@ private fun KanjiQuizScreenContent(
 
             Spacer(Modifier.height(12.dp))
 
-            val directionOptions = remember {
-                KanjiQuizDirection.entries.map { it to it.label }
-            }
+            val directionOptions = listOf(
+                KanjiQuizDirection.KANJI_TO_MEANING to tr("Meaning", "Arti"),
+                KanjiQuizDirection.KANJI_TO_READING to tr("Reading", "Cara Baca"),
+            )
             OboeruSegmentedSwitcher(
                 options = directionOptions,
                 selectedOption = uiState.direction,
@@ -298,7 +305,7 @@ private fun KanjiQuizScreenContent(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "No Kanji available in this unit yet.",
+                            text = tr("No Kanji available in this unit yet.", "Belum ada Kanji di unit ini."),
                             fontSize = 13.5.sp,
                             lineHeight = 20.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -390,7 +397,11 @@ private fun KanjiQuizScreenContent(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    text = if (uiState.isLastQuestion) "View Summary" else "Continue",
+                                    text = if (uiState.isLastQuestion) {
+                                        tr("View Summary", "Lihat Ringkasan")
+                                    } else {
+                                        tr("Continue", "Lanjut")
+                                    },
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.ctaContent,
@@ -398,7 +409,7 @@ private fun KanjiQuizScreenContent(
                             }
                         } else {
                             Text(
-                                text = "Select the matching answer above",
+                                text = tr("Select the matching answer above", "Pilih jawaban yang tepat di atas"),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
@@ -436,10 +447,14 @@ private fun KanjiQuizPromptCard(
         else -> softRed.copy(alpha = 0.45f)
     }
 
-    val strokeLabel = if (item.strokeCount == 1) "1 stroke" else "${item.strokeCount} strokes"
+    val strokeLabel = if (item.strokeCount == 1) {
+        tr("1 stroke", "1 goresan")
+    } else {
+        tr("${item.strokeCount} strokes", "${item.strokeCount} goresan")
+    }
     val promptInstruction = when (question.direction) {
-        KanjiQuizDirection.KANJI_TO_MEANING -> "Pick the meaning"
-        KanjiQuizDirection.KANJI_TO_READING -> "Pick the reading"
+        KanjiQuizDirection.KANJI_TO_MEANING -> tr("Pick the meaning", "Pilih artinya")
+        KanjiQuizDirection.KANJI_TO_READING -> tr("Pick the reading", "Pilih cara bacanya")
     }
 
     Column(
@@ -538,16 +553,22 @@ private fun KanjiQuizPromptCard(
 
                 val primaryFeedback = when {
                     isCorrect == true && question.direction == KanjiQuizDirection.KANJI_TO_MEANING ->
-                        "Correct · ${item.meaning}$readingSuffix"
+                        tr("Correct · ${item.meaning}$readingSuffix", "Benar · ${item.meaning}$readingSuffix")
 
                     isCorrect == true ->
-                        "Correct · ${item.primaryReading}$romajiSuffix · ${item.meaning}"
+                        tr(
+                            "Correct · ${item.primaryReading}$romajiSuffix · ${item.meaning}",
+                            "Benar · ${item.primaryReading}$romajiSuffix · ${item.meaning}",
+                        )
 
                     question.direction == KanjiQuizDirection.KANJI_TO_MEANING ->
-                        "Correct: $correctAnswer$readingSuffix"
+                        tr("Correct: $correctAnswer$readingSuffix", "Benar: $correctAnswer$readingSuffix")
 
                     else ->
-                        "Correct: $correctAnswer$romajiSuffix · ${item.meaning}"
+                        tr(
+                            "Correct: $correctAnswer$romajiSuffix · ${item.meaning}",
+                            "Benar: $correctAnswer$romajiSuffix · ${item.meaning}",
+                        )
                 }
 
                 val firstExample = item.examples.firstOrNull()
@@ -602,7 +623,10 @@ private fun KanjiQuizPromptCard(
                                 accentColor = accentColor,
                                 size = 30.dp,
                                 iconSize = 15.dp,
-                                contentDescription = "Play example word ${firstExample.word}",
+                                contentDescription = tr(
+                                    "Play example word ${firstExample.word}",
+                                    "Putar contoh kata ${firstExample.word}",
+                                ),
                             )
                         }
                     }

@@ -49,6 +49,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.localizeDayName
+import com.acs.oboeruapp.core.i18n.localizeDayShortLabel
+import com.acs.oboeruapp.core.i18n.localizedDisplayTitle
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.domain.model.DailySummary
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
@@ -74,6 +79,7 @@ fun DailySummaryBanner(
     onContinueClick: (UserDeckBlock) -> Unit = {},
 ) {
     val colors = OboeruTheme.colors
+    val language = LocalAppLanguage.current
     val allDone = summary.allGoalsDone
     val accentColor by animateColorAsState(
         targetValue = if (allDone) colors.emerald else MaterialTheme.colorScheme.primary,
@@ -87,23 +93,36 @@ fun DailySummaryBanner(
 
     val subtitle = when {
         selectedDay != null -> {
-            val dayLabel = if (selectedDay.isToday) "Today" else selectedDay.dayName
+            val dayLabel = if (selectedDay.isToday) {
+                tr("Today", "Hari ini")
+            } else {
+                localizeDayName(selectedDay.dayName, language)
+            }
             val countLabel = when (selectedDay.completedCount) {
-                0 -> "No activity"
-                1 -> "1 item"
-                else -> "${selectedDay.completedCount} items"
+                0 -> tr("No activity", "Belum ada aktivitas")
+                1 -> tr("1 item", "1 item")
+                else -> tr("${selectedDay.completedCount} items", "${selectedDay.completedCount} item")
             }
             "$dayLabel · $countLabel"
         }
         summary.targetItemsToday > 0 -> {
-            "${summary.completedItemsToday} / ${summary.targetItemsToday} items today"
+            tr(
+                "${summary.completedItemsToday} / ${summary.targetItemsToday} items today",
+                "${summary.completedItemsToday} / ${summary.targetItemsToday} item hari ini",
+            )
         }
         summary.recentDays.isNotEmpty() -> {
-            "${summary.activeDaysLast7} of ${summary.recentDays.size} days active"
+            tr(
+                "${summary.activeDaysLast7} of ${summary.recentDays.size} days active",
+                "${summary.activeDaysLast7} dari ${summary.recentDays.size} hari aktif",
+            )
         }
         else -> {
             val unit = if (summary.completedItemsToday == 1) "item" else "items"
-            "${summary.completedItemsToday} $unit today"
+            tr(
+                "${summary.completedItemsToday} $unit today",
+                "${summary.completedItemsToday} item hari ini",
+            )
         }
     }
 
@@ -148,7 +167,11 @@ fun DailySummaryBanner(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (allDone) "All daily goals done" else "Today's progress",
+                    text = if (allDone) {
+                        tr("All daily goals done", "Semua target harian tercapai")
+                    } else {
+                        tr("Today's progress", "Progres hari ini")
+                    },
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = if (allDone) colors.emerald else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -176,7 +199,7 @@ fun DailySummaryBanner(
                         )
                         Spacer(Modifier.width(5.dp))
                         Text(
-                            text = if (summary.totalGoals == 1) "goal" else "goals",
+                            text = if (summary.totalGoals == 1) tr("goal", "target") else tr("goals", "target"),
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(bottom = 1.dp),
@@ -184,7 +207,7 @@ fun DailySummaryBanner(
                     }
                 } else {
                     Text(
-                        text = "Keep your streak alive",
+                        text = tr("Keep your streak alive", "Jaga streak belajarmu"),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -264,7 +287,7 @@ fun DailySummaryBanner(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "View statistics",
+                        text = tr("View statistics", "Lihat statistik"),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -334,8 +357,12 @@ private fun RotatingContinueFooterRow(
                         .background(accentColor),
                 )
                 Spacer(Modifier.width(8.dp))
+                val language = LocalAppLanguage.current
                 Text(
-                    text = "Continue · ${block.displayTitle}",
+                    text = tr(
+                        "Continue · ${block.localizedDisplayTitle(language)}",
+                        "Lanjut · ${block.localizedDisplayTitle(language)}",
+                    ),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -368,7 +395,11 @@ private fun RotatingContinueFooterRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = if (activeBlock.completedToday > 0) "Resume" else "Start",
+                text = if (activeBlock.completedToday > 0) {
+                    tr("Resume", "Lanjut")
+                } else {
+                    tr("Start", "Mulai")
+                },
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = accentColor,
@@ -440,7 +471,7 @@ private fun DailyProgressRing(
         if (allDone) {
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_check),
-                contentDescription = "All daily goals completed",
+                contentDescription = tr("All daily goals completed", "Semua target harian selesai"),
                 tint = accentColor,
                 modifier = Modifier.size(18.dp),
             )
@@ -481,7 +512,7 @@ private fun StreakBadge(
         )
         Spacer(Modifier.width(4.dp))
         Text(
-            text = "${streakDays.coerceAtLeast(0)}d",
+            text = tr("${streakDays.coerceAtLeast(0)}d", "${streakDays.coerceAtLeast(0)} hr"),
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             color = contentColor,
@@ -534,8 +565,9 @@ private fun RecentActivityStrip(
                     .padding(vertical = 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                val language = LocalAppLanguage.current
                 Text(
-                    text = day.shortLabel,
+                    text = localizeDayShortLabel(day.shortLabel, language),
                     fontSize = 11.sp,
                     fontWeight = if (day.isToday || isSelected) FontWeight.SemiBold else FontWeight.Medium,
                     color = if (day.isToday || isSelected) {
@@ -556,7 +588,7 @@ private fun RecentActivityStrip(
                     if (day.isActive) {
                         Icon(
                             imageVector = vectorResource(Res.drawable.ic_check),
-                            contentDescription = "${day.dayName}: ${day.completedCount} items",
+                            contentDescription = "${localizeDayName(day.dayName, language)}: ${day.completedCount}",
                             tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(12.dp),
                         )

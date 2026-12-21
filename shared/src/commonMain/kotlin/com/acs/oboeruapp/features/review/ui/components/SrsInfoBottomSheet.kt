@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_close
@@ -74,7 +75,7 @@ fun SrsInfoBottomSheet(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "How SRS Works",
+                    text = tr("How SRS Works", "Cara Kerja SRS"),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -82,7 +83,7 @@ fun SrsInfoBottomSheet(
 
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
-                    contentDescription = "Close",
+                    contentDescription = tr("Close", "Tutup"),
                     onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
@@ -91,7 +92,10 @@ fun SrsInfoBottomSheet(
             Spacer(Modifier.height(14.dp))
 
             Text(
-                text = "Spaced Repetition schedules every Kana, Vocabulary, Kanji, and Grammar item you study or miss to return right before you forget it, helping move it into long-term memory.",
+                text = tr(
+                    "Spaced Repetition schedules every Kana, Vocabulary, Kanji, and Grammar item you study or miss to return right before you forget it, helping move it into long-term memory.",
+                    "Pengulangan Berjarak (SRS) menjadwalkan setiap Kana, Kosakata, Kanji, dan Tata Bahasa yang kamu pelajari atau salah jawab agar muncul kembali tepat sebelum kamu lupa, membantu masuk ke ingatan jangka panjang.",
+                ),
                 fontSize = 13.sp,
                 lineHeight = 20.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -100,7 +104,7 @@ fun SrsInfoBottomSheet(
             Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "REVIEW INTERVALS",
+                text = tr("REVIEW INTERVALS", "INTERVAL ULASAN"),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.sp,
@@ -144,7 +148,7 @@ fun SrsInfoBottomSheet(
             Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "RATING GUIDE",
+                text = tr("RATING GUIDE", "PANDUAN PENILAIAN"),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.sp,
@@ -158,18 +162,27 @@ fun SrsInfoBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 RatingGuideRow(
-                    label = "Again",
-                    description = "Resets interval to 10m and repeats in this session.",
+                    label = tr("Again", "Ulangi"),
+                    description = tr(
+                        "Resets interval to 10m and repeats in this session.",
+                        "Mengulang interval ke 10 menit dan muncul lagi di sesi ini.",
+                    ),
                     accentColor = colors.softRed,
                 )
                 RatingGuideRow(
-                    label = "Good",
-                    description = "Moves to the next review stage (1d → 3d → 7d → 60d).",
+                    label = tr("Good", "Baik"),
+                    description = tr(
+                        "Moves to the next review stage (1d → 3d → 7d → 60d).",
+                        "Lanjut ke tahap ulasan berikutnya (1h → 3h → 7h → 60h).",
+                    ),
                     accentColor = colors.sky,
                 )
                 RatingGuideRow(
-                    label = "Easy",
-                    description = "Marks as Mastered and jumps ahead to a longer interval.",
+                    label = tr("Easy", "Mudah"),
+                    description = tr(
+                        "Marks as Mastered and jumps ahead to a longer interval.",
+                        "Menandai sebagai Dikuasai dan melompat ke interval lebih lama.",
+                    ),
                     accentColor = colors.emerald,
                 )
             }
@@ -182,11 +195,11 @@ fun SrsInfoBottomSheet(
                     .height(52.dp)
                     .clip(CircleShape)
                     .background(colors.ctaBackground)
-                    .clickable(onClick = onDismiss),
+                    .clickable(onClick = dismissAnimated),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Got it",
+                    text = tr("Got it", "Mengerti"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,

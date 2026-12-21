@@ -49,6 +49,7 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.navigation.BottomNavItem
 import com.acs.oboeruapp.navigation.Screen
 import com.acs.oboeruapp.navigation.bottomNavItems
@@ -201,7 +202,7 @@ fun AppBottomNavigationBar(
         ) {
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_add),
-                contentDescription = "Add",
+                contentDescription = tr("Add", "Tambah"),
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(24.dp),
             )
@@ -235,6 +236,12 @@ private fun BottomNavTabItem(
         animationSpec = tween(durationMillis = 180),
     )
 
+    val localizedLabel = when (item.route) {
+        Screen.Home -> tr("Home", "Beranda")
+        Screen.MyJapanese -> tr("My Japanese", "Bahasa Jepang")
+        else -> item.label
+    }
+
     Box(
         modifier = modifier
             .fillMaxHeight()
@@ -253,7 +260,7 @@ private fun BottomNavTabItem(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = item.label,
+            text = localizedLabel,
             fontSize = 15.sp,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
             color = contentColor,

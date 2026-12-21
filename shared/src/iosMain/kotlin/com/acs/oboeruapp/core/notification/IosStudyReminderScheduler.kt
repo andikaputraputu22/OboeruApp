@@ -1,5 +1,6 @@
 package com.acs.oboeruapp.core.notification
 
+import com.acs.oboeruapp.core.data.local.LanguagePreferencesStore
 import kotlin.coroutines.resume
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -25,7 +26,9 @@ import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
 
 @OptIn(ExperimentalForeignApi::class)
-class IosStudyReminderScheduler : StudyReminderScheduler {
+class IosStudyReminderScheduler(
+    private val languagePreferencesStore: LanguagePreferencesStore,
+) : StudyReminderScheduler {
 
     private val center: UNUserNotificationCenter
         get() = UNUserNotificationCenter.currentNotificationCenter()
@@ -64,11 +67,13 @@ class IosStudyReminderScheduler : StudyReminderScheduler {
         val safeHour = ReminderTimeFormatter.clampHour(hour)
         val safeMinute = ReminderTimeFormatter.clampMinute(minute)
 
+        val language = languagePreferencesStore.getCurrentLanguage()
+
         center.removePendingNotificationRequestsWithIdentifiers(listOf(StudyReminderCopy.NOTIFICATION_ID))
 
         val content = UNMutableNotificationContent().apply {
-            setTitle(StudyReminderCopy.TITLE)
-            setBody(StudyReminderCopy.BODY)
+            setTitle(StudyReminderCopy.title(language))
+            setBody(StudyReminderCopy.body(language))
             setSound(UNNotificationSound.defaultSound)
         }
 

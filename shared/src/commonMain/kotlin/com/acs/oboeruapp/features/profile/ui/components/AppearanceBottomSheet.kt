@@ -39,6 +39,10 @@ import com.acs.oboeruapp.core.designsystem.theme.OboeruLightBackground
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.localizedDescription
+import com.acs.oboeruapp.core.i18n.localizedLabel
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_check
@@ -74,7 +78,7 @@ fun AppearanceBottomSheet(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Appearance",
+                    text = tr("Appearance", "Tampilan"),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -82,14 +86,17 @@ fun AppearanceBottomSheet(
 
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
-                    contentDescription = "Close",
+                    contentDescription = tr("Close", "Tutup"),
                     onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }
 
             Text(
-                text = "Choose how Oboeru looks on this device",
+                text = tr(
+                    "Choose how Oboeru looks on this device",
+                    "Pilih tampilan Oboeru di perangkat ini",
+                ),
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -150,16 +157,17 @@ private fun AppearanceOptionRow(
 
         Spacer(Modifier.width(14.dp))
 
+        val language = LocalAppLanguage.current
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = mode.label,
+                text = mode.localizedLabel(language),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = mode.description,
+                text = mode.localizedDescription(language),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -182,7 +190,7 @@ private fun AppearanceOptionRow(
             if (isSelected) {
                 Icon(
                     imageVector = vectorResource(Res.drawable.ic_check),
-                    contentDescription = "Selected",
+                    contentDescription = tr("Selected", "Dipilih"),
                     tint = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.size(13.dp),
                 )

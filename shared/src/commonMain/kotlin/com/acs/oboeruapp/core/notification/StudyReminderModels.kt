@@ -1,5 +1,6 @@
 package com.acs.oboeruapp.core.notification
 
+import com.acs.oboeruapp.core.i18n.AppLanguage
 import kotlin.time.Instant
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDateTime
@@ -24,7 +25,10 @@ data class StudyReminderConfig(
         get() = ReminderTimeFormatter.format12Hour(hour, minute)
 
     val summaryLabel: String
-        get() = if (enabled) formattedTime else "Off"
+        get() = summaryLabel(AppLanguage.DEFAULT)
+
+    fun summaryLabel(language: AppLanguage): String =
+        if (enabled) formattedTime else language.tr("Off", "Nonaktif")
 
     companion object {
         const val DEFAULT_HOUR: Int = 20
@@ -37,12 +41,56 @@ data class ReminderTimePreset(
     val label: String,
     val hour: Int,
     val minute: Int,
-)
+) {
+    fun localizedTitle(language: AppLanguage): String = when (hour) {
+        8 -> language.tr("Morning", "Pagi")
+        12 -> language.tr("Noon", "Siang")
+        18 -> language.tr("Evening", "Sore")
+        20 -> language.tr("Night", "Malam")
+        else -> title
+    }
+}
+
+enum class StudyReminderError {
+    SCHEDULE_FAILED,
+    RESCHEDULE_FAILED,
+    UPDATE_FAILED,
+    UPDATE_TIME_FAILED;
+
+    fun localizedMessage(language: AppLanguage): String = when (this) {
+        SCHEDULE_FAILED -> language.tr(
+            "Could not schedule reminder. Please try again.",
+            "Gagal menjadwalkan pengingat. Silakan coba lagi.",
+        )
+        RESCHEDULE_FAILED -> language.tr(
+            "Could not reschedule reminder. Please try again.",
+            "Gagal menjadwalkan ulang pengingat. Silakan coba lagi.",
+        )
+        UPDATE_FAILED -> language.tr(
+            "Could not update reminder settings.",
+            "Gagal memperbarui pengaturan pengingat.",
+        )
+        UPDATE_TIME_FAILED -> language.tr(
+            "Could not update reminder time.",
+            "Gagal memperbarui waktu pengingat.",
+        )
+    }
+}
 
 object StudyReminderCopy {
     const val NOTIFICATION_ID: String = "oboeru_daily_study_reminder"
     const val TITLE: String = "Time for Japanese practice"
     const val BODY: String = "A few minutes of review keeps your Oboeru streak alive."
+
+    fun title(language: AppLanguage): String = language.tr(
+        en = TITLE,
+        id = "Waktunya latihan bahasa Jepang",
+    )
+
+    fun body(language: AppLanguage): String = language.tr(
+        en = BODY,
+        id = "Beberapa menit ulasan hari ini menjaga streak Oboeru kamu tetap menyala.",
+    )
 }
 
 object ReminderTimeFormatter {

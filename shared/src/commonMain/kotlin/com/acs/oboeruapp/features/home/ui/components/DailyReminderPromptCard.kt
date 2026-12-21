@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_close
 import oboeruapp.shared.generated.resources.ic_notification
@@ -71,14 +72,17 @@ fun DailyReminderPromptCard(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Daily study reminder",
+                    text = tr("Daily study reminder", "Pengingat belajar harian"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    text = "Stay consistent and keep your streak alive.",
+                    text = tr(
+                        "Stay consistent and keep your streak alive.",
+                        "Tetap konsisten dan jaga streak belajarmu.",
+                    ),
                     fontSize = 12.5.sp,
                     lineHeight = 17.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -97,7 +101,7 @@ fun DailyReminderPromptCard(
             ) {
                 Icon(
                     imageVector = vectorResource(Res.drawable.ic_close),
-                    contentDescription = "Dismiss reminder prompt",
+                    contentDescription = tr("Dismiss reminder prompt", "Tutup pengingat"),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(14.dp),
                 )
@@ -116,7 +120,7 @@ fun DailyReminderPromptCard(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = "Set reminder",
+                text = tr("Set reminder", "Atur pengingat"),
                 fontSize = 13.5.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.ctaContent,

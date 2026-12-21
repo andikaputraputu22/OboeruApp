@@ -1,6 +1,7 @@
 package com.acs.oboeruapp.features.myjapanese
 
 import com.acs.oboeruapp.core.domain.streak.StreakCalculator
+import com.acs.oboeruapp.core.i18n.AppLanguage
 import com.acs.oboeruapp.features.deck.domain.model.DailyActivityRecord
 import com.acs.oboeruapp.features.kana.domain.model.PracticeAccuracyTotals
 import kotlin.math.roundToInt
@@ -57,6 +58,7 @@ data class StudyMilestones(
 
 data class StudyStatistics(
     val formattedTodayDate: String = "",
+    val todayIsoDate: String = "",
     val activeDaysLast7: Int = 0,
     val heatmapWeeks: List<List<HeatmapCell>> = emptyList(),
     val weeklyRhythm: WeeklyRhythmStats = WeeklyRhythmStats(),
@@ -69,10 +71,15 @@ object StudyStatisticsCalculator {
     const val DEFAULT_HEATMAP_WEEKS = 13
     const val DEFAULT_FORECAST_DAYS = 7
 
-    private val shortWeekdays = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-    private val shortMonths = listOf(
+    private val shortWeekdaysEn = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    private val shortWeekdaysId = listOf("Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min")
+    private val shortMonthsEn = listOf(
         "Jan", "Feb", "Mar", "Apr", "May", "Jun",
         "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    )
+    private val shortMonthsId = listOf(
+        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+        "Jul", "Agu", "Sep", "Okt", "Nov", "Des",
     )
 
     fun calculate(
@@ -146,6 +153,7 @@ object StudyStatisticsCalculator {
 
         return StudyStatistics(
             formattedTodayDate = today?.let(::formatShortHeaderDate).orEmpty(),
+            todayIsoDate = today?.toString().orEmpty(),
             activeDaysLast7 = activeDaysLast7,
             heatmapWeeks = heatmapWeeks,
             weeklyRhythm = weeklyRhythm,
@@ -211,7 +219,7 @@ object StudyStatisticsCalculator {
         val days = targetDates.mapIndexed { offset, date ->
             ReviewForecastDay(
                 isoDate = date.toString(),
-                shortLabel = if (offset == 0) "Today" else shortWeekdays[dayOfWeekIndex(date)],
+                shortLabel = if (offset == 0) "Today" else shortWeekdaysEn[dayOfWeekIndex(date)],
                 formattedDate = formatShortHeaderDate(date),
                 count = counts[offset],
                 isToday = offset == 0,
@@ -315,12 +323,32 @@ object StudyStatisticsCalculator {
             DayOfWeek.SUNDAY -> 6
         }
 
-    fun formatShortHeaderDate(date: LocalDate): String {
+    fun formatShortHeaderDate(
+        date: LocalDate,
+        language: AppLanguage = AppLanguage.DEFAULT,
+    ): String {
         val parts = date.toString().split("-")
         val monthIdx = ((parts.getOrNull(1)?.toIntOrNull() ?: 1).coerceIn(1, 12)) - 1
         val dayNum = (parts.getOrNull(2)?.toIntOrNull() ?: 1).coerceIn(1, 31)
-        val weekday = shortWeekdays[dayOfWeekIndex(date)]
-        val month = shortMonths[monthIdx]
+        val weekdays = when (language) {
+            AppLanguage.ENGLISH -> shortWeekdaysEn
+            AppLanguage.INDONESIAN -> shortWeekdaysId
+        }
+        val months = when (language) {
+            AppLanguage.ENGLISH -> shortMonthsEn
+            AppLanguage.INDONESIAN -> shortMonthsId
+        }
+        val weekday = weekdays[dayOfWeekIndex(date)]
+        val month = months[monthIdx]
         return "$weekday $dayNum $month"
+    }
+
+    fun formatIsoShortHeaderDate(
+        isoDate: String,
+        language: AppLanguage = AppLanguage.DEFAULT,
+    ): String {
+        if (isoDate.isBlank()) return ""
+        val parsed = runCatching { LocalDate.parse(isoDate) }.getOrNull() ?: return ""
+        return formatShortHeaderDate(parsed, language)
     }
 }

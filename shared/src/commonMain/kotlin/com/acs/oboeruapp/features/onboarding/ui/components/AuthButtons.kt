@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_apple
 import oboeruapp.shared.generated.resources.ic_google
@@ -61,7 +62,7 @@ fun AppleSignInButton(
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "Continue with Apple",
+                text = tr("Continue with Apple", "Lanjutkan dengan Apple"),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.ctaContent,
@@ -107,7 +108,7 @@ fun GoogleSignInButton(
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Continue with Google",
+                    text = tr("Continue with Google", "Lanjutkan dengan Google"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -145,7 +146,7 @@ fun EmailSignInButton(
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "Continue with Email",
+                text = tr("Continue with Email", "Lanjutkan dengan Email"),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -171,7 +172,7 @@ fun OrDivider(
             thickness = 0.8.dp,
         )
         Text(
-            text = "OR",
+            text = tr("OR", "ATAU"),
             fontSize = 11.sp,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),

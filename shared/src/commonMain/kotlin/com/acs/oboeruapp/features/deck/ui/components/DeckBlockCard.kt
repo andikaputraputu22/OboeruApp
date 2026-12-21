@@ -53,6 +53,9 @@ import androidx.compose.ui.zIndex
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.localizedDisplayTitle
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.domain.model.BlockIconCatalog
 import com.acs.oboeruapp.features.deck.domain.model.BlockIconSpec
 import com.acs.oboeruapp.features.deck.domain.model.BlockVectorIcon
@@ -240,31 +243,50 @@ fun DeckBlockCard(
         else -> colors.cardBorder
     }
 
+    val language = LocalAppLanguage.current
     val subtitle = when (block.activityType) {
-        DeckActivityType.CHART -> "${block.topic.badgeLabel} · 104 characters"
-        DeckActivityType.UNITS -> block.activeUnitHint ?: when (block.topic) {
-            DeckTopic.N5_VOCAB -> "JLPT N5 · 12 units · 240 words"
-            DeckTopic.N5_KANJI -> "JLPT N5 · 8 units · 80 kanji"
-            DeckTopic.N5_GRAMMAR -> "JLPT N5 · 8 units · 48 patterns"
-            DeckTopic.N5_READING -> "JLPT N5 · 4 units · 16 passages"
-            else -> "${block.topic.badgeLabel} · Browse units"
+        DeckActivityType.CHART -> tr(
+            "${block.topic.badgeLabel} · 104 characters",
+            "${block.topic.badgeLabel} · 104 karakter",
+        )
+        DeckActivityType.UNITS -> when {
+            block.allUnitsCompleted -> tr("All units mastered", "Semua unit dikuasai")
+            block.activeUnitNumber != null && !block.activeUnitTitle.isNullOrBlank() -> tr(
+                "Up next: Unit ${block.activeUnitNumber} · ${block.activeUnitTitle}",
+                "Berikutnya: Unit ${block.activeUnitNumber} · ${block.activeUnitTitle}",
+            )
+            block.activeUnitHint != null -> block.activeUnitHint
+            else -> when (block.topic) {
+                DeckTopic.N5_VOCAB -> tr("JLPT N5 · 12 units · 240 words", "JLPT N5 · 12 unit · 240 kata")
+                DeckTopic.N5_KANJI -> tr("JLPT N5 · 8 units · 80 kanji", "JLPT N5 · 8 unit · 80 kanji")
+                DeckTopic.N5_GRAMMAR -> tr("JLPT N5 · 8 units · 48 patterns", "JLPT N5 · 8 unit · 48 pola")
+                DeckTopic.N5_READING -> tr("JLPT N5 · 4 units · 16 passages", "JLPT N5 · 4 unit · 16 bacaan")
+                else -> tr("${block.topic.badgeLabel} · Browse units", "${block.topic.badgeLabel} · Lihat unit")
+            }
         }
         DeckActivityType.REVIEW -> {
-            if (block.dueCount > 0) "Unified SRS queue · Kana & N5" else "All caught up for now"
+            if (block.dueCount > 0) {
+                tr("Unified SRS queue · Kana & N5", "Antrean SRS terpadu · Kana & N5")
+            } else {
+                tr("All caught up for now", "Semua ulasan selesai")
+            }
         }
         DeckActivityType.FLASHCARD,
         DeckActivityType.QUIZ -> {
             val contextTag = block.activeUnitShortTag ?: block.topic.badgeLabel
             if (!block.isGoalBased) {
-                "$contextTag · ${block.completedToday} today"
+                tr("$contextTag · ${block.completedToday} today", "$contextTag · ${block.completedToday} hari ini")
             } else {
                 val extraCount = (block.completedToday - block.dailyTarget).coerceAtLeast(0)
                 when {
-                    extraCount > 0 -> "Goal reached · +$extraCount extra"
-                    block.isCompletedToday -> "Daily goal completed"
+                    extraCount > 0 -> tr(
+                        "Goal reached · +$extraCount extra",
+                        "Target tercapai · +$extraCount ekstra",
+                    )
+                    block.isCompletedToday -> tr("Daily goal completed", "Target harian tercapai")
                     else -> {
                         val remaining = (block.dailyTarget - block.completedToday).coerceAtLeast(0)
-                        "$contextTag · $remaining left today"
+                        tr("$contextTag · $remaining left today", "$contextTag · sisa $remaining hari ini")
                     }
                 }
             }
@@ -345,7 +367,7 @@ fun DeckBlockCard(
             // Middle title + concise subtitle
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = block.displayTitle,
+                    text = block.localizedDisplayTitle(language),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -376,7 +398,7 @@ fun DeckBlockCard(
                 ) {
                     Icon(
                         imageVector = vectorResource(Res.drawable.ic_drag),
-                        contentDescription = "Drag to reorder",
+                        contentDescription = tr("Drag to reorder", "Geser untuk urutkan"),
                         tint = if (isDragging) {
                             MaterialTheme.colorScheme.onSurface
                         } else {
@@ -393,7 +415,7 @@ fun DeckBlockCard(
                         if (block.isGoalBased) {
                             if (block.isCompletedToday) {
                                 BlockStatusPill(
-                                    text = "Done",
+                                    text = tr("Done", "Selesai"),
                                     tint = colors.emerald,
                                     showCheckIcon = true,
                                 )
@@ -416,12 +438,12 @@ fun DeckBlockCard(
                     DeckActivityType.REVIEW -> {
                         if (block.dueCount > 0) {
                             BlockStatusPill(
-                                text = "${block.dueCount} due",
+                                text = tr("${block.dueCount} due", "${block.dueCount} jatuh tempo"),
                                 tint = colors.orange,
                             )
                         } else {
                             BlockStatusPill(
-                                text = "Clear",
+                                text = tr("Clear", "Aman"),
                                 tint = colors.emerald,
                             )
                         }

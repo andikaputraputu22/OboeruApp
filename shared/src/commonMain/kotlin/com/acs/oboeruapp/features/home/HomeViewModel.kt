@@ -59,6 +59,9 @@ class HomeViewModel(
                 block.copy(
                     activeUnitHint = activeUnit.displayLabel,
                     activeUnitShortTag = activeUnit.shortTag,
+                    activeUnitNumber = activeUnit.unit.unitNumber,
+                    activeUnitTitle = activeUnit.unit.title,
+                    allUnitsCompleted = activeUnit.allUnitsCompleted,
                 )
             } else {
                 block

@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.kana.quiz.QuizMissedItem
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_check
@@ -124,7 +125,7 @@ fun QuizSummaryView(
                     .padding(horizontal = 14.dp, vertical = 5.dp),
             ) {
                 Text(
-                    text = "$accuracyPercent% accuracy",
+                    text = tr("$accuracyPercent% accuracy", "$accuracyPercent% akurasi"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = heroAccent,
@@ -138,13 +139,13 @@ fun QuizSummaryView(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 QuizStatTile(
-                    label = "Correct",
+                    label = tr("Correct", "Benar"),
                     value = correctCount.toString(),
                     accentColor = emerald,
                     modifier = Modifier.weight(1f),
                 )
                 QuizStatTile(
-                    label = "Missed",
+                    label = tr("Missed", "Salah"),
                     value = wrongCount.toString(),
                     accentColor = softRed,
                     modifier = Modifier.weight(1f),
@@ -157,7 +158,7 @@ fun QuizSummaryView(
             Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "MISSED CHARACTERS (${missedItems.size})",
+                text = tr("MISSED CHARACTERS (${missedItems.size})", "KARAKTER SALAH (${missedItems.size})"),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.sp,
@@ -196,7 +197,7 @@ fun QuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Practice Missed (${missedItems.size})",
+                    text = tr("Practice Missed (${missedItems.size})", "Latih yang Salah (${missedItems.size})"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,
@@ -234,7 +235,7 @@ fun QuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Home",
+                    text = tr("Back to Home", "Kembali ke Beranda"),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -271,7 +272,7 @@ fun QuizSummaryView(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Back to Home",
+                    text = tr("Back to Home", "Kembali ke Beranda"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -364,7 +365,7 @@ private fun MissedCharacterRow(
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = "· You picked ${missed.chosenLabel}",
+                    text = tr("· You picked ${missed.chosenLabel}", "· Pilihanmu ${missed.chosenLabel}"),
                     fontSize = 12.sp,
                     color = softRed.copy(alpha = 0.90f),
                     maxLines = 1,

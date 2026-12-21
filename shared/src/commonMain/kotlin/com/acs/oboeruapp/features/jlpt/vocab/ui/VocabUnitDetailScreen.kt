@@ -30,7 +30,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,6 +48,7 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
@@ -144,7 +144,7 @@ private fun VocabUnitDetailScreenContent(
 
     val colors = OboeruTheme.colors
     val accentColor = colors.sky
-    val unitTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: "Vocabulary"
+    val unitTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: tr("Vocabulary", "Kosakata")
 
     LazyColumn(
         modifier = Modifier
@@ -184,8 +184,8 @@ private fun VocabUnitDetailScreenContent(
             if (uiState.totalCount > 0) {
                 item(key = "study_actions") {
                     JlptPracticeActionRow(
-                        flashcardsSubtitle = "SRS cards",
-                        quizSubtitle = "3 modes",
+                        flashcardsSubtitle = tr("SRS cards", "Kartu SRS"),
+                        quizSubtitle = tr("3 modes", "3 mode"),
                         flashcardsAccent = colors.sky,
                         quizAccent = colors.violet,
                         onFlashcardsClick = onStartFlashcards,
@@ -209,9 +209,18 @@ private fun VocabUnitDetailScreenContent(
             if (uiState.filteredItems.isEmpty()) {
                 item(key = "empty_filter_${uiState.selectedFilter.name}") {
                     val emptyText = when (uiState.selectedFilter) {
-                        VocabListFilter.UNMASTERED -> "You've mastered every word in this unit!"
-                        VocabListFilter.MASTERED -> "No words marked as mastered yet.\nTap any word to review and mark it mastered."
-                        VocabListFilter.ALL -> "No words found in this unit."
+                        VocabListFilter.UNMASTERED -> tr(
+                            "You've mastered every word in this unit!",
+                            "Kamu sudah menguasai semua kata di unit ini!",
+                        )
+                        VocabListFilter.MASTERED -> tr(
+                            "No words marked as mastered yet.\nTap any word to review and mark it mastered.",
+                            "Belum ada kata yang ditandai dikuasai.\nKetuk kata mana saja untuk mengulas dan menandainya.",
+                        )
+                        VocabListFilter.ALL -> tr(
+                            "No words found in this unit.",
+                            "Tidak ada kata ditemukan di unit ini.",
+                        )
                     }
                     Box(
                         modifier = Modifier
@@ -287,7 +296,7 @@ private fun VocabUnitBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${unit.level.displayLabel} · Vocabulary",
+                    text = tr("${unit.level.displayLabel} · Vocabulary", "${unit.level.displayLabel} · Kosakata"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = activeColor,
@@ -333,7 +342,7 @@ private fun VocabUnitBanner(
                 if (learningCount > 0) {
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "$learningCount learning",
+                        text = tr("$learningCount learning", "$learningCount dipelajari"),
                         fontSize = 10.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -372,13 +381,11 @@ private fun VocabFilterChipRow(
     onSelectFilter: (VocabListFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val options = remember(totalCount, unmasteredCount, masteredCount) {
-        listOf(
-            VocabListFilter.ALL to "All ($totalCount)",
-            VocabListFilter.UNMASTERED to "To Learn ($unmasteredCount)",
-            VocabListFilter.MASTERED to "Mastered ($masteredCount)",
-        )
-    }
+    val options = listOf(
+        VocabListFilter.ALL to tr("All ($totalCount)", "Semua ($totalCount)"),
+        VocabListFilter.UNMASTERED to tr("To Learn ($unmasteredCount)", "Dipelajari ($unmasteredCount)"),
+        VocabListFilter.MASTERED to tr("Mastered ($masteredCount)", "Dikuasai ($masteredCount)"),
+    )
 
     OboeruSegmentedSwitcher(
         options = options,
@@ -480,7 +487,7 @@ private fun VocabWordRowCard(
             accentColor = accentColor,
             size = 38.dp,
             iconSize = 18.dp,
-            contentDescription = "Listen to ${item.word}",
+            contentDescription = tr("Listen to ${item.word}", "Dengarkan ${item.word}"),
         )
     }
 }

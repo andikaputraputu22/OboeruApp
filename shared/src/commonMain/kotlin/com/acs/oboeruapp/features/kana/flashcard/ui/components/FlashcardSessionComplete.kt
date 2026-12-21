@@ -31,24 +31,28 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_check
 import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun FlashcardSessionComplete(
-    title: String = "Session Complete!",
     subtitle: String,
     goodCount: Int,
     easyCount: Int,
     againCount: Int,
     accuracyPercent: Int,
-    primaryButtonText: String = "Practice Again",
-    doneButtonText: String = "Back to Home",
-    onPrimaryClick: (() -> Unit)? = null,
     onDoneClick: () -> Unit,
     modifier: Modifier = Modifier,
+    title: String? = null,
+    primaryButtonText: String? = null,
+    doneButtonText: String? = null,
+    onPrimaryClick: (() -> Unit)? = null,
 ) {
+    val resolvedTitle = title ?: tr("Session Complete!", "Sesi Selesai!")
+    val resolvedPrimaryText = primaryButtonText ?: tr("Practice Again", "Latihan Lagi")
+    val resolvedDoneText = doneButtonText ?: tr("Back to Home", "Kembali ke Beranda")
     val colors = OboeruTheme.colors
     val emerald = colors.emerald
     val cardShape = RoundedCornerShape(24.dp)
@@ -92,7 +96,7 @@ fun FlashcardSessionComplete(
             Spacer(Modifier.height(16.dp))
 
             Text(
-                text = title,
+                text = resolvedTitle,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -118,7 +122,7 @@ fun FlashcardSessionComplete(
                     .padding(horizontal = 14.dp, vertical = 5.dp),
             ) {
                 Text(
-                    text = "$accuracyPercent% recall rate",
+                    text = tr("$accuracyPercent% recall rate", "$accuracyPercent% tingkat ingat"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = emerald,
@@ -132,19 +136,19 @@ fun FlashcardSessionComplete(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 SessionStatTile(
-                    label = "Good",
+                    label = tr("Good", "Baik"),
                     value = goodCount.toString(),
                     accentColor = colors.sky,
                     modifier = Modifier.weight(1f),
                 )
                 SessionStatTile(
-                    label = "Easy",
+                    label = tr("Easy", "Mudah"),
                     value = easyCount.toString(),
                     accentColor = emerald,
                     modifier = Modifier.weight(1f),
                 )
                 SessionStatTile(
-                    label = "Again",
+                    label = tr("Again", "Ulangi"),
                     value = againCount.toString(),
                     accentColor = colors.softRed,
                     modifier = Modifier.weight(1f),
@@ -165,7 +169,7 @@ fun FlashcardSessionComplete(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = primaryButtonText,
+                    text = resolvedPrimaryText,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,
@@ -185,7 +189,7 @@ fun FlashcardSessionComplete(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = doneButtonText,
+                    text = resolvedDoneText,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -202,7 +206,7 @@ fun FlashcardSessionComplete(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = doneButtonText,
+                    text = resolvedDoneText,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ctaContent,

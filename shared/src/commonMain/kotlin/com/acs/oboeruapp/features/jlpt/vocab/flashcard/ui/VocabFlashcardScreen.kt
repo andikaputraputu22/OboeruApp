@@ -50,6 +50,7 @@ import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.domain.srs.SrsRating
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
@@ -132,10 +133,10 @@ private fun VocabFlashcardScreenContent(
     val colors = OboeruTheme.colors
     val accentColor = colors.sky
     val progressAccent = if (uiState.isSessionComplete) colors.emerald else accentColor
-    val topBarTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: "Flashcards"
+    val topBarTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: tr("Flashcards", "Kartu Belajar")
     val unitHeaderLabel = uiState.unit?.let {
         "${it.level.displayLabel} · ${it.title.uppercase()}"
-    } ?: "VOCABULARY FLASHCARDS"
+    } ?: tr("VOCABULARY FLASHCARDS", "KARTU KOSAKATA")
 
     val counterText = when {
         uiState.isLoading -> null
@@ -196,16 +197,19 @@ private fun VocabFlashcardScreenContent(
             uiState.isSessionComplete -> {
                 val reviewed = uiState.completedCards
                 val wordUnit = if (reviewed == 1) "word" else "words"
-                val unitTitle = uiState.unit?.title ?: "vocabulary"
+                val unitTitle = uiState.unit?.title ?: tr("vocabulary", "kosakata")
                 FlashcardSessionComplete(
-                    title = "Session Complete!",
-                    subtitle = "You reviewed $reviewed $unitTitle $wordUnit",
+                    title = tr("Session Complete!", "Sesi Selesai!"),
+                    subtitle = tr(
+                        "You reviewed $reviewed $unitTitle $wordUnit",
+                        "Kamu mengulas $reviewed kata $unitTitle",
+                    ),
                     goodCount = uiState.goodCount,
                     easyCount = uiState.easyCount,
                     againCount = uiState.againCount,
                     accuracyPercent = uiState.accuracyPercent,
-                    primaryButtonText = "Practice Again",
-                    doneButtonText = "Back to Unit",
+                    primaryButtonText = tr("Practice Again", "Latihan Lagi"),
+                    doneButtonText = tr("Back to Unit", "Kembali ke Unit"),
                     onPrimaryClick = onRestartSession,
                     onDoneClick = onBackClick,
                     modifier = Modifier
@@ -292,13 +296,11 @@ private fun VocabFlashcardFilterRow(
     onSelectFilter: (VocabFlashcardFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val options = remember(counts) {
-        listOf(
-            VocabFlashcardFilter.ALL to "All (${counts.allCount})",
-            VocabFlashcardFilter.UNMASTERED to "To Learn (${counts.unmasteredCount})",
-            VocabFlashcardFilter.DUE to "Due (${counts.dueCount})",
-        )
-    }
+    val options = listOf(
+        VocabFlashcardFilter.ALL to tr("All (${counts.allCount})", "Semua (${counts.allCount})"),
+        VocabFlashcardFilter.UNMASTERED to tr("To Learn (${counts.unmasteredCount})", "Dipelajari (${counts.unmasteredCount})"),
+        VocabFlashcardFilter.DUE to tr("Due (${counts.dueCount})", "Jatuh Tempo (${counts.dueCount})"),
+    )
 
     OboeruSegmentedSwitcher(
         options = options,
@@ -319,15 +321,24 @@ private fun VocabFlashcardEmptyState(
     val colors = OboeruTheme.colors
     val (title, subtitle) = when (filter) {
         VocabFlashcardFilter.DUE -> {
-            "All caught up!" to "No vocabulary cards are due for review in this unit right now."
+            tr("All caught up!", "Semua selesai!") to tr(
+                "No vocabulary cards are due for review in this unit right now.",
+                "Belum ada kartu kosakata yang jatuh tempo di unit ini saat ini.",
+            )
         }
 
         VocabFlashcardFilter.UNMASTERED -> {
-            "Unit mastered!" to "Every word in this unit is already marked as mastered."
+            tr("Unit mastered!", "Unit dikuasai!") to tr(
+                "Every word in this unit is already marked as mastered.",
+                "Semua kata di unit ini sudah ditandai dikuasai.",
+            )
         }
 
         VocabFlashcardFilter.ALL -> {
-            "No words found" to "This unit does not have any vocabulary cards yet."
+            tr("No words found", "Kata tidak ditemukan") to tr(
+                "This unit does not have any vocabulary cards yet.",
+                "Unit ini belum memiliki kartu kosakata.",
+            )
         }
     }
 
@@ -372,7 +383,7 @@ private fun VocabFlashcardEmptyState(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "Study All Words",
+                        text = tr("Study All Words", "Pelajari Semua Kata"),
                         fontSize = 14.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.ctaContent,

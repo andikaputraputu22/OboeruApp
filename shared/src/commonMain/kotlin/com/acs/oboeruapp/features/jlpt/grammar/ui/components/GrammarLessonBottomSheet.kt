@@ -38,6 +38,7 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ui.components.SheetIconCircleButton
 import com.acs.oboeruapp.features.jlpt.grammar.domain.model.GrammarExample
 import com.acs.oboeruapp.features.jlpt.grammar.domain.model.GrammarItemWithProgress
@@ -73,17 +74,23 @@ fun GrammarLessonBottomSheet(
     }
 
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> "Mastered" to colors.emerald
-        ProgressStatus.LEARNING -> "Learning" to colors.amber
-        ProgressStatus.NEW -> "New" to MaterialTheme.colorScheme.onSurfaceVariant
+        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     val headerLabel = if (unitNumber != null && totalLessons > 0) {
-        "Unit $unitNumber · Lesson $lessonNumber of $totalLessons"
+        tr(
+            "Unit $unitNumber · Lesson $lessonNumber of $totalLessons",
+            "Unit $unitNumber · Pelajaran $lessonNumber dari $totalLessons",
+        )
     } else if (totalLessons > 0) {
-        "Lesson $lessonNumber of $totalLessons"
+        tr(
+            "Lesson $lessonNumber of $totalLessons",
+            "Pelajaran $lessonNumber dari $totalLessons",
+        )
     } else {
-        "${item.level.displayLabel} Grammar"
+        tr("${item.level.displayLabel} Grammar", "Tata Bahasa ${item.level.displayLabel}")
     }
 
     ModalBottomSheet(
@@ -111,7 +118,7 @@ fun GrammarLessonBottomSheet(
 
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
-                    contentDescription = "Close",
+                    contentDescription = tr("Close", "Tutup"),
                     onClick = dismissAnimated,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
@@ -211,7 +218,7 @@ fun GrammarLessonBottomSheet(
                         .padding(horizontal = 16.dp, vertical = 14.dp),
                 ) {
                     Text(
-                        text = "FORMATION",
+                        text = tr("FORMATION", "POLA PEMBENTUKAN"),
                         fontSize = 10.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 1.sp,
@@ -239,7 +246,7 @@ fun GrammarLessonBottomSheet(
                         .padding(horizontal = 16.dp, vertical = 14.dp),
                 ) {
                     Text(
-                        text = "HOW TO USE",
+                        text = tr("HOW TO USE", "CARA PENGGUNAAN"),
                         fontSize = 10.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 1.sp,
@@ -267,7 +274,7 @@ fun GrammarLessonBottomSheet(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Text(
-                            text = "EXAMPLE SENTENCES",
+                            text = tr("EXAMPLE SENTENCES", "CONTOH KALIMAT"),
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.SemiBold,
                             letterSpacing = 1.sp,
@@ -297,7 +304,10 @@ fun GrammarLessonBottomSheet(
                     Spacer(Modifier.height(12.dp))
 
                     Text(
-                        text = "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                        text = tr(
+                            "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
+                            "Riwayat latihan · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
+                        ),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -326,13 +336,13 @@ fun GrammarLessonBottomSheet(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         LessonNavButton(
-                            label = "← Previous",
+                            label = tr("← Previous", "← Sebelumnya"),
                             enabled = hasPrevious,
                             onClick = onPreviousClick,
                             modifier = Modifier.weight(1f),
                         )
                         LessonNavButton(
-                            label = "Next →",
+                            label = tr("Next →", "Berikutnya →"),
                             enabled = hasNext,
                             onClick = onNextClick,
                             modifier = Modifier.weight(1f),
@@ -361,7 +371,11 @@ fun GrammarLessonBottomSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (isMastered) "Mark as Needs Practice" else "Mark as Mastered",
+                        text = if (isMastered) {
+                            tr("Mark as Needs Practice", "Tandai Perlu Latihan")
+                        } else {
+                            tr("Mark as Mastered", "Tandai Dikuasai")
+                        },
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (isMastered) MaterialTheme.colorScheme.onSurface else colors.ctaContent,
@@ -422,7 +436,7 @@ private fun GrammarExampleSentenceRow(
             accentColor = accentColor,
             size = 38.dp,
             iconSize = 18.dp,
-            contentDescription = "Play example sentence",
+            contentDescription = tr("Play example sentence", "Putar contoh kalimat"),
         )
     }
 }

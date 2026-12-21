@@ -10,7 +10,9 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.acs.oboeruapp.core.data.local.LanguagePreferencesStore
 import com.acs.oboeruapp.core.data.local.ReminderPreferencesStore
+import com.acs.oboeruapp.core.i18n.AppLanguage
 import com.acs.oboeruapp.shared.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -28,13 +30,16 @@ class StudyReminderReceiver : BroadcastReceiver() {
             try {
                 val koin = GlobalContext.getOrNull() ?: return@launch
                 val preferencesStore = koin.get<ReminderPreferencesStore>()
+                val languageStore = koin.getOrNull<LanguagePreferencesStore>()
                 val scheduler = koin.get<StudyReminderScheduler>()
 
                 val config = preferencesStore.getConfig()
                 if (!config.enabled) return@launch
 
+                val language = languageStore?.getCurrentLanguage() ?: AppLanguage.DEFAULT
+
                 if (canPostNotification(appContext)) {
-                    showReminderNotification(appContext)
+                    showReminderNotification(appContext, language)
                 }
 
                 // Schedule the next day's reminder after firing today's slot.
@@ -65,7 +70,7 @@ class StudyReminderReceiver : BroadcastReceiver() {
         return true
     }
 
-    private fun showReminderNotification(context: Context) {
+    private fun showReminderNotification(context: Context, language: AppLanguage) {
         AndroidStudyReminderScheduler.ensureNotificationChannel(context)
 
         val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
@@ -82,8 +87,8 @@ class StudyReminderReceiver : BroadcastReceiver() {
 
         val notification = NotificationCompat.Builder(context, AndroidStudyReminderScheduler.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_oboeru)
-            .setContentTitle(StudyReminderCopy.TITLE)
-            .setContentText(StudyReminderCopy.BODY)
+            .setContentTitle(StudyReminderCopy.title(language))
+            .setContentText(StudyReminderCopy.body(language))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setDefaults(NotificationCompat.DEFAULT_ALL)

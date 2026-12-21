@@ -15,7 +15,7 @@ data class StudyReminderUiState(
     val isHomePromptDismissed: Boolean = true,
     val permissionState: NotificationPermissionState = NotificationPermissionState.NOT_DETERMINED,
     val isUpdating: Boolean = false,
-    val errorMessage: String? = null,
+    val error: StudyReminderError? = null,
     val deniedAttentionTick: Int = 0,
 ) {
     val showHomePrompt: Boolean
@@ -33,20 +33,20 @@ class StudyReminderController(
 ) {
     private val permissionState = MutableStateFlow(NotificationPermissionState.NOT_DETERMINED)
     private val isUpdating = MutableStateFlow(false)
-    private val errorMessage = MutableStateFlow<String?>(null)
+    private val errorState = MutableStateFlow<StudyReminderError?>(null)
     private val deniedAttentionTick = MutableStateFlow(0)
     private val mutex = Mutex()
 
     private val interactionStateFlow = combine(
         permissionState,
         isUpdating,
-        errorMessage,
+        errorState,
         deniedAttentionTick,
     ) { permission, updating, error, attentionTick ->
         ReminderInteractionState(
             permissionState = permission,
             isUpdating = updating,
-            errorMessage = error,
+            error = error,
             deniedAttentionTick = attentionTick,
         )
     }
@@ -61,7 +61,7 @@ class StudyReminderController(
             isHomePromptDismissed = dismissed,
             permissionState = interaction.permissionState,
             isUpdating = interaction.isUpdating,
-            errorMessage = interaction.errorMessage,
+            error = interaction.error,
             deniedAttentionTick = interaction.deniedAttentionTick,
         )
     }
@@ -79,7 +79,7 @@ class StudyReminderController(
     suspend fun setEnabled(enabled: Boolean) {
         mutex.withLock {
             isUpdating.value = true
-            errorMessage.value = null
+            errorState.value = null
             try {
                 val current = preferencesStore.getConfig()
                 if (enabled) {
@@ -117,7 +117,7 @@ class StudyReminderController(
                             }
                         }
                         .onFailure {
-                            errorMessage.value = "Could not schedule reminder. Please try again."
+                            errorState.value = StudyReminderError.SCHEDULE_FAILED
                         }
                 } else {
                     withContext(NonCancellable) {
@@ -132,7 +132,7 @@ class StudyReminderController(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                errorMessage.value = "Could not update reminder settings."
+                errorState.value = StudyReminderError.UPDATE_FAILED
             } finally {
                 isUpdating.value = false
             }
@@ -142,7 +142,7 @@ class StudyReminderController(
     suspend fun selectTime(hour: Int, minute: Int) {
         mutex.withLock {
             isUpdating.value = true
-            errorMessage.value = null
+            errorState.value = null
             try {
                 val safeHour = ReminderTimeFormatter.clampHour(hour)
                 val safeMinute = ReminderTimeFormatter.clampMinute(minute)
@@ -163,7 +163,7 @@ class StudyReminderController(
                                 }
                             }
                             .onFailure {
-                                errorMessage.value = "Could not reschedule reminder. Please try again."
+                                errorState.value = StudyReminderError.RESCHEDULE_FAILED
                             }
                     } else {
                         withContext(NonCancellable) {
@@ -186,9 +186,29 @@ class StudyReminderController(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                errorMessage.value = "Could not update reminder time."
+                errorState.value = StudyReminderError.UPDATE_TIME_FAILED
             } finally {
                 isUpdating.value = false
+            }
+        }
+    }
+
+    /**
+     * Re-applies the active reminder schedule so OS-managed notification copy (especially on iOS)
+     * stays in sync after the user switches the app language.
+     */
+    suspend fun rescheduleForLanguageChange() {
+        mutex.withLock {
+            try {
+                val current = preferencesStore.getConfig()
+                if (!current.enabled) return@withLock
+                if (scheduler.getPermissionState() == NotificationPermissionState.GRANTED) {
+                    scheduler.scheduleDaily(current.hour, current.minute)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Best-effort refresh; never disrupt language switching.
             }
         }
     }
@@ -206,7 +226,7 @@ class StudyReminderController(
     private data class ReminderInteractionState(
         val permissionState: NotificationPermissionState,
         val isUpdating: Boolean,
-        val errorMessage: String?,
+        val error: StudyReminderError?,
         val deniedAttentionTick: Int,
     )
 }

@@ -62,6 +62,8 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.grammar.quiz.GrammarQuizMode
 import com.acs.oboeruapp.features.jlpt.kanji.quiz.KanjiQuizDirection
 import com.acs.oboeruapp.features.jlpt.mocktest.N5MockTestViewModel
@@ -176,14 +178,17 @@ fun N5MockTestScreen(
             containerColor = MaterialTheme.colorScheme.surface,
             title = {
                 Text(
-                    text = "Leave Mock Exam?",
+                    text = tr("Leave Mock Exam?", "Keluar dari Ujian?"),
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             },
             text = {
                 Text(
-                    text = "Your current exam answers will not be saved if you exit now.",
+                    text = tr(
+                        "Your current exam answers will not be saved if you exit now.",
+                        "Jawaban ujianmu saat ini tidak akan tersimpan jika keluar sekarang.",
+                    ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
@@ -196,7 +201,7 @@ fun N5MockTestScreen(
                     },
                 ) {
                     Text(
-                        text = "Leave Exam",
+                        text = tr("Leave Exam", "Keluar Ujian"),
                         fontWeight = FontWeight.SemiBold,
                         color = OboeruTheme.colors.softRed,
                     )
@@ -205,7 +210,7 @@ fun N5MockTestScreen(
             dismissButton = {
                 TextButton(onClick = { showLeaveExamDialog = false }) {
                     Text(
-                        text = "Stay",
+                        text = tr("Stay", "Lanjutkan"),
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -253,11 +258,12 @@ private fun N5MockTestScreenContent(
     }
 
     val topTitle = when (uiState.phase) {
-        MockTestPhase.SETUP -> "N5 Mini Mock"
-        MockTestPhase.SECTION_INTRO -> uiState.currentSection?.sectionLabel?.lowercase()
-            ?.replaceFirstChar { it.uppercaseChar() } ?: "Mock Exam"
-        MockTestPhase.IN_PROGRESS -> "N5 Mock Exam"
-        MockTestPhase.REPORT -> "Exam Report"
+        MockTestPhase.SETUP -> tr("N5 Mini Mock", "Ujian Mini N5")
+        MockTestPhase.SECTION_INTRO -> uiState.currentSection?.let {
+            tr("Section ${it.sectionNumber}", "Bagian ${it.sectionNumber}")
+        } ?: tr("Mock Exam", "Simulasi Ujian")
+        MockTestPhase.IN_PROGRESS -> tr("N5 Mock Exam", "Ujian Simulasi N5")
+        MockTestPhase.REPORT -> tr("Exam Report", "Laporan Ujian")
     }
 
     val showStickyFooter = !uiState.isLoading && !uiState.isEmptyExam
@@ -292,7 +298,7 @@ private fun N5MockTestScreenContent(
                     )
                     Spacer(Modifier.height(14.dp))
                     Text(
-                        text = "Preparing your N5 Mini Mock...",
+                        text = tr("Preparing your N5 Mini Mock...", "Menyiapkan Ujian Mini N5..."),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -450,7 +456,10 @@ private fun N5MockTestScreenContent(
                                                 contentAlignment = Alignment.Center,
                                             ) {
                                                 Text(
-                                                    text = "Zero missed questions — spotless exam!",
+                                                    text = tr(
+                                                        "Zero missed questions — spotless exam!",
+                                                        "Tidak ada jawaban salah — nilai sempurna!",
+                                                    ),
                                                     fontSize = 13.sp,
                                                     fontWeight = FontWeight.Medium,
                                                     color = colors.emerald,
@@ -489,7 +498,7 @@ private fun N5MockTestScreenContent(
                 when (uiState.phase) {
                     MockTestPhase.SETUP -> {
                         MockTestPrimaryPillButton(
-                            label = "Start Mock Test",
+                            label = tr("Start Mock Test", "Mulai Simulasi Ujian"),
                             onClick = onStartExam,
                         )
                     }
@@ -497,7 +506,7 @@ private fun N5MockTestScreenContent(
                     MockTestPhase.SECTION_INTRO -> {
                         val secNum = uiState.currentSection?.sectionNumber ?: 1
                         MockTestPrimaryPillButton(
-                            label = "Begin Section $secNum",
+                            label = tr("Begin Section $secNum", "Mulai Bagian $secNum"),
                             onClick = onBeginCurrentSection,
                         )
                     }
@@ -510,13 +519,17 @@ private fun N5MockTestScreenContent(
                         ) {
                             if (uiState.currentIndex > 0) {
                                 MockTestSecondaryPillButton(
-                                    label = "Previous",
+                                    label = tr("Previous", "Sebelumnya"),
                                     onClick = onPreviousQuestion,
                                     modifier = Modifier.weight(0.36f),
                                 )
                             }
                             MockTestPrimaryPillButton(
-                                label = if (uiState.isLastQuestion) "Submit Exam" else "Next",
+                                label = if (uiState.isLastQuestion) {
+                                    tr("Submit Exam", "Kumpulkan Ujian")
+                                } else {
+                                    tr("Next", "Berikutnya")
+                                },
                                 enabled = uiState.hasSelectedCurrent,
                                 onClick = onNextOrSubmit,
                                 modifier = Modifier.weight(if (uiState.currentIndex > 0) 0.64f else 1f),
@@ -530,11 +543,11 @@ private fun N5MockTestScreenContent(
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             MockTestPrimaryPillButton(
-                                label = "Retake Mock Test",
+                                label = tr("Retake Mock Test", "Ulangi Simulasi Ujian"),
                                 onClick = onRetakeMockTest,
                             )
                             MockTestSecondaryPillButton(
-                                label = "Back to N5 Hub",
+                                label = tr("Back to N5 Hub", "Kembali ke Hub N5"),
                                 onClick = onFinishAndExit,
                             )
                         }
@@ -570,7 +583,7 @@ private fun MockTestHeaderRow(
         ) {
             Icon(
                 imageVector = vectorResource(Res.drawable.ic_back),
-                contentDescription = "Back",
+                contentDescription = tr("Back", "Kembali"),
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(20.dp),
             )
@@ -632,9 +645,9 @@ private fun MockTestSetupHeroCard(
             if (best != null) {
                 Text(
                     text = if (hasPassed) {
-                        "Passed · Best ${best.bestPercent}%"
+                        tr("Passed · Best ${best.bestPercent}%", "Lulus · Terbaik ${best.bestPercent}%")
                     } else {
-                        "Best ${best.bestPercent}%"
+                        tr("Best ${best.bestPercent}%", "Terbaik ${best.bestPercent}%")
                     },
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -655,7 +668,7 @@ private fun MockTestSetupHeroCard(
         Spacer(Modifier.height(4.dp))
 
         Text(
-            text = "N5 Mini Mock Test",
+            text = tr("N5 Mini Mock Test", "Simulasi Ujian Mini N5"),
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
@@ -664,7 +677,10 @@ private fun MockTestSetupHeroCard(
         Spacer(Modifier.height(6.dp))
 
         Text(
-            text = "Test your readiness across all 4 N5 modules in one realistic exam. Answers are graded together at the end — no spoilers along the way.",
+            text = tr(
+                "Test your readiness across all 4 N5 modules in one realistic exam. Answers are graded together at the end — no spoilers along the way.",
+                "Uji kesiapanmu di seluruh 4 modul N5 dalam satu ujian realistis. Jawaban dinilai sekaligus di akhir tanpa bocoran di tengah jalan.",
+            ),
             fontSize = 13.5.sp,
             lineHeight = 20.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -677,15 +693,15 @@ private fun MockTestSetupHeroCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             SetupStatChip(
-                label = "${N5MockTestSpec.TARGET_TOTAL_QUESTIONS} Questions",
+                label = tr("${N5MockTestSpec.TARGET_TOTAL_QUESTIONS} Questions", "${N5MockTestSpec.TARGET_TOTAL_QUESTIONS} Soal"),
                 modifier = Modifier.weight(1f),
             )
             SetupStatChip(
-                label = "Pass ≥ ${N5MockTestSpec.PASS_THRESHOLD_PERCENT}%",
+                label = tr("Pass ≥ ${N5MockTestSpec.PASS_THRESHOLD_PERCENT}%", "Lulus ≥ ${N5MockTestSpec.PASS_THRESHOLD_PERCENT}%"),
                 modifier = Modifier.weight(1f),
             )
             SetupStatChip(
-                label = "3 Sections",
+                label = tr("3 Sections", "3 Bagian"),
                 modifier = Modifier.weight(1f),
             )
         }
@@ -724,7 +740,10 @@ private fun MockTestModeSelectorCard(
 ) {
     val colors = OboeruTheme.colors
     val shape = RoundedCornerShape(22.dp)
-    val options = remember { MockTestMode.entries.map { it to it.label } }
+    val options = listOf(
+        MockTestMode.TIMED to tr("Timed · 15 min", "Berbatas · 15 mnt"),
+        MockTestMode.UNTIMED to tr("Untimed", "Tanpa Waktu"),
+    )
 
     Column(
         modifier = modifier
@@ -735,7 +754,7 @@ private fun MockTestModeSelectorCard(
             .padding(16.dp),
     ) {
         Text(
-            text = "EXAM MODE",
+            text = tr("EXAM MODE", "MODE UJIAN"),
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 1.sp,
@@ -755,10 +774,14 @@ private fun MockTestModeSelectorCard(
 
         Text(
             text = when (selectedMode) {
-                MockTestMode.TIMED ->
-                    "15-minute gentle countdown pauses between sections and auto-submits when time runs out."
-                MockTestMode.UNTIMED ->
-                    "Practice at your own pace with no countdown pressure — elapsed time is still recorded."
+                MockTestMode.TIMED -> tr(
+                    "15-minute gentle countdown pauses between sections and auto-submits when time runs out.",
+                    "Hitung mundur 15 menit yang jeda antar bagian dan otomatis mengumpulkan ujian saat waktu habis.",
+                )
+                MockTestMode.UNTIMED -> tr(
+                    "Practice at your own pace with no countdown pressure — elapsed time is still recorded.",
+                    "Berlatih sesuai ritmemu tanpa tekanan batas waktu — durasi pengerjaan tetap dicatat.",
+                )
             },
             fontSize = 12.5.sp,
             lineHeight = 18.sp,
@@ -784,7 +807,7 @@ private fun MockTestBlueprintCard(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            text = "EXAM BLUEPRINT",
+            text = tr("EXAM BLUEPRINT", "STRUKTUR UJIAN"),
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 1.sp,
@@ -794,8 +817,11 @@ private fun MockTestBlueprintCard(
         BlueprintSectionRow(
             icon = Res.drawable.ic_vocabulary,
             accentColor = colors.sky,
-            title = "Section 1 · Language Knowledge",
-            detail = "${N5MockTestSpec.VOCAB_QUESTION_COUNT} Vocabulary + ${N5MockTestSpec.KANJI_QUESTION_COUNT} Kanji questions",
+            title = tr("Section 1 · Language Knowledge", "Bagian 1 · Pengetahuan Bahasa"),
+            detail = tr(
+                "${N5MockTestSpec.VOCAB_QUESTION_COUNT} Vocabulary + ${N5MockTestSpec.KANJI_QUESTION_COUNT} Kanji questions",
+                "${N5MockTestSpec.VOCAB_QUESTION_COUNT} soal Kosakata + ${N5MockTestSpec.KANJI_QUESTION_COUNT} soal Kanji",
+            ),
         )
 
         HorizontalDivider(color = colors.cardBorderSubtle)
@@ -803,8 +829,11 @@ private fun MockTestBlueprintCard(
         BlueprintSectionRow(
             icon = Res.drawable.ic_grammar,
             accentColor = colors.emerald,
-            title = "Section 2 · Grammar",
-            detail = "${N5MockTestSpec.GRAMMAR_QUESTION_COUNT} Cloze & pattern questions",
+            title = tr("Section 2 · Grammar", "Bagian 2 · Tata Bahasa"),
+            detail = tr(
+                "${N5MockTestSpec.GRAMMAR_QUESTION_COUNT} Cloze & pattern questions",
+                "${N5MockTestSpec.GRAMMAR_QUESTION_COUNT} soal melengkapi kalimat & pola",
+            ),
         )
 
         HorizontalDivider(color = colors.cardBorderSubtle)
@@ -812,8 +841,11 @@ private fun MockTestBlueprintCard(
         BlueprintSectionRow(
             icon = Res.drawable.ic_book,
             accentColor = colors.amber,
-            title = "Section 3 · Reading Comprehension",
-            detail = "${N5MockTestSpec.READING_PASSAGE_COUNT} short passages · ${N5MockTestSpec.READING_PASSAGE_COUNT * N5MockTestSpec.READING_QUESTIONS_PER_PASSAGE} questions",
+            title = tr("Section 3 · Reading Comprehension", "Bagian 3 · Pemahaman Bacaan"),
+            detail = tr(
+                "${N5MockTestSpec.READING_PASSAGE_COUNT} short passages · ${N5MockTestSpec.READING_PASSAGE_COUNT * N5MockTestSpec.READING_QUESTIONS_PER_PASSAGE} questions",
+                "${N5MockTestSpec.READING_PASSAGE_COUNT} bacaan pendek · ${N5MockTestSpec.READING_PASSAGE_COUNT * N5MockTestSpec.READING_QUESTIONS_PER_PASSAGE} soal",
+            ),
         )
     }
 }
@@ -911,7 +943,7 @@ private fun MockTestSectionIntroCard(
                 .padding(horizontal = 12.dp, vertical = 4.dp),
         ) {
             Text(
-                text = section.sectionLabel,
+                text = tr("SECTION ${section.sectionNumber}", "BAGIAN ${section.sectionNumber}"),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.sp,
@@ -930,8 +962,19 @@ private fun MockTestSectionIntroCard(
 
         Spacer(Modifier.height(4.dp))
 
+        val sectionTitle = when (section) {
+            MockTestSection.LANGUAGE_KNOWLEDGE -> tr("Language Knowledge", "Pengetahuan Bahasa")
+            MockTestSection.GRAMMAR -> tr("Grammar", "Tata Bahasa")
+            MockTestSection.READING -> tr("Reading Comprehension", "Pemahaman Bacaan")
+        }
+        val sectionSubtitle = when (section) {
+            MockTestSection.LANGUAGE_KNOWLEDGE -> tr("Vocabulary & Kanji", "Kosakata & Kanji")
+            MockTestSection.GRAMMAR -> tr("Sentence patterns & cloze", "Pola kalimat & isian")
+            MockTestSection.READING -> tr("Short passages & comprehension", "Bacaan pendek & pemahaman")
+        }
+
         Text(
-            text = section.title,
+            text = sectionTitle,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
@@ -941,7 +984,7 @@ private fun MockTestSectionIntroCard(
         Spacer(Modifier.height(8.dp))
 
         Text(
-            text = section.subtitle,
+            text = sectionSubtitle,
             fontSize = 14.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -953,7 +996,11 @@ private fun MockTestSectionIntroCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            val qLabel = if (questionCount == 1) "1 question" else "$questionCount questions"
+            val qLabel = if (questionCount == 1) {
+                tr("1 question", "1 soal")
+            } else {
+                tr("$questionCount questions", "$questionCount soal")
+            }
             Box(
                 modifier = Modifier
                     .clip(CircleShape)
@@ -1021,8 +1068,9 @@ private fun MockTestProgressHeader(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            val language = LocalAppLanguage.current
             Text(
-                text = "S${question.section.sectionNumber} · ${question.modeBadge}",
+                text = "S${question.section.sectionNumber} · ${question.localizedModeBadge(language)}",
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 0.7.sp,
@@ -1052,7 +1100,7 @@ private fun MockTestProgressHeader(
                     ) {
                         Icon(
                             imageVector = vectorResource(Res.drawable.ic_timer),
-                            contentDescription = "Remaining time",
+                            contentDescription = tr("Remaining time", "Sisa waktu"),
                             tint = timerColor,
                             modifier = Modifier.size(12.dp),
                         )
@@ -1146,7 +1194,10 @@ private fun MockTestPassageReferenceCard(
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "PASSAGE $passageIndex · ${passage.category.uppercase()}",
+                        text = tr(
+                            "PASSAGE $passageIndex · ${passage.category.uppercase()}",
+                            "BACAAN $passageIndex · ${passage.category.uppercase()}",
+                        ),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.8.sp,
@@ -1172,7 +1223,7 @@ private fun MockTestPassageReferenceCard(
                     .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
                 Text(
-                    text = if (isExpanded) "Hide" else "Show",
+                    text = if (isExpanded) tr("Hide", "Sembunyikan") else tr("Show", "Tampilkan"),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1215,7 +1266,7 @@ private fun MockTestPassageReferenceCard(
                             accentColor = accent,
                             size = 32.dp,
                             iconSize = 15.dp,
-                            contentDescription = "Listen to paragraph ${idx + 1}",
+                            contentDescription = tr("Listen to paragraph ${idx + 1}", "Dengarkan paragraf ${idx + 1}"),
                         )
                     }
                 }
@@ -1261,7 +1312,7 @@ private fun MockTestQuestionPromptCard(
                         )
                         Spacer(Modifier.height(10.dp))
                         AudioPillButton(
-                            label = "Listen",
+                            label = tr("Listen", "Dengarkan"),
                             onClick = { onPlayAudio(item.word) },
                             accentColor = accent,
                         )
@@ -1294,7 +1345,11 @@ private fun MockTestQuestionPromptCard(
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            text = if (isSpeaking) "Playing audio..." else "Tap to replay",
+                            text = if (isSpeaking) {
+                                tr("Playing audio...", "Memutar audio...")
+                            } else {
+                                tr("Tap to replay", "Ketuk untuk mengulang")
+                            },
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1306,8 +1361,8 @@ private fun MockTestQuestionPromptCard(
             is MockTestQuestion.Kanji -> {
                 val item = question.question.target.item
                 val promptHint = when (question.question.direction) {
-                    KanjiQuizDirection.KANJI_TO_MEANING -> "Choose the English meaning"
-                    KanjiQuizDirection.KANJI_TO_READING -> "Choose the Japanese reading"
+                    KanjiQuizDirection.KANJI_TO_MEANING -> tr("Choose the English meaning", "Pilih artinya")
+                    KanjiQuizDirection.KANJI_TO_READING -> tr("Choose the Japanese reading", "Pilih cara bacanya")
                 }
                 Text(
                     text = promptHint,
@@ -1355,7 +1410,7 @@ private fun MockTestQuestionPromptCard(
 
                     GrammarQuizMode.MEANING_TO_PATTERN -> {
                         Text(
-                            text = "Pick the matching grammar pattern",
+                            text = tr("Pick the matching grammar pattern", "Pilih pola tata bahasa yang sesuai"),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1385,7 +1440,10 @@ private fun MockTestQuestionPromptCard(
             is MockTestQuestion.Reading -> {
                 val rq = question.question
                 Text(
-                    text = "QUESTION ${question.questionNumberInPassage} OF ${question.totalQuestionsInPassage}",
+                    text = tr(
+                        "QUESTION ${question.questionNumberInPassage} OF ${question.totalQuestionsInPassage}",
+                        "SOAL ${question.questionNumberInPassage} DARI ${question.totalQuestionsInPassage}",
+                    ),
                     fontSize = 10.5.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.8.sp,
@@ -1491,7 +1549,7 @@ private fun MockTestOptionRowCard(
             if (isSelected) {
                 Icon(
                     imageVector = vectorResource(Res.drawable.ic_check),
-                    contentDescription = "Selected",
+                    contentDescription = tr("Selected", "Dipilih"),
                     tint = Color.White,
                     modifier = Modifier.size(15.dp),
                 )
@@ -1570,7 +1628,7 @@ private fun MockTestReportHeroCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = if (report.passed) "Passed" else "Keep practicing",
+                text = if (report.passed) tr("Passed", "Lulus") else tr("Keep practicing", "Terus berlatih"),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = accent,
@@ -1578,7 +1636,7 @@ private fun MockTestReportHeroCard(
 
             if (report.isNewBest) {
                 Text(
-                    text = "· New best",
+                    text = tr("· New best", "· Rekor baru"),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
@@ -1589,7 +1647,10 @@ private fun MockTestReportHeroCard(
         if (report.timedOut) {
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Time's up — exam auto-submitted",
+                text = tr(
+                    "Time's up — exam auto-submitted",
+                    "Waktu habis — ujian dikumpulkan otomatis",
+                ),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
                 color = colors.softRed,
@@ -1607,7 +1668,10 @@ private fun MockTestReportHeroCard(
         )
 
         Text(
-            text = "${report.totalCorrect} of ${report.totalQuestions} correct · Pass ≥ ${report.passThresholdPercent}%",
+            text = tr(
+                "${report.totalCorrect} of ${report.totalQuestions} correct · Pass ≥ ${report.passThresholdPercent}%",
+                "${report.totalCorrect} dari ${report.totalQuestions} benar · Lulus ≥ ${report.passThresholdPercent}%",
+            ),
             fontSize = 13.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -1619,19 +1683,19 @@ private fun MockTestReportHeroCard(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             ReportMetricTile(
-                label = "Correct",
+                label = tr("Correct", "Benar"),
                 value = "${report.totalCorrect}",
                 valueColor = colors.emerald,
                 modifier = Modifier.weight(1f),
             )
             ReportMetricTile(
-                label = "Missed",
+                label = tr("Missed", "Salah"),
                 value = "${report.missedCount}",
                 valueColor = if (report.missedCount == 0) colors.emerald else colors.softRed,
                 modifier = Modifier.weight(1f),
             )
             ReportMetricTile(
-                label = "Time",
+                label = tr("Time", "Waktu"),
                 value = N5MockTestScorer.formatDuration(report.elapsedSec),
                 valueColor = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
@@ -1641,7 +1705,7 @@ private fun MockTestReportHeroCard(
         if (bestPercent != null && bestPercent > 0) {
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "All-time best: $bestPercent%",
+                text = tr("All-time best: $bestPercent%", "Rekor terbaik: $bestPercent%"),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1698,7 +1762,7 @@ private fun MockTestSkillBreakdownCard(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text(
-            text = "SECTION SCORES",
+            text = tr("SECTION SCORES", "SKOR PER BAGIAN"),
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 1.sp,
@@ -1742,8 +1806,14 @@ private fun MockTestSkillBreakdownCard(
                                 modifier = Modifier.size(14.dp),
                             )
                         }
+                        val skillLabel = when (score.skill) {
+                            MockTestSkill.VOCAB -> tr("Vocabulary", "Kosakata")
+                            MockTestSkill.KANJI -> "Kanji"
+                            MockTestSkill.GRAMMAR -> tr("Grammar", "Tata Bahasa")
+                            MockTestSkill.READING -> tr("Reading", "Membaca")
+                        }
                         Text(
-                            text = score.skill.label,
+                            text = skillLabel,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -1826,14 +1896,17 @@ private fun MockTestReviewToggleCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Review Answers",
+                    text = tr("Review Answers", "Ulas Jawaban"),
                     fontSize = 15.5.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    text = "${report.totalCorrect} correct · ${report.missedCount} missed",
+                    text = tr(
+                        "${report.totalCorrect} correct · ${report.missedCount} missed",
+                        "${report.totalCorrect} benar · ${report.missedCount} salah",
+                    ),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1846,7 +1919,7 @@ private fun MockTestReviewToggleCard(
                     .padding(horizontal = 12.dp, vertical = 6.dp),
             ) {
                 Text(
-                    text = if (isExpanded) "Hide" else "Show All",
+                    text = if (isExpanded) tr("Hide", "Sembunyikan") else tr("Show All", "Lihat Semua"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
@@ -1855,12 +1928,10 @@ private fun MockTestReviewToggleCard(
         }
 
         AnimatedVisibility(visible = isExpanded) {
-            val filterItems = remember(report.totalQuestions, report.missedCount) {
-                listOf(
-                    MockTestReviewFilter.ALL to "All (${report.totalQuestions})",
-                    MockTestReviewFilter.MISSED to "Missed (${report.missedCount})",
-                )
-            }
+            val filterItems = listOf(
+                MockTestReviewFilter.ALL to tr("All (${report.totalQuestions})", "Semua (${report.totalQuestions})"),
+                MockTestReviewFilter.MISSED to tr("Missed (${report.missedCount})", "Salah (${report.missedCount})"),
+            )
             OboeruSegmentedSwitcher(
                 options = filterItems,
                 selectedOption = selectedFilter,
@@ -1893,8 +1964,9 @@ private fun MockTestReviewAnswerCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
+            val language = LocalAppLanguage.current
             Text(
-                text = "Q${item.questionNumber} · ${item.question.modeBadge}",
+                text = "Q${item.questionNumber} · ${item.question.localizedModeBadge(language)}",
                 fontSize = 10.5.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.6.sp,
@@ -1922,9 +1994,9 @@ private fun MockTestReviewAnswerCard(
                 )
                 Text(
                     text = when {
-                        item.isCorrect -> "Correct"
-                        item.chosenLabel == null -> "Unanswered"
-                        else -> "Missed"
+                        item.isCorrect -> tr("Correct", "Benar")
+                        item.chosenLabel == null -> tr("Unanswered", "Tidak dijawab")
+                        else -> tr("Missed", "Salah")
                     },
                     fontSize = 10.5.sp,
                     fontWeight = FontWeight.Bold,
@@ -1958,7 +2030,10 @@ private fun MockTestReviewAnswerCard(
         if (!item.isCorrect && item.chosenLabel != null) {
             val chosenSuffix = item.chosenRomaji?.let { " ($it)" }.orEmpty()
             Text(
-                text = "Your answer: ${item.chosenLabel}$chosenSuffix",
+                text = tr(
+                    "Your answer: ${item.chosenLabel}$chosenSuffix",
+                    "Jawabanmu: ${item.chosenLabel}$chosenSuffix",
+                ),
                 fontSize = 12.5.sp,
                 lineHeight = 18.sp,
                 color = colors.softRed,
@@ -1968,7 +2043,10 @@ private fun MockTestReviewAnswerCard(
 
         val correctSuffix = item.correctRomaji?.let { " ($it)" }.orEmpty()
         Text(
-            text = "Correct answer: ${item.correctLabel}$correctSuffix",
+            text = tr(
+                "Correct answer: ${item.correctLabel}$correctSuffix",
+                "Jawaban benar: ${item.correctLabel}$correctSuffix",
+            ),
             fontSize = 12.5.sp,
             lineHeight = 18.sp,
             fontWeight = FontWeight.SemiBold,
@@ -2004,21 +2082,24 @@ private fun MockTestEmptyCard(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Mock Test Unavailable",
+            text = tr("Mock Test Unavailable", "Simulasi Ujian Tidak Tersedia"),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Spacer(Modifier.height(6.dp))
         Text(
-            text = "We couldn't assemble questions right now. Please try again shortly.",
+            text = tr(
+                "We couldn't assemble questions right now. Please try again shortly.",
+                "Kami belum dapat menyusun soal saat ini. Silakan coba lagi sebentar lagi.",
+            ),
             fontSize = 13.5.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(18.dp))
         MockTestPrimaryPillButton(
-            label = "Back to N5 Hub",
+            label = tr("Back to N5 Hub", "Kembali ke Hub N5"),
             onClick = onBackClick,
         )
     }

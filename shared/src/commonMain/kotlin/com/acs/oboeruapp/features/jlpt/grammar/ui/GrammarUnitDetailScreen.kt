@@ -30,7 +30,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,6 +46,7 @@ import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.jlpt.domain.model.CurriculumUnit
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptModuleType
@@ -152,7 +152,7 @@ private fun GrammarUnitDetailScreenContent(
 
     val colors = OboeruTheme.colors
     val accentColor = colors.emerald
-    val unitTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: "Grammar"
+    val unitTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: tr("Grammar", "Tata Bahasa")
 
     LazyColumn(
         modifier = Modifier
@@ -192,8 +192,8 @@ private fun GrammarUnitDetailScreenContent(
             if (uiState.totalCount > 0) {
                 item(key = "study_actions") {
                     JlptPracticeActionRow(
-                        flashcardsSubtitle = "SRS cards",
-                        quizSubtitle = "2 modes",
+                        flashcardsSubtitle = tr("SRS cards", "Kartu SRS"),
+                        quizSubtitle = tr("2 modes", "2 mode"),
                         flashcardsAccent = colors.emerald,
                         quizAccent = colors.teal,
                         onFlashcardsClick = onStartFlashcards,
@@ -217,9 +217,18 @@ private fun GrammarUnitDetailScreenContent(
             if (uiState.filteredItems.isEmpty()) {
                 item(key = "empty_filter_${uiState.selectedFilter.name}") {
                     val emptyText = when (uiState.selectedFilter) {
-                        GrammarListFilter.UNMASTERED -> "You've mastered every grammar point in this unit!"
-                        GrammarListFilter.MASTERED -> "No grammar patterns marked as mastered yet.\nTap any lesson card to read examples and mark it mastered."
-                        GrammarListFilter.ALL -> "No grammar patterns found in this unit."
+                        GrammarListFilter.UNMASTERED -> tr(
+                            "You've mastered every grammar point in this unit!",
+                            "Kamu sudah menguasai semua pola tata bahasa di unit ini!",
+                        )
+                        GrammarListFilter.MASTERED -> tr(
+                            "No grammar patterns marked as mastered yet.\nTap any lesson card to read examples and mark it mastered.",
+                            "Belum ada pola tata bahasa yang ditandai dikuasai.\nKetuk kartu pelajaran untuk membaca contoh dan menandainya.",
+                        )
+                        GrammarListFilter.ALL -> tr(
+                            "No grammar patterns found in this unit.",
+                            "Tidak ada pola tata bahasa di unit ini.",
+                        )
                     }
                     Box(
                         modifier = Modifier
@@ -289,7 +298,7 @@ private fun GrammarUnitBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${unit.level.displayLabel} · Grammar",
+                    text = tr("${unit.level.displayLabel} · Grammar", "${unit.level.displayLabel} · Tata Bahasa"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = accentColor,
@@ -335,7 +344,7 @@ private fun GrammarUnitBanner(
                 if (learningCount > 0) {
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "$learningCount learning",
+                        text = tr("$learningCount learning", "$learningCount dipelajari"),
                         fontSize = 10.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -374,13 +383,11 @@ private fun GrammarFilterChipRow(
     onSelectFilter: (GrammarListFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val options = remember(totalCount, unmasteredCount, masteredCount) {
-        listOf(
-            GrammarListFilter.ALL to "All ($totalCount)",
-            GrammarListFilter.UNMASTERED to "To Learn ($unmasteredCount)",
-            GrammarListFilter.MASTERED to "Mastered ($masteredCount)",
-        )
-    }
+    val options = listOf(
+        GrammarListFilter.ALL to tr("All ($totalCount)", "Semua ($totalCount)"),
+        GrammarListFilter.UNMASTERED to tr("To Learn ($unmasteredCount)", "Dipelajari ($unmasteredCount)"),
+        GrammarListFilter.MASTERED to tr("Mastered ($masteredCount)", "Dikuasai ($masteredCount)"),
+    )
 
     OboeruSegmentedSwitcher(
         options = options,

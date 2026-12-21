@@ -3,6 +3,7 @@ package com.acs.oboeruapp.core.data.sync
 import com.acs.oboeruapp.core.data.sync.dto.UserDailyLogDto
 import com.acs.oboeruapp.core.data.sync.dto.UserDeckBlockDto
 import com.acs.oboeruapp.core.data.sync.dto.UserItemProgressDto
+import com.acs.oboeruapp.core.i18n.AppLanguage
 import kotlinx.datetime.LocalDate
 
 data class LocalDeckBlockRecord(
@@ -149,18 +150,24 @@ object SyncMergeEngine {
 
 object SyncTimestampFormatter {
 
-    private val shortMonths = listOf(
+    private val shortMonthsEn = listOf(
         "Jan", "Feb", "Mar", "Apr", "May", "Jun",
         "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    )
+
+    private val shortMonthsId = listOf(
+        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+        "Jul", "Agu", "Sep", "Okt", "Nov", "Des",
     )
 
     fun formatRelative(
         lastSyncedAtMillis: Long?,
         nowEpochMillis: Long,
         lastSyncedIsoDate: String?,
+        language: AppLanguage = AppLanguage.DEFAULT,
     ): String {
         if (lastSyncedAtMillis == null || lastSyncedAtMillis <= 0L) {
-            return "Not synced yet"
+            return language.tr("Not synced yet", "Belum disinkronkan")
         }
 
         val diffMillis = (nowEpochMillis - lastSyncedAtMillis).coerceAtLeast(0L)
@@ -168,19 +175,21 @@ object SyncTimestampFormatter {
         val diffHours = diffMillis / 3_600_000L
 
         return when {
-            diffMinutes < 1L -> "Just now"
-            diffMinutes < 60L -> "${diffMinutes}m ago"
-            diffHours < 24L -> "${diffHours}h ago"
-            else -> formatIsoDate(lastSyncedIsoDate) ?: "${diffHours / 24L}d ago"
+            diffMinutes < 1L -> language.tr("Just now", "Baru saja")
+            diffMinutes < 60L -> language.tr("${diffMinutes}m ago", "${diffMinutes} mnt lalu")
+            diffHours < 24L -> language.tr("${diffHours}h ago", "${diffHours} jam lalu")
+            else -> formatIsoDate(lastSyncedIsoDate, language)
+                ?: language.tr("${diffHours / 24L}d ago", "${diffHours / 24L} hari lalu")
         }
     }
 
-    private fun formatIsoDate(isoDate: String?): String? {
+    private fun formatIsoDate(isoDate: String?, language: AppLanguage): String? {
         if (isoDate.isNullOrBlank()) return null
         val parsed = runCatching { LocalDate.parse(isoDate) }.getOrNull() ?: return null
         val parts = parsed.toString().split("-")
         val monthIdx = ((parts.getOrNull(1)?.toIntOrNull() ?: 1).coerceIn(1, 12)) - 1
         val dayNum = (parts.getOrNull(2)?.toIntOrNull() ?: 1).coerceIn(1, 31)
-        return "$dayNum ${shortMonths[monthIdx]}"
+        val months = if (language == AppLanguage.INDONESIAN) shortMonthsId else shortMonthsEn
+        return "$dayNum ${months[monthIdx]}"
     }
 }

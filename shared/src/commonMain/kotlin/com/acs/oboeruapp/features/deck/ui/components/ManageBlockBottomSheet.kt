@@ -52,6 +52,9 @@ import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismissWithAction
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.localizedDefaultTitle
+import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.domain.model.BLOCK_CUSTOM_TITLE_MAX_LENGTH
 import com.acs.oboeruapp.features.deck.domain.model.BlockIconCatalog
 import com.acs.oboeruapp.features.deck.domain.model.BlockIconSpec
@@ -128,16 +131,34 @@ fun ManageBlockBottomSheet(
         normalizedIcon != normalizedOriginalIcon
     val hasDraftCustomization = normalizedTitle != null || normalizedIcon != null
 
-    val previewTitle = normalizedTitle ?: block.defaultDisplayTitle
+    val language = LocalAppLanguage.current
+    val defaultBlockTitle = block.localizedDefaultTitle(language)
+    val previewTitle = normalizedTitle ?: defaultBlockTitle
     val statusSubtitle = when (block.activityType) {
-        DeckActivityType.CHART -> "${block.topic.badgeLabel} · Reference table"
-        DeckActivityType.UNITS -> "${block.topic.badgeLabel} · Curriculum units"
-        DeckActivityType.REVIEW -> if (block.dueCount <= 0) "All caught up" else "${block.dueCount} items due"
+        DeckActivityType.CHART -> tr(
+            "${block.topic.badgeLabel} · Reference table",
+            "${block.topic.badgeLabel} · Tabel referensi",
+        )
+        DeckActivityType.UNITS -> tr(
+            "${block.topic.badgeLabel} · Curriculum units",
+            "${block.topic.badgeLabel} · Unit kurikulum",
+        )
+        DeckActivityType.REVIEW -> if (block.dueCount <= 0) {
+            tr("All caught up", "Semua ulasan selesai")
+        } else {
+            tr("${block.dueCount} items due", "${block.dueCount} item jatuh tempo")
+        }
         DeckActivityType.FLASHCARD,
         DeckActivityType.QUIZ -> if (block.isGoalBased) {
-            "${block.topic.badgeLabel} · ${block.completedToday}/$editedTarget today"
+            tr(
+                "${block.topic.badgeLabel} · ${block.completedToday}/$editedTarget today",
+                "${block.topic.badgeLabel} · ${block.completedToday}/$editedTarget hari ini",
+            )
         } else {
-            "${block.topic.badgeLabel} · ${block.completedToday} today"
+            tr(
+                "${block.topic.badgeLabel} · ${block.completedToday} today",
+                "${block.topic.badgeLabel} · ${block.completedToday} hari ini",
+            )
         }
     }
 
@@ -157,7 +178,7 @@ fun ManageBlockBottomSheet(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Manage block",
+                    text = tr("Manage block", "Atur blok"),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -165,7 +186,7 @@ fun ManageBlockBottomSheet(
 
                 SheetIconCircleButton(
                     icon = Res.drawable.ic_close,
-                    contentDescription = "Close",
+                    contentDescription = tr("Close", "Tutup"),
                     onClick = { dismissWithAction(null) },
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
@@ -226,7 +247,7 @@ fun ManageBlockBottomSheet(
                     if (hasDraftCustomization) {
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "Reset",
+                            text = tr("Reset", "Reset"),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -253,7 +274,7 @@ fun ManageBlockBottomSheet(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Title",
+                        text = tr("Title", "Judul"),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -277,7 +298,7 @@ fun ManageBlockBottomSheet(
                     },
                     placeholder = {
                         Text(
-                            text = block.defaultDisplayTitle,
+                            text = defaultBlockTitle,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -295,7 +316,7 @@ fun ManageBlockBottomSheet(
                             ) {
                                 Icon(
                                     imageVector = vectorResource(Res.drawable.ic_close),
-                                    contentDescription = "Clear title",
+                                    contentDescription = tr("Clear title", "Hapus judul"),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(13.dp),
                                 )
@@ -336,14 +357,14 @@ fun ManageBlockBottomSheet(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Icon",
+                        text = tr("Icon", "Ikon"),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (normalizedIcon != null) {
                         Text(
-                            text = "Use default",
+                            text = tr("Use default", "Gunakan default"),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                             color = accentColor,
@@ -359,8 +380,8 @@ fun ManageBlockBottomSheet(
 
                 OboeruSegmentedSwitcher(
                     options = listOf(
-                        BlockIconTab.ICONS to "Icons",
-                        BlockIconTab.EMOJI to "Emoji",
+                        BlockIconTab.ICONS to tr("Icons", "Ikon"),
+                        BlockIconTab.EMOJI to tr("Emoji", "Emoji"),
                     ),
                     selectedOption = iconTab,
                     onOptionSelected = { iconTab = it },
@@ -410,7 +431,7 @@ fun ManageBlockBottomSheet(
                     Spacer(Modifier.height(14.dp))
 
                     Text(
-                        text = "Daily goal (items per day)",
+                        text = tr("Daily goal (items per day)", "Target harian (item per hari)"),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -461,7 +482,7 @@ fun ManageBlockBottomSheet(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "Save changes",
+                            text = tr("Save changes", "Simpan perubahan"),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = if (hasChanges) {
@@ -492,7 +513,7 @@ fun ManageBlockBottomSheet(
                     ) {
                         Icon(
                             imageVector = vectorResource(Res.drawable.ic_delete),
-                            contentDescription = "Remove from Home",
+                            contentDescription = tr("Remove from Home", "Hapus dari Beranda"),
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(20.dp),
                         )
@@ -502,7 +523,10 @@ fun ManageBlockBottomSheet(
                 Spacer(Modifier.height(8.dp))
 
                 Text(
-                    text = "Your learning progress stays safe in My Japanese.",
+                    text = tr(
+                        "Your learning progress stays safe in My Japanese.",
+                        "Progres belajarmu tetap aman di Bahasa Jepang.",
+                    ),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                     textAlign = TextAlign.Center,
