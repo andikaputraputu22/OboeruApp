@@ -21,6 +21,7 @@ import com.acs.oboeruapp.core.domain.entitlement.EntitlementProvider
 import com.acs.oboeruapp.core.domain.entitlement.OpenBetaEntitlementProvider
 import com.acs.oboeruapp.core.domain.time.SystemTimeProvider
 import com.acs.oboeruapp.core.domain.time.TimeProvider
+import com.acs.oboeruapp.core.i18n.LocalizedContentStore
 import com.acs.oboeruapp.core.notification.StudyReminderController
 import com.acs.oboeruapp.features.auth.AuthViewModel
 import com.acs.oboeruapp.features.auth.data.repository.AuthRepositoryImpl
@@ -79,7 +80,13 @@ val repositoryModule = module {
         )
     }
     single<OnboardingRepository> { OnboardingRepositoryImpl(dataStore = get()) }
-    single<KanaRepository> { KanaRepositoryImpl(database = get(), seeder = get()) }
+    single<KanaRepository> {
+        KanaRepositoryImpl(
+            database = get(),
+            seeder = get(),
+            localizedContentStore = get(),
+        )
+    }
     single<JlptCurriculumRepository> {
         JlptCurriculumRepositoryImpl(
             database = get(),
@@ -89,30 +96,35 @@ val repositoryModule = module {
             n5ReadingSeeder = get(),
             entitlementProvider = get(),
             timeProvider = get(),
+            localizedContentStore = get(),
         )
     }
     single<VocabRepository> {
         VocabRepositoryImpl(
             database = get(),
             seeder = get(),
+            localizedContentStore = get(),
         )
     }
     single<KanjiRepository> {
         KanjiRepositoryImpl(
             database = get(),
             seeder = get(),
+            localizedContentStore = get(),
         )
     }
     single<GrammarRepository> {
         GrammarRepositoryImpl(
             database = get(),
             seeder = get(),
+            localizedContentStore = get(),
         )
     }
     single<ReadingRepository> {
         ReadingRepositoryImpl(
             database = get(),
             seeder = get(),
+            localizedContentStore = get(),
         )
     }
     single<MatomeRepository> {
@@ -130,6 +142,7 @@ val repositoryModule = module {
             n5GrammarSeeder = get(),
             timeProvider = get(),
             syncScheduler = get(),
+            localizedContentStore = get(),
         )
     }
     single<DeckRepository> {
@@ -373,6 +386,7 @@ val databaseModule = module {
     single { SyncPreferencesStore(dataStore = get()) }
     single { ThemePreferencesStore(dataStore = get()) }
     single { LanguagePreferencesStore(dataStore = get()) }
+    single { LocalizedContentStore(languagePreferencesStore = get()) }
     single { StudyPreferencesStore(dataStore = get()) }
     single { ReminderPreferencesStore(dataStore = get()) }
     single {

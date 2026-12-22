@@ -5,6 +5,8 @@ import app.cash.sqldelight.coroutines.mapToList
 import app.cash.sqldelight.coroutines.mapToOneOrNull
 import com.acs.oboeruapp.core.data.local.N5ReadingSeeder
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.LocalizedContentApplier
+import com.acs.oboeruapp.core.i18n.LocalizedContentStore
 import com.acs.oboeruapp.db.OboeruDatabase
 import com.acs.oboeruapp.db.SelectReadingPassageByIdWithProgress
 import com.acs.oboeruapp.db.SelectReadingPassagesByLevelWithProgress
@@ -19,7 +21,7 @@ import com.acs.oboeruapp.features.jlpt.reading.domain.repository.ReadingReposito
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -27,6 +29,7 @@ import kotlinx.serialization.json.Json
 class ReadingRepositoryImpl(
     private val database: OboeruDatabase,
     private val seeder: N5ReadingSeeder,
+    private val localizedContentStore: LocalizedContentStore,
 ) : ReadingRepository {
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -36,51 +39,69 @@ class ReadingRepositoryImpl(
     }
 
     override fun observePassagesByLevel(level: JlptLevel): Flow<List<ReadingPassageWithProgress>> =
-        database.readingPassageQueries
-            .selectReadingPassagesByLevelWithProgress(jlptLevel = level.code)
-            .asFlow()
-            .mapToList(Dispatchers.IO)
-            .map { rows -> rows.map { it.toDomain(json) } }
-            .onStart {
-                if (level == JlptLevel.N5) {
-                    seeder.ensureSeeded()
-                }
+        combine(
+            database.readingPassageQueries
+                .selectReadingPassagesByLevelWithProgress(jlptLevel = level.code)
+                .asFlow()
+                .mapToList(Dispatchers.IO),
+            localizedContentStore.currentBundle,
+        ) { rows, bundle ->
+            rows.map { row ->
+                LocalizedContentApplier.applyToReadingWithProgress(row.toDomain(json), bundle)
             }
+        }.onStart {
+            if (level == JlptLevel.N5) {
+                seeder.ensureSeeded()
+            }
+        }
 
     override fun observePassagesByUnit(unitId: String): Flow<List<ReadingPassageWithProgress>> =
-        database.readingPassageQueries
-            .selectReadingPassagesByUnitWithProgress(unitId = unitId)
-            .asFlow()
-            .mapToList(Dispatchers.IO)
-            .map { rows -> rows.map { it.toDomain(json) } }
-            .onStart { seeder.ensureSeeded() }
+        combine(
+            database.readingPassageQueries
+                .selectReadingPassagesByUnitWithProgress(unitId = unitId)
+                .asFlow()
+                .mapToList(Dispatchers.IO),
+            localizedContentStore.currentBundle,
+        ) { rows, bundle ->
+            rows.map { row ->
+                LocalizedContentApplier.applyToReadingWithProgress(row.toDomain(json), bundle)
+            }
+        }.onStart { seeder.ensureSeeded() }
 
     override fun observePassageById(passageId: String): Flow<ReadingPassageWithProgress?> =
-        database.readingPassageQueries
-            .selectReadingPassageByIdWithProgress(id = passageId)
-            .asFlow()
-            .mapToOneOrNull(Dispatchers.IO)
-            .map { row -> row?.toDomain(json) }
-            .onStart { seeder.ensureSeeded() }
+        combine(
+            database.readingPassageQueries
+                .selectReadingPassageByIdWithProgress(id = passageId)
+                .asFlow()
+                .mapToOneOrNull(Dispatchers.IO),
+            localizedContentStore.currentBundle,
+        ) { row, bundle ->
+            row?.toDomain(json)?.let { LocalizedContentApplier.applyToReadingWithProgress(it, bundle) }
+        }.onStart { seeder.ensureSeeded() }
 
     override suspend fun getPassagesByLevel(level: JlptLevel): List<ReadingPassageWithProgress> =
         withContext(Dispatchers.IO) {
             if (level == JlptLevel.N5) {
                 seeder.ensureSeeded()
             }
+            val bundle = localizedContentStore.getCurrentBundle()
             database.readingPassageQueries
                 .selectReadingPassagesByLevelWithProgress(jlptLevel = level.code)
                 .executeAsList()
-                .map { it.toDomain(json) }
+                .map { row ->
+                    LocalizedContentApplier.applyToReadingWithProgress(row.toDomain(json), bundle)
+                }
         }
 
     override suspend fun getPassageById(passageId: String): ReadingPassageWithProgress? =
         withContext(Dispatchers.IO) {
             seeder.ensureSeeded()
+            val bundle = localizedContentStore.getCurrentBundle()
             database.readingPassageQueries
                 .selectReadingPassageByIdWithProgress(id = passageId)
                 .executeAsOneOrNull()
                 ?.toDomain(json)
+                ?.let { LocalizedContentApplier.applyToReadingWithProgress(it, bundle) }
         }
 }
 

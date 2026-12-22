@@ -1,0 +1,1014 @@
+{
+  "units": {
+    "n5_vocab_u01": {
+      "title": "Salam & Ungkapan Dasar",
+      "subtitle": "Salam sehari-hari & frasa sopan"
+    },
+    "n5_vocab_u02": {
+      "title": "Orang & Keluarga",
+      "subtitle": "Kata ganti, teman & anggota keluarga"
+    },
+    "n5_vocab_u03": {
+      "title": "Angka & Kata Bantu Bilangan",
+      "subtitle": "Angka dasar & kata hitung"
+    },
+    "n5_vocab_u04": {
+      "title": "Waktu & Kalender",
+      "subtitle": "Hari, minggu, tahun & waktu"
+    },
+    "n5_vocab_u05": {
+      "title": "Makanan & Minuman",
+      "subtitle": "Hidangan, bahan makanan & minuman"
+    },
+    "n5_vocab_u06": {
+      "title": "Tempat & Arah",
+      "subtitle": "Bangunan, lokasi kota & posisi"
+    },
+    "n5_vocab_u07": {
+      "title": "Kata Kerja Sehari-hari I",
+      "subtitle": "Aktivitas inti & rutinitas harian"
+    },
+    "n5_vocab_u08": {
+      "title": "Kata Kerja Sehari-hari II",
+      "subtitle": "Belanja, perpindahan & interaksi"
+    },
+    "n5_vocab_u09": {
+      "title": "Kata Sifat Umum",
+      "subtitle": "Kata sifat い dan な yang sering dipakai"
+    },
+    "n5_vocab_u10": {
+      "title": "Rumah & Benda Sehari-hari",
+      "subtitle": "Perabotan, elektronik & barang pribadi"
+    },
+    "n5_vocab_u11": {
+      "title": "Sekolah, Kerja & Transportasi",
+      "subtitle": "Pelajaran, kantor & bepergian"
+    },
+    "n5_vocab_u12": {
+      "title": "Alam, Cuaca & Warna",
+      "subtitle": "Musim, hewan & warna sehari-hari"
+    }
+  },
+  "items": {
+    "n5_vocab_001": {
+      "meaning": "Selamat pagi (kasual)",
+      "exampleEn": "Selamat pagi (sopan)."
+    },
+    "n5_vocab_002": {
+      "meaning": "Halo / Selamat siang",
+      "exampleEn": "Halo, apa kabar?"
+    },
+    "n5_vocab_003": {
+      "meaning": "Selamat malam",
+      "exampleEn": "Selamat malam, dingin ya."
+    },
+    "n5_vocab_004": {
+      "meaning": "Selamat tidur",
+      "exampleEn": "Saya mau tidur sekarang. Selamat tidur."
+    },
+    "n5_vocab_005": {
+      "meaning": "Terima kasih (kasual)",
+      "exampleEn": "Terima kasih sudah membantu saya."
+    },
+    "n5_vocab_006": {
+      "meaning": "Permisi / Maaf",
+      "exampleEn": "Permisi, stasiun di mana ya?"
+    },
+    "n5_vocab_007": {
+      "meaning": "Maaf",
+      "exampleEn": "Maaf saya terlambat."
+    },
+    "n5_vocab_008": {
+      "meaning": "Ya",
+      "exampleEn": "Ya, saya mengerti."
+    },
+    "n5_vocab_009": {
+      "meaning": "Tidak / Bukan",
+      "exampleEn": "Tidak, bukan begitu."
+    },
+    "n5_vocab_010": {
+      "meaning": "Tolong / Mohon (meminta)",
+      "exampleEn": "Tolong air minum satu."
+    },
+    "n5_vocab_011": {
+      "meaning": "Silakan / Ini (menawarkan)",
+      "exampleEn": "Silakan masuk."
+    },
+    "n5_vocab_012": {
+      "meaning": "Selamat makan (sebelum makan)",
+      "exampleEn": "Kelihatannya enak! Selamat makan."
+    },
+    "n5_vocab_013": {
+      "meaning": "Terima kasih atas hidangannya (setelah makan)",
+      "exampleEn": "Terima kasih atas hidangannya."
+    },
+    "n5_vocab_014": {
+      "meaning": "Saya berangkat",
+      "exampleEn": "Saya berangkat ke sekolah dulu."
+    },
+    "n5_vocab_015": {
+      "meaning": "Saya pulang",
+      "exampleEn": "Saya sudah pulang."
+    },
+    "n5_vocab_016": {
+      "meaning": "Selamat datang kembali (di rumah)",
+      "exampleEn": "Selamat datang kembali, makan malam sudah siap."
+    },
+    "n5_vocab_017": {
+      "meaning": "Selamat tinggal",
+      "exampleEn": "Selamat tinggal, Pak/Bu Guru."
+    },
+    "n5_vocab_018": {
+      "meaning": "Sampai jumpa lagi (kasual)",
+      "exampleEn": "Kalau begitu, sampai jumpa lagi!"
+    },
+    "n5_vocab_019": {
+      "meaning": "Salam kenal",
+      "exampleEn": "Salam kenal, saya Tanaka."
+    },
+    "n5_vocab_020": {
+      "meaning": "Mohon kerja samanya / Senang berkenalan dengan Anda",
+      "exampleEn": "Mohon kerja samanya mulai sekarang."
+    },
+    "n5_vocab_021": {
+      "meaning": "Saya",
+      "exampleEn": "Saya adalah seorang pelajar."
+    },
+    "n5_vocab_022": {
+      "meaning": "Anda / Kamu",
+      "exampleEn": "Siapa nama Anda?"
+    },
+    "n5_vocab_023": {
+      "meaning": "Orang",
+      "exampleEn": "Orang itu ramah."
+    },
+    "n5_vocab_024": {
+      "meaning": "Teman",
+      "exampleEn": "Saya menonton film bersama teman."
+    },
+    "n5_vocab_025": {
+      "meaning": "Guru / Pengajar",
+      "exampleEn": "Guru mengajar bahasa Jepang."
+    },
+    "n5_vocab_026": {
+      "meaning": "Pelajar / Mahasiswa",
+      "exampleEn": "Saya adalah mahasiswa universitas."
+    },
+    "n5_vocab_027": {
+      "meaning": "Keluarga",
+      "exampleEn": "Keluarga saya terdiri dari empat orang."
+    },
+    "n5_vocab_028": {
+      "meaning": "Ayah (keluarga sendiri)",
+      "exampleEn": "Ayah saya adalah karyawan perusahaan."
+    },
+    "n5_vocab_029": {
+      "meaning": "Ibu (keluarga sendiri)",
+      "exampleEn": "Ibu saya pandai memasak."
+    },
+    "n5_vocab_030": {
+      "meaning": "Kakak laki-laki (keluarga sendiri)",
+      "exampleEn": "Kakak laki-laki saya tinggal di Tokyo."
+    },
+    "n5_vocab_031": {
+      "meaning": "Kakak perempuan (keluarga sendiri)",
+      "exampleEn": "Kakak perempuan saya suka musik."
+    },
+    "n5_vocab_032": {
+      "meaning": "Adik laki-laki",
+      "exampleEn": "Adik laki-laki saya bermain sepak bola."
+    },
+    "n5_vocab_033": {
+      "meaning": "Adik perempuan",
+      "exampleEn": "Adik perempuan saya adalah siswa SMA."
+    },
+    "n5_vocab_034": {
+      "meaning": "Laki-laki / Pria",
+      "exampleEn": "Ada seorang pria sedang berdiri."
+    },
+    "n5_vocab_035": {
+      "meaning": "Perempuan / Wanita",
+      "exampleEn": "Seorang wanita sedang membaca buku."
+    },
+    "n5_vocab_036": {
+      "meaning": "Anak / Anak-anak",
+      "exampleEn": "Anak-anak sedang bermain di taman."
+    },
+    "n5_vocab_037": {
+      "meaning": "Orang dewasa",
+      "exampleEn": "Tiket dewasa harganya 1.000 yen."
+    },
+    "n5_vocab_038": {
+      "meaning": "Dia (laki-laki) / Pacar (laki-laki)",
+      "exampleEn": "Dia sangat baik hati."
+    },
+    "n5_vocab_039": {
+      "meaning": "Dia (perempuan) / Pacar (perempuan)",
+      "exampleEn": "Dia berbicara bahasa Inggris."
+    },
+    "n5_vocab_040": {
+      "meaning": "Semuanya / Bapak dan Ibu sekalian (sopan)",
+      "exampleEn": "Halo, semuanya."
+    },
+    "n5_vocab_041": {
+      "meaning": "Satu (1)",
+      "exampleEn": "Saya menghitung dari satu sampai sepuluh."
+    },
+    "n5_vocab_042": {
+      "meaning": "Dua (2)",
+      "exampleEn": "Mari bertemu pukul dua."
+    },
+    "n5_vocab_043": {
+      "meaning": "Tiga (3)",
+      "exampleEn": "Saya naik bus nomor tiga."
+    },
+    "n5_vocab_044": {
+      "meaning": "Empat (4)",
+      "exampleEn": "Sekolah dimulai pada bulan April."
+    },
+    "n5_vocab_045": {
+      "meaning": "Lima (5)",
+      "exampleEn": "Tolong tunggu lima menit saja."
+    },
+    "n5_vocab_046": {
+      "meaning": "Enam (6)",
+      "exampleEn": "Saya bangun pukul enam."
+    },
+    "n5_vocab_047": {
+      "meaning": "Tujuh (7)",
+      "exampleEn": "Satu minggu adalah tujuh hari."
+    },
+    "n5_vocab_048": {
+      "meaning": "Delapan (8)",
+      "exampleEn": "Saya keluar rumah pukul delapan."
+    },
+    "n5_vocab_049": {
+      "meaning": "Sembilan (9)",
+      "exampleEn": "Pelajaran dimulai dari pukul sembilan."
+    },
+    "n5_vocab_050": {
+      "meaning": "Sepuluh (10)",
+      "exampleEn": "Saya berjalan kaki sekitar sepuluh menit."
+    },
+    "n5_vocab_051": {
+      "meaning": "Seratus (100)",
+      "exampleEn": "Pena ini harganya 100 yen."
+    },
+    "n5_vocab_052": {
+      "meaning": "Seribu (1.000)",
+      "exampleEn": "Buku itu harganya 1.000 yen."
+    },
+    "n5_vocab_053": {
+      "meaning": "Sepuluh ribu (10.000)",
+      "exampleEn": "Kamera ini harganya 30.000 yen."
+    },
+    "n5_vocab_054": {
+      "meaning": "Satu buah (untuk benda)",
+      "exampleEn": "Tolong apel satu buah."
+    },
+    "n5_vocab_055": {
+      "meaning": "Dua buah (untuk benda)",
+      "exampleEn": "Saya membeli dua buah roti."
+    },
+    "n5_vocab_056": {
+      "meaning": "Tiga buah (untuk benda)",
+      "exampleEn": "Ada tiga buah buku di atas meja."
+    },
+    "n5_vocab_057": {
+      "meaning": "Satu orang / Sendirian",
+      "exampleEn": "Saya berwisata sendirian."
+    },
+    "n5_vocab_058": {
+      "meaning": "Dua orang",
+      "exampleEn": "Dua orang teman akan datang."
+    },
+    "n5_vocab_059": {
+      "meaning": "Berapa (harga)",
+      "exampleEn": "Ini harganya berapa?"
+    },
+    "n5_vocab_060": {
+      "meaning": "Berapa buah / Berapa umur",
+      "exampleEn": "Ada berapa buah jeruk?"
+    },
+    "n5_vocab_061": {
+      "meaning": "Sekarang",
+      "exampleEn": "Sekarang pukul berapa?"
+    },
+    "n5_vocab_062": {
+      "meaning": "Hari ini",
+      "exampleEn": "Hari ini cuacanya bagus ya."
+    },
+    "n5_vocab_063": {
+      "meaning": "Besok",
+      "exampleEn": "Besok ada ujian."
+    },
+    "n5_vocab_064": {
+      "meaning": "Kemarin",
+      "exampleEn": "Kemarin saya pergi ke perpustakaan."
+    },
+    "n5_vocab_065": {
+      "meaning": "Pagi",
+      "exampleEn": "Di pagi hari, saya minum kopi."
+    },
+    "n5_vocab_066": {
+      "meaning": "Siang",
+      "exampleEn": "Saya makan roti pada siang hari."
+    },
+    "n5_vocab_067": {
+      "meaning": "Malam",
+      "exampleEn": "Di malam hari, saya belajar bahasa Jepang."
+    },
+    "n5_vocab_068": {
+      "meaning": "Setiap hari",
+      "exampleEn": "Saya berlatih kanji setiap hari."
+    },
+    "n5_vocab_069": {
+      "meaning": "Setiap pagi",
+      "exampleEn": "Saya bangun pukul tujuh setiap pagi."
+    },
+    "n5_vocab_070": {
+      "meaning": "Setiap malam",
+      "exampleEn": "Saya membaca buku setiap malam."
+    },
+    "n5_vocab_071": {
+      "meaning": "Minggu ini",
+      "exampleEn": "Minggu ini sangat sibuk."
+    },
+    "n5_vocab_072": {
+      "meaning": "Minggu depan",
+      "exampleEn": "Minggu depan saya akan pergi ke Kyoto."
+    },
+    "n5_vocab_073": {
+      "meaning": "Minggu lalu",
+      "exampleEn": "Minggu lalu saya membeli sepatu baru."
+    },
+    "n5_vocab_074": {
+      "meaning": "Tahun ini",
+      "exampleEn": "Tahun ini saya ingin pergi ke Jepang."
+    },
+    "n5_vocab_075": {
+      "meaning": "Tahun depan",
+      "exampleEn": "Tahun depan saya akan masuk universitas."
+    },
+    "n5_vocab_076": {
+      "meaning": "Tahun lalu",
+      "exampleEn": "Tahun lalu saya mulai belajar bahasa Jepang."
+    },
+    "n5_vocab_077": {
+      "meaning": "Hari Senin",
+      "exampleEn": "Ada rapat pada hari Senin."
+    },
+    "n5_vocab_078": {
+      "meaning": "Hari Sabtu",
+      "exampleEn": "Hari Sabtu adalah hari libur."
+    },
+    "n5_vocab_079": {
+      "meaning": "Hari Minggu",
+      "exampleEn": "Saya pergi ke taman pada hari Minggu."
+    },
+    "n5_vocab_080": {
+      "meaning": "Waktu / Jam",
+      "exampleEn": "Hari ini saya tidak ada waktu."
+    },
+    "n5_vocab_081": {
+      "meaning": "Makanan",
+      "exampleEn": "Apa makanan kesukaan Anda?"
+    },
+    "n5_vocab_082": {
+      "meaning": "Minuman",
+      "exampleEn": "Tolong beri saya minuman dingin."
+    },
+    "n5_vocab_083": {
+      "meaning": "Nasi / Makanan",
+      "exampleEn": "Mari kita makan."
+    },
+    "n5_vocab_084": {
+      "meaning": "Roti",
+      "exampleEn": "Di pagi hari, saya makan roti."
+    },
+    "n5_vocab_085": {
+      "meaning": "Air",
+      "exampleEn": "Saya minum banyak air setiap hari."
+    },
+    "n5_vocab_086": {
+      "meaning": "Teh (teh hijau)",
+      "exampleEn": "Saya minum teh hangat."
+    },
+    "n5_vocab_087": {
+      "meaning": "Kopi",
+      "exampleEn": "Apakah Anda suka kopi?"
+    },
+    "n5_vocab_088": {
+      "meaning": "Susu sapi",
+      "exampleEn": "Saya minum susu setiap pagi."
+    },
+    "n5_vocab_089": {
+      "meaning": "Daging",
+      "exampleEn": "Saya membeli daging di supermarket."
+    },
+    "n5_vocab_090": {
+      "meaning": "Ikan",
+      "exampleEn": "Ikan Jepang rasanya enak."
+    },
+    "n5_vocab_091": {
+      "meaning": "Sayuran",
+      "exampleEn": "Saya makan banyak sayuran."
+    },
+    "n5_vocab_092": {
+      "meaning": "Buah-buahan",
+      "exampleEn": "Buah-buahan di toko ini segar."
+    },
+    "n5_vocab_093": {
+      "meaning": "Telur",
+      "exampleEn": "Saya memakai dua butir telur."
+    },
+    "n5_vocab_094": {
+      "meaning": "Apel",
+      "exampleEn": "Saya makan apel merah."
+    },
+    "n5_vocab_095": {
+      "meaning": "Ramen",
+      "exampleEn": "Ramen ini sangat enak."
+    },
+    "n5_vocab_096": {
+      "meaning": "Sushi",
+      "exampleEn": "Saya pergi makan sushi bersama teman."
+    },
+    "n5_vocab_097": {
+      "meaning": "Sarapan / Makan pagi",
+      "exampleEn": "Saya sarapan pukul tujuh."
+    },
+    "n5_vocab_098": {
+      "meaning": "Makan siang",
+      "exampleEn": "Apakah Anda sudah makan siang?"
+    },
+    "n5_vocab_099": {
+      "meaning": "Makan malam",
+      "exampleEn": "Malam ini saya akan membuat makan malam."
+    },
+    "n5_vocab_100": {
+      "meaning": "Camilan / Kue manis",
+      "exampleEn": "Saya membeli camilan Jepang."
+    },
+    "n5_vocab_101": {
+      "meaning": "Rumah",
+      "exampleEn": "Rumah saya dekat dari stasiun."
+    },
+    "n5_vocab_102": {
+      "meaning": "Sekolah",
+      "exampleEn": "Saya berjalan kaki ke sekolah."
+    },
+    "n5_vocab_103": {
+      "meaning": "Perusahaan / Kantor",
+      "exampleEn": "Saya pergi ke kantor naik kereta."
+    },
+    "n5_vocab_104": {
+      "meaning": "Stasiun kereta",
+      "exampleEn": "Mari bertemu di depan stasiun."
+    },
+    "n5_vocab_105": {
+      "meaning": "Rumah sakit",
+      "exampleEn": "Kemarin saya pergi ke rumah sakit."
+    },
+    "n5_vocab_106": {
+      "meaning": "Bank",
+      "exampleEn": "Bank buka mulai pukul sembilan."
+    },
+    "n5_vocab_107": {
+      "meaning": "Kantor pos",
+      "exampleEn": "Saya mengirim surat di kantor pos."
+    },
+    "n5_vocab_108": {
+      "meaning": "Perpustakaan",
+      "exampleEn": "Saya meminjam buku di perpustakaan."
+    },
+    "n5_vocab_109": {
+      "meaning": "Taman",
+      "exampleEn": "Di pagi hari, saya jalan-jalan di taman."
+    },
+    "n5_vocab_110": {
+      "meaning": "Restoran",
+      "exampleEn": "Restoran itu sangat populer."
+    },
+    "n5_vocab_111": {
+      "meaning": "Toko",
+      "exampleEn": "Toko ini tutup pukul sepuluh."
+    },
+    "n5_vocab_112": {
+      "meaning": "Hotel",
+      "exampleEn": "Saya menginap di hotel dekat stasiun."
+    },
+    "n5_vocab_113": {
+      "meaning": "Bandara",
+      "exampleEn": "Saya pergi ke bandara naik bus."
+    },
+    "n5_vocab_114": {
+      "meaning": "Atas",
+      "exampleEn": "Kunci ada di atas meja."
+    },
+    "n5_vocab_115": {
+      "meaning": "Bawah",
+      "exampleEn": "Ada kucing di bawah kursi."
+    },
+    "n5_vocab_116": {
+      "meaning": "Dalam / Tengah",
+      "exampleEn": "Dompet saya ada di dalam tas."
+    },
+    "n5_vocab_117": {
+      "meaning": "Luar",
+      "exampleEn": "Di luar sedang turun hujan."
+    },
+    "n5_vocab_118": {
+      "meaning": "Kanan (arah)",
+      "exampleEn": "Belok kanan di tikungan berikutnya."
+    },
+    "n5_vocab_119": {
+      "meaning": "Kiri (arah)",
+      "exampleEn": "Di sebelah kiri ada kantor pos."
+    },
+    "n5_vocab_120": {
+      "meaning": "Depan / Sebelum",
+      "exampleEn": "Saya menunggu di depan toko."
+    },
+    "n5_vocab_121": {
+      "meaning": "Makan",
+      "exampleEn": "Saya makan sayuran setiap hari."
+    },
+    "n5_vocab_122": {
+      "meaning": "Minum",
+      "exampleEn": "Saya minum air dingin."
+    },
+    "n5_vocab_123": {
+      "meaning": "Melihat / Menonton",
+      "exampleEn": "Saya menonton TV pada malam hari."
+    },
+    "n5_vocab_124": {
+      "meaning": "Mendengar / Bertanya",
+      "exampleEn": "Saya mendengarkan musik Jepang."
+    },
+    "n5_vocab_125": {
+      "meaning": "Berbicara",
+      "exampleEn": "Saya berbicara dalam bahasa Jepang bersama teman."
+    },
+    "n5_vocab_126": {
+      "meaning": "Membaca",
+      "exampleEn": "Saya membaca berita setiap hari."
+    },
+    "n5_vocab_127": {
+      "meaning": "Menulis",
+      "exampleEn": "Saya menulis kanji di buku catatan."
+    },
+    "n5_vocab_128": {
+      "meaning": "Pergi",
+      "exampleEn": "Besok saya akan pergi ke sekolah."
+    },
+    "n5_vocab_129": {
+      "meaning": "Datang",
+      "exampleEn": "Teman saya datang ke rumah."
+    },
+    "n5_vocab_130": {
+      "meaning": "Pulang",
+      "exampleEn": "Saya pulang ke rumah pukul enam."
+    },
+    "n5_vocab_131": {
+      "meaning": "Melakukan",
+      "exampleEn": "Saya bermain tenis pada akhir pekan."
+    },
+    "n5_vocab_132": {
+      "meaning": "Tidur",
+      "exampleEn": "Saya tidur pukul sebelas."
+    },
+    "n5_vocab_133": {
+      "meaning": "Bangun tidur",
+      "exampleEn": "Tadi pagi saya bangun pukul setengah tujuh."
+    },
+    "n5_vocab_134": {
+      "meaning": "Belajar",
+      "exampleEn": "Saya belajar di perpustakaan."
+    },
+    "n5_vocab_135": {
+      "meaning": "Bekerja",
+      "exampleEn": "Saya bekerja di perusahaan di Tokyo."
+    },
+    "n5_vocab_136": {
+      "meaning": "Beristirahat / Libur",
+      "exampleEn": "Mari beristirahat sebentar."
+    },
+    "n5_vocab_137": {
+      "meaning": "Bertemu",
+      "exampleEn": "Saya bertemu teman di stasiun."
+    },
+    "n5_vocab_138": {
+      "meaning": "Menunggu",
+      "exampleEn": "Saya menunggu bus di sini."
+    },
+    "n5_vocab_139": {
+      "meaning": "Mengerti / Paham",
+      "exampleEn": "Saya mengerti arti kata ini."
+    },
+    "n5_vocab_140": {
+      "meaning": "Tahu / Mengenal",
+      "exampleEn": "Saya tahu nomor telepon toko itu."
+    },
+    "n5_vocab_141": {
+      "meaning": "Membeli",
+      "exampleEn": "Saya membeli tas baru."
+    },
+    "n5_vocab_142": {
+      "meaning": "Menjual",
+      "exampleEn": "Di toko itu dijual tiket."
+    },
+    "n5_vocab_143": {
+      "meaning": "Membuat / Memasak",
+      "exampleEn": "Saya membuat sarapan setiap hari."
+    },
+    "n5_vocab_144": {
+      "meaning": "Menggunakan / Memakai",
+      "exampleEn": "Saya menggunakan komputer setiap hari."
+    },
+    "n5_vocab_145": {
+      "meaning": "Memegang / Membawa / Memiliki",
+      "exampleEn": "Saya akan membawa payung."
+    },
+    "n5_vocab_146": {
+      "meaning": "Memberi",
+      "exampleEn": "Saya memberi hadiah kepada teman."
+    },
+    "n5_vocab_147": {
+      "meaning": "Menerima",
+      "exampleEn": "Saya menerima surat dari ibu."
+    },
+    "n5_vocab_148": {
+      "meaning": "Meminjamkan",
+      "exampleEn": "Tolong pinjamkan saya pena."
+    },
+    "n5_vocab_149": {
+      "meaning": "Meminjam",
+      "exampleEn": "Saya meminjam buku dari teman."
+    },
+    "n5_vocab_150": {
+      "meaning": "Mengajar / Memberi tahu",
+      "exampleEn": "Tolong beri tahu saya jalan ke stasiun."
+    },
+    "n5_vocab_151": {
+      "meaning": "Belajar (dari seseorang)",
+      "exampleEn": "Saya belajar bahasa Jepang dari guru."
+    },
+    "n5_vocab_152": {
+      "meaning": "Membuka",
+      "exampleEn": "Karena panas, saya membuka jendela."
+    },
+    "n5_vocab_153": {
+      "meaning": "Menutup",
+      "exampleEn": "Tolong tutup pintunya."
+    },
+    "n5_vocab_154": {
+      "meaning": "Masuk",
+      "exampleEn": "Silakan masuk ke ruang kelas."
+    },
+    "n5_vocab_155": {
+      "meaning": "Keluar",
+      "exampleEn": "Saya keluar rumah pukul delapan."
+    },
+    "n5_vocab_156": {
+      "meaning": "Duduk",
+      "exampleEn": "Bolehkah saya duduk di sini?"
+    },
+    "n5_vocab_157": {
+      "meaning": "Berdiri",
+      "exampleEn": "Saya sedang berdiri di dalam kereta."
+    },
+    "n5_vocab_158": {
+      "meaning": "Berjalan kaki",
+      "exampleEn": "Saya berjalan kaki sepuluh menit sampai stasiun."
+    },
+    "n5_vocab_159": {
+      "meaning": "Berlari",
+      "exampleEn": "Saya berlari di taman setiap pagi."
+    },
+    "n5_vocab_160": {
+      "meaning": "Berenang",
+      "exampleEn": "Saya berenang di laut pada musim panas."
+    },
+    "n5_vocab_161": {
+      "meaning": "Besar / Luas",
+      "exampleEn": "Kamar ini sangat besar."
+    },
+    "n5_vocab_162": {
+      "meaning": "Kecil",
+      "exampleEn": "Ada seekor anjing kecil."
+    },
+    "n5_vocab_163": {
+      "meaning": "Baru",
+      "exampleEn": "Saya membeli ponsel baru."
+    },
+    "n5_vocab_164": {
+      "meaning": "Lama / Tua (untuk benda)",
+      "exampleEn": "Di Kyoto ada banyak kuil tua."
+    },
+    "n5_vocab_165": {
+      "meaning": "Baik / Bagus",
+      "exampleEn": "Hari ini hari yang indah ya."
+    },
+    "n5_vocab_166": {
+      "meaning": "Buruk / Jelek",
+      "exampleEn": "Hari ini cuacanya buruk."
+    },
+    "n5_vocab_167": {
+      "meaning": "Mahal / Tinggi",
+      "exampleEn": "Jam tangan ini agak mahal."
+    },
+    "n5_vocab_168": {
+      "meaning": "Murah",
+      "exampleEn": "Roti di toko ini murah."
+    },
+    "n5_vocab_169": {
+      "meaning": "Panas (cuaca)",
+      "exampleEn": "Musim panas di Jepang sangat panas."
+    },
+    "n5_vocab_170": {
+      "meaning": "Dingin (cuaca)",
+      "exampleEn": "Hari ini anginnya terasa dingin dan udaranya pun dingin."
+    },
+    "n5_vocab_171": {
+      "meaning": "Enak / Lezat",
+      "exampleEn": "Ramen ini enak ya!"
+    },
+    "n5_vocab_172": {
+      "meaning": "Menyenangkan",
+      "exampleEn": "Pelajaran bahasa Jepang menyenangkan."
+    },
+    "n5_vocab_173": {
+      "meaning": "Sulit / Susah",
+      "exampleEn": "Kanji sedikit sulit."
+    },
+    "n5_vocab_174": {
+      "meaning": "Mudah / Gampang",
+      "exampleEn": "Ujian ini tadi mudah."
+    },
+    "n5_vocab_175": {
+      "meaning": "Sibuk",
+      "exampleEn": "Minggu ini pekerjaan sedang sibuk."
+    },
+    "n5_vocab_176": {
+      "meaning": "Suka / Favorit",
+      "exampleEn": "Saya suka musik Jepang."
+    },
+    "n5_vocab_177": {
+      "meaning": "Tidak suka / Benci",
+      "exampleEn": "Saya tidak suka makanan pedas."
+    },
+    "n5_vocab_178": {
+      "meaning": "Indah / Cantik / Bersih",
+      "exampleEn": "Bunga sakuranya sangat indah ya."
+    },
+    "n5_vocab_179": {
+      "meaning": "Sehat / Bersemangat",
+      "exampleEn": "Berkat doa Anda, saya sehat."
+    },
+    "n5_vocab_180": {
+      "meaning": "Tenang / Sepi",
+      "exampleEn": "Perpustakaan ini sangat tenang."
+    },
+    "n5_vocab_181": {
+      "meaning": "Kamar / Ruangan",
+      "exampleEn": "Kamar saya ada di lantai dua."
+    },
+    "n5_vocab_182": {
+      "meaning": "Meja belajar / Meja tulis",
+      "exampleEn": "Saya merapikan bagian atas meja."
+    },
+    "n5_vocab_183": {
+      "meaning": "Kursi",
+      "exampleEn": "Silakan duduk di kursi ini."
+    },
+    "n5_vocab_184": {
+      "meaning": "Tempat tidur",
+      "exampleEn": "Saya membeli tempat tidur baru."
+    },
+    "n5_vocab_185": {
+      "meaning": "Pintu",
+      "exampleEn": "Saya membuka pintu lalu masuk."
+    },
+    "n5_vocab_186": {
+      "meaning": "Jendela",
+      "exampleEn": "Gunung terlihat dari jendela."
+    },
+    "n5_vocab_187": {
+      "meaning": "Telepon / Panggilan telepon",
+      "exampleEn": "Nanti saya akan menelepon."
+    },
+    "n5_vocab_188": {
+      "meaning": "Ponsel / HP",
+      "exampleEn": "Saya lupa membawa ponsel."
+    },
+    "n5_vocab_189": {
+      "meaning": "Komputer pribadi / PC",
+      "exampleEn": "Saya menulis email di komputer."
+    },
+    "n5_vocab_190": {
+      "meaning": "Televisi",
+      "exampleEn": "Di pagi hari, saya menonton berita di TV."
+    },
+    "n5_vocab_191": {
+      "meaning": "Jam dinding / Jam tangan",
+      "exampleEn": "Ada jam besar di dinding."
+    },
+    "n5_vocab_192": {
+      "meaning": "Kunci",
+      "exampleEn": "Di mana kunci kamar?"
+    },
+    "n5_vocab_193": {
+      "meaning": "Dompet",
+      "exampleEn": "Di dalam dompet ada uang."
+    },
+    "n5_vocab_194": {
+      "meaning": "Tas",
+      "exampleEn": "Tas hitam itu milik saya."
+    },
+    "n5_vocab_195": {
+      "meaning": "Payung",
+      "exampleEn": "Karena hujan, saya memakai payung."
+    },
+    "n5_vocab_196": {
+      "meaning": "Buku",
+      "exampleEn": "Saya membaca buku bahasa Jepang."
+    },
+    "n5_vocab_197": {
+      "meaning": "Buku catatan",
+      "exampleEn": "Saya menulis kosakata di buku catatan."
+    },
+    "n5_vocab_198": {
+      "meaning": "Pena / Pulpen",
+      "exampleEn": "Tolong tulis dengan pena biru."
+    },
+    "n5_vocab_199": {
+      "meaning": "Sepatu",
+      "exampleEn": "Saya melepas sepatu di pintu masuk."
+    },
+    "n5_vocab_200": {
+      "meaning": "Pakaian / Baju",
+      "exampleEn": "Saya memakai pakaian hangat."
+    },
+    "n5_vocab_201": {
+      "meaning": "Ruang kelas",
+      "exampleEn": "Ada sepuluh pelajar di dalam ruang kelas."
+    },
+    "n5_vocab_202": {
+      "meaning": "Tes / Ujian",
+      "exampleEn": "Ada ujian kanji pada hari Jumat."
+    },
+    "n5_vocab_203": {
+      "meaning": "Pekerjaan rumah (PR)",
+      "exampleEn": "Saya mengerjakan PR setiap hari."
+    },
+    "n5_vocab_204": {
+      "meaning": "Pelajaran / Kelas",
+      "exampleEn": "Pelajaran dimulai pukul sembilan."
+    },
+    "n5_vocab_205": {
+      "meaning": "Kamus",
+      "exampleEn": "Saya mencari kata di kamus."
+    },
+    "n5_vocab_206": {
+      "meaning": "Pensil",
+      "exampleEn": "Saya menulis nama dengan pensil."
+    },
+    "n5_vocab_207": {
+      "meaning": "Pekerjaan",
+      "exampleEn": "Pekerjaan selesai pukul lima."
+    },
+    "n5_vocab_208": {
+      "meaning": "Rapat",
+      "exampleEn": "Ada rapat mulai siang hari."
+    },
+    "n5_vocab_209": {
+      "meaning": "Kereta listrik",
+      "exampleEn": "Kereta di Jepang tepat waktu."
+    },
+    "n5_vocab_210": {
+      "meaning": "Bus",
+      "exampleEn": "Saya pergi ke sekolah naik bus."
+    },
+    "n5_vocab_211": {
+      "meaning": "Mobil",
+      "exampleEn": "Ayah saya pergi ke kantor naik mobil."
+    },
+    "n5_vocab_212": {
+      "meaning": "Sepeda",
+      "exampleEn": "Saya pergi ke stasiun naik sepeda."
+    },
+    "n5_vocab_213": {
+      "meaning": "Pesawat terbang",
+      "exampleEn": "Saya pergi ke Jepang naik pesawat terbang."
+    },
+    "n5_vocab_214": {
+      "meaning": "Kapal / Perahu",
+      "exampleEn": "Ada kapal besar di laut."
+    },
+    "n5_vocab_215": {
+      "meaning": "Kereta bawah tanah",
+      "exampleEn": "Kereta bawah tanah Tokyo sangat praktis."
+    },
+    "n5_vocab_216": {
+      "meaning": "Taksi",
+      "exampleEn": "Saya naik taksi sampai stasiun."
+    },
+    "n5_vocab_217": {
+      "meaning": "Tiket / Karcis",
+      "exampleEn": "Saya membeli tiket di stasiun."
+    },
+    "n5_vocab_218": {
+      "meaning": "Peta",
+      "exampleEn": "Saya berjalan sambil melihat peta."
+    },
+    "n5_vocab_219": {
+      "meaning": "Jalan / Rute",
+      "exampleEn": "Silakan jalan lurus menyusuri jalan ini."
+    },
+    "n5_vocab_220": {
+      "meaning": "Perjalanan / Wisata",
+      "exampleEn": "Bulan depan saya akan berwisata ke Osaka."
+    },
+    "n5_vocab_221": {
+      "meaning": "Cuaca",
+      "exampleEn": "Bagaimana cuaca besok?"
+    },
+    "n5_vocab_222": {
+      "meaning": "Cerah",
+      "exampleEn": "Hari ini cerah sepanjang hari."
+    },
+    "n5_vocab_223": {
+      "meaning": "Mendung / Berawan",
+      "exampleEn": "Siang nanti akan menjadi mendung."
+    },
+    "n5_vocab_224": {
+      "meaning": "Hujan",
+      "exampleEn": "Hujan turun sejak pagi."
+    },
+    "n5_vocab_225": {
+      "meaning": "Salju",
+      "exampleEn": "Banyak salju turun pada musim dingin."
+    },
+    "n5_vocab_226": {
+      "meaning": "Angin",
+      "exampleEn": "Hari ini anginnya kencang."
+    },
+    "n5_vocab_227": {
+      "meaning": "Langit",
+      "exampleEn": "Langit biru terlihat indah."
+    },
+    "n5_vocab_228": {
+      "meaning": "Gunung",
+      "exampleEn": "Gunung Fuji adalah gunung yang tinggi."
+    },
+    "n5_vocab_229": {
+      "meaning": "Sungai",
+      "exampleEn": "Ada sungai di dekat kota."
+    },
+    "n5_vocab_230": {
+      "meaning": "Laut",
+      "exampleEn": "Saya pergi ke pantai bersama teman pada musim panas."
+    },
+    "n5_vocab_231": {
+      "meaning": "Bunga",
+      "exampleEn": "Bunga-bunga indah mekar pada musim semi."
+    },
+    "n5_vocab_232": {
+      "meaning": "Pohon",
+      "exampleEn": "Ada pohon besar di taman."
+    },
+    "n5_vocab_233": {
+      "meaning": "Anjing",
+      "exampleEn": "Kami memelihara anjing putih di rumah."
+    },
+    "n5_vocab_234": {
+      "meaning": "Kucing",
+      "exampleEn": "Kucing sedang tidur di tempat tidur."
+    },
+    "n5_vocab_235": {
+      "meaning": "Burung",
+      "exampleEn": "Burung-burung sedang terbang di langit."
+    },
+    "n5_vocab_236": {
+      "meaning": "Putih",
+      "exampleEn": "Saya membeli kemeja putih."
+    },
+    "n5_vocab_237": {
+      "meaning": "Hitam",
+      "exampleEn": "Saya memakai tas hitam."
+    },
+    "n5_vocab_238": {
+      "meaning": "Merah",
+      "exampleEn": "Bunga merah itu sangat cantik."
+    },
+    "n5_vocab_239": {
+      "meaning": "Biru",
+      "exampleEn": "Saya paling suka warna biru."
+    },
+    "n5_vocab_240": {
+      "meaning": "Hijau",
+      "exampleEn": "Pada musim semi, hijaunya pegunungan terlihat indah."
+    }
+  }
+}
