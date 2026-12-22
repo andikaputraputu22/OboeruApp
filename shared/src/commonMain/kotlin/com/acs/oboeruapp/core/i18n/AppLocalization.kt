@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
+import com.acs.oboeruapp.features.deck.domain.model.BlockOptionSpec
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.model.StarterPack
@@ -57,6 +58,13 @@ fun UserDeckBlock.localizedDefaultTitle(language: AppLanguage): String =
 fun UserDeckBlock.localizedDisplayTitle(language: AppLanguage): String =
     normalizeCustomBlockTitle(customTitle) ?: localizedDefaultTitle(language)
 
+fun BlockOptionSpec.localizedDisplayTitle(language: AppLanguage): String =
+    if (activityType == DeckActivityType.REVIEW) {
+        topic.localizedTitle(language)
+    } else {
+        "${topic.localizedTitle(language)} · ${activityType.localizedLabel(language)}"
+    }
+
 fun StarterPack.localizedTitle(language: AppLanguage): String = when (id) {
     "pack_hiragana" -> language.tr("Hiragana Starter", "Paket Awal Hiragana")
     "pack_katakana" -> language.tr("Katakana Starter", "Paket Awal Katakana")
@@ -82,6 +90,30 @@ fun StarterPack.localizedSubtitle(language: AppLanguage): String = when (id) {
         "Akses cepat Unit Kosakata, Kanji & Tata Bahasa",
     )
     else -> subtitle
+}
+
+fun StarterPack.localizedDescription(language: AppLanguage): String = when (id) {
+    "pack_hiragana" -> language.tr(
+        "Learn Hiragana from scratch with chart, flashcards, and quick quizzes.",
+        "Belajar Hiragana dari nol lewat tabel, kartu belajar, dan kuis cepat.",
+    )
+    "pack_katakana" -> language.tr(
+        "Master loanword script with Katakana chart, flashcards, and quizzes.",
+        "Kuasai huruf serapan lewat tabel Katakana, kartu belajar, dan kuis.",
+    )
+    "pack_kana_review" -> language.tr(
+        "Keep Hiragana and Katakana sharp with daily flashcards and SRS review.",
+        "Jaga ingatan Hiragana & Katakana lewat kartu harian dan ulasan SRS.",
+    )
+    "pack_n5_starter" -> language.tr(
+        "Balanced daily N5 routine for vocab, kanji, grammar, and SRS review.",
+        "Rutinitas harian N5 seimbang: kosakata, kanji, tata bahasa & ulasan SRS.",
+    )
+    "pack_n5_units" -> language.tr(
+        "Unit-by-unit N5 lessons for vocab, kanji, and grammar plus daily review.",
+        "Pelajaran N5 per unit untuk kosakata, kanji, dan tata bahasa plus SRS.",
+    )
+    else -> localizedSubtitle(language)
 }
 
 fun localizeDayShortLabel(englishShort: String, language: AppLanguage): String =
