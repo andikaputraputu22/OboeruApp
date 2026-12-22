@@ -1,0 +1,678 @@
+{
+  "units": {
+    "n5_reading_u01": {
+      "title": "Catatan & Pesan Singkat",
+      "subtitle": "Memo harian, obrolan & undangan"
+    },
+    "n5_reading_u02": {
+      "title": "Pengumuman, Poster & Jadwal",
+      "subtitle": "Jam buka toko, aturan, kalender & menu"
+    },
+    "n5_reading_u03": {
+      "title": "Kehidupan Sehari-hari & Buku Harian",
+      "subtitle": "Rutinitas, akhir pekan, cuaca & hobi"
+    },
+    "n5_reading_u04": {
+      "title": "Email & Cerita Pendek",
+      "subtitle": "Email perjalanan, kartu pos, kota & ulasan"
+    }
+  },
+  "passages": {
+    "n5_reading_001": {
+      "titleEn": "Catatan di Atas Meja",
+      "paragraphTranslations": [
+        "Untuk Kenji,",
+        "Hari ini aku akan pulang pukul 5. Di dalam kulkas ada kue, jadi silakan dimakan kalau mau.",
+        "Mari kita makan malam bersama pukul 7. — Yuka"
+      ],
+      "keyWordMeanings": [
+        "meja",
+        "kulkas / lemari es",
+        "pulang (ke rumah)",
+        "makan malam"
+      ],
+      "questions": {
+        "n5_reading_001_q1": {
+          "promptEn": "Di mana kuenya berada?",
+          "optionTranslations": [
+            "Di atas meja",
+            "Di dalam kulkas",
+            "Di depan stasiun",
+            "Di bawah meja makan"
+          ],
+          "explanation": "Yuka menulis 「冷蔵庫の中にケーキがあります」 (Di dalam kulkas ada kue)."
+        },
+        "n5_reading_001_q2": {
+          "promptEn": "Pukul berapa mereka berdua akan makan malam?",
+          "optionTranslations": [
+            "Pukul 5",
+            "Pukul 6",
+            "Pukul 7",
+            "Pukul 8"
+          ],
+          "explanation": "Baris terakhir menyatakan 「晩ごはんは七時にいっしょに食べましょう」 (Mari kita makan malam bersama pukul 7). Pukul 5 adalah waktu Yuka pulang ke rumah."
+        }
+      }
+    },
+    "n5_reading_002": {
+      "titleEn": "Janji Menonton Film dengan Teman",
+      "paragraphTranslations": [
+        "Ami, soal film besok, mari kita bertemu pukul 2 di pintu keluar selatan stasiun.",
+        "Filmnya mulai pukul 2.30. Tiketnya sudah kubeli, ya.",
+        "Setelah film selesai, bagaimana kalau kita minum teh di kafe dekat sana?"
+      ],
+      "keyWordMeanings": [
+        "janji / rencana",
+        "pintu keluar selatan",
+        "mulai",
+        "dekat / sekitar"
+      ],
+      "questions": {
+        "n5_reading_002_q1": {
+          "promptEn": "Di mana mereka berdua akan bertemu?",
+          "optionTranslations": [
+            "Di dalam bioskop",
+            "Di pintu keluar selatan stasiun",
+            "Di pintu keluar utara stasiun",
+            "Di kafe terdekat"
+          ],
+          "explanation": "Kalimat pertama menyatakan 「二時に駅の南口で会いましょう」 (Mari kita bertemu pukul 2 di pintu keluar selatan stasiun)."
+        },
+        "n5_reading_002_q2": {
+          "promptEn": "Bagaimana dengan tiket filmnya?",
+          "optionTranslations": [
+            "Ami yang akan membelinya",
+            "Mereka akan membelinya di stasiun besok",
+            "Pengirim pesan sudah membelinya",
+            "Belum ada yang membelinya"
+          ],
+          "explanation": "Pesan tersebut menyatakan dengan jelas 「チケットはもう買いましたよ」 (Tiketnya sudah kubeli, ya)."
+        }
+      }
+    },
+    "n5_reading_003": {
+      "titleEn": "Catatan Makan Siang dari Ibu",
+      "paragraphTranslations": [
+        "Untuk Taro. Ibu sekarang sedang pergi berbelanja ke supermarket.",
+        "Di atas meja ada onigiri dan sup miso. Sup misonya agak dingin, jadi tolong hangatkan dulu ya.",
+        "Setelah makan, kamu tidak perlu mencuci piring. Ibu akan pulang sekitar pukul 1."
+      ],
+      "keyWordMeanings": [
+        "belanja",
+        "dingin (terasa saat disentuh)",
+        "menghangatkan",
+        "mencuci"
+      ],
+      "questions": {
+        "n5_reading_003_q1": {
+          "promptEn": "Di mana Ibu sekarang?",
+          "optionTranslations": [
+            "Di sekolah",
+            "Di supermarket",
+            "Di restoran",
+            "Di rumah sakit"
+          ],
+          "explanation": "Baris pertama menyatakan 「お母さんは今、スーパーへ買い物に行っています」 (Ibu sekarang sedang pergi berbelanja ke supermarket)."
+        },
+        "n5_reading_003_q2": {
+          "promptEn": "Apa yang diminta Ibu untuk dilakukan Taro?",
+          "optionTranslations": [
+            "Membuat onigiri",
+            "Mencuci piring",
+            "Menghangatkan sup miso",
+            "Pergi ke supermarket"
+          ],
+          "explanation": "Ibu menulis 「みそ汁は少し冷たいですから、温めてください」 (Tolong hangatkan sup misonya) dan mengatakan bahwa Taro tidak perlu mencuci piring."
+        }
+      }
+    },
+    "n5_reading_004": {
+      "titleEn": "Undangan Pesta Ulang Tahun",
+      "paragraphTranslations": [
+        "Untuk semuanya. Hari Minggu ini adalah ulang tahunku. Aku akan mengadakan pesta kecil di rumah, jadi datang ya.",
+        "Waktunya dari pukul 3 sore sampai pukul 6 sore. Makanan dan minuman sudah kusiapkan, jadi kalian tidak perlu membawa apa-apa.",
+        "Bagi yang bisa datang, tolong beri tahu aku lewat email paling lambat hari Jumat."
+      ],
+      "keyWordMeanings": [
+        "ulang tahun",
+        "menyiapkan",
+        "membawa (ke sini)",
+        "memberi tahu / mengajarkan"
+      ],
+      "questions": {
+        "n5_reading_004_q1": {
+          "promptEn": "Kapan pestanya diadakan?",
+          "optionTranslations": [
+            "Jumat mulai pukul 3 sore",
+            "Sabtu mulai pukul 3 sore",
+            "Minggu mulai pukul 3 sore",
+            "Minggu mulai pukul 6 sore"
+          ],
+          "explanation": "Undangan menyebutkan hari Minggu (日曜日) dari pukul 3 sore sampai pukul 6 sore (午後三時から六時まで). Hari Jumat adalah batas waktu konfirmasi kehadiran."
+        },
+        "n5_reading_004_q2": {
+          "promptEn": "Apa yang harus dibawa tamu ke pesta?",
+          "optionTranslations": [
+            "Hanya makanan",
+            "Hanya minuman",
+            "Makanan dan minuman",
+            "Tidak perlu membawa apa-apa"
+          ],
+          "explanation": "「何も持って来なくてもいいです」 berarti tidak perlu membawa apa-apa karena tuan rumah sudah menyiapkan makanan dan minuman."
+        },
+        "n5_reading_004_q3": {
+          "promptEn": "Paling lambat kapan orang yang bisa datang harus mengirim email?",
+          "optionTranslations": [
+            "Sampai hari Kamis",
+            "Sampai hari Jumat",
+            "Sampai hari Sabtu",
+            "Sampai hari Minggu"
+          ],
+          "explanation": "Kalimat terakhir meminta tamu mengirim email paling lambat hari Jumat: 「金曜日までにメールで教えてください」."
+        }
+      }
+    },
+    "n5_reading_005": {
+      "titleEn": "Jam Buka Toko Roti",
+      "paragraphTranslations": [
+        "Terima kasih telah selalu berbelanja di \"Toko Roti Aoi\".",
+        "Mulai bulan depan, jam buka kami akan berubah menjadi pukul 8 pagi hingga pukul 7 malam. Kami tutup setiap hari Senin.",
+        "Namun, pada hari Sabtu dan Minggu kami buka mulai pukul 9 pagi."
+      ],
+      "keyWordMeanings": [
+        "jam operasional / jam buka",
+        "berubah",
+        "setiap minggu",
+        "buka / terbuka"
+      ],
+      "questions": {
+        "n5_reading_005_q1": {
+          "promptEn": "Hari apa toko roti ini tutup?",
+          "optionTranslations": [
+            "Senin",
+            "Rabu",
+            "Sabtu",
+            "Minggu"
+          ],
+          "explanation": "Pengumuman menyatakan 「毎週月曜日は休みです」 (Tutup setiap hari Senin)."
+        },
+        "n5_reading_005_q2": {
+          "promptEn": "Bulan depan, apakah kita bisa membeli roti pada hari Minggu pukul 8.30 pagi?",
+          "optionTranslations": [
+            "Ya, bisa",
+            "Tidak, baru buka pukul 9 pagi",
+            "Tidak, hari Minggu tutup",
+            "Tidak, baru buka pukul 10 pagi"
+          ],
+          "explanation": "Pada hari Sabtu dan Minggu toko roti buka pukul 9 pagi (「土曜日と日曜日は朝九時から開きます」), jadi pukul 8.30 pagi terlalu awal."
+        }
+      }
+    },
+    "n5_reading_006": {
+      "titleEn": "Aturan Perpustakaan",
+      "paragraphTranslations": [
+        "Harap tenang di dalam perpustakaan. Jangan menggunakan telepon genggam.",
+        "Dilarang makan di dalam perpustakaan. Namun, Anda diperbolehkan minum air atau teh dari botol plastik bertutup.",
+        "Setiap orang dapat meminjam maksimal 5 buku selama dua minggu."
+      ],
+      "keyWordMeanings": [
+        "perpustakaan",
+        "tenang / sunyi",
+        "telepon genggam / ponsel",
+        "meminjam"
+      ],
+      "questions": {
+        "n5_reading_006_q1": {
+          "promptEn": "Manakah hal yang diperbolehkan di dalam perpustakaan?",
+          "optionTranslations": [
+            "Makan roti",
+            "Berbicara di telepon genggam",
+            "Minum air dari botol bertutup",
+            "Berbicara dengan suara keras"
+          ],
+          "explanation": "Poster menyatakan 「ふたがあるペットボトルの水やお茶は飲んでもいいです」 (Diperbolehkan minum air atau teh dari botol plastik bertutup)."
+        },
+        "n5_reading_006_q2": {
+          "promptEn": "Berapa buku maksimal yang boleh dipinjam satu orang?",
+          "optionTranslations": [
+            "2 buku",
+            "3 buku",
+            "5 buku",
+            "10 buku"
+          ],
+          "explanation": "Baris terakhir menyatakan 「本は一人五冊まで、二週間借りることができます」 (Maksimal 5 buku per orang, selama 2 minggu)."
+        }
+      }
+    },
+    "n5_reading_007": {
+      "titleEn": "Jadwal Kelas Bahasa Jepang",
+      "paragraphTranslations": [
+        "Berikut pengumuman untuk kelas bahasa Jepang minggu depan. Pada hari Senin akan ada ujian Kanji, jadi harap datang ke ruang kelas sebelum pukul 10.",
+        "Pelajaran hari Rabu tidak diadakan di ruang kelas lantai 3, melainkan di ruang komputer lantai 2. Harap membawa buku catatan dan pulpen.",
+        "Pada hari Jumat tidak ada pelajaran karena ada acara sekolah."
+      ],
+      "keyWordMeanings": [
+        "jadwal / rencana",
+        "ruang kelas",
+        "pelajaran / kelas",
+        "lantai dua"
+      ],
+      "questions": {
+        "n5_reading_007_q1": {
+          "promptEn": "Ada kegiatan apa pada hari Senin?",
+          "optionTranslations": [
+            "Acara sekolah",
+            "Ujian Kanji",
+            "Ujian komputer",
+            "Hari libur"
+          ],
+          "explanation": "Pengumuman menyatakan 「月曜日は漢字のテストがあります」 (Pada hari Senin ada ujian Kanji)."
+        },
+        "n5_reading_007_q2": {
+          "promptEn": "Di mana pelajaran hari Rabu diadakan?",
+          "optionTranslations": [
+            "Ruang kelas lantai 1",
+            "Ruang komputer lantai 2",
+            "Ruang kelas lantai 3",
+            "Perpustakaan"
+          ],
+          "explanation": "Pelajaran hari Rabu dipindahkan ke ruang komputer lantai 2 (「二階のパソコン室で行います」), BUKAN di ruang kelas lantai 3."
+        },
+        "n5_reading_007_q3": {
+          "promptEn": "Mengapa tidak ada pelajaran pada hari Jumat?",
+          "optionTranslations": [
+            "Karena guru tidak hadir",
+            "Karena ada ujian",
+            "Karena ada acara sekolah",
+            "Karena hari libur nasional"
+          ],
+          "explanation": "Baris terakhir menjelaskan 「金曜日は学校のイベントがあるため、授業はありません」 (Karena ada acara sekolah)."
+        }
+      }
+    },
+    "n5_reading_008": {
+      "titleEn": "Paket Makan Siang Kafe Sakura",
+      "paragraphTranslations": [
+        "Paket makan siang Kafe Sakura tersedia dari pukul 11.30 siang hingga pukul 2 siang.",
+        "Paket A terdiri dari kari dan salad seharga 800 yen. Paket B terdiri dari roti lapis dan sup seharga 700 yen.",
+        "Kedua paket sudah termasuk kopi atau teh hitam. Dengan tambahan 100 yen, Anda juga bisa menikmati es krim."
+      ],
+      "keyWordMeanings": [
+        "pagi / sebelum tengah hari (AM)",
+        "siang–malam / setelah tengah hari (PM)",
+        "teh hitam",
+        "800 yen"
+      ],
+      "questions": {
+        "n5_reading_008_q1": {
+          "promptEn": "Apa saja isi Paket B?",
+          "optionTranslations": [
+            "Kari dan salad",
+            "Roti lapis dan sup",
+            "Kari dan sup",
+            "Roti lapis dan salad"
+          ],
+          "explanation": "Menu menyatakan 「Bセットはサンドイッチとスープで七百円です」 (Paket B adalah roti lapis dan sup seharga 700 yen)."
+        },
+        "n5_reading_008_q2": {
+          "promptEn": "Berapa harganya jika memesan Paket A dengan es krim?",
+          "optionTranslations": [
+            "700 yen",
+            "800 yen",
+            "900 yen",
+            "1.000 yen"
+          ],
+          "explanation": "Paket A seharga 800 yen (八百円) dan tambahan es krim dikenakan biaya +100 yen (百円プラス), sehingga totalnya 900 yen (九百円)."
+        },
+        "n5_reading_008_q3": {
+          "promptEn": "Sampai pukul berapa paket makan siang bisa dipesan?",
+          "optionTranslations": [
+            "Pukul 11.30 siang",
+            "Pukul 1 siang",
+            "Pukul 2 siang",
+            "Pukul 3 sore"
+          ],
+          "explanation": "Baris pertama menyatakan 「午前十一時半から午後二時までです」 (Dari pukul 11.30 siang hingga pukul 2 siang)."
+        }
+      }
+    },
+    "n5_reading_009": {
+      "titleEn": "Rutinitas Pagiku",
+      "paragraphTranslations": [
+        "Setiap hari aku bangun pukul 6.30. Setelah bangun, aku mencuci muka lalu sarapan.",
+        "Sarapanku selalu roti, telur, dan kopi. Kadang-kadang aku juga makan apel.",
+        "Aku berangkat dari rumah pukul 7.30 dan berjalan kaki sekitar 10 menit ke stasiun. Di dalam kereta, aku sering mendengarkan musik."
+      ],
+      "keyWordMeanings": [
+        "bangun (tidur)",
+        "telur",
+        "berjalan kaki",
+        "musik"
+      ],
+      "questions": {
+        "n5_reading_009_q1": {
+          "promptEn": "Bagaimana cara orang ini pergi dari rumah ke stasiun?",
+          "optionTranslations": [
+            "Naik bus",
+            "Naik sepeda",
+            "Berjalan kaki",
+            "Naik mobil"
+          ],
+          "explanation": "Bacaan menyatakan 「駅まで十分ぐらい歩きます」 (Berjalan kaki sekitar 10 menit ke stasiun)."
+        },
+        "n5_reading_009_q2": {
+          "promptEn": "Apa yang sering dilakukan penulis di dalam kereta?",
+          "optionTranslations": [
+            "Membaca buku",
+            "Mendengarkan musik",
+            "Sarapan",
+            "Tidur"
+          ],
+          "explanation": "Kalimat terakhir menyatakan 「電車の中でよく音楽を聞きます」 (Di dalam kereta, aku sering mendengarkan musik)."
+        }
+      }
+    },
+    "n5_reading_010": {
+      "titleEn": "Berbelanja di Hari Sabtu",
+      "paragraphTranslations": [
+        "Hari Sabtu minggu lalu, aku pergi berbelanja ke department store bersama adik perempuanku. Adikku ingin membeli sweter merah.",
+        "Kami melihat-lihat berbagai toko, tetapi sweter merahnya agak mahal. Oleh karena itu, adikku membeli sweter putih.",
+        "Aku membeli sepatu hitam baru. Sebelum pulang, kami berdua makan ramen, dan hari itu sangat menyenangkan."
+      ],
+      "keyWordMeanings": [
+        "adik perempuan",
+        "ingin (memiliki sesuatu)",
+        "mahal",
+        "sepatu"
+      ],
+      "questions": {
+        "n5_reading_010_q1": {
+          "promptEn": "Sweter warna apa yang dibeli adik perempuannya?",
+          "optionTranslations": [
+            "Merah",
+            "Putih",
+            "Hitam",
+            "Biru"
+          ],
+          "explanation": "Adiknya ingin sweter merah, tetapi harganya mahal, sehingga 「妹は白いセーターを買いました」 (adiknya membeli sweter putih)."
+        },
+        "n5_reading_010_q2": {
+          "promptEn": "Mengapa adiknya tidak membeli sweter merah?",
+          "optionTranslations": [
+            "Karena terlalu kecil",
+            "Karena sudah usang",
+            "Karena agak mahal",
+            "Karena tidak ada di toko"
+          ],
+          "explanation": "Bacaan menyebutkan 「赤いセーターは少し高かったです」 (Sweter merahnya agak mahal)."
+        },
+        "n5_reading_010_q3": {
+          "promptEn": "Apa yang mereka berdua lakukan sebelum pulang?",
+          "optionTranslations": [
+            "Menonton film",
+            "Minum kopi",
+            "Makan ramen",
+            "Berjalan-jalan di taman"
+          ],
+          "explanation": "Kalimat terakhir menyatakan 「帰る前に、二人でラーメンを食べて」 (Sebelum pulang, kami berdua makan ramen)."
+        }
+      }
+    },
+    "n5_reading_011": {
+      "titleEn": "Hari Minggu yang Hujan",
+      "paragraphTranslations": [
+        "Hari ini hujan turun sejak pagi. Sebenarnya aku berencana bermain tenis bersama temanku di taman, tetapi tidak jadi.",
+        "Jadi, pada pagi hari aku membersihkan kamar dan mengerjakan PR bahasa Jepang.",
+        "Pada sore hari, temanku datang bermain ke rumah. Kami bermain game dan memasak kari bersama, sehingga menjadi hari Minggu yang menyenangkan."
+      ],
+      "keyWordMeanings": [
+        "turun (hujan/salju)",
+        "taman",
+        "bersih-bersih",
+        "pekerjaan rumah (PR)"
+      ],
+      "questions": {
+        "n5_reading_011_q1": {
+          "promptEn": "Mengapa mereka tidak jadi bermain tenis di taman?",
+          "optionTranslations": [
+            "Karena PR-nya terlalu banyak",
+            "Karena sedang turun hujan",
+            "Karena temannya sibuk",
+            "Karena tamannya jauh"
+          ],
+          "explanation": "Paragraf pertama menyatakan 「今日は朝から雨が降っていました」 (Hari ini hujan turun sejak pagi), sehingga mereka tidak bisa bermain tenis."
+        },
+        "n5_reading_011_q2": {
+          "promptEn": "Apa yang dilakukan penulis pada pagi hari?",
+          "optionTranslations": [
+            "Bermain game dan memasak kari",
+            "Bermain tenis",
+            "Membersihkan kamar dan mengerjakan PR",
+            "Pergi ke rumah teman"
+          ],
+          "explanation": "「午前中は部屋を掃除して、日本語の宿題をしました」 (Pada pagi hari aku membersihkan kamar dan mengerjakan PR bahasa Jepang). Bermain game dan memasak kari dilakukan pada sore hari."
+        }
+      }
+    },
+    "n5_reading_012": {
+      "titleEn": "Hobi Favoritku",
+      "paragraphTranslations": [
+        "Hobiku adalah memotret. Pada ulang tahunku tahun lalu, aku mendapat kamera kecil dari ayahku.",
+        "Setiap hari libur, aku membawa kamera itu dan pergi ke berbagai tempat. Aku paling suka memotret bunga dan langit.",
+        "Aku memang belum terlalu mahir, tetapi tahun depan aku ingin memotret gunung-gunung di Jepang."
+      ],
+      "keyWordMeanings": [
+        "hobi",
+        "foto",
+        "tahun lalu",
+        "mahir / pandai"
+      ],
+      "questions": {
+        "n5_reading_012_q1": {
+          "promptEn": "Dari siapa penulis mendapatkan kameranya?",
+          "optionTranslations": [
+            "Ibu",
+            "Ayah",
+            "Teman",
+            "Kakak laki-laki"
+          ],
+          "explanation": "Paragraf pertama menyatakan 「去年の誕生日に父から小さいカメラをもらいました」 (Pada ulang tahunku tahun lalu, aku mendapat kamera kecil dari ayahku)."
+        },
+        "n5_reading_012_q2": {
+          "promptEn": "Objek apa yang paling disukai penulis untuk difoto?",
+          "optionTranslations": [
+            "Makanan",
+            "Hewan",
+            "Bunga dan langit",
+            "Kereta"
+          ],
+          "explanation": "Paragraf kedua menyebutkan 「花や空の写真を撮るのがいちばん好きです」 (Aku paling suka memotret bunga dan langit)."
+        },
+        "n5_reading_012_q3": {
+          "promptEn": "Apa yang ingin difoto penulis tahun depan?",
+          "optionTranslations": [
+            "Laut di Jepang",
+            "Gunung-gunung di Jepang",
+            "Kota Tokyo",
+            "Wajah keluarga"
+          ],
+          "explanation": "Kalimat terakhir menyatakan 「来年は日本の山の写真を撮りたいです」 (Tahun depan aku ingin memotret gunung-gunung di Jepang)."
+        }
+      }
+    },
+    "n5_reading_013": {
+      "titleEn": "Email tentang Perjalanan ke Kyoto",
+      "paragraphTranslations": [
+        "Daniel, apa kabar? Minggu lalu aku pergi berwisata ke Kyoto selama tiga hari.",
+        "Aku berangkat dari Tokyo naik Shinkansen. Perjalanannya memakan waktu sedikit lebih dari dua jam. Kyoto memiliki banyak kuil tua dan sangat indah.",
+        "Es krim matchanya sangat lezat. Aku membelikan oleh-oleh untukmu, Daniel, jadi nanti akan kuberikan saat kita bertemu lagi ya."
+      ],
+      "keyWordMeanings": [
+        "perjalanan / wisata",
+        "kereta cepat Shinkansen",
+        "kuil (Buddha)",
+        "oleh-oleh / suvenir"
+      ],
+      "questions": {
+        "n5_reading_013_q1": {
+          "promptEn": "Berapa hari penulis berwisata di Kyoto?",
+          "optionTranslations": [
+            "2 hari",
+            "3 hari",
+            "4 hari",
+            "1 minggu"
+          ],
+          "explanation": "Paragraf pertama menyebutkan 「三日間京都へ旅行に行きました」 (Pergi berwisata ke Kyoto selama 3 hari)."
+        },
+        "n5_reading_013_q2": {
+          "promptEn": "Bagaimana cara penulis pergi dari Tokyo ke Kyoto?",
+          "optionTranslations": [
+            "Naik pesawat",
+            "Naik bus",
+            "Naik Shinkansen",
+            "Naik mobil"
+          ],
+          "explanation": "Paragraf kedua menyatakan 「東京から新幹線で行きました」 (Pergi dari Tokyo naik Shinkansen)."
+        },
+        "n5_reading_013_q3": {
+          "promptEn": "Apa yang akan dilakukan penulis dengan oleh-olehnya?",
+          "optionTranslations": [
+            "Mengirimkannya lewat pos",
+            "Memberikannya saat mereka bertemu lagi nanti",
+            "Memakannya sendiri",
+            "Belum membelinya"
+          ],
+          "explanation": "Kalimat terakhir menyatakan 「今度会う時に渡しますね」 (Akan kuberikan saat kita bertemu lagi nanti ya)."
+        }
+      }
+    },
+    "n5_reading_014": {
+      "titleEn": "Kartu Pos dari Hokkaido",
+      "paragraphTranslations": [
+        "Halo, Nenek. Sekarang aku sedang berada di Hokkaido bersama keluarga.",
+        "Tokyo sudah panas, tetapi Hokkaido sangat sejuk dan nyaman. Kemarin kami minum susu di peternakan yang luas.",
+        "Besok kami berencana makan ramen miso yang terkenal di Sapporo. Kami akan pulang ke Tokyo pada hari Kamis."
+      ],
+      "keyWordMeanings": [
+        "sejuk (cuaca)",
+        "susu sapi",
+        "terkenal",
+        "kartu pos"
+      ],
+      "questions": {
+        "n5_reading_014_q1": {
+          "promptEn": "Bagaimana cuaca atau suhu di Hokkaido saat ini?",
+          "optionTranslations": [
+            "Sangat panas",
+            "Sangat sejuk",
+            "Sedang turun salju",
+            "Anginnya sangat kencang"
+          ],
+          "explanation": "Kartu pos tersebut membandingkan Tokyo yang panas dengan Hokkaido: 「北海道はとても涼しくて気持ちがいいです」 (Hokkaido sangat sejuk dan nyaman)."
+        },
+        "n5_reading_014_q2": {
+          "promptEn": "Kapan mereka akan pulang ke Tokyo?",
+          "optionTranslations": [
+            "Selasa",
+            "Rabu",
+            "Kamis",
+            "Jumat"
+          ],
+          "explanation": "Kalimat terakhir menyatakan 「木曜日に東京へ帰ります」 (Kami akan pulang ke Tokyo pada hari Kamis)."
+        }
+      }
+    },
+    "n5_reading_015": {
+      "titleEn": "Kota Tempat Tinggalku",
+      "paragraphTranslations": [
+        "Kota tempat tinggalku kecil dan tenang. Memang tidak ada department store besar, tetapi praktis karena ada supermarket dan bank di dekat stasiun.",
+        "Di tengah kota terdapat sungai yang indah. Saat musim semi tiba, banyak bunga sakura bermekaran di sepanjang tepi sungai.",
+        "Pada saat itu, warga kota makan bekal bento di dekat sungai. Aku sangat menyukai kota ini."
+      ],
+      "keyWordMeanings": [
+        "praktis / nyaman",
+        "bank",
+        "sungai",
+        "mekar"
+      ],
+      "questions": {
+        "n5_reading_015_q1": {
+          "promptEn": "Manakah yang TIDAK ada di kota ini?",
+          "optionTranslations": [
+            "Supermarket",
+            "Bank",
+            "Department store besar",
+            "Sungai yang indah"
+          ],
+          "explanation": "Paragraf pertama menyatakan secara langsung 「大きいデパートはありません」 (Tidak ada department store besar)."
+        },
+        "n5_reading_015_q2": {
+          "promptEn": "Apa yang bermekaran di tepi sungai saat musim semi tiba?",
+          "optionTranslations": [
+            "Bunga mawar",
+            "Bunga sakura",
+            "Bunga matahari",
+            "Bunga tulip"
+          ],
+          "explanation": "Paragraf kedua menyebutkan 「春になると、川の横に桜がたくさん咲きます」 (Saat musim semi tiba, banyak bunga sakura bermekaran di tepi sungai)."
+        },
+        "n5_reading_015_q3": {
+          "promptEn": "Apa yang dilakukan warga kota di dekat sungai pada musim semi?",
+          "optionTranslations": [
+            "Berenang di sungai",
+            "Makan bekal bento",
+            "Berbelanja",
+            "Bermain tenis"
+          ],
+          "explanation": "Paragraf terakhir menyatakan 「町の人たちは川の近くでお弁当を食べます」 (Warga kota makan bekal bento di dekat sungai)."
+        }
+      }
+    },
+    "n5_reading_016": {
+      "titleEn": "Kedai Baru di Dekat Stasiun",
+      "paragraphTranslations": [
+        "Minggu lalu, sebuah kedai udon baru buka di lokasi yang berjarak tiga menit jalan kaki dari pintu keluar timur stasiun. Kemarin aku pergi makan siang ke sana bersama rekan kerja.",
+        "Kedainya tidak terlalu luas, tetapi terang dan sangat bersih. Tempura udonnya seharga 650 yen, murah dan lezat.",
+        "Pukul 12 sangat ramai, jadi disarankan datang sekitar pukul 11.30. Minggu depan aku ingin pergi ke sana lagi."
+      ],
+      "keyWordMeanings": [
+        "pintu keluar timur",
+        "terang",
+        "murah",
+        "menjadi ramai / padat"
+      ],
+      "questions": {
+        "n5_reading_016_q1": {
+          "promptEn": "Di mana lokasi kedai udon baru itu?",
+          "optionTranslations": [
+            "3 menit dari pintu keluar barat",
+            "3 menit dari pintu keluar timur",
+            "10 menit dari pintu keluar timur",
+            "Di sebelah kantor"
+          ],
+          "explanation": "Kalimat pertama menyebutkan 「駅の東口から歩いて三分の所」 (Berjarak 3 menit jalan kaki dari pintu keluar timur stasiun)."
+        },
+        "n5_reading_016_q2": {
+          "promptEn": "Seperti apa kedai tersebut?",
+          "optionTranslations": [
+            "Luas dan tenang",
+            "Sempit dan gelap",
+            "Tidak terlalu luas, tetapi terang dan bersih",
+            "Mahal dan lezat"
+          ],
+          "explanation": "Ulasan menyatakan 「店はあまり広くありませんが、明るくてとてもきれいでした」 (Kedainya tidak terlalu luas, tetapi terang dan sangat bersih)."
+        },
+        "n5_reading_016_q3": {
+          "promptEn": "Sekitar pukul berapa sebaiknya pergi ke sana?",
+          "optionTranslations": [
+            "Sekitar pukul 11.30",
+            "Tepat pukul 12.00",
+            "Sekitar pukul 3 sore",
+            "Sekitar pukul 7 malam"
+          ],
+          "explanation": "Karena pukul 12 sangat ramai, pengulas menyarankan datang sekitar pukul 11.30: 「十一時半ごろ行くのがおすすめです」."
+        }
+      }
+    }
+  }
+}

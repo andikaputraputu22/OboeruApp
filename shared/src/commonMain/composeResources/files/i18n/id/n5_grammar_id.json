@@ -1,0 +1,664 @@
+{
+  "units": {
+    "n5_grammar_u01": {
+      "title": "Kalimat Dasar & です",
+      "subtitle": "Pernyataan sederhana, pertanyaan & kata tunjuk"
+    },
+    "n5_grammar_u02": {
+      "title": "Partikel Inti",
+      "subtitle": "Menandai subjek, objek, lokasi & teman beraktivitas"
+    },
+    "n5_grammar_u03": {
+      "title": "Keberadaan, Rentang & Nuansa",
+      "subtitle": "Menyatakan keberadaan, batasan & akhiran kalimat alami"
+    },
+    "n5_grammar_u04": {
+      "title": "Kata Kerja Sopan & Ajakan",
+      "subtitle": "Kala bentuk-ます, saran & tawaran sopan"
+    },
+    "n5_grammar_u05": {
+      "title": "Dasar Bentuk-て",
+      "subtitle": "Permintaan, aksi berlangsung, izin & urutan"
+    },
+    "n5_grammar_u06": {
+      "title": "Kata Sifat & Perbandingan",
+      "subtitle": "Mendeskripsikan benda, membandingkan pilihan & kata keterangan"
+    },
+    "n5_grammar_u07": {
+      "title": "Keinginan, Kemampuan & Pengalaman",
+      "subtitle": "Keinginan, keahlian, pengalaman lampau & menyebutkan kegiatan"
+    },
+    "n5_grammar_u08": {
+      "title": "Kata Hubung, Waktu & Pendapat",
+      "subtitle": "Menjelaskan alasan, pertentangan, urutan waktu & pemikiran"
+    }
+  },
+  "items": {
+    "n5_grammar_001": {
+      "title": "Menyatakan 'A adalah B'",
+      "shortMeaning": "A adalah B",
+      "formation": "Kata Benda A + は + Kata Benda B + です",
+      "explanation": "Partikel は (dibaca 'wa') menandai topik pembicaraan, sedangkan です berfungsi secara sopan seperti 'adalah'. Gunakan pola dasar ini untuk memperkenalkan diri, orang lain, dan benda sehari-hari.",
+      "exampleTranslations": [
+        "Saya adalah seorang pelajar.",
+        "Pak Tanaka adalah seorang guru.",
+        "Ini adalah buku bahasa Jepang."
+      ],
+      "quizTranslations": [
+        "Saya adalah seorang pelajar."
+      ]
+    },
+    "n5_grammar_002": {
+      "title": "Menyatakan 'A bukan B'",
+      "shortMeaning": "A bukan B",
+      "formation": "Kata Benda / Kata Sifat-な + じゃありません (atau ではありません)",
+      "explanation": "Mengubah kalimat です menjadi bentuk negatif sopan ('bukan / tidak'). じゃありません terdengar alami dalam percakapan sehari-hari, sedangkan ではありません terdengar sedikit lebih formal.",
+      "exampleTranslations": [
+        "Saya bukan seorang guru.",
+        "Hari ini bukan hari Minggu."
+      ],
+      "quizTranslations": [
+        "Itu di sana bukan payung saya."
+      ]
+    },
+    "n5_grammar_003": {
+      "title": "Membuat Kalimat Tanya",
+      "shortMeaning": "Apakah ~?",
+      "formation": "Kalimat sopan + か",
+      "explanation": "Menambahkan か di akhir kalimat sopan langsung mengubahnya menjadi pertanyaan tanpa perlu mengubah urutan kata. Tanda tanya bersifat opsional karena か sendiri sudah menandakan pertanyaan.",
+      "exampleTranslations": [
+        "Apakah Anda seorang pelajar?",
+        "Apakah itu?"
+      ],
+      "quizTranslations": [
+        "Apakah Bu Kimura orang Jepang?"
+      ]
+    },
+    "n5_grammar_004": {
+      "title": "Menunjukkan Kepemilikan & Hubungan",
+      "shortMeaning": "B milik A / B dari A",
+      "formation": "Kata Benda A + の + Kata Benda B",
+      "explanation": "Menghubungkan dua kata benda sehingga kata benda pertama menerangkan, memiliki, atau mengkhususkan kata benda kedua. Selalu letakkan kata yang menerangkan sebelum の dan kata benda utamanya setelah の.",
+      "exampleTranslations": [
+        "Ini adalah kamus saya.",
+        "Cuaca di Tokyo bagus."
+      ],
+      "quizTranslations": [
+        "Itu adalah mobil Pak Yamada."
+      ]
+    },
+    "n5_grammar_005": {
+      "title": "Ini, Itu & Itu di Sana",
+      "shortMeaning": "Ini / Itu / Itu di sana",
+      "formation": "これ / それ / あれ + は + Kata Benda + です",
+      "explanation": "これ merujuk pada benda yang dekat dengan pembicara, それ dekat dengan lawan bicara, dan あれ jauh dari keduanya. Jika diletakkan langsung sebelum kata benda, gunakan この・その・あの.",
+      "exampleTranslations": [
+        "Ini adalah apel yang lezat.",
+        "Itu (di dekat Anda) adalah tas saya.",
+        "Itu di sana adalah Stasiun Tokyo."
+      ],
+      "quizTranslations": [
+        "Ini adalah pena baru saya."
+      ]
+    },
+    "n5_grammar_006": {
+      "title": "Menyatakan 'Juga'",
+      "shortMeaning": "Juga / Pun",
+      "formation": "Kata Benda + も (menggantikan は / が / を)",
+      "explanation": "Menunjukkan bahwa pernyataan yang sama juga berlaku untuk orang atau benda lain ('juga'). Saat dipakai bersama topik atau subjek, も menggantikan は atau が sepenuhnya.",
+      "exampleTranslations": [
+        "Saya juga seorang pelajar.",
+        "Saya juga minum kopi."
+      ],
+      "quizTranslations": [
+        "Suzuki adalah pelajar. Hayashi juga pelajar."
+      ]
+    },
+    "n5_grammar_007": {
+      "title": "Penanda Subjek",
+      "shortMeaning": "Menandai subjek kalimat",
+      "formation": "Kata Benda + が + Kata Kerja / Kata Sifat",
+      "explanation": "Menandai subjek spesifik yang melakukan suatu tindakan atau memiliki suatu sifat. Sangat penting saat kata tanya menjadi subjek (だれが), saat menyatakan kesukaan/keahlian (すき・じょうず), serta bersama kata kerja keberadaan.",
+      "exampleTranslations": [
+        "Sedang turun hujan.",
+        "Saya suka bahasa Jepang."
+      ],
+      "quizTranslations": [
+        "Siapa yang datang?"
+      ]
+    },
+    "n5_grammar_008": {
+      "title": "Penanda Objek Langsung",
+      "shortMeaning": "Menandai objek yang dikenai aksi",
+      "formation": "Kata Benda + を + Kata Kerja Aksi",
+      "explanation": "Menandai benda yang langsung dikenai tindakan kata kerja (dibaca 'o'). Letakkan objek dan partikel を tepat sebelum kata kerja aksinya.",
+      "exampleTranslations": [
+        "Saya makan sarapan.",
+        "Saya membaca koran setiap hari."
+      ],
+      "quizTranslations": [
+        "Saya minum air setiap pagi."
+      ]
+    },
+    "n5_grammar_009": {
+      "title": "Titik Waktu & Tujuan",
+      "shortMeaning": "Pada [waktu] / Ke [tempat]",
+      "formation": "Waktu tertentu / Tempat + に + Kata Kerja",
+      "explanation": "Menandai jam yang tepat, hari dalam seminggu, serta tujuan perpindahan atau lokasi keberadaan. Jangan gunakan に untuk kata waktu relatif seperti 今日 (hari ini) atau 毎日 (setiap hari).",
+      "exampleTranslations": [
+        "Saya bangun pada pukul tujuh.",
+        "Saya akan pergi ke Tokyo pada hari Minggu."
+      ],
+      "quizTranslations": [
+        "Saya tidur pada pukul 11 setiap malam."
+      ]
+    },
+    "n5_grammar_010": {
+      "title": "Lokasi Aktivitas & Sarana",
+      "shortMeaning": "Di [tempat] / Dengan [sarana]",
+      "formation": "Tempat / Alat / Transportasi + で + Kata Kerja",
+      "explanation": "Menandai tempat terjadinya suatu aktivitas, atau alat, bahasa, maupun transportasi yang digunakan. Berbeda dengan に yang menandai keberadaan statis, bukan aktivitas.",
+      "exampleTranslations": [
+        "Saya belajar di perpustakaan.",
+        "Saya pergi ke sekolah naik kereta."
+      ],
+      "quizTranslations": [
+        "Saya makan siang di restoran."
+      ]
+    },
+    "n5_grammar_011": {
+      "title": "Partikel Arah",
+      "shortMeaning": "Ke / Menuju [arah]",
+      "formation": "Tempat + へ + 行く / 来る / 帰る",
+      "explanation": "Dibaca 'e', partikel ini menekankan arah perpindahan bersama kata kerja seperti 行く (pergi), 来る (datang), dan 帰る (pulang).",
+      "exampleTranslations": [
+        "Besok saya pergi ke Kyoto.",
+        "Saya pulang ke rumah pukul lima."
+      ],
+      "quizTranslations": [
+        "Tahun depan saya akan pergi ke Jepang."
+      ]
+    },
+    "n5_grammar_012": {
+      "title": "Penghubung Daftar & Teman Beraktivitas",
+      "shortMeaning": "Dan / Bersama [orang]",
+      "formation": "Kata Benda A + と + Kata Benda B  /  Orang + と + Kata Kerja",
+      "explanation": "Menghubungkan daftar kata benda yang lengkap ('A dan B') atau menandai orang yang melakukan kegiatan bersama Anda ('bersama ~').",
+      "exampleTranslations": [
+        "Saya makan roti dan telur.",
+        "Saya menonton film bersama teman."
+      ],
+      "quizTranslations": [
+        "Pada hari Minggu, saya akan pergi ke taman bersama keluarga."
+      ]
+    },
+    "n5_grammar_013": {
+      "title": "Ada / Punya (Benda Mati)",
+      "shortMeaning": "Ada / Punya [benda]",
+      "formation": "Tempat + に + Benda + が + あります",
+      "explanation": "Digunakan untuk benda mati, tumbuhan, dan hal abstrak seperti waktu atau rencana. Lokasi memakai partikel に, sedangkan benda yang ada memakai partikel が.",
+      "exampleTranslations": [
+        "Ada buku di atas meja.",
+        "Ada bank di dekat stasiun."
+      ],
+      "quizTranslations": [
+        "Ada TV besar di dalam kamar."
+      ]
+    },
+    "n5_grammar_014": {
+      "title": "Ada / Punya (Orang & Hewan)",
+      "shortMeaning": "Ada / Punya [orang/hewan]",
+      "formation": "Tempat + に + Orang/Hewan + が + います",
+      "explanation": "Digunakan khusus untuk makhluk hidup yang bisa bergerak sendiri, yaitu manusia dan hewan. Jangan pernah menggunakan あります untuk orang atau hewan peliharaan.",
+      "exampleTranslations": [
+        "Ada anak-anak di taman.",
+        "Di rumah saya ada dua ekor kucing."
+      ],
+      "quizTranslations": [
+        "Guru ada di dalam ruang kelas."
+      ]
+    },
+    "n5_grammar_015": {
+      "title": "Rentang Awal & Akhir",
+      "shortMeaning": "Dari A sampai B",
+      "formation": "Waktu/Tempat A + から + Waktu/Tempat B + まで",
+      "explanation": "Menyatakan rentang waktu atau jarak dari titik awal (から) hingga titik akhir (まで). Masing-masing bagian juga bisa digunakan secara terpisah.",
+      "exampleTranslations": [
+        "Pelajaran berlangsung dari pukul 9 sampai pukul 3.",
+        "Saya berjalan kaki dari rumah sampai stasiun."
+      ],
+      "quizTranslations": [
+        "Toko ini buka dari pukul 10 sampai pukul 8."
+      ]
+    },
+    "n5_grammar_016": {
+      "title": "Menyebutkan Contoh (A, B, dan lain-lain)",
+      "shortMeaning": "A, B, dan sebagainya",
+      "formation": "Kata Benda A + や + Kata Benda B (+ など)",
+      "explanation": "Menyebutkan beberapa contoh sambil menyiratkan masih ada benda lainnya. Berbeda dengan と yang menyebutkan seluruh isi daftar, や membiarkan daftarnya tetap terbuka.",
+      "exampleTranslations": [
+        "Di dalam tas ada buku, pena, dan lain-lain.",
+        "Saya membeli apel, pisang, dan sebagainya di toko."
+      ],
+      "quizTranslations": [
+        "Di dalam kamar ada meja, kursi, dan sebagainya."
+      ]
+    },
+    "n5_grammar_017": {
+      "title": "Memberi Nuansa (Ya, kan? / Lho!)",
+      "shortMeaning": "Ya, kan? (ね) / Lho! (よ)",
+      "formation": "Kalimat + ね  /  Kalimat + よ",
+      "explanation": "ね mengajak lawan bicara sepakat atau berbagi perasaan ('ya, kan?'), sedangkan よ menyampaikan informasi baru atau penekanan lembut yang mungkin belum diketahui lawan bicara.",
+      "exampleTranslations": [
+        "Cuaca hari ini bagus, ya.",
+        "Kue ini benar-benar enak, lho!"
+      ],
+      "quizTranslations": [
+        "Benar-benar dingin, ya?"
+      ]
+    },
+    "n5_grammar_018": {
+      "title": "Menyatakan 'Hanya' / 'Saja'",
+      "shortMeaning": "Hanya / Saja ~",
+      "formation": "Kata Benda / Kata Bantu Bilangan + だけ",
+      "explanation": "Membatasi pernyataan hanya pada satu benda, jumlah, atau orang tertentu ('hanya ~'). Pola ini digunakan dalam kalimat positif, berbeda dengan しか yang wajib diikuti bentuk negatif.",
+      "exampleTranslations": [
+        "Saya hanya minum air.",
+        "Saya akan menunggu sepuluh menit saja."
+      ],
+      "quizTranslations": [
+        "Hanya hari Minggu yang libur."
+      ]
+    },
+    "n5_grammar_019": {
+      "title": "Kata Kerja Sopan Kini & Masa Depan",
+      "shortMeaning": "Melakukan / Akan melakukan",
+      "formation": "Akar Kata Kerja + ます",
+      "explanation": "Bentuk kata kerja sopan standar yang digunakan baik untuk kebiasaan rutin ('saya belajar setiap hari') maupun rencana masa depan ('besok saya akan pergi').",
+      "exampleTranslations": [
+        "Saya belajar bahasa Jepang setiap hari.",
+        "Besok saya akan bertemu teman."
+      ],
+      "quizTranslations": [
+        "Saya bangun pukul 6 setiap pagi."
+      ]
+    },
+    "n5_grammar_020": {
+      "title": "Kata Kerja Negatif Sopan",
+      "shortMeaning": "Tidak melakukan / Tidak akan melakukan",
+      "formation": "Akar Kata Kerja + ません",
+      "explanation": "Menegatifkan kata kerja sopan non-lampau untuk menyatakan sesuatu yang tidak biasa dilakukan atau tidak akan dilakukan di masa depan.",
+      "exampleTranslations": [
+        "Saya tidak minum alkohol.",
+        "Hari ini saya tidak akan pergi keluar."
+      ],
+      "quizTranslations": [
+        "Saya tidak makan daging."
+      ]
+    },
+    "n5_grammar_021": {
+      "title": "Kata Kerja Lampau Sopan",
+      "shortMeaning": "Sudah / Telah melakukan [aksi]",
+      "formation": "Akar Kata Kerja + ました",
+      "explanation": "Menyatakan tindakan yang sudah selesai dilakukan di masa lampau secara sopan. Sering dipasangkan dengan keterangan waktu lampau seperti きのう (kemarin) atau 先週 (minggu lalu).",
+      "exampleTranslations": [
+        "Kemarin saya menonton film.",
+        "Saya telah membeli sepatu baru."
+      ],
+      "quizTranslations": [
+        "Kemarin saya membaca buku di perpustakaan."
+      ]
+    },
+    "n5_grammar_022": {
+      "title": "Kata Kerja Negatif Lampau Sopan",
+      "shortMeaning": "Tidak melakukan [aksi di masa lampau]",
+      "formation": "Akar Kata Kerja + ませんでした",
+      "explanation": "Menunjukkan bahwa suatu tindakan tidak terjadi di masa lampau. Dibentuk dengan menambahkan でした tepat setelah ません.",
+      "exampleTranslations": [
+        "Tadi pagi saya tidak makan sarapan.",
+        "Kemarin tidak turun hujan."
+      ],
+      "quizTranslations": [
+        "Kemarin saya tidak menonton TV."
+      ]
+    },
+    "n5_grammar_023": {
+      "title": "Ajakan & Tawaran Sopan",
+      "shortMeaning": "Mari ~ / Bagaimana kalau saya ~?",
+      "formation": "Akar Kata Kerja + ましょう (+ か)",
+      "explanation": "Digunakan untuk mengajak melakukan sesuatu bersama ('Mari ~'). Jika ditambahkan か (〜ましょうか), maknanya berubah menjadi tawaran bantuan yang sopan ('Boleh saya ~?').",
+      "exampleTranslations": [
+        "Mari beristirahat sebentar.",
+        "Boleh saya bawakan barang bawaan Anda?"
+      ],
+      "quizTranslations": [
+        "Mari makan siang bersama."
+      ]
+    },
+    "n5_grammar_024": {
+      "title": "Undangan Sopan",
+      "shortMeaning": "Maukah Anda ~?",
+      "formation": "Akar Kata Kerja + ませんか",
+      "explanation": "Cara mengajak seseorang yang lebih halus dan penuh pertimbangan dibandingkan 〜ましょう, karena memberi ruang bagi lawan bicara untuk memutuskan dengan nyaman.",
+      "exampleTranslations": [
+        "Maukah Anda minum teh bersama?",
+        "Maukah Anda pergi menonton film akhir pekan ini?"
+      ],
+      "quizTranslations": [
+        "Maukah Anda pergi berbelanja bersama besok?"
+      ]
+    },
+    "n5_grammar_025": {
+      "title": "Permintaan Sopan",
+      "shortMeaning": "Tolong lakukan ~",
+      "formation": "Kata Kerja (bentuk-て) + ください",
+      "explanation": "Digunakan untuk menyampaikan permintaan atau instruksi secara sopan. Sangat sering dipakai di ruang kelas, toko, dan percakapan sehari-hari.",
+      "exampleTranslations": [
+        "Tolong tulis nama Anda di sini.",
+        "Tolong bicara pelan-pelan sekali lagi."
+      ],
+      "quizTranslations": [
+        "Tolong tunggu sebentar."
+      ]
+    },
+    "n5_grammar_026": {
+      "title": "Aksi Berlangsung & Keadaan Saat Ini",
+      "shortMeaning": "Sedang ~ / Keadaan berlangsung",
+      "formation": "Kata Kerja (bentuk-て) + います",
+      "explanation": "Menggambarkan tindakan yang sedang berlangsung sekarang ('sedang makan'), kebiasaan saat ini, atau keadaan hasil dari suatu perubahan (seperti sudah menikah atau tinggal di suatu tempat).",
+      "exampleTranslations": [
+        "Sekarang saya sedang mendengarkan musik.",
+        "Kakak perempuan saya tinggal di Tokyo."
+      ],
+      "quizTranslations": [
+        "Sekarang saya sedang berbicara di telepon dengan teman."
+      ]
+    },
+    "n5_grammar_027": {
+      "title": "Meminta & Memberi Izin",
+      "shortMeaning": "Bolehkah saya ~? / Boleh ~",
+      "formation": "Kata Kerja (bentuk-て) + もいいです(か)",
+      "explanation": "Digunakan untuk meminta atau memberikan izin. Menambahkan か di akhir merupakan cara sopan standar untuk bertanya 'Bolehkah saya ~?' di Jepang.",
+      "exampleTranslations": [
+        "Bolehkah saya mengambil foto di sini?",
+        "Ya, silakan duduk."
+      ],
+      "quizTranslations": [
+        "Bolehkah saya membuka jendela?"
+      ]
+    },
+    "n5_grammar_028": {
+      "title": "Menyatakan Larangan 'Tidak Boleh ~'",
+      "shortMeaning": "Tidak boleh / Dilarang ~",
+      "formation": "Kata Kerja (bentuk-て) + はいけません",
+      "explanation": "Menyatakan aturan atau larangan ('tidak boleh melakukan ~'). Sering muncul bersama rambu dan peraturan di tempat umum.",
+      "exampleTranslations": [
+        "Anda tidak boleh merokok di sini.",
+        "Anda tidak boleh berbicara keras-keras di perpustakaan."
+      ],
+      "quizTranslations": [
+        "Anda tidak boleh makan di ruang kelas."
+      ]
+    },
+    "n5_grammar_029": {
+      "title": "Urutan Tindakan",
+      "shortMeaning": "Setelah melakukan A, lakukan B",
+      "formation": "Kata Kerja A (bentuk-て) + から + Klausa B",
+      "explanation": "Menekankan dengan jelas bahwa tindakan A harus selesai terlebih dahulu sebelum tindakan B dimulai ('setelah melakukan A, lalu B').",
+      "exampleTranslations": [
+        "Saya makan setelah mencuci tangan.",
+        "Saya akan pergi berbelanja setelah pekerjaan selesai."
+      ],
+      "quizTranslations": [
+        "Setelah pulang ke rumah, saya mengerjakan PR."
+      ]
+    },
+    "n5_grammar_030": {
+      "title": "Merangkai Beberapa Tindakan",
+      "shortMeaning": "Melakukan A, lalu B",
+      "formation": "Kata Kerja A (bentuk-て) + Kata Kerja B",
+      "explanation": "Menghubungkan dua tindakan atau lebih secara berurutan dan mengalir dalam satu kalimat. Hanya kata kerja paling akhir yang menentukan kala seluruh kalimat.",
+      "exampleTranslations": [
+        "Pagi hari saya bangun tidur, lalu mencuci muka.",
+        "Saya pergi ke stasiun, lalu membeli tiket."
+      ],
+      "quizTranslations": [
+        "Saya pergi ke supermarket, lalu membeli sayuran."
+      ]
+    },
+    "n5_grammar_031": {
+      "title": "Kata Sifat-い (Positif / Negatif)",
+      "shortMeaning": "Bersifat ~ / Tidak bersifat ~",
+      "formation": "Positif: 〜いです  /  Negatif: Hapus い + くないです",
+      "explanation": "Kata sifat-い berakhiran い dan langsung mengalami konjugasi pada akhirannya. Perhatikan pengecualian tidak beraturan: いい (bagus) berubah menjadi よくないです.",
+      "exampleTranslations": [
+        "Tas ini murah.",
+        "Hari ini tidak terlalu dingin."
+      ],
+      "quizTranslations": [
+        "Kopi ini tidak panas."
+      ]
+    },
+    "n5_grammar_032": {
+      "title": "Kata Sifat-な (Sebelum Kata Benda & Negatif)",
+      "shortMeaning": "Mendeskripsikan dengan kata sifat-な",
+      "formation": "Sebelum Kata Benda: Kata Sifat-な + な + Kata Benda  /  Negatif: Kata Sifat-な + じゃありません",
+      "explanation": "Kata sifat-な memerlukan な ketika diletakkan langsung sebelum kata benda (静かな町), dan berkonjugasi seperti kata benda saat berada di akhir kalimat.",
+      "exampleTranslations": [
+        "Ini adalah taman yang tenang.",
+        "Kamar itu tidak bersih."
+      ],
+      "quizTranslations": [
+        "Kyoto adalah kota yang terkenal."
+      ]
+    },
+    "n5_grammar_033": {
+      "title": "Kata Sifat Bentuk Lampau",
+      "shortMeaning": "Dulunya / Tadi ~",
+      "formation": "Kata Sifat-い: Hapus い + かったです  /  Kata Sifat-な: Kata Sifat-な + でした",
+      "explanation": "Untuk bentuk lampau, kata sifat-い mengganti い menjadi かった + です (楽しかった → たのしかったです), sedangkan kata sifat-な cukup ditambahkan でした.",
+      "exampleTranslations": [
+        "Pesta kemarin menyenangkan.",
+        "Minggu lalu saya senggang."
+      ],
+      "quizTranslations": [
+        "Ujian kemarin sulit."
+      ]
+    },
+    "n5_grammar_034": {
+      "title": "Membandingkan Dua Hal",
+      "shortMeaning": "B lebih ~ daripada A",
+      "formation": "Kata Benda A + より + Kata Benda B + のほうが + Kata Sifat",
+      "explanation": "Membandingkan dua hal: hal sebelum より menjadi pembandingnya ('daripada A'), sedangkan hal sebelum のほうが adalah yang lebih memiliki sifat tersebut.",
+      "exampleTranslations": [
+        "Kereta lebih cepat daripada bus.",
+        "Saya lebih suka musim dingin daripada musim panas."
+      ],
+      "quizTranslations": [
+        "Pisang lebih murah daripada apel."
+      ]
+    },
+    "n5_grammar_035": {
+      "title": "Menyatakan 'Paling ~'",
+      "shortMeaning": "Paling ~ di dalam [kategori]",
+      "formation": "Kategori + で + Objek + が + いちばん + Kata Sifat",
+      "explanation": "Menyatakan hal nomor satu di dalam suatu kelompok atau kategori. Gunakan で untuk ruang lingkupnya (misalnya 日本で, 果物の中で) dan が untuk hal yang paling unggul.",
+      "exampleTranslations": [
+        "Di antara semua musim, saya paling suka musim semi.",
+        "Di Jepang, Gunung Fuji adalah yang paling tinggi."
+      ],
+      "quizTranslations": [
+        "Tanaka paling tinggi di kelas."
+      ]
+    },
+    "n5_grammar_036": {
+      "title": "Menjelaskan Cara Melakukan Sesuatu",
+      "shortMeaning": "Melakukan [kata kerja] dengan ~",
+      "formation": "Kata Sifat-い: Hapus い + く + Kata Kerja  /  Kata Sifat-な: Kata Sifat-な + に + Kata Kerja",
+      "explanation": "Mengubah kata sifat menjadi kata keterangan untuk menjelaskan bagaimana suatu tindakan dilakukan atau bagaimana sesuatu berubah (misalnya 早く起きる, 静かに話す).",
+      "exampleTranslations": [
+        "Saya bangun pagi-pagi sekali setiap pagi.",
+        "Saya membuat kamar menjadi bersih."
+      ],
+      "quizTranslations": [
+        "Tolong tulis dengan besar di papan tulis."
+      ]
+    },
+    "n5_grammar_037": {
+      "title": "Keinginan Melakukan Sesuatu",
+      "shortMeaning": "Ingin melakukan ~",
+      "formation": "Akar Kata Kerja + たいです (Negatif: 〜たくないです)",
+      "explanation": "Menyatakan apa yang ingin dilakukan pembicara (atau menanyakannya langsung kepada lawan bicara). Pola ini berkonjugasi persis seperti kata sifat-い.",
+      "exampleTranslations": [
+        "Saya ingin pergi ke Jepang.",
+        "Saya ingin minum air dingin."
+      ],
+      "quizTranslations": [
+        "Saya ingin pergi ke laut saat liburan musim panas."
+      ]
+    },
+    "n5_grammar_038": {
+      "title": "Menginginkan Suatu Benda",
+      "shortMeaning": "Ingin / Menginginkan [kata benda]",
+      "formation": "Kata Benda + が + ほしいです",
+      "explanation": "Menyatakan keinginan terhadap benda nyata atau sesuatu (misalnya ponsel baru, waktu). Tandai kata benda yang diinginkan dengan が, bukan を.",
+      "exampleTranslations": [
+        "Saya ingin kamera baru.",
+        "Sekarang saya ingin waktu istirahat."
+      ],
+      "quizTranslations": [
+        "Saya ingin jam tangan untuk ulang tahun saya."
+      ]
+    },
+    "n5_grammar_039": {
+      "title": "Kemampuan & Kemungkinan",
+      "shortMeaning": "Bisa melakukan ~",
+      "formation": "Kata Kerja (bentuk kamus) + ことができます",
+      "explanation": "Menyatakan bahwa seseorang memiliki keahlian atau kemungkinan untuk melakukan suatu tindakan. Selalu gunakan bentuk kamus (bentuk biasa) sebelum こと.",
+      "exampleTranslations": [
+        "Saya bisa membaca kanji.",
+        "Bisakah saya menggunakan kartu di sini?"
+      ],
+      "quizTranslations": [
+        "Saya bisa berbicara bahasa Jepang."
+      ]
+    },
+    "n5_grammar_040": {
+      "title": "Pengalaman Lampau",
+      "shortMeaning": "Pernah melakukan ~",
+      "formation": "Kata Kerja (bentuk-た) + ことがあります",
+      "explanation": "Membicarakan pengalaman hidup ('pernah melakukan ~'). Gunakan bentuk negatif ありません untuk menyatakan belum pernah melakukan sesuatu.",
+      "exampleTranslations": [
+        "Saya pernah mendaki Gunung Fuji.",
+        "Saya belum pernah makan sushi."
+      ],
+      "quizTranslations": [
+        "Apakah Anda pernah pergi ke Hokkaido?"
+      ]
+    },
+    "n5_grammar_041": {
+      "title": "Suka / Pandai Melakukan ~",
+      "shortMeaning": "Suka / Pandai melakukan ~",
+      "formation": "Kata Kerja (bentuk kamus) + のが + 好き / 上手 / 下手",
+      "explanation": "Menambahkan の mengubah kata kerja menjadi frasa kata benda ('hal melakukan ~') sehingga Anda dapat membicarakan kegiatan yang disukai (好き), dikuasai (上手), atau kurang dikuasai (下手).",
+      "exampleTranslations": [
+        "Saya suka memasak.",
+        "Hayashi pandai bernyanyi."
+      ],
+      "quizTranslations": [
+        "Saya suka menggambar."
+      ]
+    },
+    "n5_grammar_042": {
+      "title": "Melakukan Kegiatan Seperti A dan B",
+      "shortMeaning": "Melakukan hal seperti A dan B",
+      "formation": "Kata Kerja A (bentuk-た) + り + Kata Kerja B (bentuk-た) + り + します",
+      "explanation": "Menyebutkan beberapa contoh kegiatan tanpa menyiratkan urutan yang kaku atau bahwa hanya itu saja yang dilakukan. Kala waktu ditentukan pada します di akhir kalimat.",
+      "exampleTranslations": [
+        "Saat akhir pekan, saya melakukan kegiatan seperti membaca buku dan menonton film.",
+        "Pada hari libur, saya bersih-bersih, berbelanja, dan lain-lain."
+      ],
+      "quizTranslations": [
+        "Pada hari Minggu, saya mendengarkan musik, jalan-jalan, dan sebagainya."
+      ]
+    },
+    "n5_grammar_043": {
+      "title": "Menyatakan Alasan",
+      "shortMeaning": "Karena A, maka B",
+      "formation": "Klausa Alasan + から、Klausa Akibat",
+      "explanation": "Meletakkan alasan sebelum から dan akibatnya setelah から ('karena A, B'). Pola ini dapat digunakan dengan lancar baik setelah bentuk sopan (です・ます) maupun bentuk biasa.",
+      "exampleTranslations": [
+        "Karena sedang turun hujan, saya akan membawa payung.",
+        "Karena kita masih punya waktu, mari berjalan kaki saja."
+      ],
+      "quizTranslations": [
+        "Karena hari ini panas, saya akan minum teh dingin."
+      ]
+    },
+    "n5_grammar_044": {
+      "title": "Pertentangan Lembut",
+      "shortMeaning": "A, tetapi B",
+      "formation": "Klausa A + が (atau けれど)、Klausa B",
+      "explanation": "Menghubungkan dua klausa yang bertentangan secara sopan ('tetapi / meskipun'). Sering juga digunakan sebagai pembuka percakapan yang halus sebelum menyampaikan permintaan.",
+      "exampleTranslations": [
+        "Restoran ini mahal, tetapi sangat lezat.",
+        "Bahasa Jepang sulit, tetapi menarik."
+      ],
+      "quizTranslations": [
+        "Kamar ini sempit, tetapi bersih."
+      ]
+    },
+    "n5_grammar_045": {
+      "title": "Sebelum Melakukan ~",
+      "shortMeaning": "Sebelum A, lakukan B",
+      "formation": "Kata Kerja (bentuk kamus) / Kata Benda の + まえに + Klausa B",
+      "explanation": "Menyatakan bahwa tindakan B terjadi sebelum tindakan A. Jebakan penting JLPT N5: selalu gunakan bentuk kamus (bukan bentuk lampau) sebelum まえに, bahkan saat membicarakan kejadian di masa lampau.",
+      "exampleTranslations": [
+        "Saya membaca buku sebelum tidur.",
+        "Saya mencuci tangan sebelum makan."
+      ],
+      "quizTranslations": [
+        "Sebelum pergi ke Jepang, saya belajar bahasa Jepang."
+      ]
+    },
+    "n5_grammar_046": {
+      "title": "Setelah Melakukan ~",
+      "shortMeaning": "Setelah A, lakukan B",
+      "formation": "Kata Kerja (bentuk-た) / Kata Benda の + あとで + Klausa B",
+      "explanation": "Menyatakan bahwa tindakan B berlangsung setelah tindakan A selesai. Berbeda dengan まえに, kata kerja sebelum あとで harus berada dalam bentuk-た.",
+      "exampleTranslations": [
+        "Setelah menonton film, kami makan malam.",
+        "Setelah kelas selesai, saya akan pergi ke kafe bersama teman."
+      ],
+      "quizTranslations": [
+        "Setelah pekerjaan selesai, saya akan pergi ke gym."
+      ]
+    },
+    "n5_grammar_047": {
+      "title": "Menyatakan Rencana & Niat",
+      "shortMeaning": "Berencana / Berniat ~",
+      "formation": "Kata Kerja (bentuk kamus / bentuk-ない) + つもりです",
+      "explanation": "Menyatakan rencana atau niat pribadi yang sudah mantap ('saya berencana untuk ~'). Gunakan bentuk-ない sebelum つもりです untuk menyatakan niat tidak melakukan sesuatu.",
+      "exampleTranslations": [
+        "Tahun depan saya berencana masuk universitas.",
+        "Malam ini saya berniat tidak makan terlalu banyak."
+      ],
+      "quizTranslations": [
+        "Saya berencana pulang ke negara asal saat liburan musim panas."
+      ]
+    },
+    "n5_grammar_048": {
+      "title": "Menyatakan Pendapat",
+      "shortMeaning": "Menurut saya / Saya rasa ~",
+      "formation": "Klausa bentuk biasa + と思います",
+      "explanation": "Menyampaikan pendapat, perkiraan, atau penilaian secara sopan. Klausa tepat sebelum と思います harus berada dalam bentuk biasa (misalnya いいと思います, 高いと思います, 雨だと思います).",
+      "exampleTranslations": [
+        "Menurut saya besok akan turun hujan.",
+        "Menurut saya bahasa Jepang sangat menarik."
+      ],
+      "quizTranslations": [
+        "Menurut saya film ini menarik."
+      ]
+    }
+  }
+}

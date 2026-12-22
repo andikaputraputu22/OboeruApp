@@ -13,6 +13,8 @@ import com.acs.oboeruapp.core.domain.srs.SrsCalculator
 import com.acs.oboeruapp.core.domain.srs.SrsRating
 import com.acs.oboeruapp.core.domain.srs.SrsState
 import com.acs.oboeruapp.core.domain.time.TimeProvider
+import com.acs.oboeruapp.core.i18n.LocalizedContentApplier
+import com.acs.oboeruapp.core.i18n.LocalizedContentStore
 import com.acs.oboeruapp.db.OboeruDatabase
 import com.acs.oboeruapp.db.SelectDueGrammarWithProgress
 import com.acs.oboeruapp.db.SelectDueKanaWithProgress
@@ -53,6 +55,7 @@ class ProgressRepositoryImpl(
     private val n5GrammarSeeder: N5GrammarSeeder,
     private val timeProvider: TimeProvider,
     private val syncScheduler: SyncScheduler,
+    private val localizedContentStore: LocalizedContentStore,
 ) : ProgressRepository {
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -99,11 +102,12 @@ class ProgressRepositoryImpl(
 
     override suspend fun getDueKanaItems(): List<KanaItemWithProgress> = withContext(Dispatchers.IO) {
         seeder.ensureSeeded()
+        val bundle = localizedContentStore.getCurrentBundle()
         val now = timeProvider.nowEpochMillis()
         database.kanaItemQueries
             .selectDueKanaWithProgress(nowEpochMillis = now)
             .executeAsList()
-            .map { it.toDomain() }
+            .map { LocalizedContentApplier.applyToKanaWithProgress(it.toDomain(), bundle) }
     }
 
     override suspend fun getDueReviewCards(): List<ReviewCard> = withContext(Dispatchers.IO) {
@@ -112,26 +116,27 @@ class ProgressRepositoryImpl(
         n5KanjiSeeder.ensureSeeded()
         n5GrammarSeeder.ensureSeeded()
 
+        val bundle = localizedContentStore.getCurrentBundle()
         val now = timeProvider.nowEpochMillis()
         val kanaCards = database.kanaItemQueries
             .selectDueKanaWithProgress(nowEpochMillis = now)
             .executeAsList()
-            .map { ReviewCard.Kana(it.toDomain()) }
+            .map { ReviewCard.Kana(LocalizedContentApplier.applyToKanaWithProgress(it.toDomain(), bundle)) }
 
         val vocabCards = database.vocabItemQueries
             .selectDueVocabWithProgress(nowEpochMillis = now)
             .executeAsList()
-            .map { ReviewCard.Vocab(it.toDomain()) }
+            .map { ReviewCard.Vocab(LocalizedContentApplier.applyToVocabWithProgress(it.toDomain(), bundle)) }
 
         val kanjiCards = database.kanjiItemQueries
             .selectDueKanjiWithProgress(nowEpochMillis = now)
             .executeAsList()
-            .map { ReviewCard.Kanji(it.toDomain(json)) }
+            .map { ReviewCard.Kanji(LocalizedContentApplier.applyToKanjiWithProgress(it.toDomain(json), bundle)) }
 
         val grammarCards = database.grammarItemQueries
             .selectDueGrammarWithProgress(nowEpochMillis = now)
             .executeAsList()
-            .map { ReviewCard.Grammar(it.toDomain(json)) }
+            .map { ReviewCard.Grammar(LocalizedContentApplier.applyToGrammarWithProgress(it.toDomain(json), bundle)) }
 
         kanaCards + vocabCards + kanjiCards + grammarCards
     }

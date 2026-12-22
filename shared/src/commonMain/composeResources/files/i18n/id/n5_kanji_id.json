@@ -1,0 +1,758 @@
+{
+  "units": {
+    "n5_kanji_u01": {
+      "title": "Angka 1–10",
+      "subtitle": "Angka dasar & cara berhitung"
+    },
+    "n5_kanji_u02": {
+      "title": "Waktu & Kalender",
+      "subtitle": "Nama hari, tahun & penunjuk waktu"
+    },
+    "n5_kanji_u03": {
+      "title": "Alam & Cuaca",
+      "subtitle": "Pemandangan, langit, hujan & unsur alam"
+    },
+    "n5_kanji_u04": {
+      "title": "Manusia & Tubuh",
+      "subtitle": "Anggota keluarga, teman & bagian tubuh"
+    },
+    "n5_kanji_u05": {
+      "title": "Arah & Posisi",
+      "subtitle": "Orientasi ruang & arah mata angin"
+    },
+    "n5_kanji_u06": {
+      "title": "Uang, Ukuran & Sifat",
+      "subtitle": "Angka besar, yen & kata sifat dasar"
+    },
+    "n5_kanji_u07": {
+      "title": "Aktivitas Sehari-hari",
+      "subtitle": "Kata kerja umum dalam keseharian"
+    },
+    "n5_kanji_u08": {
+      "title": "Sekolah, Tempat & Kehidupan",
+      "subtitle": "Belajar, transportasi, toko & negara"
+    }
+  },
+  "items": {
+    "n5_kanji_001": {
+      "meaning": "Satu",
+      "radicalHint": "Satu garis horizontal tunggal",
+      "exampleMeanings": [
+        "Satu buah",
+        "Satu orang",
+        "Januari"
+      ]
+    },
+    "n5_kanji_002": {
+      "meaning": "Dua",
+      "radicalHint": "Dua garis horizontal sejajar",
+      "exampleMeanings": [
+        "Dua buah",
+        "Dua orang",
+        "Februari"
+      ]
+    },
+    "n5_kanji_003": {
+      "meaning": "Tiga",
+      "radicalHint": "Tiga garis horizontal bertumpuk",
+      "exampleMeanings": [
+        "Tiga buah",
+        "Tanggal 3 / 3 hari",
+        "Maret"
+      ]
+    },
+    "n5_kanji_004": {
+      "meaning": "Empat",
+      "radicalHint": "Dua kaki melengkung di dalam kotak",
+      "exampleMeanings": [
+        "Empat buah",
+        "April",
+        "Tanggal 4 / 4 hari"
+      ]
+    },
+    "n5_kanji_005": {
+      "meaning": "Lima",
+      "radicalHint": "Lima palang silang dalam satu bingkai",
+      "exampleMeanings": [
+        "Lima buah",
+        "Mei",
+        "Lima menit"
+      ]
+    },
+    "n5_kanji_006": {
+      "meaning": "Enam",
+      "radicalHint": "Tutup (亠) di atas dua kaki (ハ)",
+      "exampleMeanings": [
+        "Enam buah",
+        "Juni",
+        "Pukul enam"
+      ]
+    },
+    "n5_kanji_007": {
+      "meaning": "Tujuh",
+      "radicalHint": "Angka 7 terbalik dengan garis silang",
+      "exampleMeanings": [
+        "Tujuh buah",
+        "Juli",
+        "Pukul tujuh"
+      ]
+    },
+    "n5_kanji_008": {
+      "meaning": "Delapan",
+      "radicalHint": "Dua garis yang membuka melebar",
+      "exampleMeanings": [
+        "Delapan buah",
+        "Agustus",
+        "Tanggal 8 / 8 hari"
+      ]
+    },
+    "n5_kanji_009": {
+      "meaning": "Sembilan",
+      "radicalHint": "Lengan tertekuk menggapai angka sembilan",
+      "exampleMeanings": [
+        "Sembilan buah",
+        "September",
+        "Pukul sembilan"
+      ]
+    },
+    "n5_kanji_010": {
+      "meaning": "Sepuluh",
+      "radicalHint": "Tanda silang melambangkan sepuluh jari",
+      "exampleMeanings": [
+        "Sepuluh",
+        "Oktober",
+        "Tanggal 10 / 10 hari"
+      ]
+    },
+    "n5_kanji_011": {
+      "meaning": "Hari / Matahari",
+      "radicalHint": "Piktograf bentuk matahari",
+      "exampleMeanings": [
+        "Setiap hari",
+        "Hari Minggu",
+        "Jepang"
+      ]
+    },
+    "n5_kanji_012": {
+      "meaning": "Bulan (Kalender / Langit)",
+      "radicalHint": "Piktograf bulan sabit",
+      "exampleMeanings": [
+        "Hari Senin",
+        "Bulan ini",
+        "Satu bulan"
+      ]
+    },
+    "n5_kanji_013": {
+      "meaning": "Api",
+      "radicalHint": "Lidah api yang menjulang dari kayu bakar",
+      "exampleMeanings": [
+        "Hari Selasa",
+        "Kembang api",
+        "Kebakaran"
+      ]
+    },
+    "n5_kanji_014": {
+      "meaning": "Air",
+      "radicalHint": "Aliran sungai dengan percikan air di sisinya",
+      "exampleMeanings": [
+        "Air",
+        "Hari Rabu",
+        "Berenang"
+      ]
+    },
+    "n5_kanji_015": {
+      "meaning": "Pohon / Kayu",
+      "radicalHint": "Batang pohon lengkap dengan dahan dan akar",
+      "exampleMeanings": [
+        "Pohon / kayu",
+        "Hari Kamis",
+        "Pohon besar"
+      ]
+    },
+    "n5_kanji_016": {
+      "meaning": "Emas / Uang",
+      "radicalHint": "Atap yang menaungi bongkahan emas berkilau",
+      "exampleMeanings": [
+        "Uang",
+        "Hari Jumat",
+        "Warna emas"
+      ]
+    },
+    "n5_kanji_017": {
+      "meaning": "Tanah / Bumi",
+      "radicalHint": "Tunas berbentuk silang tumbuh dari permukaan tanah",
+      "exampleMeanings": [
+        "Hari Sabtu",
+        "Tanah / lahan",
+        "Oleh-oleh"
+      ]
+    },
+    "n5_kanji_018": {
+      "meaning": "Tahun",
+      "radicalHint": "Siklus panen dalam satu tahun",
+      "exampleMeanings": [
+        "Tahun ini",
+        "Tahun depan",
+        "Satu tahun"
+      ]
+    },
+    "n5_kanji_019": {
+      "meaning": "Waktu / Jam",
+      "radicalHint": "Matahari (日) + kuil (寺) yang menandai waktu",
+      "exampleMeanings": [
+        "Waktu / jam",
+        "Pukul berapa",
+        "Kadang-kadang"
+      ]
+    },
+    "n5_kanji_020": {
+      "meaning": "Menit / Bagian",
+      "radicalHint": "Delapan (八) dibelah pedang (刀) menjadi bagian-bagian",
+      "exampleMeanings": [
+        "Sepuluh menit",
+        "Diri sendiri",
+        "Mengerti / paham"
+      ]
+    },
+    "n5_kanji_021": {
+      "meaning": "Gunung",
+      "radicalHint": "Tiga puncak gunung yang menjulang",
+      "exampleMeanings": [
+        "Gunung",
+        "Gunung Fuji",
+        "Gunung berapi"
+      ]
+    },
+    "n5_kanji_022": {
+      "meaning": "Sungai",
+      "radicalHint": "Tiga aliran arus sungai yang mengalir",
+      "exampleMeanings": [
+        "Sungai",
+        "Sungai kecil / anak sungai",
+        "Gunung dan sungai"
+      ]
+    },
+    "n5_kanji_023": {
+      "meaning": "Sawah",
+      "radicalHint": "Petak-petak sawah beririgasi",
+      "exampleMeanings": [
+        "Sawah",
+        "Yamada (nama keluarga)",
+        "Sawah beririgasi"
+      ]
+    },
+    "n5_kanji_024": {
+      "meaning": "Langit / Surga",
+      "radicalHint": "Satu garis di atas besar (大) melambangkan langit",
+      "exampleMeanings": [
+        "Cuaca",
+        "Tempura",
+        "Langit-langit / plafon"
+      ]
+    },
+    "n5_kanji_025": {
+      "meaning": "Semangat / Udara",
+      "radicalHint": "Uap yang mengepul naik melambangkan energi vital",
+      "exampleMeanings": [
+        "Sehat / bersemangat",
+        "Cuaca",
+        "Listrik / lampu"
+      ]
+    },
+    "n5_kanji_026": {
+      "meaning": "Hujan",
+      "radicalHint": "Tetesan hujan yang jatuh dari awan",
+      "exampleMeanings": [
+        "Hujan",
+        "Hujan deras",
+        "Perlengkapan hujan"
+      ]
+    },
+    "n5_kanji_027": {
+      "meaning": "Listrik",
+      "radicalHint": "Hujan (雨) disertai sambaran petir",
+      "exampleMeanings": [
+        "Kereta listrik",
+        "Telepon",
+        "Listrik / lampu"
+      ]
+    },
+    "n5_kanji_028": {
+      "meaning": "Bunga",
+      "radicalHint": "Radikal rumput (艹) + berubah (化) menjadi mekar",
+      "exampleMeanings": [
+        "Bunga",
+        "Hanami (melihat bunga sakura)",
+        "Toko bunga"
+      ]
+    },
+    "n5_kanji_029": {
+      "meaning": "Langit / Kosong",
+      "radicalHint": "Lubang/gua (穴) + pekerjaan (工) = ruang terbuka",
+      "exampleMeanings": [
+        "Langit",
+        "Bandara",
+        "Udara / suasana"
+      ]
+    },
+    "n5_kanji_030": {
+      "meaning": "Laut / Samudra",
+      "radicalHint": "Air (氵) + setiap (毎) = hamparan air tak berujung",
+      "exampleMeanings": [
+        "Laut / samudra",
+        "Luar negeri",
+        "Pantai / pesisir"
+      ]
+    },
+    "n5_kanji_031": {
+      "meaning": "Orang",
+      "radicalHint": "Dua kaki yang sedang melangkah maju",
+      "exampleMeanings": [
+        "Orang",
+        "Orang Jepang",
+        "Orang dewasa"
+      ]
+    },
+    "n5_kanji_032": {
+      "meaning": "Anak",
+      "radicalHint": "Bayi dengan kedua tangan terentang",
+      "exampleMeanings": [
+        "Anak",
+        "Anak perempuan",
+        "Anak laki-laki"
+      ]
+    },
+    "n5_kanji_033": {
+      "meaning": "Perempuan / Wanita",
+      "radicalHint": "Sosok anggun yang sedang duduk bersimpuh",
+      "exampleMeanings": [
+        "Perempuan / wanita",
+        "Dia (perempuan) / pacar",
+        "Perempuan / wanita"
+      ]
+    },
+    "n5_kanji_034": {
+      "meaning": "Laki-laki / Pria",
+      "radicalHint": "Sawah (田) + tenaga (力) yang bekerja di ladang",
+      "exampleMeanings": [
+        "Laki-laki / pria",
+        "Anak laki-laki",
+        "Laki-laki / pria"
+      ]
+    },
+    "n5_kanji_035": {
+      "meaning": "Ayah",
+      "radicalHint": "Tangan yang memegang alat kerja bersilang",
+      "exampleMeanings": [
+        "Ayah (sendiri)",
+        "Ayah (sopan)",
+        "Orang tua (ayah dan ibu)"
+      ]
+    },
+    "n5_kanji_036": {
+      "meaning": "Ibu",
+      "radicalHint": "Perempuan (女) yang mengasuh anak",
+      "exampleMeanings": [
+        "Ibu (sendiri)",
+        "Ibu (sopan)",
+        "Negara asal / tanah air"
+      ]
+    },
+    "n5_kanji_037": {
+      "meaning": "Teman",
+      "radicalHint": "Dua tangan kanan yang saling bergandengan",
+      "exampleMeanings": [
+        "Teman",
+        "Teman (formal)",
+        "Sahabat karib"
+      ]
+    },
+    "n5_kanji_038": {
+      "meaning": "Mata",
+      "radicalHint": "Bentuk mata yang diputar berdiri tegak",
+      "exampleMeanings": [
+        "Mata",
+        "Tujuan",
+        "Hari pertama"
+      ]
+    },
+    "n5_kanji_039": {
+      "meaning": "Mulut / Pintu Masuk",
+      "radicalHint": "Kotak berbentuk mulut yang terbuka lebar",
+      "exampleMeanings": [
+        "Mulut",
+        "Pintu masuk",
+        "Pintu keluar"
+      ]
+    },
+    "n5_kanji_040": {
+      "meaning": "Tangan",
+      "radicalHint": "Telapak tangan dengan jari-jari yang terbuka",
+      "exampleMeanings": [
+        "Tangan",
+        "Surat",
+        "Mahir / pandai"
+      ]
+    },
+    "n5_kanji_041": {
+      "meaning": "Atas",
+      "radicalHint": "Bendera yang menunjuk di atas garis dasar",
+      "exampleMeanings": [
+        "Atas / di atas",
+        "Mahir / pandai",
+        "Naik / meningkat"
+      ]
+    },
+    "n5_kanji_042": {
+      "meaning": "Bawah",
+      "radicalHint": "Penunjuk yang menggantung di bawah garis",
+      "exampleMeanings": [
+        "Bawah / di bawah",
+        "Kereta bawah tanah",
+        "Tolong berikan"
+      ]
+    },
+    "n5_kanji_043": {
+      "meaning": "Kiri",
+      "radicalHint": "Tangan yang memegang penggaris siku tukang (工)",
+      "exampleMeanings": [
+        "Kiri",
+        "Tangan kiri",
+        "Sisi kiri"
+      ]
+    },
+    "n5_kanji_044": {
+      "meaning": "Kanan",
+      "radicalHint": "Tangan yang menyuapkan makanan ke mulut (口)",
+      "exampleMeanings": [
+        "Kanan",
+        "Tangan kanan",
+        "Sisi kanan"
+      ]
+    },
+    "n5_kanji_045": {
+      "meaning": "Dalam / Tengah",
+      "radicalHint": "Garis vertikal yang menembus tepat di tengah",
+      "exampleMeanings": [
+        "Dalam / tengah",
+        "Sepanjang hari",
+        "Tiongkok"
+      ]
+    },
+    "n5_kanji_046": {
+      "meaning": "Luar",
+      "radicalHint": "Petang (夕) + ramalan (ト) yang dilakukan di luar",
+      "exampleMeanings": [
+        "Luar",
+        "Orang asing",
+        "Negara asing"
+      ]
+    },
+    "n5_kanji_047": {
+      "meaning": "Timur",
+      "radicalHint": "Matahari (日) terbit di balik pohon (木)",
+      "exampleMeanings": [
+        "Timur",
+        "Tokyo",
+        "Pintu keluar timur"
+      ]
+    },
+    "n5_kanji_048": {
+      "meaning": "Barat",
+      "radicalHint": "Burung yang hinggap di sarangnya saat matahari terbenam",
+      "exampleMeanings": [
+        "Barat",
+        "Pintu keluar barat",
+        "Timur dan barat"
+      ]
+    },
+    "n5_kanji_049": {
+      "meaning": "Selatan",
+      "radicalHint": "Rumah teduh di selatan yang menghadap matahari hangat",
+      "exampleMeanings": [
+        "Selatan",
+        "Pintu keluar selatan",
+        "Amerika Selatan"
+      ]
+    },
+    "n5_kanji_050": {
+      "meaning": "Utara",
+      "radicalHint": "Dua orang saling membelakangi menahan angin dingin",
+      "exampleMeanings": [
+        "Utara",
+        "Hokkaido",
+        "Pintu keluar utara"
+      ]
+    },
+    "n5_kanji_051": {
+      "meaning": "Seratus",
+      "radicalHint": "Satu (一) di atas putih (白)",
+      "exampleMeanings": [
+        "Seratus",
+        "Tiga ratus",
+        "100 yen"
+      ]
+    },
+    "n5_kanji_052": {
+      "meaning": "Seribu",
+      "radicalHint": "Satu guratan di atas sepuluh (十)",
+      "exampleMeanings": [
+        "Seribu",
+        "Tiga ribu",
+        "1.000 yen"
+      ]
+    },
+    "n5_kanji_053": {
+      "meaning": "Sepuluh Ribu",
+      "radicalHint": "Sapuan luas melambangkan jumlah yang sangat banyak",
+      "exampleMeanings": [
+        "Sepuluh ribu",
+        "10.000 yen",
+        "Hore / bersorak"
+      ]
+    },
+    "n5_kanji_054": {
+      "meaning": "Yen / Lingkaran",
+      "radicalHint": "Koin bundar di dalam bingkai",
+      "exampleMeanings": [
+        "Yen",
+        "500 yen",
+        "Penguatan nilai yen"
+      ]
+    },
+    "n5_kanji_055": {
+      "meaning": "Besar",
+      "radicalHint": "Orang yang merentangkan kedua tangannya lebar-lebar",
+      "exampleMeanings": [
+        "Besar",
+        "Universitas",
+        "Penting / berharga"
+      ]
+    },
+    "n5_kanji_056": {
+      "meaning": "Kecil",
+      "radicalHint": "Tetesan kecil yang terbelah dua",
+      "exampleMeanings": [
+        "Kecil",
+        "Sekolah dasar (SD)",
+        "Novel"
+      ]
+    },
+    "n5_kanji_057": {
+      "meaning": "Tinggi / Mahal",
+      "radicalHint": "Menara tinggi dengan atap menjulang",
+      "exampleMeanings": [
+        "Tinggi / mahal",
+        "Sekolah menengah atas (SMA)",
+        "Terbaik / tertinggi"
+      ]
+    },
+    "n5_kanji_058": {
+      "meaning": "Murah / Aman",
+      "radicalHint": "Perempuan (女) merasa aman di bawah atap rumah (宀)",
+      "exampleMeanings": [
+        "Murah",
+        "Lega / tenang",
+        "Keselamatan / aman"
+      ]
+    },
+    "n5_kanji_059": {
+      "meaning": "Baru",
+      "radicalHint": "Pohon tegak (立木) yang baru ditebang dengan kapak (斤)",
+      "exampleMeanings": [
+        "Baru",
+        "Koran / surat kabar",
+        "Tahun Baru"
+      ]
+    },
+    "n5_kanji_060": {
+      "meaning": "Lama / Tua",
+      "radicalHint": "Sepuluh (十) mulut (口) mewariskan kisah turun-temurun",
+      "exampleMeanings": [
+        "Lama / tua (benda)",
+        "Buku bekas",
+        "Barang bekas"
+      ]
+    },
+    "n5_kanji_061": {
+      "meaning": "Pergi",
+      "radicalHint": "Persimpangan jalan tempat orang berlalu-lalang",
+      "exampleMeanings": [
+        "Pergi",
+        "Perjalanan / wisata",
+        "Bank"
+      ]
+    },
+    "n5_kanji_062": {
+      "meaning": "Datang",
+      "radicalHint": "Batang gandum yang membawa datangnya musim panen",
+      "exampleMeanings": [
+        "Datang",
+        "Minggu depan",
+        "Tahun depan"
+      ]
+    },
+    "n5_kanji_063": {
+      "meaning": "Melihat",
+      "radicalHint": "Mata (目) di atas kaki yang melangkah (儿)",
+      "exampleMeanings": [
+        "Melihat / menonton",
+        "Melihat bunga (hanami)",
+        "Pendapat"
+      ]
+    },
+    "n5_kanji_064": {
+      "meaning": "Mendengar / Bertanya",
+      "radicalHint": "Telinga (耳) yang menyimak di depan gerbang (門)",
+      "exampleMeanings": [
+        "Mendengar / bertanya",
+        "Koran / surat kabar",
+        "Terdengar"
+      ]
+    },
+    "n5_kanji_065": {
+      "meaning": "Makan / Makanan",
+      "radicalHint": "Atap yang menaungi hidangan lezat di dalam mangkuk",
+      "exampleMeanings": [
+        "Makan",
+        "Makanan",
+        "Kantin / ruang makan"
+      ]
+    },
+    "n5_kanji_066": {
+      "meaning": "Minum",
+      "radicalHint": "Radikal makanan (飠) + mulut terbuka lebar (欠)",
+      "exampleMeanings": [
+        "Minum",
+        "Minuman",
+        "Rumah makan / restoran"
+      ]
+    },
+    "n5_kanji_067": {
+      "meaning": "Membaca",
+      "radicalHint": "Kata-kata (言) + menjual (売) = membaca dengan lantang",
+      "exampleMeanings": [
+        "Membaca",
+        "Membaca buku",
+        "Cara membaca"
+      ]
+    },
+    "n5_kanji_068": {
+      "meaning": "Menulis / Buku",
+      "radicalHint": "Tangan memegang kuas yang menulis di atas kertas (日)",
+      "exampleMeanings": [
+        "Menulis",
+        "Kamus",
+        "Perpustakaan"
+      ]
+    },
+    "n5_kanji_069": {
+      "meaning": "Berbicara / Cerita",
+      "radicalHint": "Kata-kata (言) + lidah (舌) yang bertutur",
+      "exampleMeanings": [
+        "Berbicara",
+        "Telepon",
+        "Percakapan"
+      ]
+    },
+    "n5_kanji_070": {
+      "meaning": "Membeli",
+      "radicalHint": "Jaring (罒) di atas kerang uang (貝)",
+      "exampleMeanings": [
+        "Membeli",
+        "Berbelanja",
+        "Jual beli"
+      ]
+    },
+    "n5_kanji_071": {
+      "meaning": "Belajar / Ilmu",
+      "radicalHint": "Anak (子) yang sedang belajar di bawah atap sekolah",
+      "exampleMeanings": [
+        "Pelajar / mahasiswa",
+        "Sekolah",
+        "Universitas"
+      ]
+    },
+    "n5_kanji_072": {
+      "meaning": "Sekolah",
+      "radicalHint": "Pohon (木) + berinteraksi (交) = lingkungan sekolah",
+      "exampleMeanings": [
+        "Sekolah",
+        "Sekolah menengah atas (SMA)",
+        "Kepala sekolah"
+      ]
+    },
+    "n5_kanji_073": {
+      "meaning": "Hidup / Lahir",
+      "radicalHint": "Tunas tanaman yang tumbuh dari permukaan tanah",
+      "exampleMeanings": [
+        "Guru",
+        "Pelajar / mahasiswa",
+        "Kehidupan sehari-hari"
+      ]
+    },
+    "n5_kanji_074": {
+      "meaning": "Sebelumnya / Depan",
+      "radicalHint": "Kaki yang melangkah lebih dulu di depan orang lain",
+      "exampleMeanings": [
+        "Guru",
+        "Minggu lalu",
+        "Bulan lalu"
+      ]
+    },
+    "n5_kanji_075": {
+      "meaning": "Buku / Asal",
+      "radicalHint": "Pohon (木) dengan tanda garis di bagian akarnya",
+      "exampleMeanings": [
+        "Buku",
+        "Jepang",
+        "Toko buku"
+      ]
+    },
+    "n5_kanji_076": {
+      "meaning": "Bahasa / Kata",
+      "radicalHint": "Kata-kata (言) + lima (五) + mulut (口) yang bercakap",
+      "exampleMeanings": [
+        "Bahasa Jepang",
+        "Bahasa Inggris",
+        "Bahasa asing"
+      ]
+    },
+    "n5_kanji_077": {
+      "meaning": "Stasiun",
+      "radicalHint": "Kuda (馬) persinggahan estafet bagi para pelancong",
+      "exampleMeanings": [
+        "Stasiun",
+        "Depan stasiun",
+        "Stasiun Tokyo"
+      ]
+    },
+    "n5_kanji_078": {
+      "meaning": "Mobil / Kendaraan",
+      "radicalHint": "Tampilan gerobak beroda dilihat dari atas",
+      "exampleMeanings": [
+        "Mobil",
+        "Kereta listrik",
+        "Sepeda"
+      ]
+    },
+    "n5_kanji_079": {
+      "meaning": "Toko",
+      "radicalHint": "Atap tenda (广) di atas lapak dagangan (占)",
+      "exampleMeanings": [
+        "Toko",
+        "Pegawai toko",
+        "Kedai kopi / kafe"
+      ]
+    },
+    "n5_kanji_080": {
+      "meaning": "Negara",
+      "radicalHint": "Permata (玉) yang dijaga di dalam batas wilayah (囗)",
+      "exampleMeanings": [
+        "Negara",
+        "Negara asing",
+        "Internasional"
+      ]
+    }
+  }
+}

@@ -4,6 +4,8 @@ import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import com.acs.oboeruapp.core.data.local.KanaDatabaseSeeder
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.LocalizedContentApplier
+import com.acs.oboeruapp.core.i18n.LocalizedContentStore
 import com.acs.oboeruapp.db.Kana_item
 import com.acs.oboeruapp.db.OboeruDatabase
 import com.acs.oboeruapp.db.SelectByScriptWithProgress
@@ -17,6 +19,7 @@ import com.acs.oboeruapp.features.kana.domain.repository.KanaRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
@@ -24,6 +27,7 @@ import kotlinx.coroutines.withContext
 class KanaRepositoryImpl(
     private val database: OboeruDatabase,
     private val seeder: KanaDatabaseSeeder,
+    private val localizedContentStore: LocalizedContentStore,
 ) : KanaRepository {
 
     override suspend fun ensureSeeded() {
@@ -31,12 +35,17 @@ class KanaRepositoryImpl(
     }
 
     override fun observeKanaWithProgress(script: KanaScript): Flow<List<KanaItemWithProgress>> =
-        database.kanaItemQueries
-            .selectByScriptWithProgress(scriptType = script.name)
-            .asFlow()
-            .mapToList(Dispatchers.IO)
-            .map { rows -> rows.map { it.toDomain() } }
-            .onStart { seeder.ensureSeeded() }
+        combine(
+            database.kanaItemQueries
+                .selectByScriptWithProgress(scriptType = script.name)
+                .asFlow()
+                .mapToList(Dispatchers.IO),
+            localizedContentStore.currentBundle,
+        ) { rows, bundle ->
+            rows.map { row ->
+                LocalizedContentApplier.applyToKanaWithProgress(row.toDomain(), bundle)
+            }
+        }.onStart { seeder.ensureSeeded() }
 
     override fun observeMasterySummary(): Flow<List<KanaMasterySummary>> =
         database.kanaItemQueries
@@ -48,10 +57,12 @@ class KanaRepositoryImpl(
 
     override suspend fun getKanaById(id: String): KanaItem? = withContext(Dispatchers.IO) {
         seeder.ensureSeeded()
+        val bundle = localizedContentStore.getCurrentBundle()
         database.kanaItemQueries
             .selectById(id = id)
             .executeAsOneOrNull()
             ?.toDomain()
+            ?.let { LocalizedContentApplier.applyToKana(it, bundle) }
     }
 }
 

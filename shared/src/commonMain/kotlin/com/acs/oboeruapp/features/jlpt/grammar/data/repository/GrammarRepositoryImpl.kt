@@ -5,6 +5,8 @@ import app.cash.sqldelight.coroutines.mapToList
 import app.cash.sqldelight.coroutines.mapToOneOrNull
 import com.acs.oboeruapp.core.data.local.N5GrammarSeeder
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
+import com.acs.oboeruapp.core.i18n.LocalizedContentApplier
+import com.acs.oboeruapp.core.i18n.LocalizedContentStore
 import com.acs.oboeruapp.db.OboeruDatabase
 import com.acs.oboeruapp.db.SelectGrammarByUnitWithProgress
 import com.acs.oboeruapp.features.jlpt.data.mapper.toDomain
@@ -18,7 +20,7 @@ import com.acs.oboeruapp.features.jlpt.grammar.domain.repository.GrammarReposito
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -26,6 +28,7 @@ import kotlinx.serialization.json.Json
 class GrammarRepositoryImpl(
     private val database: OboeruDatabase,
     private val seeder: N5GrammarSeeder,
+    private val localizedContentStore: LocalizedContentStore,
 ) : GrammarRepository {
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -35,28 +38,39 @@ class GrammarRepositoryImpl(
     }
 
     override fun observeUnit(unitId: String): Flow<CurriculumUnit?> =
-        database.curriculumUnitQueries
-            .selectById(id = unitId)
-            .asFlow()
-            .mapToOneOrNull(Dispatchers.IO)
-            .map { entity -> entity?.toDomain() }
-            .onStart { seeder.ensureSeeded() }
+        combine(
+            database.curriculumUnitQueries
+                .selectById(id = unitId)
+                .asFlow()
+                .mapToOneOrNull(Dispatchers.IO),
+            localizedContentStore.currentBundle,
+        ) { entity, bundle ->
+            entity?.toDomain()?.let { LocalizedContentApplier.applyToUnit(it, bundle) }
+        }.onStart { seeder.ensureSeeded() }
 
     override fun observeItemsByUnit(unitId: String): Flow<List<GrammarItemWithProgress>> =
-        database.grammarItemQueries
-            .selectGrammarByUnitWithProgress(unitId = unitId)
-            .asFlow()
-            .mapToList(Dispatchers.IO)
-            .map { rows -> rows.map { it.toDomain(json) } }
-            .onStart { seeder.ensureSeeded() }
+        combine(
+            database.grammarItemQueries
+                .selectGrammarByUnitWithProgress(unitId = unitId)
+                .asFlow()
+                .mapToList(Dispatchers.IO),
+            localizedContentStore.currentBundle,
+        ) { rows, bundle ->
+            rows.map { row ->
+                LocalizedContentApplier.applyToGrammarWithProgress(row.toDomain(json), bundle)
+            }
+        }.onStart { seeder.ensureSeeded() }
 
     override suspend fun getItemsByUnit(unitId: String): List<GrammarItemWithProgress> =
         withContext(Dispatchers.IO) {
             seeder.ensureSeeded()
+            val bundle = localizedContentStore.getCurrentBundle()
             database.grammarItemQueries
                 .selectGrammarByUnitWithProgress(unitId = unitId)
                 .executeAsList()
-                .map { it.toDomain(json) }
+                .map { row ->
+                    LocalizedContentApplier.applyToGrammarWithProgress(row.toDomain(json), bundle)
+                }
         }
 }
 

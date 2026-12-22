@@ -9,6 +9,8 @@ import com.acs.oboeruapp.core.data.local.N5ReadingSeeder
 import com.acs.oboeruapp.core.data.local.N5VocabSeeder
 import com.acs.oboeruapp.core.domain.entitlement.EntitlementProvider
 import com.acs.oboeruapp.core.domain.time.TimeProvider
+import com.acs.oboeruapp.core.i18n.LocalizedContentApplier
+import com.acs.oboeruapp.core.i18n.LocalizedContentStore
 import com.acs.oboeruapp.db.OboeruDatabase
 import com.acs.oboeruapp.features.jlpt.data.mapper.toDomain
 import com.acs.oboeruapp.features.jlpt.domain.model.ActiveModuleUnit
@@ -35,6 +37,7 @@ class JlptCurriculumRepositoryImpl(
     private val n5ReadingSeeder: N5ReadingSeeder,
     private val entitlementProvider: EntitlementProvider,
     private val timeProvider: TimeProvider,
+    private val localizedContentStore: LocalizedContentStore,
 ) : JlptCurriculumRepository {
 
     override fun observeModuleSummaries(level: JlptLevel): Flow<List<JlptModuleSummary>> {
@@ -194,9 +197,10 @@ class JlptCurriculumRepositoryImpl(
             unitsFlow,
             progressByUnitFlow,
             entitlementProvider.isPro,
-        ) { units, masteryMap, isPro ->
+            localizedContentStore.currentBundle,
+        ) { units, masteryMap, isPro, bundle ->
             units.map { entity ->
-                val domainUnit = entity.toDomain()
+                val domainUnit = LocalizedContentApplier.applyToUnit(entity.toDomain(), bundle)
                 val progress = masteryMap[domainUnit.id]
                 CurriculumUnitWithProgress(
                     unit = domainUnit,
