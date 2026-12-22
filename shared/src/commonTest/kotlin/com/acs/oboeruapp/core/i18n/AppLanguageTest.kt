@@ -6,7 +6,9 @@ import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
 import com.acs.oboeruapp.core.notification.StudyReminderConfig
 import com.acs.oboeruapp.core.notification.StudyReminderCopy
 import com.acs.oboeruapp.core.notification.StudyReminderError
+import com.acs.oboeruapp.features.deck.domain.model.BlockOptionSpec
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
+import com.acs.oboeruapp.features.deck.domain.model.DeckCatalog
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
 import com.acs.oboeruapp.features.jlpt.domain.model.JlptLevel
@@ -92,6 +94,31 @@ class AppLanguageTest {
         val customBlock = defaultBlock.copy(customTitle = "My Custom Deck")
         assertEquals("My Custom Deck", customBlock.localizedDisplayTitle(AppLanguage.ENGLISH))
         assertEquals("My Custom Deck", customBlock.localizedDisplayTitle(AppLanguage.INDONESIAN))
+    }
+
+    @Test
+    fun localizesStarterPacksAndIncludedBlockSpecs() {
+        DeckCatalog.starterPacks.forEach { pack ->
+            val enTitle = pack.localizedTitle(AppLanguage.ENGLISH)
+            val idTitle = pack.localizedTitle(AppLanguage.INDONESIAN)
+            val enSub = pack.localizedSubtitle(AppLanguage.ENGLISH)
+            val idSub = pack.localizedSubtitle(AppLanguage.INDONESIAN)
+            val enDesc = pack.localizedDescription(AppLanguage.ENGLISH)
+            val idDesc = pack.localizedDescription(AppLanguage.INDONESIAN)
+
+            assertTrue(enTitle.isNotBlank() && idTitle.isNotBlank())
+            assertTrue(enSub.isNotBlank() && idSub.isNotBlank())
+            assertTrue(enDesc.isNotBlank() && idDesc.isNotBlank())
+            assertNotEquals(enDesc, idDesc)
+        }
+
+        val vocabFlashcard = BlockOptionSpec(DeckTopic.N5_VOCAB, DeckActivityType.FLASHCARD)
+        assertEquals("N5 Vocabulary · Flashcards", vocabFlashcard.localizedDisplayTitle(AppLanguage.ENGLISH))
+        assertEquals("Kosakata N5 · Kartu Belajar", vocabFlashcard.localizedDisplayTitle(AppLanguage.INDONESIAN))
+
+        val reviewSpec = BlockOptionSpec(DeckTopic.ALL_REVIEW, DeckActivityType.REVIEW)
+        assertEquals("Today's Review", reviewSpec.localizedDisplayTitle(AppLanguage.ENGLISH))
+        assertEquals("Ulasan Hari Ini", reviewSpec.localizedDisplayTitle(AppLanguage.INDONESIAN))
     }
 
     @Test

@@ -1,9 +1,13 @@
 package com.acs.oboeruapp.features.deck.ui.components
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -40,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -49,11 +54,13 @@ import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismissWithAction
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.i18n.LocalAppLanguage
+import com.acs.oboeruapp.core.i18n.localizedDescription
+import com.acs.oboeruapp.core.i18n.localizedDisplayTitle
 import com.acs.oboeruapp.core.i18n.localizedLabel
-import com.acs.oboeruapp.core.i18n.localizedSubtitle
 import com.acs.oboeruapp.core.i18n.localizedTitle
 import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ActiveBlockKey
+import com.acs.oboeruapp.features.deck.domain.model.BlockOptionSpec
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckCatalog
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
@@ -387,6 +394,7 @@ private fun StepChooseTopicOrPack(
 
             AddBlockTab.PACKS -> {
                 var selectedPack by remember { mutableStateOf(DeckCatalog.starterPacks.first()) }
+                var expandedPackId by remember { mutableStateOf<String?>(null) }
                 var hasUserPickedPack by remember { mutableStateOf(false) }
 
                 LaunchedEffect(activeBlockKeys) {
@@ -400,9 +408,10 @@ private fun StepChooseTopicOrPack(
                     }
                 }
 
-                val isSelectedPackFullyAdded = selectedPack.blocks.all { spec ->
-                    ActiveBlockKey(spec.topic, spec.activityType) in activeBlockKeys
+                val remainingBlocksCount = selectedPack.blocks.count { spec ->
+                    ActiveBlockKey(spec.topic, spec.activityType) !in activeBlockKeys
                 }
+                val isSelectedPackFullyAdded = remainingBlocksCount == 0
 
                 SectionLabel(tr("CHOOSE A PACK", "PILIH PAKET"))
                 Spacer(Modifier.height(10.dp))
@@ -413,16 +422,33 @@ private fun StepChooseTopicOrPack(
                             ActiveBlockKey(spec.topic, spec.activityType) in activeBlockKeys
                         }
                         val isSelected = pack.id == selectedPack.id
+                        val isExpanded = pack.id == expandedPackId
                         val accent = getPackAccentColor(pack.id)
 
                         StarterPackRow(
                             pack = pack,
                             accentColor = accent,
                             isSelected = isSelected,
+                            isExpanded = isExpanded,
                             isFullyAdded = allPackBlocksAdded,
+                            activeBlockKeys = activeBlockKeys,
                             onClick = {
                                 hasUserPickedPack = true
-                                selectedPack = pack
+                                if (isSelected) {
+                                    expandedPackId = if (isExpanded) null else pack.id
+                                } else {
+                                    selectedPack = pack
+                                    expandedPackId = pack.id
+                                }
+                            },
+                            onToggleExpand = {
+                                hasUserPickedPack = true
+                                if (isExpanded) {
+                                    expandedPackId = null
+                                } else {
+                                    selectedPack = pack
+                                    expandedPackId = pack.id
+                                }
                             },
                         )
                     }
@@ -431,6 +457,14 @@ private fun StepChooseTopicOrPack(
                 Spacer(Modifier.height(24.dp))
 
                 val packCtaColors = OboeruTheme.colors
+                val ctaLabel = when {
+                    isSelectedPackFullyAdded -> tr("Already on Home", "Sudah ada di Beranda")
+                    remainingBlocksCount < selectedPack.blocks.size -> tr(
+                        "Add $remainingBlocksCount Remaining to Home",
+                        "Tambah $remainingBlocksCount Blok Tersisa",
+                    )
+                    else -> tr("Add to Home", "Tambahkan ke Beranda")
+                }
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -449,11 +483,7 @@ private fun StepChooseTopicOrPack(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (isSelectedPackFullyAdded) {
-                            tr("Already on Home", "Sudah ada di Beranda")
-                        } else {
-                            tr("Add to Home", "Tambahkan ke Beranda")
-                        },
+                        text = ctaLabel,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (isSelectedPackFullyAdded) {
@@ -736,18 +766,39 @@ private fun StarterPackRow(
     pack: StarterPack,
     accentColor: Color,
     isSelected: Boolean,
+    isExpanded: Boolean,
     isFullyAdded: Boolean,
+    activeBlockKeys: Set<ActiveBlockKey>,
     onClick: () -> Unit,
+    onToggleExpand: () -> Unit,
 ) {
     val colors = OboeruTheme.colors
+    val language = LocalAppLanguage.current
     val shape = RoundedCornerShape(18.dp)
-    Row(
+    val chevronRotation by animateFloatAsState(
+        targetValue = if (isExpanded) 270f else 90f,
+        animationSpec = tween(durationMillis = 220),
+        label = "pack_chevron_${pack.id}",
+    )
+    val addedInPackCount = pack.blocks.count { spec ->
+        ActiveBlockKey(spec.topic, spec.activityType) in activeBlockKeys
+    }
+    val headerSummary = when {
+        isFullyAdded -> tr("${pack.blocks.size} blocks", "${pack.blocks.size} blok")
+        addedInPackCount > 0 -> tr(
+            "${pack.blocks.size} blocks · $addedInPackCount already added",
+            "${pack.blocks.size} blok · $addedInPackCount sudah ada",
+        )
+        else -> tr("${pack.blocks.size} blocks", "${pack.blocks.size} blok")
+    }
+
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(
                 if (isSelected) {
-                    accentColor.copy(alpha = 0.12f)
+                    accentColor.copy(alpha = if (colors.isDark) 0.12f else 0.08f)
                 } else {
                     MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
                 }
@@ -755,61 +806,204 @@ private fun StarterPackRow(
             .border(
                 width = 1.dp,
                 color = if (isSelected) {
-                    accentColor.copy(alpha = 0.55f)
+                    accentColor.copy(alpha = 0.50f)
                 } else {
                     colors.cardBorderSubtle
                 },
                 shape = shape,
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            ),
     ) {
-        val language = LocalAppLanguage.current
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = pack.localizedTitle(language),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.height(2.dp))
-            Text(
-                text = tr(
-                    "${pack.blocks.size} blocks · ${pack.localizedSubtitle(language)}",
-                    "${pack.blocks.size} blok · ${pack.localizedSubtitle(language)}",
-                ),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = pack.localizedTitle(language),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = headerSummary,
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
 
-        if (isFullyAdded) {
-            Spacer(Modifier.width(8.dp))
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(colors.emerald.copy(alpha = 0.14f))
-                    .padding(horizontal = 8.dp, vertical = 3.dp),
-            ) {
+            if (isFullyAdded) {
+                Spacer(Modifier.width(8.dp))
                 Text(
                     text = tr("Added", "Ditambahkan"),
-                    fontSize = 11.sp,
+                    fontSize = 11.5.sp,
                     fontWeight = FontWeight.Medium,
                     color = colors.emerald,
                 )
             }
-        } else if (isSelected) {
-            Spacer(Modifier.width(8.dp))
-            Icon(
-                imageVector = vectorResource(Res.drawable.ic_check),
-                contentDescription = tr("Selected", "Dipilih"),
-                tint = accentColor,
-                modifier = Modifier.size(18.dp),
+
+            Spacer(Modifier.width(4.dp))
+
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .clickable(onClick = onToggleExpand),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = vectorResource(Res.drawable.ic_arrow_right),
+                    contentDescription = if (isExpanded) {
+                        tr("Collapse pack details", "Tutup detail paket")
+                    } else {
+                        tr("Expand pack details", "Lihat detail paket")
+                    },
+                    tint = if (isSelected) {
+                        accentColor
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
+                    },
+                    modifier = Modifier
+                        .size(15.dp)
+                        .rotate(chevronRotation),
+                )
+            }
+        }
+
+        AnimatedVisibility(
+            visible = isExpanded,
+            enter = expandVertically(animationSpec = tween(durationMillis = 220)) +
+                fadeIn(animationSpec = tween(durationMillis = 180)),
+            exit = shrinkVertically(animationSpec = tween(durationMillis = 200)) +
+                fadeOut(animationSpec = tween(durationMillis = 140)),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(1.dp)
+                        .background(colors.divider),
+                )
+
+                Spacer(Modifier.height(10.dp))
+
+                Text(
+                    text = pack.localizedDescription(language),
+                    fontSize = 12.5.sp,
+                    lineHeight = 18.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                Spacer(Modifier.height(10.dp))
+
+                val listContainerShape = RoundedCornerShape(12.dp)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(listContainerShape)
+                        .background(
+                            MaterialTheme.colorScheme.surface.copy(
+                                alpha = if (colors.isDark) 0.55f else 0.80f,
+                            ),
+                        )
+                        .border(
+                            width = 1.dp,
+                            color = colors.cardBorderSubtle,
+                            shape = listContainerShape,
+                        ),
+                ) {
+                    pack.blocks.forEachIndexed { index, spec ->
+                        val isBlockAdded = ActiveBlockKey(spec.topic, spec.activityType) in activeBlockKeys
+                        StarterPackIncludedBlockRow(
+                            spec = spec,
+                            isAlreadyAdded = isBlockAdded,
+                        )
+                        if (index < pack.blocks.lastIndex) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp)
+                                    .height(1.dp)
+                                    .background(colors.divider),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StarterPackIncludedBlockRow(
+    spec: BlockOptionSpec,
+    isAlreadyAdded: Boolean,
+) {
+    val colors = OboeruTheme.colors
+    val language = LocalAppLanguage.current
+    val metaLabel = when {
+        spec.defaultTarget > 0 -> tr("${spec.defaultTarget}/day", "${spec.defaultTarget}/hari")
+        spec.activityType == DeckActivityType.REVIEW -> "SRS"
+        spec.activityType == DeckActivityType.UNITS -> tr("Units", "Unit")
+        else -> tr("Chart", "Tabel")
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = spec.localizedDisplayTitle(language),
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium,
+            color = if (isAlreadyAdded) {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            },
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+
+        Spacer(Modifier.width(10.dp))
+
+        if (isAlreadyAdded) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                Icon(
+                    imageVector = vectorResource(Res.drawable.ic_check),
+                    contentDescription = null,
+                    tint = colors.emerald,
+                    modifier = Modifier.size(12.dp),
+                )
+                Text(
+                    text = tr("Added", "Sudah ada"),
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = colors.emerald,
+                )
+            }
+        } else {
+            Text(
+                text = metaLabel,
+                fontSize = 11.5.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
