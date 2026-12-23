@@ -23,17 +23,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.config.AppLinks
 import com.acs.oboeruapp.core.designsystem.components.LanguageBottomSheet
 import com.acs.oboeruapp.core.designsystem.components.LanguagePillButton
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
@@ -52,6 +57,7 @@ fun LandingScreen(
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     currentLanguage: AppLanguage = AppLanguage.DEFAULT,
+    showAppleSignIn: Boolean = false,
     onSelectLanguage: (AppLanguage) -> Unit = {},
     onAppleSignInClick: () -> Unit = {},
     onLoginSuccess: () -> Unit = {},
@@ -70,6 +76,7 @@ fun LandingScreen(
         topBarPadding = topBarPadding,
         bottomBarPadding = bottomBarPadding,
         currentLanguage = currentLanguage,
+        showAppleSignIn = showAppleSignIn,
         isSigningIn = uiState.isSigningIn,
         errorMessage = uiState.errorMessage,
         onLanguageClick = { showLanguageSheet = true },
@@ -92,6 +99,7 @@ private fun LandingScreenContent(
     topBarPadding: Dp = 0.dp,
     bottomBarPadding: Dp = 0.dp,
     currentLanguage: AppLanguage = AppLanguage.DEFAULT,
+    showAppleSignIn: Boolean = false,
     isSigningIn: Boolean = false,
     errorMessage: String? = null,
     onLanguageClick: () -> Unit = {},
@@ -199,20 +207,22 @@ private fun LandingScreenContent(
                 )
             }
 
-            // 1. Apple Sign In Button
-            AppleSignInButton(
-                onClick = onAppleSignInClick,
-                enabled = !isSigningIn,
-            )
+            if (showAppleSignIn) {
+                // 1. Apple Sign In Button (enabled once Sign in with Apple entitlement is active)
+                AppleSignInButton(
+                    onClick = onAppleSignInClick,
+                    enabled = !isSigningIn,
+                )
 
-            Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-            // OR Divider
-            OrDivider()
+                // OR Divider
+                OrDivider()
 
-            Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+            }
 
-            // 2. Google Sign In Button
+            // Google Sign In Button
             GoogleSignInButton(
                 onClick = onGoogleSignInClick,
                 enabled = !isSigningIn,
@@ -221,8 +231,23 @@ private fun LandingScreenContent(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // Terms & Privacy Note
+            // Clickable Terms & Privacy Note
+            val uriHandler = LocalUriHandler.current
             val linkColor = MaterialTheme.colorScheme.onBackground
+            val linkStyles = TextLinkStyles(
+                style = SpanStyle(
+                    color = linkColor,
+                    fontWeight = FontWeight.Medium,
+                    textDecoration = TextDecoration.Underline,
+                ),
+            )
+            val safeLinkListener = remember(uriHandler) {
+                LinkInteractionListener { link ->
+                    val url = (link as? LinkAnnotation.Url)?.url ?: return@LinkInteractionListener
+                    runCatching { uriHandler.openUri(url) }
+                }
+            }
+
             val termsPrefix = tr("By continuing, you agree to the ", "Dengan melanjutkan, kamu menyetujui ")
             val termsLabel = tr("Terms of Use", "Ketentuan Penggunaan")
             val termsMiddle = tr(" and acknowledge the ", " dan memahami ")
@@ -230,21 +255,21 @@ private fun LandingScreenContent(
             val termsSuffix = tr(" provided by Oboeru.", " dari Oboeru.")
             val termsText = buildAnnotatedString {
                 append(termsPrefix)
-                withStyle(
-                    SpanStyle(
-                        color = linkColor,
-                        fontWeight = FontWeight.Medium,
-                        textDecoration = TextDecoration.Underline,
+                withLink(
+                    LinkAnnotation.Url(
+                        url = AppLinks.TERMS_OF_USE_URL,
+                        styles = linkStyles,
+                        linkInteractionListener = safeLinkListener,
                     ),
                 ) {
                     append(termsLabel)
                 }
                 append(termsMiddle)
-                withStyle(
-                    SpanStyle(
-                        color = linkColor,
-                        fontWeight = FontWeight.Medium,
-                        textDecoration = TextDecoration.Underline,
+                withLink(
+                    LinkAnnotation.Url(
+                        url = AppLinks.PRIVACY_POLICY_URL,
+                        styles = linkStyles,
+                        linkInteractionListener = safeLinkListener,
                     ),
                 ) {
                     append(privacyLabel)

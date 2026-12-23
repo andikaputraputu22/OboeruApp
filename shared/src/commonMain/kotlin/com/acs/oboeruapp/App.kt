@@ -245,7 +245,6 @@ private fun OboeruNavContent(
                     bottomBarPadding = innerPadding.calculateBottomPadding(),
                     currentLanguage = appLanguage,
                     onSelectLanguage = onSelectLanguage,
-                    onAppleSignInClick = navigateToHome,
                     onLoginSuccess = navigateToHome,
                 )
             }

@@ -6,12 +6,14 @@ import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.domain.model.StarterPack
 import com.acs.oboeruapp.features.deck.domain.repository.DeckRepository
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class ActiveBlockKey(
     val topic: DeckTopic,
@@ -44,11 +46,13 @@ class DeckManagerViewModel(
         if (!isSubmitting.compareAndSet(expect = false, update = true)) return
         viewModelScope.launch {
             try {
-                deckRepository.addBlock(
-                    topic = topic,
-                    activityType = activityType,
-                    dailyTarget = dailyTarget,
-                )
+                withContext(NonCancellable) {
+                    deckRepository.addBlock(
+                        topic = topic,
+                        activityType = activityType,
+                        dailyTarget = dailyTarget,
+                    )
+                }
                 onComplete()
             } finally {
                 isSubmitting.value = false
@@ -63,7 +67,9 @@ class DeckManagerViewModel(
         if (!isSubmitting.compareAndSet(expect = false, update = true)) return
         viewModelScope.launch {
             try {
-                deckRepository.addBlocks(pack.blocks)
+                withContext(NonCancellable) {
+                    deckRepository.addBlocks(pack.blocks)
+                }
                 onComplete()
             } finally {
                 isSubmitting.value = false

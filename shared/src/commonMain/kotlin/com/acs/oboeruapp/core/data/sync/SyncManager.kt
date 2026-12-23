@@ -23,8 +23,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -89,6 +92,7 @@ interface SyncScheduler {
 
 interface SyncManager : SyncScheduler {
     val syncState: StateFlow<SyncState>
+    val sessionInvalidationSignals: Flow<Unit>
     suspend fun syncNow(): Result<Unit>
     fun syncInBackground()
     suspend fun syncBestEffortBeforeSignOut()
@@ -112,6 +116,9 @@ class SupabaseSyncManager(
 
     private val _syncState = MutableStateFlow(SyncState())
     override val syncState: StateFlow<SyncState> = _syncState.asStateFlow()
+
+    private val _sessionInvalidationSignals = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    override val sessionInvalidationSignals: Flow<Unit> = _sessionInvalidationSignals.asSharedFlow()
 
     init {
         syncScope.launch {
@@ -244,6 +251,9 @@ class SupabaseSyncManager(
                         lastErrorMessage = if (showErrorState) friendlyMessage else current.lastErrorMessage,
                         lastErrorKind = if (showErrorState) errorKind else current.lastErrorKind,
                     )
+                }
+                if (errorKind == SyncErrorKind.SESSION_EXPIRED) {
+                    _sessionInvalidationSignals.tryEmit(Unit)
                 }
                 Result.failure(e)
             }
@@ -572,7 +582,10 @@ class SupabaseSyncManager(
                 SyncErrorKind.SCHEMA_OUT_OF_DATE
             raw.contains("JWT", ignoreCase = true) ||
                 raw.contains("401", ignoreCase = true) ||
-                raw.contains("Unauthorized", ignoreCase = true) ->
+                raw.contains("Unauthorized", ignoreCase = true) ||
+                raw.contains("23503", ignoreCase = true) ||
+                raw.contains("user_not_found", ignoreCase = true) ||
+                raw.contains("foreign key", ignoreCase = true) ->
                 SyncErrorKind.SESSION_EXPIRED
             raw.contains("Unable to resolve host", ignoreCase = true) ||
                 raw.contains("ConnectException", ignoreCase = true) ||

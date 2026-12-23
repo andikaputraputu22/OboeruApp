@@ -77,6 +77,7 @@ val repositoryModule = module {
         AuthRepositoryImpl(
             supabase = get(),
             syncManager = get(),
+            studyReminderController = get(),
         )
     }
     single<OnboardingRepository> { OnboardingRepositoryImpl(dataStore = get()) }
