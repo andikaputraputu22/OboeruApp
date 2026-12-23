@@ -108,8 +108,16 @@ class AppViewModel(
                 .distinctUntilChanged()
                 .filterNotNull()
                 .collect {
-                    syncManager.syncInBackground()
+                    if (authRepository.verifyActiveSession()) {
+                        syncManager.syncInBackground()
+                    }
                 }
+        }
+
+        viewModelScope.launch {
+            syncManager.sessionInvalidationSignals.collect {
+                authRepository.verifyActiveSession()
+            }
         }
     }
 

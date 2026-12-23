@@ -13,6 +13,7 @@ import com.acs.oboeruapp.core.i18n.AppLanguage
 import com.acs.oboeruapp.core.notification.StudyReminderController
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.auth.domain.repository.AuthRepository
+import com.acs.oboeruapp.features.profile.ui.DeleteAccountError
 import com.acs.oboeruapp.features.profile.ui.ProfileUiState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -35,22 +36,37 @@ class ProfileViewModel(
 ) : ViewModel() {
 
     private val isSigningOut = MutableStateFlow(false)
+    private val isDeletingAccount = MutableStateFlow(false)
     private val errorMessage = MutableStateFlow<String?>(null)
+    private val deleteAccountError = MutableStateFlow<DeleteAccountError?>(null)
     private val clockRefreshTick = MutableStateFlow(0L)
     private var languageUpdateJob: Job? = null
+    private var isManualSyncInFlight = false
+
+    private val accountActionFlow = combine(
+        isSigningOut,
+        isDeletingAccount,
+        errorMessage,
+        deleteAccountError,
+    ) { signingOut, deletingAccount, error, deleteError ->
+        AccountActionState(
+            isSigningOut = signingOut,
+            isDeletingAccount = deletingAccount,
+            errorMessage = error,
+            deleteAccountError = deleteError,
+        )
+    }
 
     private val localControlsFlow = combine(
         themePreferencesStore.themeMode,
         languagePreferencesStore.language,
-        isSigningOut,
-        errorMessage,
+        accountActionFlow,
         clockRefreshTick,
-    ) { themeMode, appLanguage, signingOut, error, tick ->
+    ) { themeMode, appLanguage, accountAction, tick ->
         LocalControlsState(
             themeMode = themeMode,
             appLanguage = appLanguage,
-            isSigningOut = signingOut,
-            errorMessage = error,
+            accountAction = accountAction,
             clockTick = tick,
         )
     }
@@ -91,9 +107,12 @@ class ProfileViewModel(
             userName = resolvedName,
             userEmail = user?.email.orEmpty(),
             photoUrl = user?.photoUrl,
+            authProvider = user?.authProvider,
             isAuthenticated = user != null,
-            isSigningOut = controls.isSigningOut,
-            errorMessage = controls.errorMessage,
+            isSigningOut = controls.accountAction.isSigningOut,
+            isDeletingAccount = controls.accountAction.isDeletingAccount,
+            errorMessage = controls.accountAction.errorMessage,
+            deleteAccountError = controls.accountAction.deleteAccountError,
             themeMode = controls.themeMode,
             appLanguage = language,
             syncStatus = syncState.status,
@@ -136,10 +155,23 @@ class ProfileViewModel(
     }
 
     fun syncNow() {
-        if (syncManager.syncState.value.status == SyncStatus.SYNCING) return
+        if (
+            isManualSyncInFlight ||
+            isSigningOut.value ||
+            isDeletingAccount.value ||
+            syncManager.syncState.value.status == SyncStatus.SYNCING
+        ) {
+            return
+        }
+        isManualSyncInFlight = true
         viewModelScope.launch {
-            syncManager.syncNow()
-            clockRefreshTick.value = timeProvider.nowEpochMillis()
+            try {
+                if (!authRepository.verifyActiveSession()) return@launch
+                syncManager.syncNow()
+                clockRefreshTick.value = timeProvider.nowEpochMillis()
+            } finally {
+                isManualSyncInFlight = false
+            }
         }
     }
 
@@ -165,8 +197,12 @@ class ProfileViewModel(
         studyReminderController.openNotificationSettings()
     }
 
+    fun clearDeleteAccountError() {
+        deleteAccountError.value = null
+    }
+
     fun signOut() {
-        if (isSigningOut.value) return
+        if (isSigningOut.value || isDeletingAccount.value) return
 
         viewModelScope.launch {
             isSigningOut.value = true
@@ -187,11 +223,36 @@ class ProfileViewModel(
         }
     }
 
+    fun deleteAccount() {
+        if (isDeletingAccount.value || isSigningOut.value) return
+
+        viewModelScope.launch {
+            isDeletingAccount.value = true
+            deleteAccountError.value = null
+            errorMessage.value = null
+
+            try {
+                authRepository.deleteAccount()
+                    .onFailure { throwable ->
+                        deleteAccountError.value = DeleteAccountError.classify(throwable.message)
+                    }
+            } finally {
+                isDeletingAccount.value = false
+            }
+        }
+    }
+
+    private data class AccountActionState(
+        val isSigningOut: Boolean,
+        val isDeletingAccount: Boolean,
+        val errorMessage: String?,
+        val deleteAccountError: DeleteAccountError?,
+    )
+
     private data class LocalControlsState(
         val themeMode: ThemeMode,
         val appLanguage: AppLanguage,
-        val isSigningOut: Boolean,
-        val errorMessage: String?,
+        val accountAction: AccountActionState,
         val clockTick: Long,
     )
 }

@@ -219,6 +219,21 @@ class StudyReminderController(
         }
     }
 
+    /**
+     * Cancels any scheduled OS daily reminder and clears persisted reminder preferences
+     * when the user deletes their account.
+     */
+    suspend fun clearForAccountDeletion() {
+        mutex.withLock {
+            withContext(NonCancellable) {
+                runCatching { scheduler.cancel() }
+                runCatching { preferencesStore.clear() }
+                errorState.value = null
+                deniedAttentionTick.value = 0
+            }
+        }
+    }
+
     fun openNotificationSettings() {
         scheduler.openNotificationSettings()
     }

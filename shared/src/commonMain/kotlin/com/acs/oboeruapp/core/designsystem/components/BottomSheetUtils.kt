@@ -45,10 +45,10 @@ fun rememberAnimatedSheetDismissWithAction(
             if (!isDismissing) {
                 isDismissing = true
                 scope.launch {
-                    sheetState.hide()
-                }.invokeOnCompletion { cause ->
-                    isDismissing = false
-                    if (cause == null && !sheetState.isVisible) {
+                    try {
+                        sheetState.hide()
+                    } finally {
+                        isDismissing = false
                         try {
                             afterHide?.invoke()
                         } finally {

@@ -19,17 +19,22 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.acs.oboeruapp.core.config.AppLinks
 import com.acs.oboeruapp.core.designsystem.components.LanguageBottomSheet
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.designsystem.theme.ThemeMode
@@ -38,6 +43,8 @@ import com.acs.oboeruapp.core.i18n.LocalAppLanguage
 import com.acs.oboeruapp.core.i18n.localizedLabel
 import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.profile.ProfileViewModel
+import com.acs.oboeruapp.features.profile.ui.components.AboutOboeruBottomSheet
+import com.acs.oboeruapp.features.profile.ui.components.AccountInfoBottomSheet
 import com.acs.oboeruapp.features.profile.ui.components.AppearanceBottomSheet
 import com.acs.oboeruapp.features.profile.ui.components.DailyReminderBottomSheet
 import com.acs.oboeruapp.features.profile.ui.components.DataSyncBottomSheet
@@ -79,11 +86,28 @@ fun ProfileScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val language = LocalAppLanguage.current
+    val uriHandler = LocalUriHandler.current
     var showLogoutDialog by remember { mutableStateOf(false) }
+    var showAccountInfoSheet by remember { mutableStateOf(false) }
     var showDataSyncSheet by remember { mutableStateOf(false) }
     var showAppearanceSheet by remember { mutableStateOf(false) }
     var showLanguageSheet by remember { mutableStateOf(false) }
     var showNotificationsSheet by remember { mutableStateOf(false) }
+    var showAboutSheet by remember { mutableStateOf(false) }
+    var showFeedbackFallbackDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(uiState.isAuthenticated) {
+        if (!uiState.isAuthenticated) {
+            showLogoutDialog = false
+            showAccountInfoSheet = false
+            showDataSyncSheet = false
+            showAppearanceSheet = false
+            showLanguageSheet = false
+            showNotificationsSheet = false
+            showAboutSheet = false
+            showFeedbackFallbackDialog = false
+        }
+    }
 
     ProfileScreenContent(
         modifier = modifier,
@@ -91,6 +115,7 @@ fun ProfileScreen(
         userEmail = uiState.userEmail,
         photoUrl = uiState.photoUrl,
         isSigningOut = uiState.isSigningOut,
+        isDeletingAccount = uiState.isDeletingAccount,
         errorMessage = uiState.errorMessage,
         themeModeLabel = uiState.themeMode.localizedLabel(language),
         languageLabel = uiState.appLanguage.nativeName,
@@ -113,19 +138,35 @@ fun ProfileScreen(
             showNotificationsSheet = true
             onNotificationsClick()
         },
-        onAccountInfoClick = onAccountInfoClick,
+        onAccountInfoClick = {
+            viewModel.clearDeleteAccountError()
+            showAccountInfoSheet = true
+            onAccountInfoClick()
+        },
         onDataSyncClick = {
             viewModel.refreshSyncDisplay()
             showDataSyncSheet = true
             onDataSyncClick()
         },
-        onRateClick = onRateClick,
-        onSendFeedbackClick = onSendFeedbackClick,
-        onAboutClick = onAboutClick,
+        onRateClick = {
+            openUriSafely(uriHandler, AppLinks.storeUrlForPlatform())
+            onRateClick()
+        },
+        onSendFeedbackClick = {
+            val opened = openUriSafely(uriHandler, AppLinks.buildFeedbackMailtoUri())
+            if (!opened) {
+                showFeedbackFallbackDialog = true
+            }
+            onSendFeedbackClick()
+        },
+        onAboutClick = {
+            showAboutSheet = true
+            onAboutClick()
+        },
         onLogoutClick = { showLogoutDialog = true },
     )
 
-    if (showAppearanceSheet) {
+    if (showAppearanceSheet && uiState.isAuthenticated) {
         AppearanceBottomSheet(
             selectedMode = uiState.themeMode,
             onSelectMode = viewModel::onThemeModeSelected,
@@ -133,7 +174,7 @@ fun ProfileScreen(
         )
     }
 
-    if (showLanguageSheet) {
+    if (showLanguageSheet && uiState.isAuthenticated) {
         LanguageBottomSheet(
             selectedLanguage = uiState.appLanguage,
             onSelectLanguage = viewModel::onLanguageSelected,
@@ -141,7 +182,7 @@ fun ProfileScreen(
         )
     }
 
-    if (showNotificationsSheet) {
+    if (showNotificationsSheet && uiState.isAuthenticated) {
         DailyReminderBottomSheet(
             config = uiState.reminderConfig,
             permissionState = uiState.reminderPermissionState,
@@ -156,7 +197,23 @@ fun ProfileScreen(
         )
     }
 
-    if (showDataSyncSheet) {
+    if (showAccountInfoSheet && uiState.isAuthenticated) {
+        AccountInfoBottomSheet(
+            userName = uiState.userName,
+            userEmail = uiState.userEmail,
+            authProvider = uiState.authProvider,
+            isAuthenticated = uiState.isAuthenticated,
+            isDeletingAccount = uiState.isDeletingAccount,
+            deleteAccountError = uiState.deleteAccountError,
+            onDeleteAccountConfirm = viewModel::deleteAccount,
+            onDismiss = {
+                viewModel.clearDeleteAccountError()
+                showAccountInfoSheet = false
+            },
+        )
+    }
+
+    if (showDataSyncSheet && uiState.isAuthenticated) {
         DataSyncBottomSheet(
             userEmail = uiState.userEmail,
             isAuthenticated = uiState.isAuthenticated,
@@ -170,7 +227,50 @@ fun ProfileScreen(
         )
     }
 
-    if (showLogoutDialog) {
+    if (showAboutSheet && uiState.isAuthenticated) {
+        AboutOboeruBottomSheet(
+            onOpenPrivacyPolicy = {
+                openUriSafely(uriHandler, AppLinks.PRIVACY_POLICY_URL)
+            },
+            onOpenTermsOfUse = {
+                openUriSafely(uriHandler, AppLinks.TERMS_OF_USE_URL)
+            },
+            onDismiss = { showAboutSheet = false },
+        )
+    }
+
+    if (showFeedbackFallbackDialog && uiState.isAuthenticated) {
+        AlertDialog(
+            onDismissRequest = { showFeedbackFallbackDialog = false },
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = {
+                Text(
+                    text = tr("Send feedback", "Kirim masukan"),
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            },
+            text = {
+                Text(
+                    text = tr(
+                        "No email app was found on this device. You can reach us directly at ${AppLinks.SUPPORT_EMAIL}.",
+                        "Tidak ada aplikasi email di perangkat ini. Kamu dapat menghubungi kami langsung di ${AppLinks.SUPPORT_EMAIL}.",
+                    ),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showFeedbackFallbackDialog = false }) {
+                    Text(
+                        text = tr("OK", "Oke"),
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            },
+        )
+    }
+
+    if (showLogoutDialog && uiState.isAuthenticated) {
         AlertDialog(
             onDismissRequest = { showLogoutDialog = false },
             containerColor = MaterialTheme.colorScheme.surface,
@@ -221,6 +321,7 @@ private fun ProfileScreenContent(
     userEmail: String = "codewithputu@gmail.com",
     photoUrl: String? = null,
     isSigningOut: Boolean = false,
+    isDeletingAccount: Boolean = false,
     errorMessage: String? = null,
     themeModeLabel: String = ThemeMode.SYSTEM.label,
     languageLabel: String = AppLanguage.DEFAULT.nativeName,
@@ -354,7 +455,7 @@ private fun ProfileScreenContent(
                     title = tr("About Oboeru", "Tentang Oboeru"),
                     icon = Res.drawable.ic_info,
                     onClick = onAboutClick,
-                    trailingText = "v1.0.0",
+                    trailingText = "v${AppLinks.APP_VERSION}",
                     trailingIcon = Res.drawable.ic_arrow_right,
                 )
             }
@@ -384,7 +485,7 @@ private fun ProfileScreenContent(
                     title = if (isSigningOut) tr("Logging out...", "Sedang keluar...") else tr("Log out", "Keluar"),
                     icon = Res.drawable.ic_logout,
                     onClick = onLogoutClick,
-                    enabled = !isSigningOut,
+                    enabled = !isSigningOut && !isDeletingAccount,
                     iconTint = MaterialTheme.colorScheme.error,
                     titleColor = MaterialTheme.colorScheme.error,
                 )
@@ -392,6 +493,9 @@ private fun ProfileScreenContent(
         }
     }
 }
+
+private fun openUriSafely(uriHandler: UriHandler, uri: String): Boolean =
+    runCatching { uriHandler.openUri(uri) }.isSuccess
 
 @Preview
 @Composable
