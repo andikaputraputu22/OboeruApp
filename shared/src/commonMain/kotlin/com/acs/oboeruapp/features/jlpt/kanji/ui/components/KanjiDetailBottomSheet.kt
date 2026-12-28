@@ -26,6 +26,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,8 +40,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
-import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
+import com.acs.oboeruapp.core.designsystem.components.DetailItemStepperRow
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.japanese.KanaRomajiConverter
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
@@ -55,18 +57,29 @@ import oboeruapp.shared.generated.resources.ic_close
 @Composable
 fun KanjiDetailBottomSheet(
     unitNumber: Int?,
+    itemNumber: Int,
+    totalItems: Int,
     itemWithProgress: KanjiItemWithProgress,
     showFurigana: Boolean,
+    hasPrevious: Boolean,
+    hasNext: Boolean,
     onDismiss: () -> Unit,
+    onPreviousClick: () -> Unit,
+    onNextClick: () -> Unit,
     onToggleMastery: () -> Unit,
     onPlayExample: (String) -> Unit,
 ) {
     val colors = OboeruTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, onDismiss)
+    val scrollState = rememberScrollState()
     val item = itemWithProgress.item
     val isMastered = itemWithProgress.status == ProgressStatus.MASTERED
     val accentColor = colors.violet
+
+    LaunchedEffect(item.id) {
+        scrollState.scrollTo(0)
+    }
 
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
         ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
@@ -74,8 +87,16 @@ fun KanjiDetailBottomSheet(
         ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
-    val headerLabel = if (unitNumber != null) {
-        "Unit $unitNumber · ${item.level.displayLabel} Kanji"
+    val headerLabel = if (unitNumber != null && totalItems > 0) {
+        tr(
+            "Unit $unitNumber · Kanji $itemNumber of $totalItems",
+            "Unit $unitNumber · Kanji $itemNumber dari $totalItems",
+        )
+    } else if (totalItems > 0) {
+        tr(
+            "Kanji $itemNumber of $totalItems",
+            "Kanji $itemNumber dari $totalItems",
+        )
     } else {
         "${item.level.displayLabel} Kanji"
     }
@@ -122,7 +143,7 @@ fun KanjiDetailBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f, fill = false)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .padding(horizontal = 20.dp)
                     .padding(top = 4.dp, bottom = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -344,12 +365,22 @@ fun KanjiDetailBottomSheet(
                     .background(colors.divider),
             )
 
-            Box(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 16.dp)
+                    .padding(horizontal = 20.dp, vertical = 14.dp)
                     .padding(bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                if (totalItems > 1) {
+                    DetailItemStepperRow(
+                        hasPrevious = hasPrevious,
+                        hasNext = hasNext,
+                        onPreviousClick = onPreviousClick,
+                        onNextClick = onNextClick,
+                    )
+                }
+
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()

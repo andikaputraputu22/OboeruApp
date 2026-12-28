@@ -104,11 +104,23 @@ fun VocabUnitDetailScreen(
     uiState.selectedItem?.let { selected ->
         VocabDetailBottomSheet(
             unitNumber = uiState.unit?.unitNumber,
+            itemNumber = uiState.selectedIndex + 1,
+            totalItems = uiState.totalCount,
             itemWithProgress = selected,
             showFurigana = uiState.showFurigana,
+            hasPrevious = uiState.hasPreviousItem,
+            hasNext = uiState.hasNextItem,
             onDismiss = {
                 speechPlayer.stop()
                 viewModel.onDismissDetail()
+            },
+            onPreviousClick = {
+                speechPlayer.stop()
+                viewModel.onPreviousItem()
+            },
+            onNextClick = {
+                speechPlayer.stop()
+                viewModel.onNextItem()
             },
             onToggleMastery = { viewModel.onToggleMastery(selected) },
             onPlayWord = { speechPlayer.speak(selected.item.reading.ifBlank { selected.item.word }) },

@@ -24,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -68,12 +67,8 @@ fun FlashcardSessionComplete(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(cardShape)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(colors.bannerSuccessStart, colors.bannerEnd)
-                    )
-                )
-                .border(1.dp, emerald.copy(alpha = 0.28f), cardShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, colors.cardBorder, cardShape)
                 .padding(horizontal = 20.dp, vertical = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

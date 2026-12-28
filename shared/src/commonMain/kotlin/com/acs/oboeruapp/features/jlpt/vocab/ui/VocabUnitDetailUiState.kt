@@ -37,8 +37,17 @@ data class VocabUnitDetailUiState(
             VocabListFilter.MASTERED -> allItems.filter { it.status == ProgressStatus.MASTERED }
         }
 
+    val selectedIndex: Int
+        get() = selectedItemId?.let { id -> allItems.indexOfFirst { it.item.id == id } } ?: -1
+
     val selectedItem: VocabItemWithProgress?
-        get() = selectedItemId?.let { id -> allItems.firstOrNull { it.item.id == id } }
+        get() = selectedIndex.takeIf { it in allItems.indices }?.let { allItems[it] }
+
+    val hasPreviousItem: Boolean
+        get() = selectedIndex > 0
+
+    val hasNextItem: Boolean
+        get() = selectedIndex in 0 until allItems.lastIndex
 
     val masteryFraction: Float
         get() = if (totalCount == 0) {

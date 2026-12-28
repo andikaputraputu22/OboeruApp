@@ -1,13 +1,16 @@
 package com.acs.oboeruapp.features.kana.chart
 
+import com.acs.oboeruapp.features.kana.chart.ui.KanaChartUiState
 import com.acs.oboeruapp.features.kana.domain.model.KanaCategory
 import com.acs.oboeruapp.features.kana.domain.model.KanaItem
 import com.acs.oboeruapp.features.kana.domain.model.KanaItemWithProgress
 import com.acs.oboeruapp.features.kana.domain.model.KanaScript
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class KanaChartGridBuilderTest {
 
@@ -73,6 +76,51 @@ class KanaChartGridBuilderTest {
         assertEquals(5, rows[0].cells.size)
         assertEquals("が", rows[0].cells[0]?.item?.character)
         assertNull(rows[0].cells[1])
+    }
+
+    @Test
+    fun flattenInChartOrderSkipsEmptySlotsAndSupportsStepperBounds() {
+        val items = listOf(
+            sampleItem("hiragana_wo", KanaCategory.BASIC, "wa", "を", "wo", row = 9, col = 4),
+            sampleItem("hiragana_ya", KanaCategory.BASIC, "ya", "や", "ya", row = 7, col = 0),
+            sampleItem("hiragana_wa", KanaCategory.BASIC, "wa", "わ", "wa", row = 9, col = 0),
+            sampleItem("hiragana_yo", KanaCategory.BASIC, "ya", "よ", "yo", row = 7, col = 4),
+            sampleItem("hiragana_yu", KanaCategory.BASIC, "ya", "ゆ", "yu", row = 7, col = 2),
+        )
+
+        val rows = KanaChartGridBuilder.buildRows(items, KanaCategory.BASIC)
+        val flattened = KanaChartGridBuilder.flattenInChartOrder(rows)
+
+        assertEquals(
+            listOf("や", "ゆ", "よ", "わ", "を"),
+            flattened.map { it.item.character },
+        )
+
+        val firstState = KanaChartUiState(
+            rows = rows,
+            orderedCategoryItems = flattened,
+            selectedItemId = "hiragana_ya",
+        )
+        assertEquals(0, firstState.selectedIndex)
+        assertEquals(5, firstState.categoryTotalCount)
+        assertFalse(firstState.hasPreviousItem)
+        assertTrue(firstState.hasNextItem)
+
+        val middleState = firstState.copy(selectedItemId = "hiragana_yo")
+        assertEquals(2, middleState.selectedIndex)
+        assertTrue(middleState.hasPreviousItem)
+        assertTrue(middleState.hasNextItem)
+
+        val lastState = firstState.copy(selectedItemId = "hiragana_wo")
+        assertEquals(4, lastState.selectedIndex)
+        assertTrue(lastState.hasPreviousItem)
+        assertFalse(lastState.hasNextItem)
+
+        val noneState = firstState.copy(selectedItemId = null)
+        assertEquals(-1, noneState.selectedIndex)
+        assertNull(noneState.selectedItem)
+        assertFalse(noneState.hasPreviousItem)
+        assertFalse(noneState.hasNextItem)
     }
 
     private fun sampleItem(

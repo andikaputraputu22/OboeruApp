@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -57,7 +56,6 @@ fun QuizSummaryView(
     val amber = colors.amber
     val isStrongScore = accuracyPercent >= 70
     val heroAccent = if (isStrongScore) emerald else amber
-    val heroStart = if (isStrongScore) colors.bannerSuccessStart else colors.bannerWarningStart
     val cardShape = RoundedCornerShape(24.dp)
 
     Column(
@@ -71,12 +69,8 @@ fun QuizSummaryView(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(cardShape)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(heroStart, colors.bannerEnd)
-                    )
-                )
-                .border(1.dp, heroAccent.copy(alpha = 0.28f), cardShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, colors.cardBorder, cardShape)
                 .padding(horizontal = 20.dp, vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
