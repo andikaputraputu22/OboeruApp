@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +24,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,10 +34,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
-import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
+import com.acs.oboeruapp.core.designsystem.components.DetailItemStepperRow
 import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.i18n.tr
@@ -48,9 +51,15 @@ import oboeruapp.shared.generated.resources.ic_close
 @Composable
 fun VocabDetailBottomSheet(
     unitNumber: Int?,
+    itemNumber: Int,
+    totalItems: Int,
     itemWithProgress: VocabItemWithProgress,
     showFurigana: Boolean,
+    hasPrevious: Boolean,
+    hasNext: Boolean,
     onDismiss: () -> Unit,
+    onPreviousClick: () -> Unit,
+    onNextClick: () -> Unit,
     onToggleMastery: () -> Unit,
     onPlayWord: () -> Unit,
     onPlayExample: (String) -> Unit,
@@ -58,9 +67,14 @@ fun VocabDetailBottomSheet(
     val colors = OboeruTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, onDismiss)
+    val scrollState = rememberScrollState()
     val item = itemWithProgress.item
     val isMastered = itemWithProgress.status == ProgressStatus.MASTERED
     val accentColor = colors.sky
+
+    LaunchedEffect(item.id) {
+        scrollState.scrollTo(0)
+    }
 
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
         ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
@@ -68,8 +82,16 @@ fun VocabDetailBottomSheet(
         ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
-    val headerLabel = if (unitNumber != null) {
-        "Unit $unitNumber · ${item.partOfSpeech}"
+    val headerLabel = if (unitNumber != null && totalItems > 0) {
+        tr(
+            "Unit $unitNumber · Word $itemNumber of $totalItems",
+            "Unit $unitNumber · Kata $itemNumber dari $totalItems",
+        )
+    } else if (totalItems > 0) {
+        tr(
+            "Word $itemNumber of $totalItems",
+            "Kata $itemNumber dari $totalItems",
+        )
     } else {
         item.partOfSpeech
     }
@@ -110,7 +132,7 @@ fun VocabDetailBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f, fill = false)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .padding(horizontal = 20.dp)
                     .padding(top = 4.dp, bottom = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -152,9 +174,10 @@ fun VocabDetailBottomSheet(
 
                         Spacer(Modifier.height(12.dp))
 
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            itemVerticalAlignment = Alignment.CenterVertically,
                         ) {
                             Box(
                                 modifier = Modifier
@@ -168,6 +191,23 @@ fun VocabDetailBottomSheet(
                                     fontWeight = FontWeight.SemiBold,
                                     color = accentColor,
                                 )
+                            }
+
+                            if (item.partOfSpeech.isNotBlank()) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(CircleShape)
+                                        .background(colors.subtleFill)
+                                        .border(1.dp, colors.cardBorder, CircleShape)
+                                        .padding(horizontal = 11.dp, vertical = 5.dp),
+                                ) {
+                                    Text(
+                                        text = item.partOfSpeech,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
                             }
 
                             Box(
@@ -291,12 +331,22 @@ fun VocabDetailBottomSheet(
                     .background(colors.divider),
             )
 
-            Box(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 16.dp)
+                    .padding(horizontal = 20.dp, vertical = 14.dp)
                     .padding(bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                if (totalItems > 1) {
+                    DetailItemStepperRow(
+                        hasPrevious = hasPrevious,
+                        hasNext = hasNext,
+                        onPreviousClick = onPreviousClick,
+                        onNextClick = onNextClick,
+                    )
+                }
+
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()

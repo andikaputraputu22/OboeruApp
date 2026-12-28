@@ -61,6 +61,26 @@ class VocabUnitDetailViewModel(
         selectedItemId.value = null
     }
 
+    fun onPreviousItem() {
+        val currentId = selectedItemId.value ?: return
+        val items = uiState.value.allItems
+        val currentIndex = items.indexOfFirst { it.item.id == currentId }
+        if (currentIndex <= 0) return
+        items.getOrNull(currentIndex - 1)?.let { prev ->
+            selectedItemId.value = prev.item.id
+        }
+    }
+
+    fun onNextItem() {
+        val currentId = selectedItemId.value ?: return
+        val items = uiState.value.allItems
+        val currentIndex = items.indexOfFirst { it.item.id == currentId }
+        if (currentIndex !in 0 until items.lastIndex) return
+        items.getOrNull(currentIndex + 1)?.let { next ->
+            selectedItemId.value = next.item.id
+        }
+    }
+
     fun onToggleFurigana() {
         viewModelScope.launch {
             studyPreferencesStore.toggleFurigana()

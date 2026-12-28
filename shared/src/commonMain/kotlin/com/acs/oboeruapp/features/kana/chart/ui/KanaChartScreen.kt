@@ -90,10 +90,22 @@ fun KanaChartScreen(
 
     uiState.selectedItem?.let { selected ->
         KanaDetailBottomSheet(
+            itemNumber = uiState.selectedIndex + 1,
+            totalItems = uiState.categoryTotalCount,
             itemWithProgress = selected,
+            hasPrevious = uiState.hasPreviousItem,
+            hasNext = uiState.hasNextItem,
             onDismiss = {
                 speechPlayer.stop()
                 viewModel.onDismissDetail()
+            },
+            onPreviousClick = {
+                speechPlayer.stop()
+                viewModel.onPreviousItem()
+            },
+            onNextClick = {
+                speechPlayer.stop()
+                viewModel.onNextItem()
             },
             onToggleMastery = { viewModel.onToggleMastery(selected) },
             onPlayCharacter = { speechPlayer.speak(selected.item.character) },

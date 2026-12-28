@@ -26,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -34,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
+import com.acs.oboeruapp.core.designsystem.components.DetailItemStepperRow
 import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
@@ -331,23 +331,12 @@ fun GrammarLessonBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 if (totalLessons > 1) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        LessonNavButton(
-                            label = tr("← Previous", "← Sebelumnya"),
-                            enabled = hasPrevious,
-                            onClick = onPreviousClick,
-                            modifier = Modifier.weight(1f),
-                        )
-                        LessonNavButton(
-                            label = tr("Next →", "Berikutnya →"),
-                            enabled = hasNext,
-                            onClick = onNextClick,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
+                    DetailItemStepperRow(
+                        hasPrevious = hasPrevious,
+                        hasNext = hasNext,
+                        onPreviousClick = onPreviousClick,
+                        onNextClick = onNextClick,
+                    )
                 }
 
                 Box(
@@ -437,33 +426,6 @@ private fun GrammarExampleSentenceRow(
             size = 38.dp,
             iconSize = 18.dp,
             contentDescription = tr("Play example sentence", "Putar contoh kalimat"),
-        )
-    }
-}
-
-@Composable
-private fun LessonNavButton(
-    label: String,
-    enabled: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = OboeruTheme.colors
-    Box(
-        modifier = modifier
-            .height(40.dp)
-            .alpha(if (enabled) 1f else 0.42f)
-            .clip(CircleShape)
-            .background(colors.subtleFill)
-            .border(1.dp, colors.cardBorder, CircleShape)
-            .clickable(enabled = enabled, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
         )
     }
 }

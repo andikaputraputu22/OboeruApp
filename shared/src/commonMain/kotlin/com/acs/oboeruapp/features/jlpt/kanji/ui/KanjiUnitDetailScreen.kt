@@ -103,11 +103,23 @@ fun KanjiUnitDetailScreen(
     uiState.selectedItem?.let { selected ->
         KanjiDetailBottomSheet(
             unitNumber = uiState.unit?.unitNumber,
+            itemNumber = uiState.selectedIndex + 1,
+            totalItems = uiState.totalCount,
             itemWithProgress = selected,
             showFurigana = uiState.showFurigana,
+            hasPrevious = uiState.hasPreviousItem,
+            hasNext = uiState.hasNextItem,
             onDismiss = {
                 speechPlayer.stop()
                 viewModel.onDismissDetail()
+            },
+            onPreviousClick = {
+                speechPlayer.stop()
+                viewModel.onPreviousItem()
+            },
+            onNextClick = {
+                speechPlayer.stop()
+                viewModel.onNextItem()
             },
             onToggleMastery = { viewModel.onToggleMastery(selected) },
             onPlayExample = { spokenText -> speechPlayer.speak(spokenText) },

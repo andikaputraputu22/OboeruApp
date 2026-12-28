@@ -44,7 +44,7 @@ class KanaChartViewModel(
         val masteredCount = items.count { it.status == ProgressStatus.MASTERED }
         val learningCount = items.count { it.status == ProgressStatus.LEARNING }
         val rows = KanaChartGridBuilder.buildRows(items = items, category = category)
-        val selectedItem = activeItemId?.let { id -> items.firstOrNull { it.item.id == id } }
+        val orderedCategoryItems = KanaChartGridBuilder.flattenInChartOrder(rows)
 
         KanaChartUiState(
             isLoading = false,
@@ -52,10 +52,11 @@ class KanaChartViewModel(
             selectedCategory = category,
             columnHeaders = KanaChartGridBuilder.columnHeadersFor(category),
             rows = rows,
+            orderedCategoryItems = orderedCategoryItems,
             masteredCount = masteredCount,
             learningCount = learningCount,
             totalCount = items.size,
-            selectedItem = selectedItem,
+            selectedItemId = activeItemId,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -71,7 +72,10 @@ class KanaChartViewModel(
     }
 
     fun onCategorySelected(category: KanaCategory) {
-        selectedCategory.value = category
+        if (selectedCategory.value != category) {
+            selectedItemId.value = null
+            selectedCategory.value = category
+        }
     }
 
     fun onCharacterClick(item: KanaItemWithProgress) {
@@ -80,6 +84,26 @@ class KanaChartViewModel(
 
     fun onDismissDetail() {
         selectedItemId.value = null
+    }
+
+    fun onPreviousItem() {
+        val currentId = selectedItemId.value ?: return
+        val items = uiState.value.orderedCategoryItems
+        val currentIndex = items.indexOfFirst { it.item.id == currentId }
+        if (currentIndex <= 0) return
+        items.getOrNull(currentIndex - 1)?.let { prev ->
+            selectedItemId.value = prev.item.id
+        }
+    }
+
+    fun onNextItem() {
+        val currentId = selectedItemId.value ?: return
+        val items = uiState.value.orderedCategoryItems
+        val currentIndex = items.indexOfFirst { it.item.id == currentId }
+        if (currentIndex !in 0 until items.lastIndex) return
+        items.getOrNull(currentIndex + 1)?.let { next ->
+            selectedItemId.value = next.item.id
+        }
     }
 
     fun onToggleMastery(item: KanaItemWithProgress) {

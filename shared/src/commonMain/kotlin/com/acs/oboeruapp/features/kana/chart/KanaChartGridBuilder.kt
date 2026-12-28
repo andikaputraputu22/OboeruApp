@@ -46,4 +46,7 @@ object KanaChartGridBuilder {
                 )
             }
     }
+
+    fun flattenInChartOrder(rows: List<KanaChartRow>): List<KanaItemWithProgress> =
+        rows.flatMap { row -> row.cells.filterNotNull() }
 }

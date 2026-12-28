@@ -23,6 +23,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,8 +33,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
-import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
+import com.acs.oboeruapp.core.designsystem.components.DetailItemStepperRow
+import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.i18n.tr
@@ -47,8 +49,14 @@ import oboeruapp.shared.generated.resources.ic_close
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KanaDetailBottomSheet(
+    itemNumber: Int,
+    totalItems: Int,
     itemWithProgress: KanaItemWithProgress,
+    hasPrevious: Boolean,
+    hasNext: Boolean,
     onDismiss: () -> Unit,
+    onPreviousClick: () -> Unit,
+    onNextClick: () -> Unit,
     onToggleMastery: () -> Unit,
     onPlayCharacter: () -> Unit = {},
     onPlayExample: (String) -> Unit = {},
@@ -56,9 +64,14 @@ fun KanaDetailBottomSheet(
     val colors = OboeruTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val dismissAnimated = rememberAnimatedSheetDismiss(sheetState, onDismiss)
+    val scrollState = rememberScrollState()
     val item = itemWithProgress.item
     val isMastered = itemWithProgress.status == ProgressStatus.MASTERED
     val scriptAccent = if (item.script == KanaScript.HIRAGANA) colors.sky else colors.violet
+
+    LaunchedEffect(item.id) {
+        scrollState.scrollTo(0)
+    }
 
     val (statusLabel, statusColor) = when (itemWithProgress.status) {
         ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
@@ -73,6 +86,11 @@ fun KanaDetailBottomSheet(
     }
 
     val scriptLabel = if (item.script == KanaScript.HIRAGANA) "Hiragana" else "Katakana"
+    val headerLabel = if (totalItems > 0 && itemNumber > 0) {
+        "$scriptLabel · $categoryLabel · $itemNumber/$totalItems"
+    } else {
+        "$scriptLabel · $categoryLabel"
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -82,7 +100,7 @@ fun KanaDetailBottomSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -95,8 +113,8 @@ fun KanaDetailBottomSheet(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "$scriptLabel · $categoryLabel",
-                    fontSize = 15.sp,
+                    text = headerLabel,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -252,7 +270,17 @@ fun KanaDetailBottomSheet(
                 )
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(18.dp))
+
+            if (totalItems > 1) {
+                DetailItemStepperRow(
+                    hasPrevious = hasPrevious,
+                    hasNext = hasNext,
+                    onPreviousClick = onPreviousClick,
+                    onNextClick = onNextClick,
+                )
+                Spacer(Modifier.height(10.dp))
+            }
 
             // Toggle Mastery Button
             Box(
