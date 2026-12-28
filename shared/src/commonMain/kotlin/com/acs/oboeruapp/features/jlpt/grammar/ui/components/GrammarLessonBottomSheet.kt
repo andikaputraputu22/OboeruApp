@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
+import com.acs.oboeruapp.core.designsystem.components.DetailItemAnimatedContent
 import com.acs.oboeruapp.core.designsystem.components.DetailItemStepperRow
 import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
@@ -71,12 +72,6 @@ fun GrammarLessonBottomSheet(
 
     LaunchedEffect(item.id) {
         scrollState.scrollTo(0)
-    }
-
-    val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
-        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
-        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     val headerLabel = if (unitNumber != null && totalLessons > 0) {
@@ -136,182 +131,202 @@ fun GrammarLessonBottomSheet(
                     .padding(top = 4.dp, bottom = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                // Hero Grammar Pattern Card
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
-                        .border(
-                            width = 1.dp,
-                            color = statusColor.copy(alpha = if (isMastered) 0.35f else 0.16f),
-                            shape = RoundedCornerShape(24.dp),
-                        )
-                        .padding(vertical = 20.dp, horizontal = 20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text = item.pattern,
-                        fontSize = if (item.pattern.length > 14) 22.sp else 27.sp,
-                        lineHeight = 32.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = accentColor,
-                        textAlign = TextAlign.Center,
-                    )
-
-                    Spacer(Modifier.height(6.dp))
-
-                    Text(
-                        text = item.title,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center,
-                    )
-
-                    Spacer(Modifier.height(4.dp))
-
-                    Text(
-                        text = item.shortMeaning,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
-
-                    Spacer(Modifier.height(12.dp))
-
-                    Box(
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .background(statusColor.copy(alpha = 0.14f))
-                            .border(1.dp, statusColor.copy(alpha = 0.30f), CircleShape)
-                            .padding(horizontal = 12.dp, vertical = 5.dp),
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(6.dp)
-                                    .clip(CircleShape)
-                                    .background(statusColor),
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Text(
-                                text = statusLabel,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = statusColor,
-                            )
-                        }
+                DetailItemAnimatedContent(
+                    itemKey = item.id,
+                    itemOrder = lessonNumber,
+                    item = itemWithProgress,
+                    modifier = Modifier.fillMaxWidth(),
+                ) { displayed ->
+                    val displayedItem = displayed.item
+                    val displayedMastered = displayed.status == ProgressStatus.MASTERED
+                    val (statusLabel, statusColor) = when (displayed.status) {
+                        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+                        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+                        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
                     }
-                }
-
-                Spacer(Modifier.height(14.dp))
-
-                // Formation Card
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(accentColor.copy(alpha = if (colors.isDark) 0.10f else 0.08f))
-                        .border(1.dp, accentColor.copy(alpha = 0.28f), RoundedCornerShape(18.dp))
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
-                ) {
-                    Text(
-                        text = tr("FORMATION", "POLA PEMBENTUKAN"),
-                        fontSize = 10.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 1.sp,
-                        color = accentColor,
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = item.formation,
-                        fontSize = 14.5.sp,
-                        lineHeight = 21.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-
-                Spacer(Modifier.height(12.dp))
-
-                // Explanation Card
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-                        .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
-                ) {
-                    Text(
-                        text = tr("HOW TO USE", "CARA PENGGUNAAN"),
-                        fontSize = 10.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 1.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.80f),
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = item.explanation,
-                        fontSize = 13.5.sp,
-                        lineHeight = 20.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.90f),
-                    )
-                }
-
-                if (item.examples.isNotEmpty()) {
-                    Spacer(Modifier.height(12.dp))
 
                     Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-                            .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Text(
-                            text = tr("EXAMPLE SENTENCES", "CONTOH KALIMAT"),
-                            fontSize = 10.5.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.80f),
-                        )
-
-                        item.examples.forEachIndexed { index, example ->
-                            if (index > 0) {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(1.dp)
-                                        .background(colors.divider),
+                        // Hero Grammar Pattern Card
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
+                                .border(
+                                    width = 1.dp,
+                                    color = statusColor.copy(alpha = if (displayedMastered) 0.35f else 0.16f),
+                                    shape = RoundedCornerShape(24.dp),
                                 )
+                                .padding(vertical = 20.dp, horizontal = 20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text(
+                                text = displayedItem.pattern,
+                                fontSize = if (displayedItem.pattern.length > 14) 22.sp else 27.sp,
+                                lineHeight = 32.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = accentColor,
+                                textAlign = TextAlign.Center,
+                            )
+
+                            Spacer(Modifier.height(6.dp))
+
+                            Text(
+                                text = displayedItem.title,
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Center,
+                            )
+
+                            Spacer(Modifier.height(4.dp))
+
+                            Text(
+                                text = displayedItem.shortMeaning,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                            )
+
+                            Spacer(Modifier.height(12.dp))
+
+                            Box(
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .background(statusColor.copy(alpha = 0.14f))
+                                    .border(1.dp, statusColor.copy(alpha = 0.30f), CircleShape)
+                                    .padding(horizontal = 12.dp, vertical = 5.dp),
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(6.dp)
+                                            .clip(CircleShape)
+                                            .background(statusColor),
+                                    )
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(
+                                        text = statusLabel,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = statusColor,
+                                    )
+                                }
                             }
-                            GrammarExampleSentenceRow(
-                                example = example,
-                                showFurigana = showFurigana,
-                                accentColor = accentColor,
-                                onPlayAudio = { onPlayExample(example.jp) },
+                        }
+
+                        Spacer(Modifier.height(14.dp))
+
+                        // Formation Card
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(accentColor.copy(alpha = if (colors.isDark) 0.10f else 0.08f))
+                                .border(1.dp, accentColor.copy(alpha = 0.28f), RoundedCornerShape(18.dp))
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                        ) {
+                            Text(
+                                text = tr("FORMATION", "POLA PEMBENTUKAN"),
+                                fontSize = 10.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                letterSpacing = 1.sp,
+                                color = accentColor,
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = displayedItem.formation,
+                                fontSize = 14.5.sp,
+                                lineHeight = 21.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+
+                        Spacer(Modifier.height(12.dp))
+
+                        // Explanation Card
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                                .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                        ) {
+                            Text(
+                                text = tr("HOW TO USE", "CARA PENGGUNAAN"),
+                                fontSize = 10.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                letterSpacing = 1.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.80f),
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = displayedItem.explanation,
+                                fontSize = 13.5.sp,
+                                lineHeight = 20.sp,
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.90f),
+                            )
+                        }
+
+                        if (displayedItem.examples.isNotEmpty()) {
+                            Spacer(Modifier.height(12.dp))
+
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                                    .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
+                                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                Text(
+                                    text = tr("EXAMPLE SENTENCES", "CONTOH KALIMAT"),
+                                    fontSize = 10.5.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    letterSpacing = 1.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.80f),
+                                )
+
+                                displayedItem.examples.forEachIndexed { index, example ->
+                                    if (index > 0) {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(1.dp)
+                                                .background(colors.divider),
+                                        )
+                                    }
+                                    GrammarExampleSentenceRow(
+                                        example = example,
+                                        showFurigana = showFurigana,
+                                        accentColor = accentColor,
+                                        onPlayAudio = { onPlayExample(example.jp) },
+                                    )
+                                }
+                            }
+                        }
+
+                        if (displayed.correctCount > 0 || displayed.wrongCount > 0) {
+                            Spacer(Modifier.height(12.dp))
+
+                            Text(
+                                text = tr(
+                                    "Practice history · ${displayed.correctCount} correct · ${displayed.wrongCount} missed",
+                                    "Riwayat latihan · ${displayed.correctCount} benar · ${displayed.wrongCount} salah",
+                                ),
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
                             )
                         }
                     }
-                }
-
-                if (itemWithProgress.correctCount > 0 || itemWithProgress.wrongCount > 0) {
-                    Spacer(Modifier.height(12.dp))
-
-                    Text(
-                        text = tr(
-                            "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
-                            "Riwayat latihan · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
-                        ),
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
                 }
             }
 

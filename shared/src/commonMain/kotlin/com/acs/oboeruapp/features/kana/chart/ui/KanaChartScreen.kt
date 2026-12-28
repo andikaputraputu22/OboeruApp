@@ -229,6 +229,7 @@ private fun KanaChartScreenContent(
                 KanaGridRow(
                     row = row,
                     onCharacterClick = onCharacterClick,
+                    modifier = Modifier.animateItem(),
                 )
             }
         }
@@ -381,9 +382,10 @@ private fun CategoryChipRow(
 private fun KanaGridRow(
     row: KanaChartRow,
     onCharacterClick: (KanaItemWithProgress) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         row.cells.forEach { cell ->

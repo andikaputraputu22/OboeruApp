@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
+import com.acs.oboeruapp.core.designsystem.components.DetailItemAnimatedContent
 import com.acs.oboeruapp.core.designsystem.components.DetailItemStepperRow
 import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
@@ -74,12 +75,6 @@ fun VocabDetailBottomSheet(
 
     LaunchedEffect(item.id) {
         scrollState.scrollTo(0)
-    }
-
-    val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
-        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
-        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     val headerLabel = if (unitNumber != null && totalItems > 0) {
@@ -137,190 +132,210 @@ fun VocabDetailBottomSheet(
                     .padding(top = 4.dp, bottom = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                // Hero Vocabulary Card
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
-                        .border(
-                            width = 1.dp,
-                            color = statusColor.copy(alpha = if (isMastered) 0.35f else 0.14f),
-                            shape = RoundedCornerShape(24.dp),
-                        )
-                        .padding(vertical = 22.dp, horizontal = 20.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        FuriganaWordText(
-                            word = item.word,
-                            reading = item.reading,
-                            showFurigana = showFurigana,
-                            wordFontSize = if (item.word.length > 5) 30.sp else 38.sp,
-                            readingFontSize = 14.sp,
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            maxLines = 2,
-                        )
+                DetailItemAnimatedContent(
+                    itemKey = item.id,
+                    itemOrder = itemNumber,
+                    item = itemWithProgress,
+                    modifier = Modifier.fillMaxWidth(),
+                ) { displayed ->
+                    val displayedItem = displayed.item
+                    val displayedMastered = displayed.status == ProgressStatus.MASTERED
+                    val (statusLabel, statusColor) = when (displayed.status) {
+                        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+                        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+                        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
+                    }
 
-                        Spacer(Modifier.height(8.dp))
-
-                        Text(
-                            text = item.meaning,
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            textAlign = TextAlign.Center,
-                        )
-
-                        Spacer(Modifier.height(12.dp))
-
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                            itemVerticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(CircleShape)
-                                    .background(accentColor.copy(alpha = 0.16f))
-                                    .padding(horizontal = 12.dp, vertical = 5.dp),
-                            ) {
-                                Text(
-                                    text = item.romaji,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = accentColor,
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        // Hero Vocabulary Card
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
+                                .border(
+                                    width = 1.dp,
+                                    color = statusColor.copy(alpha = if (displayedMastered) 0.35f else 0.14f),
+                                    shape = RoundedCornerShape(24.dp),
                                 )
-                            }
+                                .padding(vertical = 22.dp, horizontal = 20.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                FuriganaWordText(
+                                    word = displayedItem.word,
+                                    reading = displayedItem.reading,
+                                    showFurigana = showFurigana,
+                                    wordFontSize = if (displayedItem.word.length > 5) 30.sp else 38.sp,
+                                    readingFontSize = 14.sp,
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    maxLines = 2,
+                                )
 
-                            if (item.partOfSpeech.isNotBlank()) {
-                                Box(
-                                    modifier = Modifier
-                                        .clip(CircleShape)
-                                        .background(colors.subtleFill)
-                                        .border(1.dp, colors.cardBorder, CircleShape)
-                                        .padding(horizontal = 11.dp, vertical = 5.dp),
+                                Spacer(Modifier.height(8.dp))
+
+                                Text(
+                                    text = displayedItem.meaning,
+                                    fontSize = 17.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    textAlign = TextAlign.Center,
+                                )
+
+                                Spacer(Modifier.height(12.dp))
+
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    itemVerticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    Text(
-                                        text = item.partOfSpeech,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
-
-                            Box(
-                                modifier = Modifier
-                                    .clip(CircleShape)
-                                    .background(statusColor.copy(alpha = 0.14f))
-                                    .border(1.dp, statusColor.copy(alpha = 0.30f), CircleShape)
-                                    .padding(horizontal = 12.dp, vertical = 5.dp),
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
                                     Box(
                                         modifier = Modifier
-                                            .size(6.dp)
                                             .clip(CircleShape)
-                                            .background(statusColor),
-                                    )
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(
-                                        text = statusLabel,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = statusColor,
-                                    )
+                                            .background(accentColor.copy(alpha = 0.16f))
+                                            .padding(horizontal = 12.dp, vertical = 5.dp),
+                                    ) {
+                                        Text(
+                                            text = displayedItem.romaji,
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = accentColor,
+                                        )
+                                    }
+
+                                    if (displayedItem.partOfSpeech.isNotBlank()) {
+                                        Box(
+                                            modifier = Modifier
+                                                .clip(CircleShape)
+                                                .background(colors.subtleFill)
+                                                .border(1.dp, colors.cardBorder, CircleShape)
+                                                .padding(horizontal = 11.dp, vertical = 5.dp),
+                                        ) {
+                                            Text(
+                                                text = displayedItem.partOfSpeech,
+                                                fontSize = 12.sp,
+                                                fontWeight = FontWeight.Medium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                    }
+
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(CircleShape)
+                                            .background(statusColor.copy(alpha = 0.14f))
+                                            .border(1.dp, statusColor.copy(alpha = 0.30f), CircleShape)
+                                            .padding(horizontal = 12.dp, vertical = 5.dp),
+                                    ) {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(6.dp)
+                                                    .clip(CircleShape)
+                                                    .background(statusColor),
+                                            )
+                                            Spacer(Modifier.width(6.dp))
+                                            Text(
+                                                text = statusLabel,
+                                                fontSize = 12.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = statusColor,
+                                            )
+                                        }
+                                    }
                                 }
+
+                                Spacer(Modifier.height(14.dp))
+
+                                AudioPillButton(
+                                    label = tr("Listen", "Dengarkan"),
+                                    onClick = onPlayWord,
+                                    accentColor = accentColor,
+                                )
                             }
                         }
 
-                        Spacer(Modifier.height(14.dp))
+                        if (!displayedItem.exampleJp.isNullOrBlank()) {
+                            Spacer(Modifier.height(14.dp))
 
-                        AudioPillButton(
-                            label = tr("Listen", "Dengarkan"),
-                            onClick = onPlayWord,
-                            accentColor = accentColor,
-                        )
-                    }
-                }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                                    .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
+                                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = tr("EXAMPLE SENTENCE", "CONTOH KALIMAT"),
+                                        fontSize = 10.5.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        letterSpacing = 1.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.80f),
+                                    )
+                                    Spacer(Modifier.height(6.dp))
+                                    FuriganaSentenceText(
+                                        text = displayedItem.exampleJp,
+                                        reading = displayedItem.exampleReading.orEmpty(),
+                                        showFurigana = showFurigana,
+                                        fontSize = 16.sp,
+                                        lineHeight = 22.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        furiganaFontSize = 9.5.sp,
+                                        verticalSpacing = 4.dp,
+                                    )
+                                    if (!displayedItem.exampleRomaji.isNullOrBlank()) {
+                                        Spacer(Modifier.height(3.dp))
+                                        Text(
+                                            text = displayedItem.exampleRomaji,
+                                            fontSize = 12.sp,
+                                            lineHeight = 17.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
+                                        )
+                                    }
+                                    if (!displayedItem.exampleEn.isNullOrBlank()) {
+                                        Spacer(Modifier.height(4.dp))
+                                        Text(
+                                            text = displayedItem.exampleEn,
+                                            fontSize = 13.sp,
+                                            lineHeight = 18.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
+                                        )
+                                    }
+                                }
 
-                if (!item.exampleJp.isNullOrBlank()) {
-                    Spacer(Modifier.height(14.dp))
+                                Spacer(Modifier.width(12.dp))
 
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-                            .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                                AudioIconButton(
+                                    onClick = { onPlayExample(displayedItem.exampleJp) },
+                                    accentColor = accentColor,
+                                    size = 40.dp,
+                                    iconSize = 19.dp,
+                                    contentDescription = tr("Play example sentence", "Putar contoh kalimat"),
+                                )
+                            }
+                        }
+
+                        if (displayed.correctCount > 0 || displayed.wrongCount > 0) {
+                            Spacer(Modifier.height(12.dp))
+
                             Text(
-                                text = tr("EXAMPLE SENTENCE", "CONTOH KALIMAT"),
-                                fontSize = 10.5.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                letterSpacing = 1.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.80f),
+                                text = tr(
+                                    "Practice history · ${displayed.correctCount} correct · ${displayed.wrongCount} missed",
+                                    "Riwayat latihan · ${displayed.correctCount} benar · ${displayed.wrongCount} salah",
+                                ),
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
                             )
-                            Spacer(Modifier.height(6.dp))
-                            FuriganaSentenceText(
-                                text = item.exampleJp,
-                                reading = item.exampleReading.orEmpty(),
-                                showFurigana = showFurigana,
-                                fontSize = 16.sp,
-                                lineHeight = 22.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                furiganaFontSize = 9.5.sp,
-                                verticalSpacing = 4.dp,
-                            )
-                            if (!item.exampleRomaji.isNullOrBlank()) {
-                                Spacer(Modifier.height(3.dp))
-                                Text(
-                                    text = item.exampleRomaji,
-                                    fontSize = 12.sp,
-                                    lineHeight = 17.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
-                                )
-                            }
-                            if (!item.exampleEn.isNullOrBlank()) {
-                                Spacer(Modifier.height(4.dp))
-                                Text(
-                                    text = item.exampleEn,
-                                    fontSize = 13.sp,
-                                    lineHeight = 18.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
-                                )
-                            }
                         }
-
-                        Spacer(Modifier.width(12.dp))
-
-                        AudioIconButton(
-                            onClick = { onPlayExample(item.exampleJp) },
-                            accentColor = accentColor,
-                            size = 40.dp,
-                            iconSize = 19.dp,
-                            contentDescription = tr("Play example sentence", "Putar contoh kalimat"),
-                        )
                     }
-                }
-
-                if (itemWithProgress.correctCount > 0 || itemWithProgress.wrongCount > 0) {
-                    Spacer(Modifier.height(12.dp))
-
-                    Text(
-                        text = tr(
-                            "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
-                            "Riwayat latihan · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
-                        ),
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
                 }
             }
 

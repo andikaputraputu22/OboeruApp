@@ -57,6 +57,7 @@ import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.AudioHeroButton
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.components.QuizContinueActionSlot
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.i18n.tr
@@ -396,43 +397,13 @@ private fun KanaQuizScreenContent(
                     Spacer(Modifier.height(14.dp))
 
                     // Fixed-height bottom action slot (zero vertical layout jump)
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .height(54.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (uiState.hasAnsweredCurrent) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(54.dp)
-                                    .clip(CircleShape)
-                                    .background(colors.ctaBackground)
-                                    .clickable(onClick = onNextQuestion),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(
-                                    text = if (uiState.isLastQuestion) {
-                                        tr("View Summary", "Lihat Ringkasan")
-                                    } else {
-                                        tr("Continue", "Lanjut")
-                                    },
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = colors.ctaContent,
-                                )
-                            }
-                        } else {
-                            Text(
-                                text = tr("Select the matching answer above", "Pilih jawaban yang tepat di atas"),
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                            )
-                        }
-                    }
+                    QuizContinueActionSlot(
+                        hasAnswered = uiState.hasAnsweredCurrent,
+                        isLastQuestion = uiState.isLastQuestion,
+                        onContinueClick = onNextQuestion,
+                        height = 54.dp,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
                 }
             }
         }

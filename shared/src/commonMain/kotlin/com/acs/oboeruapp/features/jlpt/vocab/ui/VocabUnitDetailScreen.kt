@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -46,6 +46,8 @@ import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.modifier.rememberListEntranceTracker
+import com.acs.oboeruapp.core.designsystem.modifier.staggeredEntrance
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.i18n.tr
@@ -156,6 +158,7 @@ private fun VocabUnitDetailScreenContent(
 
     val colors = OboeruTheme.colors
     val accentColor = colors.sky
+    val entranceTracker = rememberListEntranceTracker()
     val unitTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: tr("Vocabulary", "Kosakata")
 
     LazyColumn(
@@ -236,6 +239,7 @@ private fun VocabUnitDetailScreenContent(
                     }
                     Box(
                         modifier = Modifier
+                            .animateItem()
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(20.dp))
                             .background(MaterialTheme.colorScheme.surface)
@@ -253,10 +257,10 @@ private fun VocabUnitDetailScreenContent(
                     }
                 }
             } else {
-                items(
+                itemsIndexed(
                     items = uiState.filteredItems,
-                    key = { it.item.id },
-                ) { itemWithProgress ->
+                    key = { _, it -> it.item.id },
+                ) { index, itemWithProgress ->
                     VocabWordRowCard(
                         itemWithProgress = itemWithProgress,
                         showFurigana = uiState.showFurigana,
@@ -266,6 +270,9 @@ private fun VocabUnitDetailScreenContent(
                             val spokenText = itemWithProgress.item.reading.ifBlank { itemWithProgress.item.word }
                             onPlayAudio(spokenText)
                         },
+                        modifier = Modifier
+                            .animateItem()
+                            .staggeredEntrance(entranceTracker, itemWithProgress.item.id, index),
                     )
                 }
             }
@@ -415,6 +422,7 @@ private fun VocabWordRowCard(
     accentColor: Color,
     onClick: () -> Unit,
     onPlayAudio: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = OboeruTheme.colors
     val item = itemWithProgress.item
@@ -427,7 +435,7 @@ private fun VocabWordRowCard(
     }
 
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(shape)
             .background(MaterialTheme.colorScheme.surface)

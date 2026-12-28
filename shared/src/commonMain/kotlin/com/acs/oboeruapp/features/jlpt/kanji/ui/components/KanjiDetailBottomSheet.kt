@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
+import com.acs.oboeruapp.core.designsystem.components.DetailItemAnimatedContent
 import com.acs.oboeruapp.core.designsystem.components.DetailItemStepperRow
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
@@ -81,12 +82,6 @@ fun KanjiDetailBottomSheet(
         scrollState.scrollTo(0)
     }
 
-    val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
-        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
-        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
-    }
-
     val headerLabel = if (unitNumber != null && totalItems > 0) {
         tr(
             "Unit $unitNumber · Kanji $itemNumber of $totalItems",
@@ -99,12 +94,6 @@ fun KanjiDetailBottomSheet(
         )
     } else {
         "${item.level.displayLabel} Kanji"
-    }
-
-    val strokeText = if (item.strokeCount == 1) {
-        tr("1 stroke", "1 goresan")
-    } else {
-        tr("${item.strokeCount} strokes", "${item.strokeCount} goresan")
     }
 
     ModalBottomSheet(
@@ -148,213 +137,238 @@ fun KanjiDetailBottomSheet(
                     .padding(top = 4.dp, bottom = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                // Hero Kanji Card
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
-                        .border(
-                            width = 1.dp,
-                            color = statusColor.copy(alpha = if (isMastered) 0.35f else 0.16f),
-                            shape = RoundedCornerShape(24.dp),
-                        )
-                        .padding(vertical = 20.dp, horizontal = 20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    // Genkouyoushi-style Kanji square with subtle crosshair guides
-                    val boxShape = RoundedCornerShape(20.dp)
-                    val guideColor = colors.cardBorderStrong
-                    val dashEffect = remember { PathEffect.dashPathEffect(floatArrayOf(6f, 6f), 0f) }
-                    Box(
-                        modifier = Modifier
-                            .size(104.dp)
-                            .clip(boxShape)
-                            .background(MaterialTheme.colorScheme.surface)
-                            .border(1.dp, accentColor.copy(alpha = 0.32f), boxShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Canvas(modifier = Modifier.fillMaxSize()) {
-                            drawLine(
-                                color = guideColor,
-                                start = Offset(size.width / 2f, 0f),
-                                end = Offset(size.width / 2f, size.height),
-                                strokeWidth = 1f,
-                                pathEffect = dashEffect,
-                            )
-                            drawLine(
-                                color = guideColor,
-                                start = Offset(0f, size.height / 2f),
-                                end = Offset(size.width, size.height / 2f),
-                                strokeWidth = 1f,
-                                pathEffect = dashEffect,
-                            )
-                        }
-
-                        Text(
-                            text = item.character,
-                            fontSize = 60.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            textAlign = TextAlign.Center,
-                        )
+                DetailItemAnimatedContent(
+                    itemKey = item.id,
+                    itemOrder = itemNumber,
+                    item = itemWithProgress,
+                    modifier = Modifier.fillMaxWidth(),
+                ) { displayed ->
+                    val displayedItem = displayed.item
+                    val displayedMastered = displayed.status == ProgressStatus.MASTERED
+                    val (statusLabel, statusColor) = when (displayed.status) {
+                        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+                        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+                        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
                     }
-
-                    Spacer(Modifier.height(12.dp))
-
-                    Text(
-                        text = item.meaning,
-                        fontSize = 19.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center,
-                    )
-
-                    Spacer(Modifier.height(10.dp))
-
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(accentColor.copy(alpha = 0.16f))
-                                .padding(horizontal = 12.dp, vertical = 5.dp),
-                        ) {
-                            Text(
-                                text = strokeText,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = accentColor,
-                            )
-                        }
-
-                        Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(statusColor.copy(alpha = 0.14f))
-                                .border(1.dp, statusColor.copy(alpha = 0.30f), CircleShape)
-                                .padding(horizontal = 12.dp, vertical = 5.dp),
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(6.dp)
-                                        .clip(CircleShape)
-                                        .background(statusColor),
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Text(
-                                    text = statusLabel,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = statusColor,
-                                )
-                            }
-                        }
+                    val strokeText = if (displayedItem.strokeCount == 1) {
+                        tr("1 stroke", "1 goresan")
+                    } else {
+                        tr("${displayedItem.strokeCount} strokes", "${displayedItem.strokeCount} goresan")
                     }
-
-                    if (!item.radicalHint.isNullOrBlank()) {
-                        Spacer(Modifier.height(12.dp))
-                        Text(
-                            text = tr("Hint · ${item.radicalHint}", "Petunjuk · ${item.radicalHint}"),
-                            fontSize = 12.5.sp,
-                            lineHeight = 18.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                }
-
-                Spacer(Modifier.height(14.dp))
-
-                // On'yomi & Kun'yomi Readings Card
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-                        .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    ReadingGroupRow(
-                        title = "ON'YOMI",
-                        subtitle = tr("Compound reading", "Bacaan majemuk"),
-                        readings = item.onyomi,
-                        accentColor = colors.violet,
-                    )
-
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(1.dp)
-                            .background(colors.divider),
-                    )
-
-                    ReadingGroupRow(
-                        title = "KUN'YOMI",
-                        subtitle = tr("Native reading", "Bacaan asli Jepang"),
-                        readings = item.kunyomi,
-                        accentColor = colors.sky,
-                    )
-                }
-
-                if (item.examples.isNotEmpty()) {
-                    Spacer(Modifier.height(14.dp))
 
                     Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-                            .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Text(
-                            text = tr("EXAMPLE WORDS", "CONTOH KATA"),
-                            fontSize = 10.5.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.80f),
-                        )
+                        // Hero Kanji Card
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
+                                .border(
+                                    width = 1.dp,
+                                    color = statusColor.copy(alpha = if (displayedMastered) 0.35f else 0.16f),
+                                    shape = RoundedCornerShape(24.dp),
+                                )
+                                .padding(vertical = 20.dp, horizontal = 20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            // Genkouyoushi-style Kanji square with subtle crosshair guides
+                            val boxShape = RoundedCornerShape(20.dp)
+                            val guideColor = colors.cardBorderStrong
+                            val dashEffect = remember { PathEffect.dashPathEffect(floatArrayOf(6f, 6f), 0f) }
+                            Box(
+                                modifier = Modifier
+                                    .size(104.dp)
+                                    .clip(boxShape)
+                                    .background(MaterialTheme.colorScheme.surface)
+                                    .border(1.dp, accentColor.copy(alpha = 0.32f), boxShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Canvas(modifier = Modifier.fillMaxSize()) {
+                                    drawLine(
+                                        color = guideColor,
+                                        start = Offset(size.width / 2f, 0f),
+                                        end = Offset(size.width / 2f, size.height),
+                                        strokeWidth = 1f,
+                                        pathEffect = dashEffect,
+                                    )
+                                    drawLine(
+                                        color = guideColor,
+                                        start = Offset(0f, size.height / 2f),
+                                        end = Offset(size.width, size.height / 2f),
+                                        strokeWidth = 1f,
+                                        pathEffect = dashEffect,
+                                    )
+                                }
 
-                        item.examples.forEachIndexed { index, example ->
-                            if (index > 0) {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(1.dp)
-                                        .background(colors.divider),
+                                Text(
+                                    text = displayedItem.character,
+                                    fontSize = 60.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    textAlign = TextAlign.Center,
                                 )
                             }
-                            KanjiExampleWordRow(
-                                example = example,
-                                showFurigana = showFurigana,
-                                accentColor = accentColor,
-                                onPlayAudio = {
-                                    val spoken = example.reading.ifBlank { example.word }
-                                    onPlayExample(spoken)
-                                },
+
+                            Spacer(Modifier.height(12.dp))
+
+                            Text(
+                                text = displayedItem.meaning,
+                                fontSize = 19.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Center,
+                            )
+
+                            Spacer(Modifier.height(10.dp))
+
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(CircleShape)
+                                        .background(accentColor.copy(alpha = 0.16f))
+                                        .padding(horizontal = 12.dp, vertical = 5.dp),
+                                ) {
+                                    Text(
+                                        text = strokeText,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = accentColor,
+                                    )
+                                }
+
+                                Box(
+                                    modifier = Modifier
+                                        .clip(CircleShape)
+                                        .background(statusColor.copy(alpha = 0.14f))
+                                        .border(1.dp, statusColor.copy(alpha = 0.30f), CircleShape)
+                                        .padding(horizontal = 12.dp, vertical = 5.dp),
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(6.dp)
+                                                .clip(CircleShape)
+                                                .background(statusColor),
+                                        )
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(
+                                            text = statusLabel,
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = statusColor,
+                                        )
+                                    }
+                                }
+                            }
+
+                            if (!displayedItem.radicalHint.isNullOrBlank()) {
+                                Spacer(Modifier.height(12.dp))
+                                Text(
+                                    text = tr("Hint · ${displayedItem.radicalHint}", "Petunjuk · ${displayedItem.radicalHint}"),
+                                    fontSize = 12.5.sp,
+                                    lineHeight = 18.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        }
+
+                        Spacer(Modifier.height(14.dp))
+
+                        // On'yomi & Kun'yomi Readings Card
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                                .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            ReadingGroupRow(
+                                title = "ON'YOMI",
+                                subtitle = tr("Compound reading", "Bacaan majemuk"),
+                                readings = displayedItem.onyomi,
+                                accentColor = colors.violet,
+                            )
+
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(1.dp)
+                                    .background(colors.divider),
+                            )
+
+                            ReadingGroupRow(
+                                title = "KUN'YOMI",
+                                subtitle = tr("Native reading", "Bacaan asli Jepang"),
+                                readings = displayedItem.kunyomi,
+                                accentColor = colors.sky,
+                            )
+                        }
+
+                        if (displayedItem.examples.isNotEmpty()) {
+                            Spacer(Modifier.height(14.dp))
+
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                                    .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
+                                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                Text(
+                                    text = tr("EXAMPLE WORDS", "CONTOH KATA"),
+                                    fontSize = 10.5.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    letterSpacing = 1.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.80f),
+                                )
+
+                                displayedItem.examples.forEachIndexed { index, example ->
+                                    if (index > 0) {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(1.dp)
+                                                .background(colors.divider),
+                                        )
+                                    }
+                                    KanjiExampleWordRow(
+                                        example = example,
+                                        showFurigana = showFurigana,
+                                        accentColor = accentColor,
+                                        onPlayAudio = {
+                                            val spoken = example.reading.ifBlank { example.word }
+                                            onPlayExample(spoken)
+                                        },
+                                    )
+                                }
+                            }
+                        }
+
+                        if (displayed.correctCount > 0 || displayed.wrongCount > 0) {
+                            Spacer(Modifier.height(12.dp))
+
+                            Text(
+                                text = tr(
+                                    "Practice history · ${displayed.correctCount} correct · ${displayed.wrongCount} missed",
+                                    "Riwayat latihan · ${displayed.correctCount} benar · ${displayed.wrongCount} salah",
+                                ),
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
                             )
                         }
                     }
-                }
-
-                if (itemWithProgress.correctCount > 0 || itemWithProgress.wrongCount > 0) {
-                    Spacer(Modifier.height(12.dp))
-
-                    Text(
-                        text = tr(
-                            "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
-                            "Riwayat latihan · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
-                        ),
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
                 }
             }
 

@@ -1,10 +1,13 @@
 package com.acs.oboeruapp
 
 import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -178,7 +181,17 @@ private fun OboeruNavContent(
 
     Scaffold(
         bottomBar = {
-            if (showBottomNav) {
+            AnimatedVisibility(
+                visible = showBottomNav,
+                enter = slideInVertically(
+                    animationSpec = tween(durationMillis = 240, easing = FastOutSlowInEasing),
+                    initialOffsetY = { it / 2 },
+                ) + fadeIn(animationSpec = tween(durationMillis = 180)),
+                exit = slideOutVertically(
+                    animationSpec = tween(durationMillis = 190, easing = FastOutSlowInEasing),
+                    targetOffsetY = { it / 2 },
+                ) + fadeOut(animationSpec = tween(durationMillis = 140)),
+            ) {
                 AppBottomNavigationBar(
                     navController = navController,
                     onAddClick = {
@@ -192,6 +205,10 @@ private fun OboeruNavContent(
         NavHost(
             navController = navController,
             startDestination = startDestination,
+            enterTransition = { fadeIn(animationSpec = tween(durationMillis = 190, easing = FastOutSlowInEasing)) },
+            exitTransition = { fadeOut(animationSpec = tween(durationMillis = 150)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(durationMillis = 190, easing = FastOutSlowInEasing)) },
+            popExitTransition = { fadeOut(animationSpec = tween(durationMillis = 150)) },
             modifier = Modifier.padding(
                 start = innerPadding.calculateStartPadding(layoutDirection),
                 top = 0.dp,
@@ -203,8 +220,8 @@ private fun OboeruNavContent(
                 exitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) {
                 OnboardingScreen(
@@ -226,11 +243,11 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 exitTransition = {
-                    fadeOut(animationSpec = tween(300))
+                    fadeOut(animationSpec = tween(220))
                 }
             ) {
                 val navigateToHome = {
@@ -267,9 +284,9 @@ private fun OboeruNavContent(
                     if (isPushingDetail) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             targetOffset = { it / 3 }
-                        ) + fadeOut(animationSpec = tween(300))
+                        ) + fadeOut(animationSpec = tween(220))
                     } else null
                 },
                 popEnterTransition = {
@@ -289,9 +306,9 @@ private fun OboeruNavContent(
                     if (isPoppingDetail) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             initialOffset = { it / 3 }
-                        ) + fadeIn(animationSpec = tween(300))
+                        ) + fadeIn(animationSpec = tween(220))
                     } else null
                 }
             ) {
@@ -449,9 +466,9 @@ private fun OboeruNavContent(
                     if (isPushingDetail) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             targetOffset = { it / 3 }
-                        ) + fadeOut(animationSpec = tween(300))
+                        ) + fadeOut(animationSpec = tween(220))
                     } else null
                 },
                 popEnterTransition = {
@@ -465,9 +482,9 @@ private fun OboeruNavContent(
                     if (isPoppingDetail) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             initialOffset = { it / 3 }
-                        ) + fadeIn(animationSpec = tween(300))
+                        ) + fadeIn(animationSpec = tween(220))
                     } else null
                 }
             ) {
@@ -539,14 +556,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) {
                 ProfileScreen(
@@ -562,14 +579,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.KanaChart>()
@@ -589,14 +606,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.KanaFlashcard>()
@@ -617,14 +634,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.KanaQuiz>()
@@ -645,14 +662,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.ReviewSession>()
@@ -672,8 +689,8 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 exitTransition = {
                     val isPushingUnit = targetState.destination.hasRoute(Screen.VocabUnitDetail::class) ||
@@ -683,9 +700,9 @@ private fun OboeruNavContent(
                     if (isPushingUnit) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             targetOffset = { it / 3 }
-                        ) + fadeOut(animationSpec = tween(300))
+                        ) + fadeOut(animationSpec = tween(220))
                     } else null
                 },
                 popEnterTransition = {
@@ -696,16 +713,16 @@ private fun OboeruNavContent(
                     if (isPoppingUnit) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             initialOffset = { it / 3 }
-                        ) + fadeIn(animationSpec = tween(300))
+                        ) + fadeIn(animationSpec = tween(220))
                     } else null
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.JlptModuleUnits>()
@@ -767,8 +784,8 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 exitTransition = {
                     val isPushingPractice = targetState.destination.hasRoute(Screen.VocabFlashcard::class) ||
@@ -776,9 +793,9 @@ private fun OboeruNavContent(
                     if (isPushingPractice) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             targetOffset = { it / 3 }
-                        ) + fadeOut(animationSpec = tween(300))
+                        ) + fadeOut(animationSpec = tween(220))
                     } else null
                 },
                 popEnterTransition = {
@@ -787,16 +804,16 @@ private fun OboeruNavContent(
                     if (isPoppingPractice) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             initialOffset = { it / 3 }
-                        ) + fadeIn(animationSpec = tween(300))
+                        ) + fadeIn(animationSpec = tween(220))
                     } else null
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.VocabUnitDetail>()
@@ -826,14 +843,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.VocabFlashcard>()
@@ -853,14 +870,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.VocabQuiz>()
@@ -880,8 +897,8 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 exitTransition = {
                     val isPushingPractice = targetState.destination.hasRoute(Screen.KanjiFlashcard::class) ||
@@ -889,9 +906,9 @@ private fun OboeruNavContent(
                     if (isPushingPractice) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             targetOffset = { it / 3 }
-                        ) + fadeOut(animationSpec = tween(300))
+                        ) + fadeOut(animationSpec = tween(220))
                     } else null
                 },
                 popEnterTransition = {
@@ -900,16 +917,16 @@ private fun OboeruNavContent(
                     if (isPoppingPractice) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             initialOffset = { it / 3 }
-                        ) + fadeIn(animationSpec = tween(300))
+                        ) + fadeIn(animationSpec = tween(220))
                     } else null
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.KanjiUnitDetail>()
@@ -939,14 +956,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.KanjiFlashcard>()
@@ -966,14 +983,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.KanjiQuiz>()
@@ -993,8 +1010,8 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 exitTransition = {
                     val isPushingPractice = targetState.destination.hasRoute(Screen.GrammarFlashcard::class) ||
@@ -1002,9 +1019,9 @@ private fun OboeruNavContent(
                     if (isPushingPractice) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             targetOffset = { it / 3 }
-                        ) + fadeOut(animationSpec = tween(300))
+                        ) + fadeOut(animationSpec = tween(220))
                     } else null
                 },
                 popEnterTransition = {
@@ -1013,16 +1030,16 @@ private fun OboeruNavContent(
                     if (isPoppingPractice) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             initialOffset = { it / 3 }
-                        ) + fadeIn(animationSpec = tween(300))
+                        ) + fadeIn(animationSpec = tween(220))
                     } else null
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.GrammarUnitDetail>()
@@ -1052,14 +1069,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.GrammarFlashcard>()
@@ -1079,14 +1096,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.GrammarQuiz>()
@@ -1106,17 +1123,17 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 exitTransition = {
                     val isPushingPassage = targetState.destination.hasRoute(Screen.ReadingPassage::class)
                     if (isPushingPassage) {
                         slideOutOfContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             targetOffset = { it / 3 }
-                        ) + fadeOut(animationSpec = tween(300))
+                        ) + fadeOut(animationSpec = tween(220))
                     } else null
                 },
                 popEnterTransition = {
@@ -1124,16 +1141,16 @@ private fun OboeruNavContent(
                     if (isPoppingPassage) {
                         slideIntoContainer(
                             towards = AnimatedContentTransitionScope.SlideDirection.End,
-                            animationSpec = tween(350, easing = FastOutSlowInEasing),
+                            animationSpec = tween(280, easing = FastOutSlowInEasing),
                             initialOffset = { it / 3 }
-                        ) + fadeIn(animationSpec = tween(300))
+                        ) + fadeIn(animationSpec = tween(220))
                     } else null
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.ReadingUnits>()
@@ -1160,14 +1177,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.ReadingPassage>()
@@ -1197,14 +1214,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 val route = backStackEntry.toRoute<Screen.MatomeCheckpoint>()
@@ -1224,14 +1241,14 @@ private fun OboeruNavContent(
                 enterTransition = {
                     slideIntoContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeIn(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeIn(animationSpec = tween(220))
                 },
                 popExitTransition = {
                     slideOutOfContainer(
                         towards = AnimatedContentTransitionScope.SlideDirection.End,
-                        animationSpec = tween(350, easing = FastOutSlowInEasing)
-                    ) + fadeOut(animationSpec = tween(300))
+                        animationSpec = tween(280, easing = FastOutSlowInEasing)
+                    ) + fadeOut(animationSpec = tween(220))
                 }
             ) { backStackEntry ->
                 N5MockTestScreen(

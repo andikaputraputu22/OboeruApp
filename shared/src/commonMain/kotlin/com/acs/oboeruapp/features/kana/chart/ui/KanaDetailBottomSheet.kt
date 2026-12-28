@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.AudioPillButton
+import com.acs.oboeruapp.core.designsystem.components.DetailItemAnimatedContent
 import com.acs.oboeruapp.core.designsystem.components.DetailItemStepperRow
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
@@ -71,12 +72,6 @@ fun KanaDetailBottomSheet(
 
     LaunchedEffect(item.id) {
         scrollState.scrollTo(0)
-    }
-
-    val (statusLabel, statusColor) = when (itemWithProgress.status) {
-        ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
-        ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
-        ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     val categoryLabel = when (item.category) {
@@ -129,145 +124,165 @@ fun KanaDetailBottomSheet(
 
             Spacer(Modifier.height(16.dp))
 
-            // Hero Character Showcase
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
-                    .border(
-                        width = 1.dp,
-                        color = statusColor.copy(alpha = if (isMastered) 0.35f else 0.14f),
-                        shape = RoundedCornerShape(24.dp),
-                    )
-                    .padding(vertical = 24.dp, horizontal = 20.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
-                        text = item.character,
-                        fontSize = if (item.character.length > 1) 56.sp else 68.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        lineHeight = 76.sp,
-                    )
+            DetailItemAnimatedContent(
+                itemKey = item.id,
+                itemOrder = itemNumber,
+                item = itemWithProgress,
+                modifier = Modifier.fillMaxWidth(),
+            ) { displayed ->
+                val displayedItem = displayed.item
+                val displayedMastered = displayed.status == ProgressStatus.MASTERED
+                val (statusLabel, statusColor) = when (displayed.status) {
+                    ProgressStatus.MASTERED -> tr("Mastered", "Dikuasai") to colors.emerald
+                    ProgressStatus.LEARNING -> tr("Learning", "Dipelajari") to colors.amber
+                    ProgressStatus.NEW -> tr("New", "Baru") to MaterialTheme.colorScheme.onSurfaceVariant
+                }
 
-                    Spacer(Modifier.height(10.dp))
-
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(scriptAccent.copy(alpha = 0.16f))
-                                .padding(horizontal = 14.dp, vertical = 5.dp),
-                        ) {
-                            Text(
-                                text = item.romaji,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = scriptAccent,
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    // Hero Character Showcase
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(24.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
+                            .border(
+                                width = 1.dp,
+                                color = statusColor.copy(alpha = if (displayedMastered) 0.35f else 0.14f),
+                                shape = RoundedCornerShape(24.dp),
                             )
-                        }
+                            .padding(vertical = 24.dp, horizontal = 20.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = displayedItem.character,
+                                fontSize = if (displayedItem.character.length > 1) 56.sp else 68.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                lineHeight = 76.sp,
+                            )
 
-                        Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(statusColor.copy(alpha = 0.14f))
-                                .border(1.dp, statusColor.copy(alpha = 0.30f), CircleShape)
-                                .padding(horizontal = 12.dp, vertical = 5.dp),
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            Spacer(Modifier.height(10.dp))
+
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
                                 Box(
                                     modifier = Modifier
-                                        .size(6.dp)
                                         .clip(CircleShape)
-                                        .background(statusColor)
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Text(
-                                    text = statusLabel,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = statusColor,
-                                )
+                                        .background(scriptAccent.copy(alpha = 0.16f))
+                                        .padding(horizontal = 14.dp, vertical = 5.dp),
+                                ) {
+                                    Text(
+                                        text = displayedItem.romaji,
+                                        fontSize = 16.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = scriptAccent,
+                                    )
+                                }
+
+                                Box(
+                                    modifier = Modifier
+                                        .clip(CircleShape)
+                                        .background(statusColor.copy(alpha = 0.14f))
+                                        .border(1.dp, statusColor.copy(alpha = 0.30f), CircleShape)
+                                        .padding(horizontal = 12.dp, vertical = 5.dp),
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(6.dp)
+                                                .clip(CircleShape)
+                                                .background(statusColor)
+                                        )
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(
+                                            text = statusLabel,
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = statusColor,
+                                        )
+                                    }
+                                }
                             }
-                        }
-                    }
 
-                    Spacer(Modifier.height(14.dp))
+                            Spacer(Modifier.height(14.dp))
 
-                    AudioPillButton(
-                        label = tr("Listen", "Dengarkan"),
-                        onClick = onPlayCharacter,
-                        accentColor = scriptAccent,
-                    )
-                }
-            }
-
-            if (!item.exampleWord.isNullOrBlank()) {
-                Spacer(Modifier.height(14.dp))
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-                        .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = tr("EXAMPLE WORD", "CONTOH KATA"),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
-                        )
-                        Spacer(Modifier.height(6.dp))
-                        Text(
-                            text = item.exampleWord,
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        if (!item.exampleMeaning.isNullOrBlank()) {
-                            Spacer(Modifier.height(2.dp))
-                            Text(
-                                text = item.exampleMeaning,
-                                fontSize = 13.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            AudioPillButton(
+                                label = tr("Listen", "Dengarkan"),
+                                onClick = onPlayCharacter,
+                                accentColor = scriptAccent,
                             )
                         }
                     }
 
-                    Spacer(Modifier.width(12.dp))
+                    if (!displayedItem.exampleWord.isNullOrBlank()) {
+                        Spacer(Modifier.height(14.dp))
 
-                    AudioIconButton(
-                        onClick = { onPlayExample(item.exampleWord) },
-                        accentColor = scriptAccent,
-                        size = 40.dp,
-                        iconSize = 19.dp,
-                        contentDescription = tr("Play example word", "Putar contoh kata"),
-                    )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                                .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = tr("EXAMPLE WORD", "CONTOH KATA"),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    letterSpacing = 1.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    text = displayedItem.exampleWord,
+                                    fontSize = 17.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                if (!displayedItem.exampleMeaning.isNullOrBlank()) {
+                                    Spacer(Modifier.height(2.dp))
+                                    Text(
+                                        text = displayedItem.exampleMeaning,
+                                        fontSize = 13.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+
+                            Spacer(Modifier.width(12.dp))
+
+                            AudioIconButton(
+                                onClick = { onPlayExample(displayedItem.exampleWord) },
+                                accentColor = scriptAccent,
+                                size = 40.dp,
+                                iconSize = 19.dp,
+                                contentDescription = tr("Play example word", "Putar contoh kata"),
+                            )
+                        }
+                    }
+
+                    if (displayed.correctCount > 0 || displayed.wrongCount > 0) {
+                        Spacer(Modifier.height(12.dp))
+
+                        Text(
+                            text = tr(
+                                "Practice history · ${displayed.correctCount} correct · ${displayed.wrongCount} missed",
+                                "Riwayat latihan · ${displayed.correctCount} benar · ${displayed.wrongCount} salah",
+                            ),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                 }
-            }
-
-            if (itemWithProgress.correctCount > 0 || itemWithProgress.wrongCount > 0) {
-                Spacer(Modifier.height(12.dp))
-
-                Text(
-                    text = tr(
-                        "Practice history · ${itemWithProgress.correctCount} correct · ${itemWithProgress.wrongCount} missed",
-                        "Riwayat latihan · ${itemWithProgress.correctCount} benar · ${itemWithProgress.wrongCount} salah",
-                    ),
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
             }
 
             Spacer(Modifier.height(18.dp))
