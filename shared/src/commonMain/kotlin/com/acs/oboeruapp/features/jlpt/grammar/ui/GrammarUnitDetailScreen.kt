@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -44,6 +44,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.modifier.rememberListEntranceTracker
+import com.acs.oboeruapp.core.designsystem.modifier.staggeredEntrance
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.i18n.tr
@@ -152,6 +154,7 @@ private fun GrammarUnitDetailScreenContent(
 
     val colors = OboeruTheme.colors
     val accentColor = colors.emerald
+    val entranceTracker = rememberListEntranceTracker()
     val unitTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: tr("Grammar", "Tata Bahasa")
 
     LazyColumn(
@@ -232,6 +235,7 @@ private fun GrammarUnitDetailScreenContent(
                     }
                     Box(
                         modifier = Modifier
+                            .animateItem()
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(20.dp))
                             .background(MaterialTheme.colorScheme.surface)
@@ -249,14 +253,17 @@ private fun GrammarUnitDetailScreenContent(
                     }
                 }
             } else {
-                items(
+                itemsIndexed(
                     items = uiState.filteredItems,
-                    key = { it.item.id },
-                ) { itemWithProgress ->
+                    key = { _, it -> it.item.id },
+                ) { index, itemWithProgress ->
                     GrammarPatternCard(
                         itemWithProgress = itemWithProgress,
                         accentColor = accentColor,
                         onClick = { onItemClick(itemWithProgress) },
+                        modifier = Modifier
+                            .animateItem()
+                            .staggeredEntrance(entranceTracker, itemWithProgress.item.id, index),
                     )
                 }
             }
@@ -403,6 +410,7 @@ private fun GrammarPatternCard(
     itemWithProgress: GrammarItemWithProgress,
     accentColor: Color,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = OboeruTheme.colors
     val item = itemWithProgress.item
@@ -415,7 +423,7 @@ private fun GrammarPatternCard(
     }
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(shape)
             .background(MaterialTheme.colorScheme.surface)

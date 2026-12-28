@@ -23,7 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -54,6 +54,8 @@ import com.acs.oboeruapp.core.designsystem.components.FuriganaSentenceText
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
 import com.acs.oboeruapp.core.designsystem.components.rememberAnimatedSheetDismiss
+import com.acs.oboeruapp.core.designsystem.modifier.rememberListEntranceTracker
+import com.acs.oboeruapp.core.designsystem.modifier.staggeredEntrance
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.i18n.LocalAppLanguage
@@ -164,6 +166,7 @@ private fun ReadingUnitsScreenContent(
     val filteredSections = remember(uiState.sections, uiState.selectedFilter) {
         uiState.filteredSections
     }
+    val entranceTracker = rememberListEntranceTracker()
 
     LazyColumn(
         modifier = Modifier
@@ -214,22 +217,28 @@ private fun ReadingUnitsScreenContent(
                         filter = uiState.selectedFilter,
                         hasAnyPassages = uiState.totalPassages > 0,
                         level = uiState.level,
+                        modifier = Modifier.animateItem(),
                     )
                 }
             } else {
+                var passageSlotOffset = 0
                 filteredSections.forEach { section ->
                     val unitWithProgress = section.unitWithProgress
                     item(key = "unit_header_${unitWithProgress.unit.id}") {
                         ReadingUnitHeader(
                             unitWithProgress = unitWithProgress,
-                            modifier = Modifier.padding(top = 6.dp),
+                            modifier = Modifier
+                                .animateItem()
+                                .padding(top = 6.dp),
                         )
                     }
 
-                    items(
+                    val sectionBaseOffset = passageSlotOffset
+                    passageSlotOffset += section.passages.size
+                    itemsIndexed(
                         items = section.passages,
-                        key = { it.passage.id },
-                    ) { passageWithProgress ->
+                        key = { _, it -> it.passage.id },
+                    ) { index, passageWithProgress ->
                         ReadingPassageRowCard(
                             item = passageWithProgress,
                             isUnlocked = unitWithProgress.isUnlocked,
@@ -239,6 +248,13 @@ private fun ReadingUnitsScreenContent(
                                     onPassageClick(passageWithProgress.passage.id)
                                 }
                             },
+                            modifier = Modifier
+                                .animateItem()
+                                .staggeredEntrance(
+                                    tracker = entranceTracker,
+                                    itemKey = passageWithProgress.passage.id,
+                                    index = sectionBaseOffset + index,
+                                ),
                         )
                     }
                 }

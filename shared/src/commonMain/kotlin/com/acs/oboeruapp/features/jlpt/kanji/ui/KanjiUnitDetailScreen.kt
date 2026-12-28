@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +45,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.audio.JapaneseSpeechPlayer
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.modifier.rememberListEntranceTracker
+import com.acs.oboeruapp.core.designsystem.modifier.staggeredEntrance
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.i18n.tr
@@ -155,6 +157,7 @@ private fun KanjiUnitDetailScreenContent(
     val accentColor = colors.violet
     val unitTitle = uiState.unit?.let { "Unit ${it.unitNumber}" } ?: "Kanji"
     val kanjiRows = remember(uiState.filteredItems) { uiState.filteredItems.chunked(2) }
+    val entranceTracker = rememberListEntranceTracker()
 
     LazyColumn(
         modifier = Modifier
@@ -234,6 +237,7 @@ private fun KanjiUnitDetailScreenContent(
                     }
                     Box(
                         modifier = Modifier
+                            .animateItem()
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(20.dp))
                             .background(MaterialTheme.colorScheme.surface)
@@ -251,12 +255,16 @@ private fun KanjiUnitDetailScreenContent(
                     }
                 }
             } else {
-                items(
+                itemsIndexed(
                     items = kanjiRows,
-                    key = { row -> row.joinToString("_") { it.item.id } },
-                ) { rowItems ->
+                    key = { _, row -> row.joinToString("_") { it.item.id } },
+                ) { index, rowItems ->
+                    val rowKey = rowItems.joinToString("_") { it.item.id }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .animateItem()
+                            .staggeredEntrance(entranceTracker, rowKey, index)
+                            .fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         rowItems.forEach { itemWithProgress ->

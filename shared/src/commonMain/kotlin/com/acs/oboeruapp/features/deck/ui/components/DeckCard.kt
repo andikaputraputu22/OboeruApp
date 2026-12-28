@@ -27,6 +27,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.acs.oboeruapp.core.designsystem.modifier.rememberListEntranceTracker
+import com.acs.oboeruapp.core.designsystem.modifier.staggeredEntrance
 import com.acs.oboeruapp.features.deck.domain.model.UserDeckBlock
 import com.acs.oboeruapp.features.deck.domain.model.moveItem
 import kotlinx.coroutines.delay
@@ -57,6 +59,7 @@ fun DeckCard(
     var dragStartOrder by remember { mutableStateOf<List<String>>(emptyList()) }
     var pendingCommittedIds by remember { mutableStateOf<List<String>?>(null) }
     val itemHeights = remember { mutableStateMapOf<String, Int>() }
+    val entranceTracker = rememberListEntranceTracker()
 
     // Keep optimistic order while DB persistence emits, while still applying live field updates.
     LaunchedEffect(blocks, draggingBlockId, pendingCommittedIds) {
@@ -104,7 +107,7 @@ fun DeckCard(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(BlockCardSpacing),
     ) {
-        localBlocks.forEach { block ->
+        localBlocks.forEachIndexed { index, block ->
             key(block.id) {
                 val isDragging = draggingBlockId == block.id
                 val isDimmed = draggingBlockId != null && !isDragging
@@ -193,6 +196,11 @@ fun DeckCard(
                     isDragging = isDragging,
                     dragHandleModifier = dragHandleModifier,
                     modifier = Modifier
+                        .staggeredEntrance(
+                            tracker = entranceTracker,
+                            itemKey = block.id,
+                            index = index,
+                        )
                         .then(if (isDragging) Modifier.zIndex(1f) else Modifier)
                         .onGloballyPositioned { coordinates ->
                             val measured = coordinates.size.height

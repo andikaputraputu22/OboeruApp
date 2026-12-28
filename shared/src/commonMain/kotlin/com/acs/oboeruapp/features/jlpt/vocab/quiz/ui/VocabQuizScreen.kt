@@ -10,7 +10,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -28,7 +27,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -58,6 +56,7 @@ import com.acs.oboeruapp.core.designsystem.components.AudioHeroButton
 import com.acs.oboeruapp.core.designsystem.components.AudioIconButton
 import com.acs.oboeruapp.core.designsystem.components.FuriganaWordText
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.components.QuizContinueActionSlot
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.domain.srs.ProgressStatus
 import com.acs.oboeruapp.core.i18n.tr
@@ -398,43 +397,12 @@ private fun VocabQuizScreenContent(
                     Spacer(Modifier.height(12.dp))
 
                     // Fixed-height bottom CTA slot prevents vertical layout jumps
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .height(52.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (uiState.hasAnsweredCurrent) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(52.dp)
-                                    .clip(CircleShape)
-                                    .background(colors.ctaBackground)
-                                    .clickable(onClick = onNextQuestion),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(
-                                    text = if (uiState.isLastQuestion) {
-                                        tr("View Summary", "Lihat Ringkasan")
-                                    } else {
-                                        tr("Continue", "Lanjut")
-                                    },
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = colors.ctaContent,
-                                )
-                            }
-                        } else {
-                            Text(
-                                text = tr("Select the matching answer above", "Pilih jawaban yang tepat di atas"),
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                            )
-                        }
-                    }
+                    QuizContinueActionSlot(
+                        hasAnswered = uiState.hasAnsweredCurrent,
+                        isLastQuestion = uiState.isLastQuestion,
+                        onContinueClick = onNextQuestion,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
                 }
             }
         }

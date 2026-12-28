@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.modifier.rememberListEntranceTracker
+import com.acs.oboeruapp.core.designsystem.modifier.staggeredEntrance
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.i18n.LocalAppLanguage
 import com.acs.oboeruapp.core.i18n.tr
@@ -126,6 +128,7 @@ private fun MyJapaneseScreenContent(
         MyJapaneseTab.CURRICULUM to tr("Curriculum", "Kurikulum"),
         MyJapaneseTab.STATISTICS to tr("Statistics", "Statistik"),
     )
+    val entranceTracker = rememberListEntranceTracker(uiState.selectedTab, uiState.selectedLevel)
 
     LazyColumn(
         modifier = Modifier
@@ -202,6 +205,9 @@ private fun MyJapaneseScreenContent(
                                 percent = uiState.overallKanaPercent,
                                 dueReviewCount = uiState.kanaDueReviewCount,
                                 onReviewClick = onOpenReview,
+                                modifier = Modifier
+                                    .animateItem()
+                                    .staggeredEntrance(entranceTracker, "overall_mastery_banner", 0),
                             )
                         }
 
@@ -234,13 +240,16 @@ private fun MyJapaneseScreenContent(
                             }
                         }
 
-                        items(
+                        itemsIndexed(
                             items = uiState.kanaTopics,
-                            key = { it.script.name },
-                        ) { topicItem ->
+                            key = { _, it -> it.script.name },
+                        ) { index, topicItem ->
                             KanaTopicCatalogCard(
                                 item = topicItem,
                                 onClick = { onTopicClick(topicItem) },
+                                modifier = Modifier
+                                    .animateItem()
+                                    .staggeredEntrance(entranceTracker, topicItem.script.name, index + 1),
                             )
                         }
                     } else if (uiState.selectedLevel == CurriculumLevel.N5) {
@@ -254,6 +263,9 @@ private fun MyJapaneseScreenContent(
                                 percent = uiState.overallN5Percent,
                                 dueReviewCount = uiState.n5DueReviewCount,
                                 onReviewClick = onOpenReview,
+                                modifier = Modifier
+                                    .animateItem()
+                                    .staggeredEntrance(entranceTracker, "n5_overall_mastery_banner", 0),
                             )
                         }
 
@@ -271,15 +283,22 @@ private fun MyJapaneseScreenContent(
                         val activeSummaries = uiState.n5ModuleSummaries.ifEmpty {
                             JlptModuleType.activeModules.map { JlptModuleSummary(JlptLevel.N5, it) }
                         }
-                        items(
+                        itemsIndexed(
                             items = activeSummaries,
-                            key = { "n5_module_${it.moduleType.name}" },
-                        ) { moduleSummary ->
+                            key = { _, it -> "n5_module_${it.moduleType.name}" },
+                        ) { index, moduleSummary ->
                             JlptModuleCatalogCard(
                                 summary = moduleSummary,
                                 onClick = {
                                     onOpenJlptModule(moduleSummary.level, moduleSummary.moduleType)
                                 },
+                                modifier = Modifier
+                                    .animateItem()
+                                    .staggeredEntrance(
+                                        entranceTracker,
+                                        "n5_module_${moduleSummary.moduleType.name}",
+                                        index + 1,
+                                    ),
                             )
                         }
 
@@ -298,6 +317,9 @@ private fun MyJapaneseScreenContent(
                             N5MiniMockTestCard(
                                 result = uiState.n5MockTestResult,
                                 onClick = onOpenN5MockTest,
+                                modifier = Modifier
+                                    .animateItem()
+                                    .staggeredEntrance(entranceTracker, "n5_mini_mock_test_card", 5),
                             )
                         }
 
@@ -321,14 +343,24 @@ private fun MyJapaneseScreenContent(
                         }
                     } else {
                         item(key = "jlpt_level_${uiState.selectedLevel.name}") {
-                            JlptLevelComingSoonContent(level = uiState.selectedLevel)
+                            JlptLevelComingSoonContent(
+                                level = uiState.selectedLevel,
+                                modifier = Modifier
+                                    .animateItem()
+                                    .staggeredEntrance(entranceTracker, "jlpt_level_${uiState.selectedLevel.name}", 0),
+                            )
                         }
                     }
                 }
 
                 MyJapaneseTab.STATISTICS -> {
                     item(key = "statistics_body") {
-                        StatisticsTabContent(statistics = uiState.statistics)
+                        StatisticsTabContent(
+                            statistics = uiState.statistics,
+                            modifier = Modifier
+                                .animateItem()
+                                .staggeredEntrance(entranceTracker, "statistics_body", 0),
+                        )
                     }
                 }
             }

@@ -44,6 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acs.oboeruapp.core.designsystem.components.OboeruSegmentedSwitcher
+import com.acs.oboeruapp.core.designsystem.modifier.rememberListEntranceTracker
+import com.acs.oboeruapp.core.designsystem.modifier.staggeredEntrance
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.i18n.LocalAppLanguage
 import com.acs.oboeruapp.core.i18n.localizedLabel
@@ -125,6 +127,7 @@ private fun JlptModuleUnitsScreenContent(
     val moduleAccent = jlptModuleAccent(uiState.selectedModule)
     val moduleOptions = JlptModuleType.coreModules.map { it to it.localizedShortLabel(language) }
     val unitRows = remember(uiState.units) { uiState.units.chunked(2) }
+    val entranceTracker = rememberListEntranceTracker(uiState.selectedModule)
 
     LazyColumn(
         modifier = Modifier
@@ -209,14 +212,22 @@ private fun JlptModuleUnitsScreenContent(
                         level = uiState.level,
                         moduleType = uiState.selectedModule,
                         accentColor = moduleAccent,
-                        modifier = Modifier.padding(top = 6.dp),
+                        modifier = Modifier
+                            .animateItem()
+                            .padding(top = 6.dp),
                     )
                 }
             } else {
+                var entranceSlot = 0
                 unitRows.forEach { row ->
-                    item(key = row.joinToString("_") { it.unit.id }) {
+                    val rowKey = row.joinToString("_") { it.unit.id }
+                    val rowSlot = entranceSlot++
+                    item(key = rowKey) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .animateItem()
+                                .staggeredEntrance(entranceTracker, rowKey, rowSlot)
+                                .fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             row.forEach { unitWithProgress ->
@@ -236,7 +247,9 @@ private fun JlptModuleUnitsScreenContent(
                     val lastUnitNumber = row.lastOrNull()?.unit?.unitNumber
                     val checkpoint = lastUnitNumber?.let { uiState.checkpointsByAfterUnit[it] }
                     if (checkpoint != null) {
-                        item(key = "matome_${checkpoint.spec.id}") {
+                        val cpKey = "matome_${checkpoint.spec.id}"
+                        val cpSlot = entranceSlot++
+                        item(key = cpKey) {
                             MatomeCheckpointCard(
                                 checkpoint = checkpoint,
                                 moduleAccent = moduleAccent,
@@ -245,6 +258,9 @@ private fun JlptModuleUnitsScreenContent(
                                         onCheckpointClick(checkpoint)
                                     }
                                 },
+                                modifier = Modifier
+                                    .animateItem()
+                                    .staggeredEntrance(entranceTracker, cpKey, cpSlot),
                             )
                         }
                     }

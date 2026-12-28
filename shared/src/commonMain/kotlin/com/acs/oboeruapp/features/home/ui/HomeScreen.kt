@@ -190,7 +190,9 @@ private fun HomeScreenContent(
                 DailyReminderPromptCard(
                     onSetUpClick = onReminderClick,
                     onDismissClick = onDismissReminderPrompt,
-                    modifier = Modifier.padding(bottom = 22.dp),
+                    modifier = Modifier
+                        .animateItem()
+                        .padding(bottom = 22.dp),
                 )
             }
         }
@@ -199,6 +201,7 @@ private fun HomeScreenContent(
             item(key = "empty_blocks") {
                 Box(
                     modifier = Modifier
+                        .animateItem()
                         .fillMaxWidth()
                         .padding(vertical = 48.dp, horizontal = 24.dp),
                     contentAlignment = Alignment.Center,
@@ -227,6 +230,7 @@ private fun HomeScreenContent(
             item(key = "deck_blocks_header") {
                 Row(
                     modifier = Modifier
+                        .animateItem()
                         .fillMaxWidth()
                         .padding(start = 2.dp, end = 2.dp, bottom = 10.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -305,6 +309,7 @@ private fun HomeScreenContent(
                     isReorderMode = isReorderMode,
                     onReorderBlocks = onReorderBlocks,
                     onDragStateChange = onDragStateChange,
+                    modifier = Modifier.animateItem(),
                 )
             }
         }
