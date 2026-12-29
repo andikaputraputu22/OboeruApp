@@ -12,6 +12,9 @@ enum class DeckTopic(
     N5_READING(title = "N5 Reading", badgeLabel = "JLPT N5"),
     ALL_REVIEW(title = "Today's Review", badgeLabel = "SRS");
 
+    val isKana: Boolean
+        get() = this == HIRAGANA || this == KATAKANA
+
     val isJlptN5: Boolean
         get() = this == N5_VOCAB || this == N5_KANJI || this == N5_GRAMMAR || this == N5_READING
 
@@ -136,6 +139,15 @@ data class StarterPack(
     val blocks: List<BlockOptionSpec>,
 )
 
+enum class AddBlockScope {
+    ALL,
+    KANA,
+    N5;
+
+    val isScoped: Boolean
+        get() = this != ALL
+}
+
 object DeckCatalog {
 
     val selectableTopics: List<DeckTopic> = listOf(
@@ -147,6 +159,24 @@ object DeckCatalog {
         DeckTopic.N5_READING,
         DeckTopic.ALL_REVIEW,
     )
+
+    fun topicsForScope(scope: AddBlockScope): List<DeckTopic> =
+        when (scope) {
+            AddBlockScope.ALL -> selectableTopics
+            AddBlockScope.KANA -> selectableTopics.filter { it.isKana }
+            AddBlockScope.N5 -> selectableTopics.filter { it.isJlptN5 }
+        }
+
+    fun starterPacksForScope(scope: AddBlockScope): List<StarterPack> =
+        when (scope) {
+            AddBlockScope.ALL -> starterPacks
+            AddBlockScope.KANA -> starterPacks.filter { pack ->
+                pack.blocks.any { it.topic.isKana }
+            }
+            AddBlockScope.N5 -> starterPacks.filter { pack ->
+                pack.blocks.any { it.topic.isJlptN5 }
+            }
+        }
 
     fun activitiesForTopic(topic: DeckTopic): List<DeckActivityType> =
         when (topic) {
