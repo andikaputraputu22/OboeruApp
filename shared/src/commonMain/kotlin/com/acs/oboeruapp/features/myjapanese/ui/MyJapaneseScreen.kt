@@ -37,6 +37,7 @@ import com.acs.oboeruapp.core.designsystem.modifier.staggeredEntrance
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
 import com.acs.oboeruapp.core.i18n.LocalAppLanguage
 import com.acs.oboeruapp.core.i18n.tr
+import com.acs.oboeruapp.features.deck.domain.model.AddBlockScope
 import com.acs.oboeruapp.features.deck.domain.model.DailyActivityRecord
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
@@ -67,7 +68,7 @@ fun MyJapaneseScreen(
     onOpenFlashcard: (script: KanaScript, blockId: String?) -> Unit = { _, _ -> },
     onOpenQuiz: (script: KanaScript, blockId: String?) -> Unit = { _, _ -> },
     onOpenReview: (blockId: String?) -> Unit = {},
-    onOpenPinBlocks: () -> Unit = {},
+    onOpenPinBlocks: (AddBlockScope) -> Unit = {},
     onOpenJlptModule: (level: JlptLevel, moduleType: JlptModuleType) -> Unit = { _, _ -> },
     onOpenN5MockTest: () -> Unit = {},
     requestedTab: MyJapaneseTab? = null,
@@ -120,7 +121,7 @@ private fun MyJapaneseScreenContent(
     onLevelSelected: (CurriculumLevel) -> Unit = {},
     onTopicClick: (KanaTopicCatalogItem) -> Unit = {},
     onOpenReview: () -> Unit = {},
-    onOpenPinBlocks: () -> Unit = {},
+    onOpenPinBlocks: (AddBlockScope) -> Unit = {},
     onOpenJlptModule: (level: JlptLevel, moduleType: JlptModuleType) -> Unit = { _, _ -> },
     onOpenN5MockTest: () -> Unit = {},
 ) {
@@ -212,32 +213,10 @@ private fun MyJapaneseScreenContent(
                         }
 
                         item(key = "section_modules") {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 4.dp, start = 2.dp, end = 2.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = tr("MODULES", "MODUL"),
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    letterSpacing = 1.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-
-                                Text(
-                                    text = tr("+ Pin to Home", "+ Sematkan ke Beranda"),
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier
-                                        .clip(CircleShape)
-                                        .clickable(onClick = onOpenPinBlocks)
-                                        .padding(horizontal = 8.dp, vertical = 4.dp),
-                                )
-                            }
+                            CurriculumModulesSectionHeader(
+                                title = tr("MODULES", "MODUL"),
+                                onPinClick = { onOpenPinBlocks(AddBlockScope.KANA) },
+                            )
                         }
 
                         itemsIndexed(
@@ -270,13 +249,9 @@ private fun MyJapaneseScreenContent(
                         }
 
                         item(key = "n5_section_core") {
-                            Text(
-                                text = tr("STUDY MODULES", "MODUL BELAJAR"),
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                letterSpacing = 1.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(top = 4.dp, start = 2.dp, end = 2.dp),
+                            CurriculumModulesSectionHeader(
+                                title = tr("STUDY MODULES", "MODUL BELAJAR"),
+                                onPinClick = { onOpenPinBlocks(AddBlockScope.N5) },
                             )
                         }
 
@@ -365,6 +340,40 @@ private fun MyJapaneseScreenContent(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun CurriculumModulesSectionHeader(
+    title: String,
+    onPinClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp, start = 2.dp, end = 2.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 1.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        Text(
+            text = tr("+ Pin to Home", "+ Sematkan ke Beranda"),
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier
+                .clip(CircleShape)
+                .clickable(onClick = onPinClick)
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+        )
     }
 }
 

@@ -60,6 +60,7 @@ import com.acs.oboeruapp.core.i18n.localizedLabel
 import com.acs.oboeruapp.core.i18n.localizedTitle
 import com.acs.oboeruapp.core.i18n.tr
 import com.acs.oboeruapp.features.deck.ActiveBlockKey
+import com.acs.oboeruapp.features.deck.domain.model.AddBlockScope
 import com.acs.oboeruapp.features.deck.domain.model.BlockOptionSpec
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckCatalog
@@ -82,6 +83,7 @@ private enum class AddBlockTab(val label: String) {
 @Composable
 fun AddBlockBottomSheet(
     activeBlockKeys: Set<ActiveBlockKey>,
+    scope: AddBlockScope = AddBlockScope.ALL,
     onDismiss: () -> Unit,
     onAddBlock: (topic: DeckTopic, activityType: DeckActivityType, dailyTarget: Int) -> Unit,
     onAddStarterPack: (StarterPack) -> Unit,
@@ -89,8 +91,8 @@ fun AddBlockBottomSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val dismissWithAction = rememberAnimatedSheetDismissWithAction(sheetState, onDismiss)
 
-    var selectedTab by remember { mutableStateOf(AddBlockTab.TOPICS) }
-    var selectedTopic by remember { mutableStateOf<DeckTopic?>(null) }
+    var selectedTab by remember(scope) { mutableStateOf(AddBlockTab.TOPICS) }
+    var selectedTopic by remember(scope) { mutableStateOf<DeckTopic?>(null) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -106,6 +108,7 @@ fun AddBlockBottomSheet(
         ) {
             // Top Header (adapts cleanly between Step 1 & Step 2)
             SheetHeader(
+                scope = scope,
                 selectedTopic = selectedTopic,
                 onBackClick = { selectedTopic = null },
                 onCloseClick = { dismissWithAction(null) },
@@ -128,6 +131,7 @@ fun AddBlockBottomSheet(
             ) { topic ->
                 if (topic == null) {
                     StepChooseTopicOrPack(
+                        scope = scope,
                         selectedTab = selectedTab,
                         activeBlockKeys = activeBlockKeys,
                         onSelectTab = { selectedTab = it },
@@ -161,11 +165,17 @@ fun AddBlockBottomSheet(
 
 @Composable
 private fun SheetHeader(
+    scope: AddBlockScope,
     selectedTopic: DeckTopic?,
     onBackClick: () -> Unit,
     onCloseClick: () -> Unit,
 ) {
     val language = LocalAppLanguage.current
+    val defaultTitle = if (scope.isScoped) {
+        tr("Pin to Home", "Sematkan ke Beranda")
+    } else {
+        tr("Add Study Block", "Tambah Blok Belajar")
+    }
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -182,7 +192,7 @@ private fun SheetHeader(
         }
 
         Text(
-            text = selectedTopic?.localizedTitle(language) ?: tr("Add Study Block", "Tambah Blok Belajar"),
+            text = selectedTopic?.localizedTitle(language) ?: defaultTitle,
             fontSize = 18.sp,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
@@ -231,6 +241,7 @@ internal fun SheetIconCircleButton(
 
 @Composable
 private fun StepChooseTopicOrPack(
+    scope: AddBlockScope,
     selectedTab: AddBlockTab,
     activeBlockKeys: Set<ActiveBlockKey>,
     onSelectTab: (AddBlockTab) -> Unit,
@@ -255,243 +266,223 @@ private fun StepChooseTopicOrPack(
 
         when (selectedTab) {
             AddBlockTab.TOPICS -> {
-                SectionLabel("KANA")
-                Spacer(Modifier.height(8.dp))
-
                 val colors = OboeruTheme.colors
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TopicEntryRow(
-                        glyph = "あ",
-                        title = DeckTopic.HIRAGANA.localizedTitle(language),
-                        accentColor = colors.sky,
-                        addedCount = DeckCatalog.activitiesForTopic(DeckTopic.HIRAGANA).count {
-                            ActiveBlockKey(DeckTopic.HIRAGANA, it) in activeBlockKeys
-                        },
-                        totalCount = DeckCatalog.activitiesForTopic(DeckTopic.HIRAGANA).size,
-                        onClick = { onTopicSelected(DeckTopic.HIRAGANA) },
-                    )
+                val scopedTopics = remember(scope) { DeckCatalog.topicsForScope(scope) }
+                val kanaTopics = remember(scopedTopics) { scopedTopics.filter { it.isKana } }
+                val n5Topics = remember(scopedTopics) { scopedTopics.filter { it.isJlptN5 } }
+                val showSrs = DeckTopic.ALL_REVIEW in scopedTopics
+                val showComingSoon = scope == AddBlockScope.ALL
 
-                    TopicEntryRow(
-                        glyph = "ア",
-                        title = DeckTopic.KATAKANA.localizedTitle(language),
-                        accentColor = colors.violet,
-                        addedCount = DeckCatalog.activitiesForTopic(DeckTopic.KATAKANA).count {
-                            ActiveBlockKey(DeckTopic.KATAKANA, it) in activeBlockKeys
-                        },
-                        totalCount = DeckCatalog.activitiesForTopic(DeckTopic.KATAKANA).size,
-                        onClick = { onTopicSelected(DeckTopic.KATAKANA) },
-                    )
-                }
+                if (kanaTopics.isNotEmpty()) {
+                    SectionLabel("KANA")
+                    Spacer(Modifier.height(8.dp))
 
-                Spacer(Modifier.height(20.dp))
-                SectionLabel(tr("SPACED REPETITION", "PENGULANGAN BERJARAK (SRS)"))
-                Spacer(Modifier.height(8.dp))
-
-                val isReviewAdded =
-                    ActiveBlockKey(DeckTopic.ALL_REVIEW, DeckActivityType.REVIEW) in activeBlockKeys
-                QuickReviewRow(
-                    isAdded = isReviewAdded,
-                    onClick = { if (!isReviewAdded) onQuickAddReview() },
-                )
-
-                Spacer(Modifier.height(20.dp))
-                SectionLabel("JLPT N5")
-                Spacer(Modifier.height(8.dp))
-
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TopicEntryRow(
-                        glyph = "語",
-                        title = DeckTopic.N5_VOCAB.localizedTitle(language),
-                        accentColor = colors.sky,
-                        addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_VOCAB).count {
-                            ActiveBlockKey(DeckTopic.N5_VOCAB, it) in activeBlockKeys
-                        },
-                        totalCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_VOCAB).size,
-                        onClick = { onTopicSelected(DeckTopic.N5_VOCAB) },
-                    )
-
-                    TopicEntryRow(
-                        glyph = "漢",
-                        title = DeckTopic.N5_KANJI.localizedTitle(language),
-                        accentColor = colors.violet,
-                        addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_KANJI).count {
-                            ActiveBlockKey(DeckTopic.N5_KANJI, it) in activeBlockKeys
-                        },
-                        totalCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_KANJI).size,
-                        onClick = { onTopicSelected(DeckTopic.N5_KANJI) },
-                    )
-
-                    TopicEntryRow(
-                        glyph = "文",
-                        title = DeckTopic.N5_GRAMMAR.localizedTitle(language),
-                        accentColor = colors.emerald,
-                        addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_GRAMMAR).count {
-                            ActiveBlockKey(DeckTopic.N5_GRAMMAR, it) in activeBlockKeys
-                        },
-                        totalCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_GRAMMAR).size,
-                        onClick = { onTopicSelected(DeckTopic.N5_GRAMMAR) },
-                    )
-
-                    TopicEntryRow(
-                        glyph = "読",
-                        title = DeckTopic.N5_READING.localizedTitle(language),
-                        accentColor = colors.amber,
-                        addedCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_READING).count {
-                            ActiveBlockKey(DeckTopic.N5_READING, it) in activeBlockKeys
-                        },
-                        totalCount = DeckCatalog.activitiesForTopic(DeckTopic.N5_READING).size,
-                        onClick = { onTopicSelected(DeckTopic.N5_READING) },
-                    )
-                }
-
-                Spacer(Modifier.height(14.dp))
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
-                        .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "JLPT N4 – N1",
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(
-                                text = tr(
-                                    "More levels arriving in future updates",
-                                    "Level lainnya hadir di pembaruan mendatang",
-                                ),
-                                fontSize = 11.5.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        kanaTopics.forEach { topic ->
+                            val activities = DeckCatalog.activitiesForTopic(topic)
+                            TopicEntryRow(
+                                glyph = topicGlyph(topic),
+                                title = topic.localizedTitle(language),
+                                accentColor = topicAccentColor(topic),
+                                addedCount = activities.count {
+                                    ActiveBlockKey(topic, it) in activeBlockKeys
+                                },
+                                totalCount = activities.size,
+                                onClick = { onTopicSelected(topic) },
                             )
                         }
-                        Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(colors.subtleFill)
-                                .padding(horizontal = 10.dp, vertical = 4.dp),
-                        ) {
-                            Text(
-                                text = tr("Coming soon", "Segera hadir"),
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    }
+                }
+
+                if (showSrs) {
+                    if (kanaTopics.isNotEmpty()) Spacer(Modifier.height(20.dp))
+                    SectionLabel(tr("SPACED REPETITION", "PENGULANGAN BERJARAK (SRS)"))
+                    Spacer(Modifier.height(8.dp))
+
+                    val isReviewAdded =
+                        ActiveBlockKey(DeckTopic.ALL_REVIEW, DeckActivityType.REVIEW) in activeBlockKeys
+                    QuickReviewRow(
+                        isAdded = isReviewAdded,
+                        onClick = { if (!isReviewAdded) onQuickAddReview() },
+                    )
+                }
+
+                if (n5Topics.isNotEmpty()) {
+                    if (kanaTopics.isNotEmpty() || showSrs) Spacer(Modifier.height(20.dp))
+                    SectionLabel("JLPT N5")
+                    Spacer(Modifier.height(8.dp))
+
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        n5Topics.forEach { topic ->
+                            val activities = DeckCatalog.activitiesForTopic(topic)
+                            TopicEntryRow(
+                                glyph = topicGlyph(topic),
+                                title = topic.localizedTitle(language),
+                                accentColor = topicAccentColor(topic),
+                                addedCount = activities.count {
+                                    ActiveBlockKey(topic, it) in activeBlockKeys
+                                },
+                                totalCount = activities.size,
+                                onClick = { onTopicSelected(topic) },
                             )
+                        }
+                    }
+                }
+
+                if (showComingSoon) {
+                    Spacer(Modifier.height(14.dp))
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+                            .border(1.dp, colors.cardBorderSubtle, RoundedCornerShape(18.dp))
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "JLPT N4 – N1",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Text(
+                                    text = tr(
+                                        "More levels arriving in future updates",
+                                        "Level lainnya hadir di pembaruan mendatang",
+                                    ),
+                                    fontSize = 11.5.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .background(colors.subtleFill)
+                                    .padding(horizontal = 10.dp, vertical = 4.dp),
+                            ) {
+                                Text(
+                                    text = tr("Coming soon", "Segera hadir"),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
                 }
             }
 
             AddBlockTab.PACKS -> {
-                var selectedPack by remember { mutableStateOf(DeckCatalog.starterPacks.first()) }
-                var expandedPackId by remember { mutableStateOf<String?>(null) }
-                var hasUserPickedPack by remember { mutableStateOf(false) }
+                val availablePacks = remember(scope) { DeckCatalog.starterPacksForScope(scope) }
+                val defaultPack = availablePacks.firstOrNull()
+                if (defaultPack != null) {
+                    var selectedPack by remember(scope) { mutableStateOf(defaultPack) }
+                    var expandedPackId by remember(scope) { mutableStateOf<String?>(null) }
+                    var hasUserPickedPack by remember(scope) { mutableStateOf(false) }
 
-                LaunchedEffect(activeBlockKeys) {
-                    if (!hasUserPickedPack) {
-                        val firstUnadded = DeckCatalog.starterPacks.firstOrNull { pack ->
-                            pack.blocks.any { spec ->
-                                ActiveBlockKey(spec.topic, spec.activityType) !in activeBlockKeys
-                            }
-                        } ?: DeckCatalog.starterPacks.first()
-                        selectedPack = firstUnadded
-                    }
-                }
-
-                val remainingBlocksCount = selectedPack.blocks.count { spec ->
-                    ActiveBlockKey(spec.topic, spec.activityType) !in activeBlockKeys
-                }
-                val isSelectedPackFullyAdded = remainingBlocksCount == 0
-
-                SectionLabel(tr("CHOOSE A PACK", "PILIH PAKET"))
-                Spacer(Modifier.height(10.dp))
-
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    DeckCatalog.starterPacks.forEach { pack ->
-                        val allPackBlocksAdded = pack.blocks.all { spec ->
-                            ActiveBlockKey(spec.topic, spec.activityType) in activeBlockKeys
+                    LaunchedEffect(scope, activeBlockKeys) {
+                        if (!hasUserPickedPack) {
+                            val firstUnadded = availablePacks.firstOrNull { pack ->
+                                pack.blocks.any { spec ->
+                                    ActiveBlockKey(spec.topic, spec.activityType) !in activeBlockKeys
+                                }
+                            } ?: defaultPack
+                            selectedPack = firstUnadded
                         }
-                        val isSelected = pack.id == selectedPack.id
-                        val isExpanded = pack.id == expandedPackId
-                        val accent = getPackAccentColor(pack.id)
+                    }
 
-                        StarterPackRow(
-                            pack = pack,
-                            accentColor = accent,
-                            isSelected = isSelected,
-                            isExpanded = isExpanded,
-                            isFullyAdded = allPackBlocksAdded,
-                            activeBlockKeys = activeBlockKeys,
-                            onClick = {
-                                hasUserPickedPack = true
-                                if (isSelected) {
-                                    expandedPackId = if (isExpanded) null else pack.id
+                    val remainingBlocksCount = selectedPack.blocks.count { spec ->
+                        ActiveBlockKey(spec.topic, spec.activityType) !in activeBlockKeys
+                    }
+                    val isSelectedPackFullyAdded = remainingBlocksCount == 0
+
+                    SectionLabel(tr("CHOOSE A PACK", "PILIH PAKET"))
+                    Spacer(Modifier.height(10.dp))
+
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        availablePacks.forEach { pack ->
+                            val allPackBlocksAdded = pack.blocks.all { spec ->
+                                ActiveBlockKey(spec.topic, spec.activityType) in activeBlockKeys
+                            }
+                            val isSelected = pack.id == selectedPack.id
+                            val isExpanded = pack.id == expandedPackId
+                            val accent = getPackAccentColor(pack.id)
+
+                            StarterPackRow(
+                                pack = pack,
+                                accentColor = accent,
+                                isSelected = isSelected,
+                                isExpanded = isExpanded,
+                                isFullyAdded = allPackBlocksAdded,
+                                activeBlockKeys = activeBlockKeys,
+                                onClick = {
+                                    hasUserPickedPack = true
+                                    if (isSelected) {
+                                        expandedPackId = if (isExpanded) null else pack.id
+                                    } else {
+                                        selectedPack = pack
+                                        expandedPackId = pack.id
+                                    }
+                                },
+                                onToggleExpand = {
+                                    hasUserPickedPack = true
+                                    if (isExpanded) {
+                                        expandedPackId = null
+                                    } else {
+                                        selectedPack = pack
+                                        expandedPackId = pack.id
+                                    }
+                                },
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(24.dp))
+
+                    val packCtaColors = OboeruTheme.colors
+                    val ctaLabel = when {
+                        isSelectedPackFullyAdded -> tr("Already on Home", "Sudah ada di Beranda")
+                        remainingBlocksCount < selectedPack.blocks.size -> tr(
+                            "Add $remainingBlocksCount Remaining to Home",
+                            "Tambah $remainingBlocksCount Blok Tersisa",
+                        )
+                        else -> tr("Add to Home", "Tambahkan ke Beranda")
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (isSelectedPackFullyAdded) {
+                                    MaterialTheme.colorScheme.surfaceVariant
                                 } else {
-                                    selectedPack = pack
-                                    expandedPackId = pack.id
+                                    packCtaColors.ctaBackground
                                 }
+                            )
+                            .clickable(enabled = !isSelectedPackFullyAdded) {
+                                onAddStarterPack(selectedPack)
                             },
-                            onToggleExpand = {
-                                hasUserPickedPack = true
-                                if (isExpanded) {
-                                    expandedPackId = null
-                                } else {
-                                    selectedPack = pack
-                                    expandedPackId = pack.id
-                                }
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = ctaLabel,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (isSelectedPackFullyAdded) {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            } else {
+                                packCtaColors.ctaContent
                             },
                         )
                     }
-                }
-
-                Spacer(Modifier.height(24.dp))
-
-                val packCtaColors = OboeruTheme.colors
-                val ctaLabel = when {
-                    isSelectedPackFullyAdded -> tr("Already on Home", "Sudah ada di Beranda")
-                    remainingBlocksCount < selectedPack.blocks.size -> tr(
-                        "Add $remainingBlocksCount Remaining to Home",
-                        "Tambah $remainingBlocksCount Blok Tersisa",
-                    )
-                    else -> tr("Add to Home", "Tambahkan ke Beranda")
-                }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
-                        .clip(CircleShape)
-                        .background(
-                            if (isSelectedPackFullyAdded) {
-                                MaterialTheme.colorScheme.surfaceVariant
-                            } else {
-                                packCtaColors.ctaBackground
-                            }
-                        )
-                        .clickable(enabled = !isSelectedPackFullyAdded) {
-                            onAddStarterPack(selectedPack)
-                        },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = ctaLabel,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = if (isSelectedPackFullyAdded) {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        } else {
-                            packCtaColors.ctaContent
-                        },
-                    )
                 }
             }
         }
@@ -745,6 +736,30 @@ private fun QuickReviewRow(
                 color = if (isAdded) colors.emerald else accent,
             )
         }
+    }
+}
+
+private fun topicGlyph(topic: DeckTopic): String = when (topic) {
+    DeckTopic.HIRAGANA -> "あ"
+    DeckTopic.KATAKANA -> "ア"
+    DeckTopic.N5_VOCAB -> "語"
+    DeckTopic.N5_KANJI -> "漢"
+    DeckTopic.N5_GRAMMAR -> "文"
+    DeckTopic.N5_READING -> "読"
+    DeckTopic.ALL_REVIEW -> "復"
+}
+
+@Composable
+private fun topicAccentColor(topic: DeckTopic): Color {
+    val colors = OboeruTheme.colors
+    return when (topic) {
+        DeckTopic.HIRAGANA -> colors.sky
+        DeckTopic.KATAKANA -> colors.violet
+        DeckTopic.N5_VOCAB -> colors.sky
+        DeckTopic.N5_KANJI -> colors.violet
+        DeckTopic.N5_GRAMMAR -> colors.emerald
+        DeckTopic.N5_READING -> colors.amber
+        DeckTopic.ALL_REVIEW -> colors.orange
     }
 }
 

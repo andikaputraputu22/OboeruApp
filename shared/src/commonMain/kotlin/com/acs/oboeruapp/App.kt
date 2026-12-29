@@ -43,6 +43,7 @@ import com.acs.oboeruapp.core.i18n.AppLanguage
 import com.acs.oboeruapp.core.i18n.LocalAppLanguage
 import com.acs.oboeruapp.features.auth.domain.model.AuthState
 import com.acs.oboeruapp.features.deck.DeckManagerViewModel
+import com.acs.oboeruapp.features.deck.domain.model.AddBlockScope
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
 import com.acs.oboeruapp.features.deck.ui.components.AddBlockBottomSheet
@@ -144,7 +145,7 @@ private fun OboeruNavContent(
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination
-    var showAddBlockSheet by remember { mutableStateOf(false) }
+    var addBlockSheetScope by remember { mutableStateOf<AddBlockScope?>(null) }
     var pendingMyJapaneseTab by remember { mutableStateOf<MyJapaneseTab?>(null) }
     val jlptCurriculumRepository: JlptCurriculumRepository = koinInject()
     val navScope = rememberCoroutineScope()
@@ -164,7 +165,7 @@ private fun OboeruNavContent(
     LaunchedEffect(authState) {
         if (authState is AuthState.Unauthenticated) {
             pendingBlockNavJob?.cancel()
-            showAddBlockSheet = false
+            addBlockSheetScope = null
             pendingMyJapaneseTab = null
             val destination = navController.currentDestination ?: return@LaunchedEffect
             val isOnAuthRoute = destination.hierarchy.any {
@@ -195,7 +196,7 @@ private fun OboeruNavContent(
                 AppBottomNavigationBar(
                     navController = navController,
                     onAddClick = {
-                        showAddBlockSheet = true
+                        addBlockSheetScope = AddBlockScope.ALL
                     }
                 )
             }
@@ -519,8 +520,8 @@ private fun OboeruNavContent(
                             launchSingleTop = true
                         }
                     },
-                    onOpenPinBlocks = {
-                        showAddBlockSheet = true
+                    onOpenPinBlocks = { scope ->
+                        addBlockSheetScope = scope
                     },
                     onOpenJlptModule = { level, moduleType ->
                         when (moduleType) {
@@ -1264,13 +1265,15 @@ private fun OboeruNavContent(
         }
     }
 
-    if (showAddBlockSheet) {
+    val activeAddBlockScope = addBlockSheetScope
+    if (activeAddBlockScope != null && authState is AuthState.Authenticated) {
         val deckManagerViewModel: DeckManagerViewModel = koinViewModel()
         val activeBlockKeys by deckManagerViewModel.activeBlockKeys.collectAsStateWithLifecycle()
 
         AddBlockBottomSheet(
             activeBlockKeys = activeBlockKeys,
-            onDismiss = { showAddBlockSheet = false },
+            scope = activeAddBlockScope,
+            onDismiss = { addBlockSheetScope = null },
             onAddBlock = { topic, activityType, dailyTarget ->
                 deckManagerViewModel.addBlock(
                     topic = topic,

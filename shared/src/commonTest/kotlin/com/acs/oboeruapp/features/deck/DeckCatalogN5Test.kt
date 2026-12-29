@@ -1,5 +1,6 @@
 package com.acs.oboeruapp.features.deck
 
+import com.acs.oboeruapp.features.deck.domain.model.AddBlockScope
 import com.acs.oboeruapp.features.deck.domain.model.DeckActivityType
 import com.acs.oboeruapp.features.deck.domain.model.DeckCatalog
 import com.acs.oboeruapp.features.deck.domain.model.DeckTopic
@@ -118,5 +119,46 @@ class DeckCatalogN5Test {
         assertEquals("Unit 2", inProgress.shortTag)
         assertEquals("Up next: Unit 2 · Numbers & Time", inProgress.displayLabel)
         assertEquals("All units mastered", allDone.displayLabel)
+    }
+
+    @Test
+    fun `DeckCatalog scopes topics and starter packs cleanly for ALL, KANA, and N5`() {
+        assertFalse(AddBlockScope.ALL.isScoped)
+        assertTrue(AddBlockScope.KANA.isScoped)
+        assertTrue(AddBlockScope.N5.isScoped)
+
+        assertTrue(DeckTopic.HIRAGANA.isKana)
+        assertTrue(DeckTopic.KATAKANA.isKana)
+        assertFalse(DeckTopic.N5_VOCAB.isKana)
+        assertFalse(DeckTopic.ALL_REVIEW.isKana)
+
+        assertEquals(DeckCatalog.selectableTopics, DeckCatalog.topicsForScope(AddBlockScope.ALL))
+        assertEquals(
+            listOf(DeckTopic.HIRAGANA, DeckTopic.KATAKANA),
+            DeckCatalog.topicsForScope(AddBlockScope.KANA),
+        )
+        assertEquals(
+            listOf(
+                DeckTopic.N5_VOCAB,
+                DeckTopic.N5_KANJI,
+                DeckTopic.N5_GRAMMAR,
+                DeckTopic.N5_READING,
+            ),
+            DeckCatalog.topicsForScope(AddBlockScope.N5),
+        )
+
+        assertEquals(DeckCatalog.starterPacks, DeckCatalog.starterPacksForScope(AddBlockScope.ALL))
+
+        val kanaPacks = DeckCatalog.starterPacksForScope(AddBlockScope.KANA)
+        assertEquals(
+            listOf("pack_hiragana", "pack_katakana", "pack_kana_review"),
+            kanaPacks.map { it.id },
+        )
+
+        val n5Packs = DeckCatalog.starterPacksForScope(AddBlockScope.N5)
+        assertEquals(
+            listOf("pack_n5_starter", "pack_n5_units"),
+            n5Packs.map { it.id },
+        )
     }
 }
