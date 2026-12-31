@@ -43,8 +43,9 @@ fun DeckCard(
     onBlockClick: (UserDeckBlock) -> Unit,
     modifier: Modifier = Modifier,
     onBlockLongClick: ((UserDeckBlock) -> Unit)? = null,
-    isReorderMode: Boolean = false,
+    isEditMode: Boolean = false,
     onReorderBlocks: (List<String>) -> Unit = {},
+    onDeleteBlock: (UserDeckBlock) -> Unit = {},
     onDragStateChange: (Boolean) -> Unit = {},
 ) {
     val density = LocalDensity.current
@@ -88,8 +89,10 @@ fun DeckCard(
         }
     }
 
-    LaunchedEffect(isReorderMode) {
-        if (!isReorderMode && draggingBlockId != null) {
+    val canReorder = localBlocks.size > 1
+
+    LaunchedEffect(isEditMode, canReorder) {
+        if ((!isEditMode || !canReorder) && draggingBlockId != null) {
             draggingBlockId = null
             dragOffsetY = 0f
             dragStartOrder = emptyList()
@@ -124,7 +127,7 @@ fun DeckCard(
                     label = "deck_drag_elevation_${block.id}",
                 )
 
-                val dragHandleModifier = if (isReorderMode) {
+                val dragHandleModifier = if (isEditMode && canReorder) {
                     Modifier.pointerInput(block.id, spacingPx) {
                         fun finishDrag(commit: Boolean) {
                             if (draggingBlockId != block.id) return
@@ -192,9 +195,19 @@ fun DeckCard(
                     block = block,
                     onClick = { onBlockClick(block) },
                     onLongClick = onBlockLongClick?.let { handler -> { handler(block) } },
-                    isReorderMode = isReorderMode,
+                    isEditMode = isEditMode,
+                    canReorder = canReorder,
                     isDragging = isDragging,
                     dragHandleModifier = dragHandleModifier,
+                    onDeleteClick = if (isEditMode) {
+                        {
+                            if (draggingBlockId == null) {
+                                onDeleteBlock(block)
+                            }
+                        }
+                    } else {
+                        null
+                    },
                     modifier = Modifier
                         .staggeredEntrance(
                             tracker = entranceTracker,
