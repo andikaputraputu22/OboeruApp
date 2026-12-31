@@ -1,10 +1,16 @@
 package com.acs.oboeruapp.features.onboarding.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -13,10 +19,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,6 +51,9 @@ import com.acs.oboeruapp.features.onboarding.ui.components.LearningSpaceIllustra
 import com.acs.oboeruapp.features.onboarding.ui.components.OnboardingTopBar
 import com.acs.oboeruapp.features.onboarding.ui.components.ProgressIllustration
 import kotlinx.coroutines.launch
+import oboeruapp.shared.generated.resources.Res
+import oboeruapp.shared.generated.resources.ic_arrow_right
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun OnboardingScreen(
@@ -57,6 +68,13 @@ fun OnboardingScreen(
     val pageCount = 3
     val pagerState = rememberPagerState(initialPage = 0) { pageCount }
     var showLanguageSheet by remember { mutableStateOf(false) }
+    var hasFinished by remember { mutableStateOf(false) }
+    val finishOnboardingOnce = {
+        if (!hasFinished) {
+            hasFinished = true
+            onFinishOnboarding()
+        }
+    }
 
     val effectiveTopPadding = if (topBarPadding > 0.dp) {
         topBarPadding
@@ -86,7 +104,7 @@ fun OnboardingScreen(
             pageCount = pageCount,
             currentLanguage = currentLanguage,
             onLanguageClick = { showLanguageSheet = true },
-            onSkipClick = onFinishOnboarding,
+            onSkipClick = finishOnboardingOnce,
         )
 
         // 2. Horizontal Pager for 3 Onboarding Slides
@@ -96,22 +114,23 @@ fun OnboardingScreen(
                 .fillMaxWidth()
                 .weight(1f),
         ) { page ->
+            val isActive = pagerState.currentPage == page || pagerState.targetPage == page
+            val isOffscreen = pagerState.currentPage != page &&
+                pagerState.settledPage != page &&
+                pagerState.targetPage != page
             OnboardingPageItem(
                 pageIndex = page,
+                isActive = isActive,
+                isOffscreen = isOffscreen,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = 24.dp),
             )
         }
 
-        // 3. Bottom Action Pill Button ("Continue →" / "Get Started")
+        // 3. Bottom Action Pill Button ("Continue" / "Get Started")
         val colors = OboeruTheme.colors
         val isLastPage = pagerState.currentPage == pageCount - 1
-        val buttonText = if (isLastPage) {
-            tr("Get Started", "Mulai Sekarang")
-        } else {
-            tr("Continue →", "Lanjut →")
-        }
 
         Box(
             modifier = Modifier
@@ -126,21 +145,47 @@ fun OnboardingScreen(
                     .background(colors.ctaBackground)
                     .clickable {
                         if (isLastPage) {
-                            onFinishOnboarding()
+                            finishOnboardingOnce()
                         } else {
+                            val nextPage = (pagerState.currentPage + 1).coerceAtMost(pageCount - 1)
                             coroutineScope.launch {
-                                pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                                pagerState.animateScrollToPage(nextPage)
                             }
                         }
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = buttonText,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.ctaContent,
-                )
+                AnimatedContent(
+                    targetState = isLastPage,
+                    transitionSpec = {
+                        fadeIn(tween(180)).togetherWith(fadeOut(tween(120)))
+                    },
+                    label = "onboarding_cta_label",
+                ) { lastPage ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = if (lastPage) {
+                                tr("Get Started", "Mulai Sekarang")
+                            } else {
+                                tr("Continue", "Lanjut")
+                            },
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.ctaContent,
+                        )
+                        if (!lastPage) {
+                            Icon(
+                                imageVector = vectorResource(Res.drawable.ic_arrow_right),
+                                contentDescription = null,
+                                tint = colors.ctaContent,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
+                    }
+                }
             }
         }
     }
@@ -157,6 +202,8 @@ fun OnboardingScreen(
 @Composable
 private fun OnboardingPageItem(
     pageIndex: Int,
+    isActive: Boolean,
+    isOffscreen: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val (title, subtitle) = when (pageIndex) {
@@ -195,9 +242,9 @@ private fun OnboardingPageItem(
             contentAlignment = Alignment.Center,
         ) {
             when (pageIndex) {
-                0 -> JourneyIllustration()
-                1 -> LearningSpaceIllustration()
-                else -> ProgressIllustration()
+                0 -> JourneyIllustration(isActive = isActive, isOffscreen = isOffscreen)
+                1 -> LearningSpaceIllustration(isActive = isActive, isOffscreen = isOffscreen)
+                else -> ProgressIllustration(isActive = isActive, isOffscreen = isOffscreen)
             }
         }
 

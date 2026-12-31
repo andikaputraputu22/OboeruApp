@@ -1,5 +1,12 @@
 package com.acs.oboeruapp.features.onboarding.ui.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,34 +28,98 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acs.oboeruapp.core.designsystem.theme.OboeruTheme
+import com.acs.oboeruapp.core.i18n.tr
+import kotlinx.coroutines.delay
 import oboeruapp.shared.generated.resources.Res
 import oboeruapp.shared.generated.resources.ic_book
 import oboeruapp.shared.generated.resources.ic_check
 import oboeruapp.shared.generated.resources.ic_grammar
+import oboeruapp.shared.generated.resources.ic_star
 import oboeruapp.shared.generated.resources.ic_timer
 import org.jetbrains.compose.resources.vectorResource
+
+/**
+ * Animates floating card entrance smoothly when a page becomes active and resets
+ * only once the page is completely off-screen (preventing mid-swipe flicker).
+ */
+@Composable
+private fun rememberFloatingCardProgress(
+    isActive: Boolean,
+    isOffscreen: Boolean,
+    delayMillis: Int,
+): Animatable<Float, AnimationVector1D> {
+    val progress = remember { Animatable(0f) }
+
+    LaunchedEffect(isActive, isOffscreen) {
+        when {
+            isActive -> {
+                if (progress.value < 1f) {
+                    if (delayMillis > 0) delay(delayMillis.toLong())
+                    progress.animateTo(
+                        targetValue = 1f,
+                        animationSpec = spring(
+                            dampingRatio = 0.82f,
+                            stiffness = Spring.StiffnessMediumLow,
+                        ),
+                    )
+                }
+            }
+            isOffscreen -> {
+                progress.snapTo(0f)
+            }
+        }
+    }
+
+    return progress
+}
+
+private fun Modifier.floatingCardTransform(
+    progress: Animatable<Float, AnimationVector1D>,
+    slideOffsetPx: Float,
+): Modifier = graphicsLayer {
+    val p = progress.value
+    alpha = p.coerceIn(0f, 1f)
+    translationY = (1f - p) * slideOffsetPx
+    val scale = 0.94f + (0.06f * p)
+    scaleX = scale
+    scaleY = scale
+}
 
 /**
  * Page 1 Illustration: 3 Floating Japanese Character Cards
  */
 @Composable
-fun JourneyIllustration(modifier: Modifier = Modifier) {
+fun JourneyIllustration(
+    modifier: Modifier = Modifier,
+    isActive: Boolean = true,
+    isOffscreen: Boolean = false,
+) {
     val colors = OboeruTheme.colors
     val cardShadow = colors.navShadow
+    val smallCardShape = RoundedCornerShape(18.dp)
+    val mainCardShape = RoundedCornerShape(22.dp)
+    val slideOffsetPx = with(LocalDensity.current) { 14.dp.toPx() }
+    val leftProgress = rememberFloatingCardProgress(isActive, isOffscreen, delayMillis = 60)
+    val rightProgress = rememberFloatingCardProgress(isActive, isOffscreen, delayMillis = 120)
+    val centerProgress = rememberFloatingCardProgress(isActive, isOffscreen, delayMillis = 0)
 
     Box(
         modifier = modifier
@@ -60,12 +131,13 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
         Box(
             modifier = Modifier
                 .offset(x = (-95).dp, y = (-45).dp)
+                .floatingCardTransform(leftProgress, slideOffsetPx)
                 .rotate(-13f)
                 .size(width = 100.dp, height = 82.dp)
-                .shadow(16.dp, RoundedCornerShape(18.dp), spotColor = cardShadow)
-                .clip(RoundedCornerShape(18.dp))
+                .shadow(14.dp, smallCardShape, spotColor = cardShadow)
+                .clip(smallCardShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, colors.sky.copy(alpha = 0.25f), RoundedCornerShape(18.dp)),
+                .border(1.dp, colors.cardBorder, smallCardShape),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -74,7 +146,6 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            // Cyan accent bar at the bottom
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -90,12 +161,13 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
         Box(
             modifier = Modifier
                 .offset(x = 95.dp, y = (-55).dp)
+                .floatingCardTransform(rightProgress, slideOffsetPx)
                 .rotate(14f)
                 .size(width = 110.dp, height = 82.dp)
-                .shadow(16.dp, RoundedCornerShape(18.dp), spotColor = cardShadow)
-                .clip(RoundedCornerShape(18.dp))
+                .shadow(14.dp, smallCardShape, spotColor = cardShadow)
+                .clip(smallCardShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, colors.orange.copy(alpha = 0.25f), RoundedCornerShape(18.dp)),
+                .border(1.dp, colors.cardBorder, smallCardShape),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -104,7 +176,6 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            // Orange accent bar at the bottom
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -120,12 +191,13 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
         Box(
             modifier = Modifier
                 .offset(y = 25.dp)
+                .floatingCardTransform(centerProgress, slideOffsetPx)
                 .rotate(-4f)
                 .size(width = 180.dp, height = 125.dp)
-                .shadow(24.dp, RoundedCornerShape(22.dp), spotColor = cardShadow)
-                .clip(RoundedCornerShape(22.dp))
-                .background(if (colors.isDark) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)
-                .border(1.dp, colors.emerald.copy(alpha = 0.28f), RoundedCornerShape(22.dp)),
+                .shadow(20.dp, mainCardShape, spotColor = cardShadow)
+                .clip(mainCardShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, colors.cardBorderStrong, mainCardShape),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -134,7 +206,6 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            // Green accent bar at the bottom
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -152,8 +223,17 @@ fun JourneyIllustration(modifier: Modifier = Modifier) {
  * Page 2 Illustration: Dynamic Floating Learning Space Category Cards
  */
 @Composable
-fun LearningSpaceIllustration(modifier: Modifier = Modifier) {
+fun LearningSpaceIllustration(
+    modifier: Modifier = Modifier,
+    isActive: Boolean = true,
+    isOffscreen: Boolean = false,
+) {
     val colors = OboeruTheme.colors
+    val slideOffsetPx = with(LocalDensity.current) { 14.dp.toPx() }
+    val vocabProgress = rememberFloatingCardProgress(isActive, isOffscreen, delayMillis = 0)
+    val kanjiProgress = rememberFloatingCardProgress(isActive, isOffscreen, delayMillis = 60)
+    val grammarProgress = rememberFloatingCardProgress(isActive, isOffscreen, delayMillis = 120)
+    val reviewProgress = rememberFloatingCardProgress(isActive, isOffscreen, delayMillis = 170)
 
     Box(
         modifier = modifier
@@ -161,74 +241,78 @@ fun LearningSpaceIllustration(modifier: Modifier = Modifier) {
             .height(260.dp),
         contentAlignment = Alignment.Center,
     ) {
-        // 1. Top-Left: Vocabulary Card (Cyan, tilted counter-clockwise)
+        // 1. Top-Left: Vocabulary Card (Sky)
         CategoryFloatingCard(
-            title = "Vocabulary",
+            title = tr("Vocabulary", "Kosakata"),
             icon = {
                 Icon(
                     imageVector = vectorResource(Res.drawable.ic_book),
                     contentDescription = null,
                     tint = colors.sky,
-                    modifier = Modifier.size(28.dp),
+                    modifier = Modifier.size(21.dp),
                 )
             },
             accentColor = colors.sky,
             modifier = Modifier
                 .offset(x = (-66).dp, y = (-54).dp)
+                .floatingCardTransform(vocabProgress, slideOffsetPx)
                 .rotate(-8f)
-                .size(width = 114.dp, height = 104.dp),
+                .size(width = 118.dp, height = 104.dp),
         )
 
-        // 2. Top-Right: Kanji Card (Purple, staggered lower and tilted clockwise)
+        // 2. Top-Right: Kanji Card (Violet)
         CategoryFloatingCard(
             title = "Kanji",
             icon = {
                 Text(
                     text = "漢",
-                    fontSize = 28.sp,
+                    fontSize = 21.sp,
                     fontWeight = FontWeight.Bold,
                     color = colors.violet,
                 )
             },
             accentColor = colors.violet,
             modifier = Modifier
-                .offset(x = 62.dp, y = (-32).dp)
+                .offset(x = 64.dp, y = (-32).dp)
+                .floatingCardTransform(kanjiProgress, slideOffsetPx)
                 .rotate(9f)
-                .size(width = 112.dp, height = 106.dp),
+                .size(width = 114.dp, height = 104.dp),
         )
 
-        // 3. Bottom-Left: Grammar Card (Green, tilted clockwise)
+        // 3. Bottom-Left: Grammar Card (Emerald)
         CategoryFloatingCard(
-            title = "Grammar",
+            title = tr("Grammar", "Tata Bahasa"),
             icon = {
                 Icon(
                     imageVector = vectorResource(Res.drawable.ic_grammar),
                     contentDescription = null,
                     tint = colors.emerald,
-                    modifier = Modifier.size(26.dp),
+                    modifier = Modifier.size(20.dp),
                 )
             },
             accentColor = colors.emerald,
             modifier = Modifier
-                .offset(x = (-52).dp, y = 54.dp)
+                .offset(x = (-54).dp, y = 54.dp)
+                .floatingCardTransform(grammarProgress, slideOffsetPx)
                 .rotate(5f)
-                .size(width = 110.dp, height = 102.dp),
+                .size(width = 118.dp, height = 102.dp),
         )
 
-        // 4. Bottom-Right: Review Card (Orange, staggered lower and tilted counter-clockwise)
+        // 4. Bottom-Right: Review Card (Orange)
         CategoryFloatingCard(
-            title = "Review",
+            title = tr("Review", "Ulasan"),
             icon = {
                 Icon(
                     imageVector = vectorResource(Res.drawable.ic_timer),
                     contentDescription = null,
                     tint = colors.orange,
-                    modifier = Modifier.size(26.dp),
+                    modifier = Modifier.size(20.dp),
                 )
             },
             accentColor = colors.orange,
             modifier = Modifier
                 .offset(x = 68.dp, y = 74.dp)
+                .floatingCardTransform(reviewProgress, slideOffsetPx)
                 .rotate(-7f)
                 .size(width = 114.dp, height = 104.dp),
         )
@@ -243,34 +327,37 @@ private fun CategoryFloatingCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = OboeruTheme.colors
+    val cardShape = RoundedCornerShape(22.dp)
     Box(
         modifier = modifier
-            .shadow(16.dp, RoundedCornerShape(22.dp), spotColor = colors.navShadow)
-            .clip(RoundedCornerShape(22.dp))
+            .shadow(14.dp, cardShape, spotColor = colors.navShadow)
+            .clip(cardShape)
             .background(MaterialTheme.colorScheme.surface)
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        accentColor.copy(alpha = 0.08f),
-                        Color.Transparent,
-                    ),
-                ),
-            )
-            .border(1.dp, accentColor.copy(alpha = 0.24f), RoundedCornerShape(22.dp))
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .border(1.dp, colors.cardBorder, cardShape)
+            .padding(horizontal = 10.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            icon()
+            Box(
+                modifier = Modifier
+                    .size(42.dp)
+                    .clip(CircleShape)
+                    .background(accentColor.copy(alpha = 0.14f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                icon()
+            }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = title,
-                fontSize = 13.sp,
+                fontSize = 12.5.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = accentColor,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -280,9 +367,36 @@ private fun CategoryFloatingCard(
  * Page 3 Illustration: 3 Floating Progress Indicator Cards
  */
 @Composable
-fun ProgressIllustration(modifier: Modifier = Modifier) {
+fun ProgressIllustration(
+    modifier: Modifier = Modifier,
+    isActive: Boolean = true,
+    isOffscreen: Boolean = false,
+) {
     val colors = OboeruTheme.colors
     val cardShadow = colors.navShadow
+    val smallCardShape = RoundedCornerShape(22.dp)
+    val heroCardShape = RoundedCornerShape(24.dp)
+    val slideOffsetPx = with(LocalDensity.current) { 14.dp.toPx() }
+    val goalProgress = rememberFloatingCardProgress(isActive, isOffscreen, delayMillis = 0)
+    val streakProgress = rememberFloatingCardProgress(isActive, isOffscreen, delayMillis = 70)
+    val heroProgress = rememberFloatingCardProgress(isActive, isOffscreen, delayMillis = 120)
+
+    val showGauges = isActive || !isOffscreen
+    val goalSweep = animateFloatAsState(
+        targetValue = if (showGauges) 280f else 0f,
+        animationSpec = tween(durationMillis = 620, delayMillis = 80, easing = FastOutSlowInEasing),
+        label = "onboarding_goal_sweep",
+    )
+    val streakSweep = animateFloatAsState(
+        targetValue = if (showGauges) 310f else 0f,
+        animationSpec = tween(durationMillis = 620, delayMillis = 140, easing = FastOutSlowInEasing),
+        label = "onboarding_streak_sweep",
+    )
+    val masterySweep = animateFloatAsState(
+        targetValue = if (showGauges) 360f else 0f,
+        animationSpec = tween(durationMillis = 680, delayMillis = 180, easing = FastOutSlowInEasing),
+        label = "onboarding_mastery_sweep",
+    )
 
     Box(
         modifier = modifier
@@ -290,24 +404,17 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
             .height(260.dp),
         contentAlignment = Alignment.Center,
     ) {
-        // 1. Top-Left Card: Daily Goal (Cyan)
+        // 1. Top-Left Card: Daily Goal (Sky)
         Box(
             modifier = Modifier
                 .offset(x = (-78).dp, y = (-46).dp)
+                .floatingCardTransform(goalProgress, slideOffsetPx)
                 .rotate(-8f)
-                .size(width = 112.dp, height = 108.dp)
-                .shadow(16.dp, RoundedCornerShape(22.dp), spotColor = cardShadow)
-                .clip(RoundedCornerShape(22.dp))
+                .size(width = 116.dp, height = 108.dp)
+                .shadow(14.dp, smallCardShape, spotColor = cardShadow)
+                .clip(smallCardShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            colors.sky.copy(alpha = 0.08f),
-                            Color.Transparent,
-                        ),
-                    ),
-                )
-                .border(1.dp, colors.sky.copy(alpha = 0.25f), RoundedCornerShape(22.dp))
+                .border(1.dp, colors.cardBorder, smallCardShape)
                 .padding(10.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -316,7 +423,7 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                 verticalArrangement = Arrangement.Center,
             ) {
                 CircularGauge(
-                    sweepAngle = 280f,
+                    sweepAngle = { goalSweep.value },
                     accentColor = colors.sky,
                 ) {
                     Text(
@@ -328,10 +435,12 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Daily Goal",
-                    fontSize = 12.sp,
+                    text = tr("Daily Goal", "Target Harian"),
+                    fontSize = 11.5.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = colors.sky,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -340,20 +449,13 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
         Box(
             modifier = Modifier
                 .offset(x = 78.dp, y = (-46).dp)
+                .floatingCardTransform(streakProgress, slideOffsetPx)
                 .rotate(8f)
-                .size(width = 112.dp, height = 108.dp)
-                .shadow(16.dp, RoundedCornerShape(22.dp), spotColor = cardShadow)
-                .clip(RoundedCornerShape(22.dp))
+                .size(width = 116.dp, height = 108.dp)
+                .shadow(14.dp, smallCardShape, spotColor = cardShadow)
+                .clip(smallCardShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            colors.orange.copy(alpha = 0.08f),
-                            Color.Transparent,
-                        ),
-                    ),
-                )
-                .border(1.dp, colors.orange.copy(alpha = 0.25f), RoundedCornerShape(22.dp))
+                .border(1.dp, colors.cardBorder, smallCardShape)
                 .padding(10.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -362,44 +464,50 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                 verticalArrangement = Arrangement.Center,
             ) {
                 CircularGauge(
-                    sweepAngle = 310f,
+                    sweepAngle = { streakSweep.value },
                     accentColor = colors.orange,
                 ) {
                     Text(
-                        text = "7d",
-                        fontSize = 12.sp,
+                        text = tr("7d", "7 hr"),
+                        fontSize = 11.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "🔥 Streak",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.orange,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
+                    Icon(
+                        imageVector = vectorResource(Res.drawable.ic_star),
+                        contentDescription = null,
+                        tint = colors.orange,
+                        modifier = Modifier.size(12.dp),
+                    )
+                    Text(
+                        text = tr("Streak", "Runtutan"),
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.orange,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
 
-        // 3. Center-Bottom Hero Card: Cards Mastered (Green)
+        // 3. Center-Bottom Hero Card: Session Target (Emerald)
         Box(
             modifier = Modifier
                 .offset(y = 48.dp)
+                .floatingCardTransform(heroProgress, slideOffsetPx)
                 .rotate(-3f)
-                .size(width = 186.dp, height = 104.dp)
-                .shadow(20.dp, RoundedCornerShape(24.dp), spotColor = cardShadow)
-                .clip(RoundedCornerShape(24.dp))
+                .size(width = 196.dp, height = 104.dp)
+                .shadow(18.dp, heroCardShape, spotColor = cardShadow)
+                .clip(heroCardShape)
                 .background(MaterialTheme.colorScheme.surface)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            colors.emerald.copy(alpha = 0.08f),
-                            Color.Transparent,
-                        ),
-                    ),
-                )
-                .border(1.dp, colors.emerald.copy(alpha = 0.25f), RoundedCornerShape(24.dp))
+                .border(1.dp, colors.cardBorderStrong, heroCardShape)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -408,7 +516,7 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.Center,
             ) {
                 CircularGauge(
-                    sweepAngle = 360f,
+                    sweepAngle = { masterySweep.value },
                     accentColor = colors.emerald,
                     size = 52.dp,
                     strokeWidth = 5.dp,
@@ -434,17 +542,32 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Session Target",
+                        text = tr("Session Target", "Target Sesi"),
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = "✓ Mastered",
-                        fontSize = 10.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.emerald,
-                    )
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(3.dp),
+                    ) {
+                        Icon(
+                            imageVector = vectorResource(Res.drawable.ic_check),
+                            contentDescription = null,
+                            tint = colors.emerald,
+                            modifier = Modifier.size(11.dp),
+                        )
+                        Text(
+                            text = tr("Mastered", "Dikuasai"),
+                            fontSize = 10.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.emerald,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
         }
@@ -453,7 +576,7 @@ fun ProgressIllustration(modifier: Modifier = Modifier) {
 
 @Composable
 private fun CircularGauge(
-    sweepAngle: Float,
+    sweepAngle: () -> Float,
     accentColor: Color,
     modifier: Modifier = Modifier,
     size: Dp = 46.dp,
@@ -467,7 +590,7 @@ private fun CircularGauge(
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val stroke = strokeWidth.toPx()
-            // Track background
+            val sweep = sweepAngle()
             drawArc(
                 color = trackColor,
                 startAngle = 0f,
@@ -475,14 +598,15 @@ private fun CircularGauge(
                 useCenter = false,
                 style = Stroke(width = stroke, cap = StrokeCap.Round),
             )
-            // Progress Arc
-            drawArc(
-                color = accentColor,
-                startAngle = -90f,
-                sweepAngle = sweepAngle,
-                useCenter = false,
-                style = Stroke(width = stroke, cap = StrokeCap.Round),
-            )
+            if (sweep > 0f) {
+                drawArc(
+                    color = accentColor,
+                    startAngle = -90f,
+                    sweepAngle = sweep,
+                    useCenter = false,
+                    style = Stroke(width = stroke, cap = StrokeCap.Round),
+                )
+            }
         }
         centerContent()
     }
