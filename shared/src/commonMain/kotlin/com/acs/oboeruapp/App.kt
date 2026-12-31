@@ -329,6 +329,9 @@ private fun OboeruNavContent(
                             restoreState = true
                         }
                     },
+                    onAddBlockClick = {
+                        addBlockSheetScope = AddBlockScope.ALL
+                    },
                     onBlockClick = { block ->
                         if (block.activityType == DeckActivityType.REVIEW || block.topic == DeckTopic.ALL_REVIEW) {
                             navController.navigate(

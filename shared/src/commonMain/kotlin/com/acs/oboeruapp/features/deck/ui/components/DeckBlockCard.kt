@@ -1,13 +1,20 @@
 package com.acs.oboeruapp.features.deck.ui.components
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -67,6 +74,7 @@ import oboeruapp.shared.generated.resources.ic_arrow_right
 import oboeruapp.shared.generated.resources.ic_book
 import oboeruapp.shared.generated.resources.ic_chart
 import oboeruapp.shared.generated.resources.ic_check
+import oboeruapp.shared.generated.resources.ic_delete
 import oboeruapp.shared.generated.resources.ic_drag
 import oboeruapp.shared.generated.resources.ic_grammar
 import oboeruapp.shared.generated.resources.ic_kanji
@@ -181,9 +189,11 @@ fun DeckBlockCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
-    isReorderMode: Boolean = false,
+    isEditMode: Boolean = false,
+    canReorder: Boolean = true,
     isDragging: Boolean = false,
     dragHandleModifier: Modifier = Modifier,
+    onDeleteClick: (() -> Unit)? = null,
 ) {
     val haptic = LocalHapticFeedback.current
     val colors = OboeruTheme.colors
@@ -198,8 +208,8 @@ fun DeckBlockCard(
     var isTapAnimating by remember { mutableStateOf(false) }
     val cardScale = remember { Animatable(1f) }
 
-    LaunchedEffect(isPressed, isReorderMode, onLongClick != null) {
-        if (isPressed && !isReorderMode && onLongClick != null) {
+    LaunchedEffect(isPressed, isEditMode, onLongClick != null) {
+        if (isPressed && !isEditMode && onLongClick != null) {
             delay(160L)
             isHolding = true
         } else {
@@ -207,10 +217,10 @@ fun DeckBlockCard(
         }
     }
 
-    LaunchedEffect(isPressed, isHolding, isReorderMode, isTapAnimating) {
+    LaunchedEffect(isPressed, isHolding, isEditMode, isTapAnimating) {
         if (isTapAnimating) return@LaunchedEffect
         when {
-            isReorderMode -> cardScale.animateTo(
+            isEditMode -> cardScale.animateTo(
                 targetValue = 1f,
                 animationSpec = spring(stiffness = Spring.StiffnessMedium),
             )
@@ -299,7 +309,7 @@ fun DeckBlockCard(
         label = "deck_block_progress_${block.id}",
     )
 
-    val interactionModifier = if (isReorderMode) {
+    val interactionModifier = if (isEditMode) {
         Modifier
     } else {
         Modifier.combinedClickable(
@@ -355,12 +365,47 @@ fun DeckBlockCard(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Left tinted circular icon badge
-            BlockIconBadge(
-                activityType = block.activityType,
-                customIcon = block.customIcon,
-                accentColor = accentColor,
-            )
+            // Left tinted circular icon badge (morphs into Delete button in edit mode)
+            val showLeadingDelete = isEditMode && onDeleteClick != null
+            AnimatedContent(
+                targetState = showLeadingDelete,
+                transitionSpec = {
+                    (fadeIn(tween(180)) + scaleIn(initialScale = 0.85f, animationSpec = tween(180)))
+                        .togetherWith(
+                            fadeOut(tween(130)) + scaleOut(targetScale = 0.85f, animationSpec = tween(130)),
+                        )
+                },
+                label = "deck_leading_badge_${block.id}",
+            ) { isDeleteBadge ->
+                if (isDeleteBadge) {
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .background(
+                                colors.softRed.copy(alpha = if (colors.isDark) 0.16f else 0.12f),
+                            )
+                            .clickable(
+                                enabled = isEditMode && !isDragging && onDeleteClick != null,
+                                onClick = { onDeleteClick?.invoke() },
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = vectorResource(Res.drawable.ic_delete),
+                            contentDescription = tr("Remove block", "Hapus blok"),
+                            tint = colors.softRed,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                } else {
+                    BlockIconBadge(
+                        activityType = block.activityType,
+                        customIcon = block.customIcon,
+                        accentColor = accentColor,
+                    )
+                }
+            }
 
             Spacer(Modifier.width(14.dp))
 
@@ -386,28 +431,30 @@ fun DeckBlockCard(
                 )
             }
 
-            Spacer(Modifier.width(10.dp))
-
-            if (isReorderMode) {
-                Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .then(dragHandleModifier),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = vectorResource(Res.drawable.ic_drag),
-                        contentDescription = tr("Drag to reorder", "Geser untuk urutkan"),
-                        tint = if (isDragging) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
-                        },
-                        modifier = Modifier.size(20.dp),
-                    )
+            if (isEditMode) {
+                if (canReorder) {
+                    Spacer(Modifier.width(10.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .then(dragHandleModifier),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = vectorResource(Res.drawable.ic_drag),
+                            contentDescription = tr("Drag to reorder", "Geser untuk urutkan"),
+                            tint = if (isDragging) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+                            },
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
                 }
             } else {
+                Spacer(Modifier.width(10.dp))
                 // Right compact status pill (for goal & review blocks)
                 when (block.activityType) {
                     DeckActivityType.FLASHCARD,
